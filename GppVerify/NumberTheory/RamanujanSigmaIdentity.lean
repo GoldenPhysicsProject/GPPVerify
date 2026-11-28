@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Daniel Toupin (with AI assistance from Claude Code; target from Heart of the Cosmos / Grok,
 GPPDiscovery5 `TARGET_EXCHANGE.md`)
 -/
-import Mathlib
+import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
+import Mathlib.NumberTheory.LSeries.Convolution
+import Mathlib.NumberTheory.LSeries.RiemannZeta
 
 /-!
 # Ramanujan's identity for `σ_{2iλ}` (Titchmarsh (1.3.3), specialized)
