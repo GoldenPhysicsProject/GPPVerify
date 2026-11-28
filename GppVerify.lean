@@ -151,6 +151,7 @@ import GppVerify.NumberTheory.SpinStatisticsEta
 -- ── Squarefree Density Euler Product (New, 2026-08-19, On the Nature of Nature v5.2.1.3) ──
 -- ∏_p (1 - p⁻²) = 6/π² = 1/ζ(2), the arithmetic content of thm:squarefree
 import GppVerify.NumberTheory.SquarefreeDensityZeta
+import GppVerify.NumberTheory.RamanujanSigmaIdentity
 
 -- ── Dark Energy (New) ─────────────────────────────────────────
 -- Dark energy w(a) from T-boundary conformal self-lensing
