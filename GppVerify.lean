@@ -151,6 +151,7 @@ import GppVerify.NumberTheory.SpinStatisticsEta
 -- ── Squarefree Density Euler Product (New, 2026-08-19, On the Nature of Nature v5.2.1.3) ──
 -- ∏_p (1 - p⁻²) = 6/π² = 1/ζ(2), the arithmetic content of thm:squarefree
 import GppVerify.NumberTheory.SquarefreeDensityZeta
+import GppVerify.NumberTheory.RamanujanSigmaIdentity
 
 -- ── Dark Energy (New) ─────────────────────────────────────────
 -- Dark energy w(a) from T-boundary conformal self-lensing
@@ -1385,6 +1386,7 @@ import GppVerify.RiemannHypothesis.ExponentialConvexity
 import GppVerify.Upstream.WeierstrassFactor
 import GppVerify.Upstream.WeierstrassProduct
 import GppVerify.Upstream.OrderOfGrowth
+import GppVerify.Upstream.StoneTheorem
 import GppVerify.Upstream.ZeroCounting
 import GppVerify.Upstream.DyadicSummability
 import GppVerify.Upstream.LogDerivativeLandau
@@ -2522,6 +2524,7 @@ import GppVerify.Upstream.DigammaVerticalBounds
 import GppVerify.RiemannHypothesis.ArchEnvelope
 import GppVerify.RiemannHypothesis.KreinBridge
 import GppVerify.RiemannHypothesis.KreinHPsi
+import GppVerify.RiemannHypothesis.BoundaryFinitePart
 import GppVerify.RiemannHypothesis.KreinKpsiContinuous
 import GppVerify.RiemannHypothesis.KreinKpsiContinuousGlue
 import GppVerify.CelestialHolography.ConformalPrimaryWavefunction
@@ -2716,6 +2719,20 @@ import GppVerify.RiemannHypothesis.EtaInversionReal
 import GppVerify.RiemannHypothesis.EtaInversionLog
 import GppVerify.RiemannHypothesis.MoebiusTsum
 import GppVerify.RiemannHypothesis.MoebiusEulerSum
+import GppVerify.RiemannHypothesis.MoebiusBoundaryDatum
+import GppVerify.RiemannHypothesis.VonMangoldtOrbit
+import GppVerify.RiemannHypothesis.MertensMellin
+import GppVerify.RiemannHypothesis.ConformalShadow
+import GppVerify.RiemannHypothesis.ConformalPrincipalSeries
+import GppVerify.RiemannHypothesis.UnitaryDilationWeights
+import GppVerify.RiemannHypothesis.ZeroHilbertSpace
+import GppVerify.RiemannHypothesis.InstantiatedFromRH
+import GppVerify.RiemannHypothesis.WeilFormHilbert
+import GppVerify.RiemannHypothesis.WeilDilationGroup
+import GppVerify.RiemannHypothesis.WeilZeroEmbedding
+import GppVerify.RiemannHypothesis.ExponentialSumUnique
+import GppVerify.RiemannHypothesis.WeilZeroSurjective
+import GppVerify.RiemannHypothesis.KreinZeroIdentification
 import GppVerify.RiemannHypothesis.CausalTailEstimate
 import GppVerify.RiemannHypothesis.CausalKernels
 import GppVerify.RiemannHypothesis.CausalAbel
@@ -2723,3 +2740,7 @@ import GppVerify.RiemannHypothesis.CausalNormBounds
 import GppVerify.RiemannHypothesis.CausalTransforms
 import GppVerify.RiemannHypothesis.CausalEnergyZero
 import GppVerify.RiemannHypothesis.SparseCutoffCriterion
+import GppVerify.RiemannHypothesis.LayerSign
+import GppVerify.RiemannHypothesis.SubpowerOfRH
+import GppVerify.RiemannHypothesis.ACFTArithmeticPrimaryState
+import GppVerify.RiemannHypothesis.MIFamily

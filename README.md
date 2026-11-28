@@ -46,7 +46,7 @@ specific, named step, and both are recorded here.
 
 ## What is here
 
-The library holds 1,488 Lean modules. Each major directory carries its own
+The library holds 1,509 Lean modules. Each major directory carries its own
 README with the map of that layer; this section is the index of them.
 
 - **The dictionary itself.** Shadow/functional-equation identification, dilation-unitarity
@@ -147,15 +147,15 @@ Blueprint: `pip install leanblueprint && cd blueprint && leanblueprint build`. T
 
 | Directory | Files | Contents |
 |---|---|---|
-| `GppVerify/RiemannHypothesis/` | 824 | [the RH programme](GppVerify/RiemannHypothesis/README.md): functional equation, Tate layer, explicit formula, Weil positivity reductions, certificates |
+| `GppVerify/RiemannHypothesis/` | 843 | [the RH programme](GppVerify/RiemannHypothesis/README.md): functional equation, Tate layer, explicit formula, Weil positivity reductions, certificates |
 | `GppVerify/CelestialHolography/` | 334 | [the celestial side](GppVerify/CelestialHolography/README.md): shadow transform, principal series, Penrose and ambitwistor geometry |
 | `GppVerify/StandardModel/` | 132 | [the Standard Model sector](GppVerify/StandardModel/README.md): CPT and orientation, charge, Pati–Salam |
 | `GppVerify/QuantumGravity/` | 53 | [quantum gravity](GppVerify/QuantumGravity/README.md): causal diamonds, equator thermodynamics, Fisher geometry |
 | `GppVerify/NoGo/` | 25 | no-go theorems: routes closed, with the failing step located |
 | `GppVerify/GeneralRelativity/` | 20 | causal diamonds and boundary charges in GR form |
-| `GppVerify/NumberTheory/` | 20 | zeta values, Euler sums, BSD point counts, shadow Euler identities |
+| `GppVerify/NumberTheory/` | 21 | zeta values, Euler sums, BSD point counts, shadow Euler identities |
 | `GppVerify/ThreadWeilParity/` | 16 | the Weil parity thread |
-| `GppVerify/Upstream/` | 30 | [Mathlib staging](GppVerify/Upstream/README.md) |
+| `GppVerify/Upstream/` | 31 | [Mathlib staging](GppVerify/Upstream/README.md) |
 | `GppVerify/Analysis/` | 7 | Landau and Pringsheim theory for Dirichlet series |
 | `GppVerify/Cosmology/` | 4 | cosmological sectors |
 | `GppVerify/QuantumInformation/` | 4 | quantum information sectors |
