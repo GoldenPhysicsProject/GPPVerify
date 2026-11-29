@@ -21,7 +21,6 @@ Source: unified_dipole_v115.tex
 - `shadow_enhancement_sign` — dipole enhancement factor > 1
 
 ### Axioms (observational cosmology, T-boundary):
-- `open_dipole_survey_fit` — χ²=0.166, 4-survey fit with zero free parameters
 - `open_bost_connes_inflation_phase` — inflation as near-critical BC system
 -/
 
@@ -119,11 +118,8 @@ theorem shadow_catwise_enhancement :
 
 /-! ## Axioms (deep: observational fit, cosmological perturbation theory) -/
 
-/-- Four-survey fit: χ² = 0.166, Bayesian evidence ln B = 7.77.
-    Requires integration over flux-limited survey window functions. Not an
-    axiom: the statement is content-free (`True`); left as a documented
-    stub rather than adding an unnecessary axiom to the trust base. -/
-theorem open_dipole_survey_fit : True := trivial
+-- `open_dipole_survey_fit` retired 2026-11-29: a four-survey data fit (χ² = 0.166,
+-- Bayesian evidence ln B = 7.77), not a proof obligation.
 
 /-- Inflation as near-critical Bost–Connes: β_inf = 1+ε, just above the
     β_c = 1 phase transition. Requires BC Hamiltonian analysis. -/

@@ -38,9 +38,10 @@ import GppVerify.RiemannHypothesis.MomentumGeneratorNoPointSpectrum
 
 -- ── Standard Model ───────────────────────────────────────────
 -- Three generations from Cayley-Dickson tower (cor:three-generations-anomaly)
--- NOTE: open_three_generations + open_anomaly_cancellation_forces_three_generations
---       carry "depends on thm:link6 — open problem". Both are open_ stubs; the first
---       was renamed 2026-09-01, having previously been stated as `(3 : ℕ) = 3 := rfl`.
+-- NOTE: open_anomaly_cancellation_forces_three_generations carries
+--       "depends on thm:link6 — open problem" and is an open_ stub; it was renamed
+--       2026-09-01, having previously been stated as `(3 : ℕ) = 3 := rfl`. Its
+--       duplicate registration open_three_generations was retired 2026-11-29.
 import GppVerify.StandardModel.ThreeGenerations
 
 -- ── Celestial Holography ─────────────────────────────────────

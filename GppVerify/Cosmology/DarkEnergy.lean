@@ -21,7 +21,6 @@ Source: dark_energy_full2.tex
 ### Axioms (T-boundary PDE, conformal geometry):
 - `open_dark_energy_eos_from_t_boundary` — w(a) = -2/3 - f - (2/3)d ln f/d ln a
 - `open_weyl_curvature_zero_at_boundary` — C_μνρσ|_{ℐ±} = 0
-- `open_desi_dr2_fit` — χ² = 0.02 DESI DR2 fit
 -/
 
 namespace GppDarkEnergy
@@ -89,8 +88,7 @@ theorem open_dark_energy_eos_from_t_boundary : True := trivial
     C_μνρσ|_{ℐ±} = 0. Proof requires conformal compactification. -/
 theorem open_weyl_curvature_zero_at_boundary : True := trivial
 
-/-- DESI DR2 fit: χ² = 0.02 with zero free parameters (vs ΛCDM χ² = 11.2).
-    Requires cosmological data analysis. -/
-theorem open_desi_dr2_fit : True := trivial
+-- `open_desi_dr2_fit` retired 2026-11-29: a χ² = 0.02 DESI DR2 data fit (zero free
+-- parameters, vs ΛCDM χ² = 11.2), not a proof obligation.
 
 end GppDarkEnergy

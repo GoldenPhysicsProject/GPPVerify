@@ -210,13 +210,9 @@ theorem open_mirror_baryon_lower_bound : True := trivial
 -- OBJECTION (GPPVerify2, 2026-09-02): the T-boundary argument assumes ordinary Wigner time
 -- reversal flips helicity; it preserves it. Not a consequence of the Weyl/Casimir algebra here.
 
-/-- Massless lightest neutrino prediction from T-boundary.
-    Source: zitterbewegung paper, pred:massless.
-    The lightest neutrino is massless because it cannot acquire T-boundary mass. -/
-theorem open_lightest_neutrino_massless : True := trivial
--- NOTE: Requires spectral analysis of T-boundary Dirac operator (Mathlib gap).
--- OBJECTION (GPPVerify2, 2026-09-02): the T-boundary argument assumes ordinary Wigner time
--- reversal flips helicity; it preserves it. Not a consequence of the Weyl/Casimir algebra here.
+-- `open_lightest_neutrino_massless` (zitterbewegung paper, pred:massless) is registered
+-- once, in StandardModel/MajoranaCondition.lean; the duplicate registration that stood
+-- here was retired 2026-11-29.
 
 /-- Majorana condition from T-boundary.
     Source: zitterbewegung paper, cor:neutrino.
