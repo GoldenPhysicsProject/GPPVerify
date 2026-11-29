@@ -46,7 +46,7 @@ specific, named step, and both are recorded here.
 
 ## What is here
 
-The library holds 1,524 Lean modules. Each major directory carries its own
+The library holds 1,525 Lean modules. Each major directory carries its own
 README with the map of that layer; this section is the index of them.
 
 - **The dictionary itself.** Shadow/functional-equation identification, dilation-unitarity
@@ -156,7 +156,7 @@ Blueprint: `pip install leanblueprint && cd blueprint && leanblueprint build`. T
 | `GppVerify/NumberTheory/` | 21 | zeta values, Euler sums, BSD point counts, shadow Euler identities |
 | `GppVerify/ThreadWeilParity/` | 16 | the Weil parity thread |
 | `GppVerify/Upstream/` | 31 | [Mathlib staging](GppVerify/Upstream/README.md) |
-| `GppVerify/Analysis/` | 7 | Landau and Pringsheim theory for Dirichlet series |
+| `GppVerify/Analysis/` | 8 | Landau and Pringsheim theory for Dirichlet series |
 | `GppVerify/Cosmology/` | 4 | cosmological sectors |
 | `GppVerify/QuantumInformation/` | 4 | quantum information sectors |
 | `GppVerify/QuantumFieldTheory/` | 3 | QFT sectors |
