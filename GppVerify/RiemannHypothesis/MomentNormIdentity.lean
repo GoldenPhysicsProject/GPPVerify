@@ -27,9 +27,11 @@ the `ℓ²` operator norms, so `‖F‖² = λ_max(H^{1/2} M H^{1/2})` as `S M S
 (`SMS_posSemidef`). The proof is the `C*`-identity: `Fᵀ F = Zᵀ Z` with `Z = S Uᵀ`, hence
 `‖F‖² = ‖Z‖² = ‖Z Zᵀ‖ = ‖S M S‖`.
 
-`exists_symm_sqrt` supplies `S = H^{1/2}` for positive semidefinite `H`. Here `λ_max` of the positive
-semidefinite `S M S` is its `ℓ²` operator norm; that this norm is the largest eigenvalue is the finite-dimensional
-spectral theorem and is not re-proved in this file.
+`exists_symm_sqrt` supplies `S = H^{1/2}` for positive semidefinite `H`. The largest eigenvalue is
+proved to be the operator norm of a positive semidefinite matrix through the spectral theorem
+(`opNorm_isGreatest_eigenvalue`: the norm is attained by an eigenvalue and bounds all of them;
+`lambdaMax` is `eigenvalues₀` at index `0`, `lambdaMax_eq_opNorm`), so the identification closes in the
+note's words: **`‖F‖² = λ_max(H^{1/2} M H^{1/2})`** (`opNorm_sq_eq_lambdaMax`).
 
 This is the finite-dimensional identity for given vectors `u_j`, `w_j`; the identification of those
 vectors with `B^{-1/2} Y_j` and `C_N g_j` for the concrete operators is part of the concrete-operator
@@ -102,8 +104,81 @@ theorem exists_symm_sqrt (H : Matrix k k ℝ) (hH : H.PosSemidef) :
 
 end sqrt
 
+section eigen
+
+/-- **The `ℓ²` operator norm of a positive semidefinite matrix is its largest eigenvalue**
+(finite-dimensional spectral theorem): `‖X‖` is attained by an eigenvalue and bounds all of them. -/
+theorem opNorm_isGreatest_eigenvalue [Nonempty k] (X : Matrix k k ℝ) (hX : X.PosSemidef) :
+    IsGreatest (Set.range hX.isHermitian.eigenvalues) ‖X‖ := by
+  have hH : X.IsHermitian := hX.isHermitian
+  let u : unitary (Matrix k k ℝ) := hH.eigenvectorUnitary
+  have hspec : X = (u : Matrix k k ℝ) * Matrix.diagonal hH.eigenvalues * star (u : Matrix k k ℝ) := by
+    have h := hH.spectral_theorem
+    rw [Unitary.conjStarAlgAut_apply] at h
+    have hd : (RCLike.ofReal ∘ hH.eigenvalues : k → ℝ) = hH.eigenvalues := by
+      funext i; simp
+    rw [hd] at h
+    exact h
+  have hnorm : ‖X‖ = ‖hH.eigenvalues‖ := by
+    have e1 : ‖X‖ = ‖Matrix.diagonal hH.eigenvalues * star (u : Matrix k k ℝ)‖ := by
+      have h1 := CStarRing.norm_coe_unitary_mul u (Matrix.diagonal hH.eigenvalues * star (u : Matrix k k ℝ))
+      rw [← Matrix.mul_assoc, ← hspec] at h1
+      exact h1
+    have e2 := CStarRing.norm_mul_coe_unitary (Matrix.diagonal hH.eigenvalues : Matrix k k ℝ) (star u)
+    rw [Unitary.coe_star] at e2
+    rw [e1, e2, Matrix.l2_opNorm_diagonal]
+  have hnn : ∀ i, 0 ≤ hH.eigenvalues i := hX.eigenvalues_nonneg
+  refine ⟨?_, ?_⟩
+  · obtain ⟨i, -, hi⟩ := Finset.exists_mem_eq_sup (Finset.univ : Finset k) Finset.univ_nonempty
+      (fun b => ‖hH.eigenvalues b‖₊)
+    refine ⟨i, ?_⟩
+    rw [hnorm, Pi.norm_def, hi]
+    simp [Real.norm_of_nonneg (hnn i)]
+  · rintro _ ⟨j, rfl⟩
+    rw [hnorm]
+    calc hH.eigenvalues j = ‖hH.eigenvalues j‖ := (Real.norm_of_nonneg (hnn j)).symm
+      _ ≤ ‖hH.eigenvalues‖ := norm_le_pi_norm hH.eigenvalues j
+
+/-- `λ_max(X)`: the largest eigenvalue of a positive semidefinite matrix, read through the
+finite-dimensional spectral theorem as `eigenvalues₀` at index `0` (the list is antitone). -/
+def lambdaMax [Nonempty k] (X : Matrix k k ℝ) (hX : X.PosSemidef) : ℝ :=
+  hX.isHermitian.eigenvalues₀ ⟨0, Fintype.card_pos⟩
+
+/-- **`λ_max` is the operator norm** of a positive semidefinite matrix. -/
+theorem lambdaMax_eq_opNorm [Nonempty k] (X : Matrix k k ℝ) (hX : X.PosSemidef) :
+    lambdaMax X hX = ‖X‖ := by
+  have hg := opNorm_isGreatest_eigenvalue X hX
+  have hH := hX.isHermitian
+  have hgr : IsGreatest (Set.range hH.eigenvalues) (lambdaMax X hX) := by
+    constructor
+    · refine ⟨(Fintype.equivOfCardEq (Fintype.card_fin _)) ⟨0, Fintype.card_pos⟩, ?_⟩
+      simp [Matrix.IsHermitian.eigenvalues, lambdaMax]
+    · rintro _ ⟨j, rfl⟩
+      exact hH.eigenvalues₀_antitone (Nat.zero_le _)
+  exact hgr.unique hg
+
+end eigen
+
+section final
+
+variable {d₁ d₂ k : Type*} [Fintype d₁] [Fintype d₂] [Fintype k]
+  [DecidableEq d₁] [DecidableEq d₂] [DecidableEq k]
+
+/-- **The moment identification, as the note writes it:** `‖F‖² = λ_max(H^{1/2} M H^{1/2})`, with
+`F = V Uᵀ`, `M = UᵀU`, `H = VᵀV`, `S` a symmetric square root of `H`, and `λ_max` the largest
+eigenvalue (index `0` of Mathlib's antitone `eigenvalues₀`) of the positive semidefinite `S M S`. -/
+theorem opNorm_sq_eq_lambdaMax [Nonempty k] (U : Matrix d₁ k ℝ) (V : Matrix d₂ k ℝ)
+    (S : Matrix k k ℝ) (hS : Sᵀ = S) (hSS : S * S = Vᵀ * V) :
+    ‖rankMap U V‖ ^ 2 = lambdaMax (S * (Uᵀ * U) * S) (SMS_posSemidef U S hS) := by
+  rw [lambdaMax_eq_opNorm, opNorm_sq_eq U V S hS hSS]
+
+end final
+
 end GppMoment
 
 #print axioms GppMoment.opNorm_sq_eq
 #print axioms GppMoment.SMS_posSemidef
 #print axioms GppMoment.exists_symm_sqrt
+#print axioms GppMoment.opNorm_isGreatest_eigenvalue
+#print axioms GppMoment.lambdaMax_eq_opNorm
+#print axioms GppMoment.opNorm_sq_eq_lambdaMax
