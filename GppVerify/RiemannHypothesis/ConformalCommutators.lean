@@ -21,9 +21,9 @@ import GppVerify.RiemannHypothesis.ConformalPrincipalSeries
   is `d/db (W T_b W) |_{b=0}` (`hasDerivAt_special`, at `x ≠ 0`).
 
 No unitarity, no `Re Δ = 1/2`, and no zero of `ζ` is used: the commutators hold for every complex
-`Δ`. Exponentiating these operators to a homomorphism from `SL(2, ℝ)` (here only the
-generators-and-relations of `ConformalPrincipalSeries` are available) and irreducibility of the
-representation remain open items of the paper.
+`Δ`. The exponentiation of these operators to a homomorphism from `SL(2, ℝ)` (available here as the
+generators-and-relations of `ConformalPrincipalSeries`) and the irreducibility of the representation
+are items of the paper's final list of next steps.
 -/
 
 open Complex GppConformalGroup
