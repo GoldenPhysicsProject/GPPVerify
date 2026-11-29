@@ -79,15 +79,9 @@ lemma norm_one_of_mul_conj_eq_one (z : ℂ) (h : z * starRingEnd ℂ z = 1) : �
 -- `GppIdeleQ.T_preserves_L2` (isometrically), from inversion invariance of the Haar measure
 -- `GppIdeleQ.haarK1` on the compact abelian group `K¹ = 𝔸¹/ℚˣ` (RiemannHypothesis/IdeleQ.lean).
 
-/-- A T-eigenfunction in L²(K¹) forces Re(s) = 1/2. This is *not* an axiom: the real
-    claim is conditional on `χ_s ∈ L²(K¹)` and `χ_s` being a `T`-eigenfunction, neither
-    of which Mathlib's adèlic theory can express yet (`Gap: Plancherel on K¹ + Hecke
-    character theory`). Encoding those hypotheses as bare `True` and asserting the
-    conclusion unconditionally would make the resulting `axiom` — and everything
-    built on it — logically inconsistent: instantiated at any `s` with `s.re ≠ 1/2`
-    (e.g. `s = 2`) it proves `False`. Left as a documented, content-free stub instead,
-    exactly like the (now retired) stubs above. -/
-theorem open_l2_shadow_eigenvalue_forces_critical_re_statement : True := trivial
+-- `open_l2_shadow_eigenvalue_forces_critical_re_statement` retired 2026-11-29: a
+-- deliberate re-statement of the claim registered below as `open_l2_constraint` and
+-- `open_l2_constraint_implies_rh`. One registration is enough.
 
 -- ============================================================
 -- §3  Main theorem (thm:l2-constraint)

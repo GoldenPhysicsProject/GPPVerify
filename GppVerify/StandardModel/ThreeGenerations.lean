@@ -120,7 +120,7 @@ abbrev HurwitzDimensionHypothesis : Prop :=
 -- §3  Three generations — thm:link6 dependent
 -- ============================================================
 
-/-- **Three Generations Corollary** (cor:three-generations-anomaly, cited 12×).
+/- **Three Generations Corollary** (cor:three-generations-anomaly, cited 12×).
 
     PROOF SKETCH (conditional on thm:link6):
     (1) c = 0 (5 independent proofs, On the Nature of Nature v5.2 Ch. 6)
@@ -136,8 +136,11 @@ abbrev HurwitzDimensionHypothesis : Prop :=
     numeral, and invisible to the stub gate because the vacuity was `3 = 3` rather than
     `True`. Its own sibling below was already correctly named
     `open_anomaly_cancellation_forces_three_generations`; this one was missed for exactly
-    that reason. Step (2) of the sketch above, Link 6, is the open step. -/
-theorem open_three_generations : True := trivial
+    that reason. Step (2) of the sketch above, Link 6, is the open step.
+
+    The `open_three_generations` stub that carried this sketch was retired
+    2026-11-29 as a duplicate registration: the claim is registered once, as
+    `open_anomaly_cancellation_forces_three_generations` immediately below. -/
 
 /-- Anomaly cancellation with SM gauge group forces n_gen = 3.
     THIS THEOREM DEPENDS ON thm:link6 — OPEN PROBLEM. -/
@@ -199,5 +202,4 @@ end GppSM
 #check @GppSM.nda_doubling_set_card
 #check @GppSM.sedenion_dim_outside_nda_set
 #check @GppSM.HurwitzDimensionHypothesis
-#check @GppSM.open_three_generations
 #check @GppSM.open_anomaly_cancellation_forces_three_generations
