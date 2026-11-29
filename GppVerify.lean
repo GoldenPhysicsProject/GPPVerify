@@ -2733,6 +2733,7 @@ import GppVerify.RiemannHypothesis.WeilFormHilbert
 import GppVerify.RiemannHypothesis.WeilDilationGroup
 import GppVerify.RiemannHypothesis.WeilZeroEmbedding
 import GppVerify.RiemannHypothesis.ZeroGroupGenerator
+import GppVerify.RiemannHypothesis.TimeBandHS
 import GppVerify.RiemannHypothesis.WoodburySignedPole
 import GppVerify.RiemannHypothesis.ExponentialSumUnique
 import GppVerify.RiemannHypothesis.WeilZeroSurjective
