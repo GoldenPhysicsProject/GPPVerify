@@ -270,6 +270,7 @@ import GppVerify.GrassmannianJacobian
 -- Hasse bound a_p^2 <= 4p verified at each. BSD rank formula and
 -- parity conjecture recorded as honest gaps (deep automorphic theory).
 import GppVerify.NumberTheory.BSDPointCounts
+import GppVerify.NumberTheory.BSDPointCountsW
 import GppVerify.NumberTheory.WeightKShadow
 
 -- ── Fubini-Study Antipodal Invariance, corrected (New) ────────
@@ -538,6 +539,7 @@ import GppVerify.RiemannHypothesis.YakaboyluPositivityKernel
 -- rigorous reduction, with the positivity hypothesis as its named
 -- hypothesis.
 import GppVerify.RiemannHypothesis.WeilPositivityCriterion
+import GppVerify.RiemannHypothesis.EllInvolutionCriterion
 
 -- Thread D2: the two-point criterion — RH iff pair positivity;
 -- the zero side of the Weil criterion carries no analytic content
