@@ -149,6 +149,84 @@ theorem UK_comm (m n : ℕ) (hm : 0 < m) (hn : 0 < n) (k : K) :
   rw [UK_mul, UK_mul]
   simp only [mul_comm]
 
+theorem UK_congr {m n : ℕ} {hm : 0 < m} {hn : 0 < n} (h : m = n) (k : K) : UK m hm k = UK n hn k := by
+  subst h; rfl
+
+/-- Injectivity of `UK n` as a function. -/
+theorem UK_injective (n : ℕ) (hn : 0 < n) : Function.Injective (UK n hn) := (UK n hn).injective
+
+theorem num_pos' {q : ℚ} (hq : 0 < q) : 0 < q.num.toNat := by
+  have := Rat.num_pos.2 hq
+  omega
+
+theorem num_cast' {q : ℚ} (hq : 0 < q) : ((q.num.toNat : ℕ) : ℚ) = (q.num : ℚ) := by
+  have h := Rat.num_pos.2 hq
+  have : ((q.num.toNat : ℕ) : ℤ) = q.num := Int.toNat_of_nonneg h.le
+  exact_mod_cast this
+
+/-- **The action of a positive rational** `q = m/n` on `K`: `U_m U_n⁻¹`. -/
+def UKq (q : ℚ) (hq : 0 < q) : K ≃ₗᵢ[ℝ] K :=
+  (UK q.den q.den_pos.ne'.bot_lt).symm.trans (UK q.num.toNat (num_pos' hq))
+
+/-- `U_q` is determined by `q · b = a`: `U_q U_b = U_a`. -/
+theorem UKq_UK {q : ℚ} (hq : 0 < q) {a b : ℕ} (ha : 0 < a) (hb : 0 < b) (hab : q * b = a) (j : K) :
+    UKq q hq (UK b hb j) = UK a ha j := by
+  have hden : (0 : ℕ) < q.den := q.den_pos
+  have hnat : q.num.toNat * b = a * q.den := by
+    have h1 : (q.num : ℚ) = q * q.den := by
+      have := Rat.mul_den_eq_num q
+      exact this.symm
+    have h2 : ((q.num.toNat * b : ℕ) : ℚ) = ((a * q.den : ℕ) : ℚ) := by
+      push_cast
+      rw [num_cast' hq, h1, ← hab]
+      ring
+    exact_mod_cast h2
+  set j2 := (UK q.den hden).symm (UK b hb j) with hj2
+  show UK q.num.toNat (num_pos' hq) j2 = UK a ha j
+  apply UK_injective q.den hden
+  have hj : UK q.den hden j2 = UK b hb j := (UK q.den hden).apply_symm_apply _
+  have e1 : UK q.den hden (UK q.num.toNat (num_pos' hq) j2) =
+      UK (q.num.toNat * b) (Nat.mul_pos (num_pos' hq) hb) j :=
+    calc UK q.den hden (UK q.num.toNat (num_pos' hq) j2)
+        = UK q.num.toNat (num_pos' hq) (UK q.den hden j2) := UK_comm _ _ _ _ _
+      _ = UK q.num.toNat (num_pos' hq) (UK b hb j) := by rw [hj]
+      _ = _ := UK_mul _ _ _ _ _
+  have e2 : UK q.den hden (UK a ha j) = UK (q.den * a) (Nat.mul_pos hden ha) j := UK_mul _ _ _ _ _
+  rw [e1, e2]
+  exact UK_congr (by rw [hnat, mul_comm]) _
+
+theorem mul_den_cast' {q : ℚ} (hq : 0 < q) : q * (q.den : ℚ) = ((q.num.toNat : ℕ) : ℚ) := by
+  rw [num_cast' hq]; exact Rat.mul_den_eq_num q
+
+/-- **The multiplicativity of the rational action:** `U_{qr} = U_q U_r` on `K`. -/
+theorem UKq_mul {q r : ℚ} (hq : 0 < q) (hr : 0 < r) (k : K) :
+    UKq (q * r) (mul_pos hq hr) k = UKq q hq (UKq r hr k) := by
+  have hdq : 0 < q.den := q.den_pos
+  have hdr : 0 < r.den := r.den_pos
+  have hnq := num_pos' hq
+  have hnr := num_pos' hr
+  obtain ⟨j, rfl⟩ : ∃ j, UK (q.den * r.den) (Nat.mul_pos hdq hdr) j = k :=
+    ⟨(UK (q.den * r.den) (Nat.mul_pos hdq hdr)).symm k, (UK _ _).apply_symm_apply k⟩
+  have h1 : UKq (q * r) (mul_pos hq hr) (UK (q.den * r.den) (Nat.mul_pos hdq hdr) j) =
+      UK (q.num.toNat * r.num.toNat) (Nat.mul_pos hnq hnr) j := by
+    refine UKq_UK (mul_pos hq hr) _ _ ?_ j
+    push_cast
+    calc q * r * ((q.den : ℚ) * r.den) = (q * q.den) * (r * r.den) := by ring
+      _ = _ := by rw [mul_den_cast' hq, mul_den_cast' hr]
+  have h2 : UK (q.den * r.den) (Nat.mul_pos hdq hdr) j = UK r.den hdr (UK q.den hdq j) :=
+    (UK_congr (mul_comm q.den r.den) j).trans (UK_mul r.den q.den hdr hdq j).symm
+  rw [h1, h2, UKq_UK hr hnr hdr (mul_den_cast' hr), UK_comm, UKq_UK hq hnq hdq (mul_den_cast' hq),
+    UK_mul]
+
+/-- `U_1 = id`. -/
+theorem UKq_one (k : K) : UKq 1 one_pos k = k := by
+  obtain ⟨j, rfl⟩ : ∃ j, UK 1 one_pos j = k := ⟨(UK 1 one_pos).symm k, (UK _ _).apply_symm_apply k⟩
+  have := UKq_UK (q := 1) one_pos (a := 1) (b := 1) one_pos one_pos (by simp) j
+  rw [this]
+
+#print axioms GppSmith.UKq_UK
+#print axioms GppSmith.UKq_mul
+#print axioms GppSmith.UKq_one
 #print axioms GppSmith.inner_eK
 #print axioms GppSmith.UK_eK
 #print axioms GppSmith.UK_mul
