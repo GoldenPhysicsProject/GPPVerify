@@ -26,10 +26,10 @@ and the observables-level statements of Theorem 9.12 and the remarks that follow
 `T_g` flips the presented charge).
 
 **Scope (milestone 1 only).** This is a finite carrier: consistency of the operator algebra with the
-label maps, (anti)linearity, squares and phases. It says nothing about fields, spacetime arguments or
-dynamics (milestone 2), and `T̂_W` is "Wigner's operation" only in the sense of the paper's label
-definition; its identification with Wigner's `T` on a field theory is not claimed. The Kramers
-(`T² = −1`) refinement is the last section. No hypothesis, no axiom; nothing about `ζ`.
+label maps, (anti)linearity, squares and phases. Fields, spacetime arguments and dynamics are
+milestone 2. Here `T̂_W` is the paper's label-level definition of Wigner's operation (hold `χ = qt`
+fixed, reverse `t`); matching it to Wigner's `T` on a field theory belongs to milestone 2. The
+Kramers (`T² = −1`) refinement is the last section. No hypothesis, no axiom; no zero of `ζ` enters.
 -/
 
 namespace GppWWIFCarrier
