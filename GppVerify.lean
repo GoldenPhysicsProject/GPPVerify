@@ -2758,6 +2758,7 @@ import GppVerify.RiemannHypothesis.GrowthLawBN
 import GppVerify.RiemannHypothesis.FrontBSmith
 import GppVerify.RiemannHypothesis.FrontBDilation
 import GppVerify.RiemannHypothesis.FrontBDilationLimit
+import GppVerify.RiemannHypothesis.FrontBDilationForm
 import GppVerify.RiemannHypothesis.FormSandwichBN
 import GppVerify.RiemannHypothesis.WeylAL
 import GppVerify.RiemannHypothesis.WoodburySignedPole
