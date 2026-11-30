@@ -148,7 +148,7 @@ theorem Phi_pos : 0 < Phi := by
     simp [Function.mem_support, h1]
   exact lt_of_lt_of_le (Metric.measure_ball_pos volume (0 : ℝ) (by norm_num)) (measure_mono hsub)
 
-theorem Psi_nonneg : 0 ≤ Psi := integral_nonneg fun x => sq_nonneg _
+theorem Psi_nonneg : 0 ≤ Psi := integral_nonneg fun _ => sq_nonneg _
 
 /-- Affine change of variables: `∫ h(a x − c) = a⁻¹ ∫ h` for `a > 0`. -/
 theorem integral_affine (h : ℝ → ℝ) {a : ℝ} (ha : 0 < a) (c : ℝ) :
@@ -160,7 +160,7 @@ theorem integral_affine (h : ℝ → ℝ) {a : ℝ} (ha : 0 < a) (c : ℝ) :
     MeasureTheory.Measure.integral_comp_mul_left h a, abs_of_pos (inv_pos.2 ha), smul_eq_mul]
 
 
-theorem slot_eq (hL : 0 < L) (k : Fin n) (x : ℝ) :
+theorem slot_eq (k : Fin n) (x : ℝ) :
     slot L n k x = (n / L) * x - ((k : ℝ) + 1 / 2 - n / 2) := by
   unfold slot; ring
 
@@ -173,27 +173,27 @@ theorem integral_bump_sq (hL : 0 < L) (hn : 1 ≤ n) (k : Fin n) :
   have ha : 0 < (n : ℝ) / L := div_pos hn' hL
   have h := integral_affine (fun y => φ y ^ 2) ha ((k : ℝ) + 1 / 2 - n / 2)
   have e : ∀ x : ℝ, bump L n k x ^ 2 = (fun y => φ y ^ 2) ((n / L) * x - ((k : ℝ) + 1 / 2 - n / 2)) := by
-    intro x; unfold bump; rw [slot_eq L n hL k x]
+    intro x; unfold bump; rw [slot_eq L n k x]
   simp_rw [e]
   rw [h]
   unfold Phi
   field_simp
 
 /-- The derivative of a bump. -/
-theorem deriv_bump (hL : 0 < L) (k : Fin n) (x : ℝ) :
+theorem deriv_bump (k : Fin n) (x : ℝ) :
     deriv (bump L n k) x = (n / L) * deriv φ (slot L n k x) := by
   have h2 : HasDerivAt (fun y : ℝ => (n / L) * y - ((k : ℝ) + 1 / 2 - n / 2)) (n / L) x := by
     simpa using ((hasDerivAt_id x).const_mul ((n : ℝ) / L)).sub_const ((k : ℝ) + 1 / 2 - n / 2)
   have h1 := (φ_differentiable (slot L n k x)).hasDerivAt
   have hc : HasDerivAt (bump L n k) (deriv φ (slot L n k x) * (n / L)) x := by
     have e : bump L n k = fun y => φ ((n / L) * y - ((k : ℝ) + 1 / 2 - n / 2)) := by
-      funext y; unfold bump; rw [slot_eq L n hL k y]
+      funext y; unfold bump; rw [slot_eq L n k y]
     rw [e]
     have h1' : HasDerivAt φ (deriv φ ((n / L) * x - ((k : ℝ) + 1 / 2 - n / 2)))
         ((n / L) * x - ((k : ℝ) + 1 / 2 - n / 2)) := by
-      rw [← slot_eq L n hL k x]; exact h1
+      rw [← slot_eq L n k x]; exact h1
     have := h1'.comp x h2
-    rw [slot_eq L n hL k x]
+    rw [slot_eq L n k x]
     exact this
   rw [hc.deriv]; ring
 
@@ -205,7 +205,7 @@ theorem integral_deriv_bump_sq (hL : 0 < L) (hn : 1 ≤ n) (k : Fin n) :
   have h := integral_affine (fun y => deriv φ y ^ 2) ha ((k : ℝ) + 1 / 2 - n / 2)
   have e : ∀ x : ℝ, deriv (bump L n k) x ^ 2 =
       ((n / L) ^ 2) * ((fun y => deriv φ y ^ 2) ((n / L) * x - ((k : ℝ) + 1 / 2 - n / 2))) := by
-    intro x; rw [deriv_bump L n hL k x, slot_eq L n hL k x]; ring
+    intro x; rw [deriv_bump L n k x, slot_eq L n k x]; ring
   simp_rw [e]
   rw [MeasureTheory.integral_const_mul, h]
   unfold Psi
