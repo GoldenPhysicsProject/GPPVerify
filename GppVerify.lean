@@ -2741,6 +2741,7 @@ import GppVerify.RiemannHypothesis.KineticSymbolLogBound
 import GppVerify.RiemannHypothesis.KineticSymbolUpper
 import GppVerify.RiemannHypothesis.LogGrowthKinetic
 import GppVerify.RiemannHypothesis.MinMaxForms
+import GppVerify.RiemannHypothesis.BNformFourierLower
 import GppVerify.RiemannHypothesis.BandBridge
 import GppVerify.RiemannHypothesis.MomentNormIdentity
 import GppVerify.RiemannHypothesis.LoewnerSandwichCN
