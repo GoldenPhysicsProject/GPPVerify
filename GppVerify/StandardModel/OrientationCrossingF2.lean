@@ -45,19 +45,19 @@ def dPartner : Fin 4 → Fin 4 := ![3, 2, 1, 0]
 /-- The three orientation partner maps exhaust the complementary pairings. -/
 theorem complementary_pairings_are_orientation_flips :
     complementaryPairings = {rqPartner, rtPartner, dPartner} := by
-  native_decide
+  decide +kernel
 
 /-- In particular the three orientation partner maps are pairwise distinct. -/
 theorem orientation_partner_maps_distinct :
     rqPartner ≠ rtPartner ∧ rqPartner ≠ dPartner ∧ rtPartner ≠ dPartner := by
-  native_decide
+  decide +kernel
 
 /-- Each nontrivial orientation translation is a fixed-point-free involution. -/
 theorem orientation_partner_involutions :
     (∀ i, rqPartner (rqPartner i) = i) ∧ (∀ i, rqPartner i ≠ i) ∧
     (∀ i, rtPartner (rtPartner i) = i) ∧ (∀ i, rtPartner i ≠ i) ∧
     (∀ i, dPartner (dPartner i) = i) ∧ (∀ i, dPartner i ≠ i) := by
-  native_decide
+  decide +kernel
 
 /-- Identify the three crossing cusps with the three nonzero orientation
 translation directions. -/

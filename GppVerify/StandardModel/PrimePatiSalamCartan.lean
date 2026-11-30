@@ -40,7 +40,7 @@ def cartanA3 : Matrix (Fin 3) (Fin 3) ℤ :=
 /-- The low-prime path incidence Gram is exactly the A3 Cartan matrix. -/
 theorem boundary_incidence_gram :
     boundaryIncidence.transpose * boundaryIncidence = cartanA3 := by
-  native_decide
+  decide +kernel
 
 /-- Incidence matrix of the gap-two color candidate 3 -> 5 -> 7. -/
 def colorIncidence : Matrix (Fin 3) (Fin 2) ℤ :=
@@ -56,34 +56,34 @@ def cartanA2 : Matrix (Fin 2) (Fin 2) ℤ :=
 /-- The 3--5--7 gap-two incidence Gram is exactly the A2 Cartan matrix. -/
 theorem color_incidence_gram :
     colorIncidence.transpose * colorIncidence = cartanA2 := by
-  native_decide
+  decide +kernel
 
 /-- The A3 and A2 Cartan determinants are 4 and 3 respectively. -/
 theorem cartan_determinants :
     cartanA3.det = 4 ∧ cartanA2.det = 3 := by
-  native_decide
+  decide +kernel
 
 /-- X=3(B-L) in the ordered basis (lepton, color1, color2, color3). -/
 def xBL : Fin 4 → ℤ := ![-3, 1, 1, 1]
 
 theorem xBL_values :
     xBL 0 = -3 ∧ xBL 1 = 1 ∧ xBL 2 = 1 ∧ xBL 3 = 1 := by
-  native_decide
+  decide +kernel
 
 /-- X is trace-free, as required for an su(4) Cartan generator. -/
 theorem xBL_trace_zero :
     xBL 0 + xBL 1 + xBL 2 + xBL 3 = 0 := by
-  native_decide
+  decide +kernel
 
 /-- X annihilates the two color simple roots. -/
 theorem xBL_color_roots_zero :
     xBL 1 - xBL 2 = 0 ∧ xBL 2 - xBL 3 = 0 := by
-  native_decide
+  decide +kernel
 
 /-- The lepton-color simple root has X-charge -4 in this orientation. -/
 theorem xBL_leptoquark_root :
     xBL 0 - xBL 1 = -4 := by
-  native_decide
+  decide +kernel
 
 /-- Any trace-zero diagonal integer generator constant on the three color
 coordinates has shape (-3k,k,k,k). -/
@@ -125,7 +125,7 @@ def E13 : Matrix (Fin 4) (Fin 4) ℤ :=
 two gap-two simple-root transitions. -/
 theorem color_composite_root :
     E12 * E23 - E23 * E12 = E13 := by
-  native_decide
+  decide +kernel
 
 /-- Gap-one lepton-to-first-color simple-root raising matrix E_(2,3). -/
 def E01 : Matrix (Fin 4) (Fin 4) ℤ :=
@@ -152,12 +152,12 @@ def E03 : Matrix (Fin 4) (Fin 4) ℤ :=
 lepton-color root. -/
 theorem leptoquark_second_color :
     E01 * E12 - E12 * E01 = E02 := by
-  native_decide
+  decide +kernel
 
 /-- Continuing the Lie closure generates the third lepton-color root. -/
 theorem leptoquark_third_color :
     E02 * E23 - E23 * E02 = E03 := by
-  native_decide
+  decide +kernel
 
 /-- The verified Pati-Salam hypercharge normalization maps X=-3, T3R=0
 to the left-lepton hypercharge -1/2. -/
@@ -184,7 +184,7 @@ def patiSalamCartan : Matrix (Fin 5) (Fin 5) ℤ :=
 /-- The determinant factors as det(A3)*det(A1)^2 = 4*2*2 = 16. -/
 theorem pati_salam_cartan_det :
     patiSalamCartan.det = 16 := by
-  native_decide
+  decide +kernel
 
 /-- The defining-carrier dimensions selected by the initial prime components
 are 4,2,2, hence one Pati-Salam chiral family has 4*2 + 4*2 = 16 slots. -/
@@ -204,7 +204,7 @@ def weakPrimeIncidence : Matrix (Fin 4) (Fin 2) ℤ :=
 theorem weak_prime_incidence_gram :
     weakPrimeIncidence.transpose * weakPrimeIncidence =
       !![(2 : ℤ),0;0,2] := by
-  native_decide
+  decide +kernel
 
 /-- The selected eight-prime carrier
 (2,3,5,7,11,13,17,19) with five simple incidence roots. -/
@@ -223,7 +223,7 @@ A3 + A1 + A1 Cartan matrix. -/
 theorem prime_pati_salam_incidence_gram :
     primePatiSalamIncidence.transpose * primePatiSalamIncidence =
       patiSalamCartan := by
-  native_decide
+  decide +kernel
 
 end GppPrimePatiSalam
 
