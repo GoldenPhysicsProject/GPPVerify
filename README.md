@@ -149,7 +149,7 @@ Blueprint: `pip install leanblueprint && cd blueprint && leanblueprint build`. T
 |---|---|---|
 | `GppVerify/RiemannHypothesis/` | 859 | [the RH programme](GppVerify/RiemannHypothesis/README.md): functional equation, Tate layer, explicit formula, Weil positivity reductions, certificates |
 | `GppVerify/CelestialHolography/` | 334 | [the celestial side](GppVerify/CelestialHolography/README.md): shadow transform, principal series, Penrose and ambitwistor geometry |
-| `GppVerify/StandardModel/` | 132 | [the Standard Model sector](GppVerify/StandardModel/README.md): CPT and orientation, charge, Pati–Salam |
+| `GppVerify/StandardModel/` | 133 | [the Standard Model sector](GppVerify/StandardModel/README.md): CPT and orientation, charge, Pati–Salam |
 | `GppVerify/QuantumGravity/` | 53 | [quantum gravity](GppVerify/QuantumGravity/README.md): causal diamonds, equator thermodynamics, Fisher geometry |
 | `GppVerify/NoGo/` | 25 | no-go theorems: routes closed, with the failing step located |
 | `GppVerify/GeneralRelativity/` | 20 | causal diamonds and boundary charges in GR form |
