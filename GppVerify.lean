@@ -2756,6 +2756,8 @@ import GppVerify.RiemannHypothesis.BumpSubspace
 import GppVerify.RiemannHypothesis.HupMinMax
 import GppVerify.RiemannHypothesis.GrowthLawBN
 import GppVerify.RiemannHypothesis.FrontBSmith
+import GppVerify.RiemannHypothesis.FrontBDilation
+import GppVerify.RiemannHypothesis.FrontBDilationLimit
 import GppVerify.RiemannHypothesis.FormSandwichBN
 import GppVerify.RiemannHypothesis.WeylAL
 import GppVerify.RiemannHypothesis.WoodburySignedPole
