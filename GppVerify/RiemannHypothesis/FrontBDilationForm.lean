@@ -156,7 +156,8 @@ theorem pairF_trans {i j : DvdIdx} (h : i ≤ j) (y z : Hfin) :
   unfold wsum
   rw [e1, e2]
 
-instance : Mul DvdIdx := ⟨fun a b => ⟨a.val * b.val, Nat.mul_pos a.pos b.pos⟩⟩
+/-- The product level `n * m`, used only inside this file (a `local` instance, so no global `Mul DvdIdx` is introduced). -/
+local instance : Mul DvdIdx := ⟨fun a b => ⟨a.val * b.val, Nat.mul_pos a.pos b.pos⟩⟩
 
 theorem DvdIdx.le_mul_left (a b : DvdIdx) : a ≤ a * b := Dvd.intro _ rfl
 theorem DvdIdx.le_mul_right (a b : DvdIdx) : b ≤ a * b := Dvd.intro_left _ rfl
