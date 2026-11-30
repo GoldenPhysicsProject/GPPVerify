@@ -17,8 +17,8 @@ actual `Finset` cardinalities over `ZMod p × ZMod p` for the generalized Weiers
 * `37a1 : y² + y = x³ − x` (conductor 37, rank 1): `a_2 … a_23 = −2, −3, −2, −1, −2, 0, 0, 2`.
 
 Each value is a kernel-evaluated cardinality (`decide +kernel`), so the theorems rest on the standard
-three axioms. The bad-reduction traces `a_11 = +1` (11a1) and `a_37 = −1` (37a1) are read from the local
-factor at the prime of multiplicative reduction, and the table does not include them.
+three axioms. The bad-reduction traces `a_11 = +1` (11a1) and `a_37 = −1` (37a1) come from the local
+factor at the prime of multiplicative reduction.
 -/
 
 namespace GppBSD

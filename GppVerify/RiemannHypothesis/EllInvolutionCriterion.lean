@@ -25,7 +25,7 @@ For a set `Z` of spectral points closed under `ellInvolution`:
 For `Z` the set of nontrivial zeros of `L(E, s)`, this is the GRH(E) criterion: every nontrivial zero lies on
 `Re s = 1` iff the Weil/Yakaboylu paired form is positive semidefinite on every finite subset of the zero set.
 The hypothesis `hcl` (closure of `Z` under `ρ ↦ 2 − conj ρ`) is the functional equation
-`Λ(s) = ±Λ(2 − s)` for real coefficients, supplied by the caller; the Lean tree carries no `L(E, s)`.
+`Λ(s) = ±Λ(2 − s)` for real coefficients, supplied by the caller together with `Z`.
 -/
 
 open GppWeilCriterion GppWeightKShadow
