@@ -2737,6 +2737,7 @@ import GppVerify.RiemannHypothesis.ZeroGroupGenerator
 import GppVerify.RiemannHypothesis.MellinTwistContact
 import GppVerify.RiemannHypothesis.MellinTwistWeil
 import GppVerify.RiemannHypothesis.KineticSymbolLogBound
+import GppVerify.RiemannHypothesis.LogGrowthKinetic
 import GppVerify.RiemannHypothesis.MomentNormIdentity
 import GppVerify.RiemannHypothesis.LoewnerSandwichCN
 import GppVerify.RiemannHypothesis.TimeBandHS
