@@ -46,8 +46,6 @@ The interval-arithmetic values are 0.4656 and 1.678.
 2. `hGRH`, GRH(E). Off-centre zeros contribute `≥ 0`, so `r · F̂(0) ≤ zeroSum`.
 
 For `r = 1` on 37a1 only, `hodd` adds the sign `w = -1` of the same functional equation.
-
-Nothing here concerns BSD itself, which remains open.
 -/
 
 namespace GppMestreRankKernel
