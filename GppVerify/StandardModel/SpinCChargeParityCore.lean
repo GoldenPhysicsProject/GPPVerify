@@ -30,16 +30,16 @@ abbrev descendsDiagonal (spin gauge : Bool) : Prop :=
 /-- The diagonal quotient condition holds exactly when the two central signs agree. -/
 theorem descendsDiagonal_iff_equal (spin gauge : Bool) :
     descendsDiagonal spin gauge ↔ spin = gauge := by
-  cases spin <;> cases gauge <;> native_decide
+  cases spin <;> cases gauge <;> decide +kernel
 
 /-- The nontrivial diagonal element `(-1,-1)` acts trivially. -/
 theorem minus_minus_trivial : descendsDiagonal true true := by
-  native_decide
+  decide +kernel
 
 /-- Either one-sided center action fails the descent condition. -/
 theorem one_sided_centers_nontrivial :
     ¬ descendsDiagonal true false ∧ ¬ descendsDiagonal false true := by
-  native_decide
+  decide +kernel
 
 /-- If the spin-center acts as fermion parity `-1`, descent forces the U(1) pi-phase to act
     as `-1` too. -/

@@ -29,6 +29,6 @@ def complementaryPairings : Finset (Fin 4 → Fin 4) :=
 /-- There are exactly three ways to partition `{0,1,2,3}` into two
     complementary pairs. -/
 theorem exactly_three_complementary_pairings : complementaryPairings.card = 3 := by
-  native_decide
+  decide +kernel
 
 end GppComplementaryPairs

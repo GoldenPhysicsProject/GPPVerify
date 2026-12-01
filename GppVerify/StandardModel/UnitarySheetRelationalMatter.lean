@@ -51,7 +51,7 @@ def fullCPT (x : Bool × Bool × Bool) : Bool × Bool × Bool :=
 /-- Positivity character is +1 exactly when symplectic and frequency orientations agree. -/
 theorem unitaryCharacter_pos_iff_locked (s t : Bool) :
     unitaryCharacter s t = 1 ↔ s = t := by
-  cases s <;> cases t <;> native_decide
+  cases s <;> cases t <;> decide +kernel
 
 /-- Charge flip: reverse internal conjugacy only, in `(q, s, t)` coordinates. -/
 def chargeFlip (x : Bool × Bool × Bool) : Bool × Bool × Bool :=
@@ -63,37 +63,37 @@ theorem charge_flip_preserves_unitarity (x : Bool × Bool × Bool) :
     unitaryCharacter (chargeFlip x).2.1 (chargeFlip x).2.2 = unitaryCharacter x.2.1 x.2.2 ∧
       matterCharacter (chargeFlip x).1 (chargeFlip x).2.2 = -matterCharacter x.1 x.2.2 := by
   rcases x with ⟨q, s, t⟩
-  cases q <;> cases s <;> cases t <;> native_decide
+  cases q <;> cases s <;> cases t <;> decide +kernel
 
 /-- But the same charge flip reverses the relational matter character. -/
 theorem charge_flip_reverses_matter (q t : Bool) :
     matterCharacter (!q) t = -matterCharacter q t := by
-  cases q <;> cases t <;> native_decide
+  cases q <;> cases t <;> decide +kernel
 
 /-- Flipping microscopic time polarization alone reverses the positivity character. -/
 theorem time_flip_reverses_unitarity (s t : Bool) :
     unitaryCharacter s (!t) = -unitaryCharacter s t := by
-  cases s <;> cases t <;> native_decide
+  cases s <;> cases t <;> decide +kernel
 
 /-- A simultaneous sheet reversal `(s,t)->(-s,-t)` preserves Hilbert positivity. -/
 theorem sheet_reversal_preserves_unitarity (s t : Bool) :
     unitaryCharacter (!s) (!t) = unitaryCharacter s t := by
-  cases s <;> cases t <;> native_decide
+  cases s <;> cases t <;> decide +kernel
 
 /-- Sheet reversal without charge conjugation reverses the relational matter label. -/
 theorem sheet_reversal_alone_reverses_matter (q t : Bool) :
     matterCharacter q (!t) = -matterCharacter q t := by
-  cases q <;> cases t <;> native_decide
+  cases q <;> cases t <;> decide +kernel
 
 /-- Full CPT preserves the relational matter character because q and t reverse together. -/
 theorem full_CPT_preserves_matter (q s t : Bool) :
     matterCharacter (!q) (!t) = matterCharacter q t := by
-  cases q <;> cases s <;> cases t <;> native_decide
+  cases q <;> cases s <;> cases t <;> decide +kernel
 
 /-- Full CPT also preserves the positivity character because s and t reverse together. -/
 theorem full_CPT_preserves_unitarity (q s t : Bool) :
     unitaryCharacter (!s) (!t) = unitaryCharacter s t := by
-  cases q <;> cases s <;> cases t <;> native_decide
+  cases q <;> cases s <;> cases t <;> decide +kernel
 
 /-- Once positivity is imposed, the sheet time orientation is fixed by the symplectic/current
     orientation; it is not an independent per-particle sign. -/
