@@ -123,6 +123,12 @@ jobs:
         # the 4.33.1 upgrade. Hole found by Codex on its own port and relayed via the bridge.
         run: python3 scripts/check_import_graph.py
 
+      - name: native_decide gate, source-level (FAILS the build)
+        # `native_decide` adds `Lean.ofReduceBool` (an axiom that trusts the compiler) to every proof
+        # that uses it. The tree is clean as of 2026-12-01; this keeps it clean. Reads the tree, so
+        # no cache state can hide a use.
+        run: python3 scripts/check_native_decide.py
+
       - name: Sorry gate, source-level (FAILS the build)
         # Runs FIRST of the two sorry checks, and is the one that must not be removed:
         # it reads the tree, so no cache state can hide anything from it.
