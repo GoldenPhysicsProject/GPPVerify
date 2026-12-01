@@ -85,6 +85,7 @@ def casimirAdjointSU (N : ℕ) : ℕ := N
 def casimirFundamentalSU (N : ℕ) : ℚ := ((N : ℚ) ^ 2 - 1) / (2 * N)
 
 theorem casimirFundamentalSU_su3 : casimirFundamentalSU 3 = 4 / 3 := by decide +kernel
+#print axioms casimirFundamentalSU_su3
 
 /-- The ratio C₂(adj)/C₂(fund) = 2N²/(N²-1), for N ≥ 2. -/
 theorem casimir_adj_fund_ratio (N : ℕ) (hN : 2 ≤ N) :
@@ -106,8 +107,10 @@ def mass_gap_ratio (N k : ℕ) : ℚ :=
   (2 * N : ℚ) / (k + N : ℚ)
 
 theorem mass_gap_ratio_su3_k1 : mass_gap_ratio 3 1 = 3/2 := by decide +kernel
+#print axioms mass_gap_ratio_su3_k1
 
 theorem mass_gap_ratio_su3_k3 : mass_gap_ratio 3 3 = 1 := by decide +kernel
+#print axioms mass_gap_ratio_su3_k3
 
 /-- The ratio is positive for every `N ≥ 1` and every level.
 
@@ -178,6 +181,7 @@ def sugawara_conformal_dim (C2 : ℚ) (k h_dual : ℕ) : ℚ :=
 
 theorem sugawara_dim_adjoint_su3_k1 :
     sugawara_conformal_dim 3 1 3 = 3/4 := by decide +kernel
+#print axioms sugawara_dim_adjoint_su3_k1
 
 /-- CI-caught bug fix: this theorem previously plugged in `C2 = 4`
     (the numeral for SU(4)'s adjoint Casimir, `casimirAdjointSU 4`, not
@@ -188,6 +192,7 @@ theorem sugawara_dim_fund_su3_k1 :
     sugawara_conformal_dim (casimirFundamentalSU 3) 1 3 = 1/3 := by
   unfold sugawara_conformal_dim casimirFundamentalSU
   decide +kernel
+#print axioms sugawara_dim_fund_su3_k1
 
 /-- Sugawara central charge c = k·dim(𝔤)/(k+h^∨) (Toupin 2026,
     YM_PAPER35.tex, Definition "Sugawara Construction"), a distinct
@@ -199,9 +204,11 @@ def sugawaraCentralCharge (k dim h_dual : ℕ) : ℚ :=
 
 /-- su(2) at level k=1: dim(su(2))=3, h^∨=2, giving c=1. -/
 theorem central_charge_su2_k1 : sugawaraCentralCharge 1 3 2 = 1 := by decide +kernel
+#print axioms central_charge_su2_k1
 
 /-- su(2) at level k=2: c=3/2. -/
 theorem central_charge_su2_k2 : sugawaraCentralCharge 2 3 2 = 3/2 := by decide +kernel
+#print axioms central_charge_su2_k2
 
 theorem central_charge_pos (k dim h_dual : ℕ) (hk : 1 ≤ k) (hdim : 1 ≤ dim) :
     0 < sugawaraCentralCharge k dim h_dual := by
