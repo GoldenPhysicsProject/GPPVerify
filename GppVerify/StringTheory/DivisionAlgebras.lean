@@ -31,7 +31,7 @@ namespace GppDivisionAlgebras
 
 /-- The 4 normed division algebra dimensions are 1, 2, 4, 8 (ℝ, ℂ, ℍ, 𝕆) -/
 theorem hurwitz_algebra_count :
-    ({1, 2, 4, 8} : Finset ℕ).card = 4 := by native_decide
+    ({1, 2, 4, 8} : Finset ℕ).card = 4 := by decide +kernel
 
 /-- Sum of division algebra dimensions = 15 = dim(SU(4)) -/
 theorem division_algebra_dim_sum :
@@ -47,19 +47,19 @@ theorem division_algebra_dim_seq :
 /-- Super-brane is supersymmetric iff D = dim(K)+3, giving D ∈ {4,5,7,11} -/
 theorem critical_brane_dimensions :
     (({1, 2, 4, 8} : Finset ℕ).image (· + 3)) = {4, 5, 7, 11} := by
-  native_decide
+  decide +kernel
 
 /-- M-theory dimension D = 11 from the octonions -/
 theorem m_theory_dimension : (8 : ℕ) + 3 = 11 := by norm_num
 
 /-- Only 4 critical dimensions come from division algebras -/
 theorem critical_dims_count :
-    ({4, 5, 7, 11} : Finset ℕ).card = 4 := by native_decide
+    ({4, 5, 7, 11} : Finset ℕ).card = 4 := by decide +kernel
 
 /-! ## Three generations from Weyl anomaly cancellation -/
 
 /-- 48 Weyl fermions / 16 per generation = 3 Standard Model generations -/
-theorem three_generations_weyl_anomaly : (48 : ℕ) / 16 = 3 := by native_decide
+theorem three_generations_weyl_anomaly : (48 : ℕ) / 16 = 3 := by decide +kernel
 
 /-- 3 generations × 16 Weyl fermions each = 48 total -/
 theorem three_generations_exact : (3 : ℕ) * 16 = 48 := by norm_num

@@ -55,7 +55,7 @@ theorem shadow_dimension_involution (Δ : ℝ) : 2 - (2 - Δ) = Δ := by ring
 theorem weyl_fermion_decomp : (36 : ℕ) + 12 = 48 := by norm_num
 
 /-- 48 Weyl fermions / 16 per generation = 3 generations -/
-theorem three_gen_conformally_coupled : (48 : ℕ) / 16 = 3 := by native_decide
+theorem three_gen_conformally_coupled : (48 : ℕ) / 16 = 3 := by decide +kernel
 
 /-! ## Dark energy equation of state constraints -/
 

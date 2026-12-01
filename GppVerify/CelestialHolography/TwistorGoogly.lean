@@ -48,16 +48,16 @@ open GppCelestialShadowHelicity
 /-! ## Basic dimension counts (proved) -/
 
 /-- Exterior degree two in four dimensions has dimension `C(4,2)=6`. -/
-theorem exterior_two_dim : Nat.choose 4 2 = 6 := by native_decide
+theorem exterior_two_dim : Nat.choose 4 2 = 6 := by decide +kernel
 
 /-- Grassmannian `Gr(2,4)` has complex dimension `2*(4-2)=4`. -/
 theorem gr24_complex_dim : 2 * (4 - 2) = (4 : ℕ) := by norm_num
 
 /-- The Pluecker ambient projective dimension is `5`. -/
-theorem plucker_ambient_dim : Nat.choose 4 2 - 1 = 5 := by native_decide
+theorem plucker_ambient_dim : Nat.choose 4 2 - 1 = 5 := by decide +kernel
 
 /-- Schubert cell count: `C(4,2)=6`. -/
-theorem schubert_cell_count : Nat.choose 4 2 = 6 := by native_decide
+theorem schubert_cell_count : Nat.choose 4 2 = 6 := by decide +kernel
 
 /-- Sum of the six Schubert cell dimensions in the chosen list. -/
 theorem schubert_dim_sum : 0 + 1 + 2 + 2 + 3 + 4 = (12 : ℕ) := by norm_num
