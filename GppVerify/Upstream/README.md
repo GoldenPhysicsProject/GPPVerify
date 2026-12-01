@@ -2,7 +2,7 @@
 
 The staging area for Mathlib contribution: files written Mathlib-only,
 in Mathlib's naming and header conventions, proved here and intended for
-`leanprover-community/mathlib4`. Twenty-seven files. Status
+`leanprover-community/mathlib4`. Thirty-five files. Status
 is recorded per file; at the time of writing one pull request is open
 and the rest are staged, none merged yet.
 
@@ -89,6 +89,22 @@ they are equally acceptable upstream.
   `DigammaGaussSeries.lean` and `DigammaVerticalFloor.lean`, which stay in place because other
   modules import them. **Status: staged.**
 
+- `BoseIntegral.lean`:
+  - `Real.hasDerivAt_log_one_sub_exp_neg`;
+  - the improper integral `Real.integral_Ioi_one_div_exp_sub_one`:
+    `∫_{(a,∞)} 1/(e^x - 1) = -log(1 - e^{-a})`, with integrability;
+  - `Real.quintic_le_exp_of_nonneg` (Taylor lower bound);
+  - the truncated Bernoulli bound `Real.div_exp_sub_one_le`: `x/(e^x-1) ≤ 1 - x/2 + x²/12`,
+    and `Real.div_exp_sub_one_le_one`;
+  - `Real.integrableOn_Ioc_div_exp_sub_one`.
+  **Status: staged.**
+- `TriangleFunction.lean`: the Fejér triangle `max (a - |x|) 0`. It is continuous, vanishes for
+  `a ≤ |x|`, and has `Real.integral_max_sub_abs : ∫ max (a - |x|) 0 = a²`. Candidate home:
+  `Mathlib/MeasureTheory/Integral/...` next to `integral_comp_abs`. **Status: staged.**
+- `LogPiBounds.lean`: `Real.log_pi_gt_d2 : 1.14 < log π` and `Real.log_pi_lt_d2 : log π < 1.15`.
+  These are companions to `Real.log_two_gt_d9` and `Real.log_three_gt_d9` in
+  `Mathlib/Analysis/Complex/ExponentialBounds.lean`. **Status: staged.**
+
 ## Positive-definite functions (towards Bochner)
 
 - `PositiveDefiniteFunction.lean`: positive-definite functions `ℝ → ℂ`
@@ -119,5 +135,13 @@ they are equally acceptable upstream.
   surjective (the resolvent `∫₀^∞ e^{-t} U t z dt`, and the reflected group for `A - i`). The
   converse direction (every self-adjoint operator generates a group) needs the spectral theorem.
   Mathlib-only imports. **Status: staged.**
+
+## Elliptic curves
+
+- `WeierstrassAffinePointCount.lean`: `WeierstrassCurve.Affine.numAffinePoints`, the number of
+  affine points as a `Nat.card`. `numAffinePoints_eq_card_filter` gives it as an explicit
+  `Finset.filter` card over a finite ring, so small cases close by `decide`. Candidate home:
+  `Mathlib/AlgebraicGeometry/EllipticCurve/Affine/`, as a first step toward `#E(𝔽_q)` and `a_p`.
+  **Status: staged.**
 
 Back to the [library README](../../README.md).
