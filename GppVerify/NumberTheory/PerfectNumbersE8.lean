@@ -21,15 +21,21 @@ def sigmaK (k n : ℕ) : ℕ := ∑ d ∈ n.divisors, d ^ k
 
 /-- The E₈ theta-series coefficients `240·σ₃(n)` for `n = 1,...,5`
     (the sum of cubes of divisors). -/
-theorem e8_theta_coeff_one : 240 * sigmaK 3 1 = 240 := by native_decide
-theorem e8_theta_coeff_two : 240 * sigmaK 3 2 = 2160 := by native_decide
-theorem e8_theta_coeff_three : 240 * sigmaK 3 3 = 6720 := by native_decide
-theorem e8_theta_coeff_four : 240 * sigmaK 3 4 = 17520 := by native_decide
-theorem e8_theta_coeff_five : 240 * sigmaK 3 5 = 30240 := by native_decide
+theorem e8_theta_coeff_one : 240 * sigmaK 3 1 = 240 := by decide +kernel
+#print axioms e8_theta_coeff_one
+theorem e8_theta_coeff_two : 240 * sigmaK 3 2 = 2160 := by decide +kernel
+#print axioms e8_theta_coeff_two
+theorem e8_theta_coeff_three : 240 * sigmaK 3 3 = 6720 := by decide +kernel
+#print axioms e8_theta_coeff_three
+theorem e8_theta_coeff_four : 240 * sigmaK 3 4 = 17520 := by decide +kernel
+#print axioms e8_theta_coeff_four
+theorem e8_theta_coeff_five : 240 * sigmaK 3 5 = 30240 := by decide +kernel
+#print axioms e8_theta_coeff_five
 
 /-- **496 is a perfect number**: `σ₁(496) = 2·496`
     (the sum of divisors). -/
-theorem perfect_496 : sigmaK 1 496 = 2 * 496 := by native_decide
+theorem perfect_496 : sigmaK 1 496 = 2 * 496 := by decide +kernel
+#print axioms perfect_496
 
 /-- `496 = 2⁴·31`, with `31 = 2⁵ - 1` a Mersenne prime -- the Euclid-Euler
     form `2^(p-1)(2^p - 1)` of an even perfect number, at `p = 5`. -/
