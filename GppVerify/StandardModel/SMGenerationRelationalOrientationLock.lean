@@ -61,7 +61,8 @@ theorem full_CPT_preserves_generation_characters
     matterCharacter (!l) (!t) = matterCharacter l t ∧
     matterCharacter (!e) (!t) = matterCharacter e t := by
   repeat' apply And.intro
-  all_goals cases q <;> cases u <;> cases d <;> cases l <;> cases e <;> cases t <;> native_decide
+  all_goals cases q <;> cases u <;> cases d <;> cases l <;> cases e <;> cases t <;> decide +kernel
+#print axioms full_CPT_preserves_generation_characters
 
 /-- Capstone: an anomaly-free relational-matter generation maps under full CPT to another
     anomaly-free sheet presentation with the same relational matter class. -/
@@ -87,5 +88,6 @@ theorem anomaly_free_matter_generation_CPT_closed
   constructor
   · simpa using (full_CPT_preserves_matter l false t).trans hl
   · simpa using (full_CPT_preserves_matter e false t).trans he
+#print axioms anomaly_free_matter_generation_CPT_closed
 
 end GppSMGenerationRelationalOrientationLock

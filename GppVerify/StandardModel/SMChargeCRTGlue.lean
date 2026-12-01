@@ -55,14 +55,16 @@ theorem centerCompatible_iff_CRT
     (t : Fin 3) (s : Bool) (q : Fin 6) :
     centerCompatible t s q ↔ crtCompatible t s q := by
   fin_cases t <;> cases s <;> fin_cases q <;>
-    native_decide
+    decide +kernel
+#print axioms centerCompatible_iff_CRT
 
 /-- For every color-triality/weak-parity pair there is exactly one compatible hypercharge
     residue modulo six. -/
 theorem unique_hypercharge_residue (t : Fin 3) (s : Bool) :
     ∃! q : Fin 6, centerCompatible t s q := by
   unfold ExistsUnique
-  fin_cases t <;> cases s <;> native_decide
+  fin_cases t <;> cases s <;> decide +kernel
+#print axioms unique_hypercharge_residue
 
 /-- Explicit CRT table, ordered by `(weak parity, color triality)`. -/
 theorem crt_table :
@@ -72,7 +74,8 @@ theorem crt_table :
     centerCompatible ⟨0,by decide⟩ true  ⟨3,by decide⟩ ∧
     centerCompatible ⟨1,by decide⟩ true  ⟨1,by decide⟩ ∧
     centerCompatible ⟨2,by decide⟩ true  ⟨5,by decide⟩ := by
-  native_decide
+  decide +kernel
+#print axioms crt_table
 
 /-- The map `(s,t) -> q mod 6` therefore has six distinct outputs: no information is lost
     when the binary and ternary center data are globally glued. -/
