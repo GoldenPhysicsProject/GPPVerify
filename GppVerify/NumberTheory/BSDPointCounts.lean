@@ -39,28 +39,44 @@ def tracePairing (p : ℕ) [NeZero p] : ℤ := (p : ℤ) + 1 - (pointCount p : �
 -- computational check that adds no axiom beyond the standard three).
 
 theorem pointCount_three : pointCount 3 = 4 := by decide +kernel
+#print axioms pointCount_three
 theorem tracePairing_three : tracePairing 3 = 0 := by decide +kernel
+#print axioms tracePairing_three
 
 theorem pointCount_five : pointCount 5 = 8 := by decide +kernel
+#print axioms pointCount_five
 theorem tracePairing_five : tracePairing 5 = -2 := by decide +kernel
+#print axioms tracePairing_five
 
 theorem pointCount_seven : pointCount 7 = 8 := by decide +kernel
+#print axioms pointCount_seven
 theorem tracePairing_seven : tracePairing 7 = 0 := by decide +kernel
+#print axioms tracePairing_seven
 
 theorem pointCount_eleven : pointCount 11 = 12 := by decide +kernel
+#print axioms pointCount_eleven
 theorem tracePairing_eleven : tracePairing 11 = 0 := by decide +kernel
+#print axioms tracePairing_eleven
 
 theorem pointCount_thirteen : pointCount 13 = 8 := by decide +kernel
+#print axioms pointCount_thirteen
 theorem tracePairing_thirteen : tracePairing 13 = 6 := by decide +kernel
+#print axioms tracePairing_thirteen
 
 theorem pointCount_seventeen : pointCount 17 = 16 := by decide +kernel
+#print axioms pointCount_seventeen
 theorem tracePairing_seventeen : tracePairing 17 = 2 := by decide +kernel
+#print axioms tracePairing_seventeen
 
 theorem pointCount_nineteen : pointCount 19 = 20 := by decide +kernel
+#print axioms pointCount_nineteen
 theorem tracePairing_nineteen : tracePairing 19 = 0 := by decide +kernel
+#print axioms tracePairing_nineteen
 
 theorem pointCount_twentythree : pointCount 23 = 24 := by decide +kernel
+#print axioms pointCount_twentythree
 theorem tracePairing_twentythree : tracePairing 23 = 0 := by decide +kernel
+#print axioms tracePairing_twentythree
 
 /-- The Hasse bound |a_p| ≤ 2√p, stated integrally as a_p² ≤ 4p to avoid
     irrational square roots, verified at each test prime above. -/
@@ -92,22 +108,38 @@ def tracePairingGen (p : ℕ) [NeZero p] (a b : ℤ) : ℤ :=
     written as Lean theorems. -/
 
 theorem pointCount_neg4x_three : pointCountGen 3 (-4) 0 = 4 := by decide +kernel
+#print axioms pointCount_neg4x_three
 theorem pointCount_neg4x_five : pointCountGen 5 (-4) 0 = 4 := by decide +kernel
+#print axioms pointCount_neg4x_five
 theorem pointCount_neg4x_seven : pointCountGen 7 (-4) 0 = 8 := by decide +kernel
+#print axioms pointCount_neg4x_seven
 theorem pointCount_neg4x_eleven : pointCountGen 11 (-4) 0 = 12 := by decide +kernel
+#print axioms pointCount_neg4x_eleven
 theorem pointCount_neg4x_thirteen : pointCountGen 13 (-4) 0 = 20 := by decide +kernel
+#print axioms pointCount_neg4x_thirteen
 theorem pointCount_neg4x_seventeen : pointCountGen 17 (-4) 0 = 16 := by decide +kernel
+#print axioms pointCount_neg4x_seventeen
 theorem pointCount_neg4x_nineteen : pointCountGen 19 (-4) 0 = 20 := by decide +kernel
+#print axioms pointCount_neg4x_nineteen
 theorem pointCount_neg4x_twentythree : pointCountGen 23 (-4) 0 = 24 := by decide +kernel
+#print axioms pointCount_neg4x_twentythree
 
 theorem pointCount_plusx_three : pointCountGen 3 1 0 = 4 := by decide +kernel
+#print axioms pointCount_plusx_three
 theorem pointCount_plusx_five : pointCountGen 5 1 0 = 4 := by decide +kernel
+#print axioms pointCount_plusx_five
 theorem pointCount_plusx_seven : pointCountGen 7 1 0 = 8 := by decide +kernel
+#print axioms pointCount_plusx_seven
 theorem pointCount_plusx_eleven : pointCountGen 11 1 0 = 12 := by decide +kernel
+#print axioms pointCount_plusx_eleven
 theorem pointCount_plusx_thirteen : pointCountGen 13 1 0 = 20 := by decide +kernel
+#print axioms pointCount_plusx_thirteen
 theorem pointCount_plusx_seventeen : pointCountGen 17 1 0 = 16 := by decide +kernel
+#print axioms pointCount_plusx_seventeen
 theorem pointCount_plusx_nineteen : pointCountGen 19 1 0 = 20 := by decide +kernel
+#print axioms pointCount_plusx_nineteen
 theorem pointCount_plusx_twentythree : pointCountGen 23 1 0 = 24 := by decide +kernel
+#print axioms pointCount_plusx_twentythree
 
 /-- Hasse bound for E : y² = x³ - 4x, folded through the point counts above. -/
 theorem hasse_bound_neg4x_thirteen : tracePairingGen 13 (-4) 0 ^ 2 ≤ 4 * 13 := by
