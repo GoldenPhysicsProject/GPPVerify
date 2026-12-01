@@ -31,15 +31,18 @@ abbrev descendsDiagonal (spin gauge : Bool) : Prop :=
 theorem descendsDiagonal_iff_equal (spin gauge : Bool) :
     descendsDiagonal spin gauge ↔ spin = gauge := by
   cases spin <;> cases gauge <;> decide +kernel
+#print axioms descendsDiagonal_iff_equal
 
 /-- The nontrivial diagonal element `(-1,-1)` acts trivially. -/
 theorem minus_minus_trivial : descendsDiagonal true true := by
   decide +kernel
+#print axioms minus_minus_trivial
 
 /-- Either one-sided center action fails the descent condition. -/
 theorem one_sided_centers_nontrivial :
     ¬ descendsDiagonal true false ∧ ¬ descendsDiagonal false true := by
   decide +kernel
+#print axioms one_sided_centers_nontrivial
 
 /-- If the spin-center acts as fermion parity `-1`, descent forces the U(1) pi-phase to act
     as `-1` too. -/

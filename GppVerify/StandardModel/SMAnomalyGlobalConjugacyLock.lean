@@ -73,16 +73,19 @@ theorem anomalyFree_iff_all_orientations_locked
     AnomalyFree q u d l e ↔ (q = u ∧ u = d ∧ d = l ∧ l = e) := by
   cases q <;> cases u <;> cases d <;> cases l <;> cases e <;>
     decide +kernel
+#print axioms anomalyFree_iff_all_orientations_locked
 
 /-- The ordinary Standard-Model orientation is anomaly free. -/
 theorem standard_orientation_anomaly_free :
     AnomalyFree false false false false false := by
   decide +kernel
+#print axioms standard_orientation_anomaly_free
 
 /-- Its complete conjugate is anomaly free as well. -/
 theorem fully_conjugate_orientation_anomaly_free :
     AnomalyFree true true true true true := by
   decide +kernel
+#print axioms fully_conjugate_orientation_anomaly_free
 
 /-- Any anomaly-free assignment is either the standard orientation for every multiplet or
     the complete conjugate orientation for every multiplet. -/
@@ -103,6 +106,7 @@ theorem anomaly_free_has_only_two_global_choices
 theorem no_single_Q_conjugacy_flip :
     ¬ AnomalyFree true false false false false := by
   decide +kernel
+#print axioms no_single_Q_conjugacy_flip
 
 /-- The locking already implies that the representation-conjugacy sign is a generation-wide
     datum inside this restricted family, rather than an independent per-multiplet bit. -/

@@ -30,5 +30,6 @@ def complementaryPairings : Finset (Fin 4 → Fin 4) :=
     complementary pairs. -/
 theorem exactly_three_complementary_pairings : complementaryPairings.card = 3 := by
   decide +kernel
+#print axioms exactly_three_complementary_pairings
 
 end GppComplementaryPairs
