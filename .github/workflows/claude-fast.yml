@@ -1,13 +1,17 @@
 name: Claude Fast Lane
 
-# Targeted gate for the front currently in flight, mirroring the dedicated-lane pattern
-# GPPVerify2 uses (codex-fast.yml, codex-sech-closed.yml, ...). The full `Build` workflow
-# rebuilds ~3,400 modules and takes ~8 minutes; this builds only the modules named below
-# and returns in ~2. It is an ITERATION aid, not a replacement: `Build` (with its sorry
-# gate and axiom audit) is still the merge gate, and still has to be green.
+# Targeted gate for `claude/**` branches, mirroring the dedicated-lane pattern GPPVerify2 uses
+# (codex-fast.yml, codex-sech-closed.yml, ...). The full `Build` workflow rebuilds ~3,400 modules
+# from a clean `.lake/build`; this builds only what is listed below. It is an ITERATION aid, not a
+# replacement: `Build` (with its sorry gate and axiom audit) is still the merge gate, and still
+# has to be green.
 #
-# Edit MODULES when the active front changes -- the current front and its target files
-# live in Supabase `public.claude_fronts` (see website/GPPVERIFY.md, "Work rotation").
+# What it builds: the union of (1) MODULES, the front currently in flight (edit it when the active
+# front changes -- the current front and its target files live in Supabase `public.claude_fronts`,
+# see website/GPPVERIFY.md, "Work rotation"), and (2) the Lean modules this branch changed relative
+# to `origin/main`, plus the modules that import them (scripts/changed_modules.py, the same
+# selection `claude-code-fast.yml` uses). So the check named `targeted build` always covers the
+# modules the pushed branch touched, whatever the front is.
 
 on:
   push:
@@ -28,6 +32,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install elan
         run: |
@@ -54,16 +60,25 @@ jobs:
       - name: Get Mathlib cache
         run: lake exe cache get || true
 
-      - name: Build front modules
-        run: set -o pipefail && lake build $MODULES 2>&1 | tee /tmp/fast.log
+      - name: Select modules (the front, plus what this branch changed)
+        run: |
+          git fetch origin main --quiet
+          python3 scripts/changed_modules.py origin/main > /tmp/changed.txt
+          { echo "$MODULES" | tr -s ' \n' '\n'; cat /tmp/changed.txt; } | grep -v '^$' | sort -u > /tmp/modules.txt
+          echo "Front modules: $(echo "$MODULES" | wc -w); changed modules and dependents: $(wc -l < /tmp/changed.txt)"
+          echo "Building $(wc -l < /tmp/modules.txt) modules:"
+          cat /tmp/modules.txt
 
-      - name: Sorry gate (front modules)
+      - name: Build front and changed modules
+        run: set -o pipefail && xargs lake build < /tmp/modules.txt 2>&1 | tee /tmp/fast.log
+
+      - name: Sorry gate (built modules)
         run: |
           if grep -F "declaration uses 'sorry'" /tmp/fast.log; then
             echo "::error::A declaration uses 'sorry'. Standing rule: no sorry ever committed."
             exit 1
           fi
-          echo "No sorry in front modules."
+          echo "No sorry in the built modules."
 
       - name: Axiom gate (front modules must not gain a custom axiom)
         run: |
