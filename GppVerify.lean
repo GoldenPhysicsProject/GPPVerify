@@ -2762,6 +2762,7 @@ import GppVerify.RiemannHypothesis.FrontBDilationForm
 import GppVerify.RiemannHypothesis.FrontBHilbertReal
 import GppVerify.RiemannHypothesis.FrontBHilbertK
 import GppVerify.RiemannHypothesis.FrontBEmbed
+import GppVerify.RiemannHypothesis.FrontBSpectral
 import GppVerify.RiemannHypothesis.FormSandwichBN
 import GppVerify.RiemannHypothesis.WeylAL
 import GppVerify.RiemannHypothesis.WoodburySignedPole
