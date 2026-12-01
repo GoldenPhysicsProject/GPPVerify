@@ -2785,3 +2785,6 @@ import GppVerify.RiemannHypothesis.LayerSign
 import GppVerify.RiemannHypothesis.SubpowerOfRH
 import GppVerify.RiemannHypothesis.ACFTArithmeticPrimaryState
 import GppVerify.RiemannHypothesis.MIFamily
+
+-- Exact finite-dimensional algebra for the full-residual Schur expansion.
+import GppVerify.RiemannHypothesis.FullResidualSchur
