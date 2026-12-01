@@ -34,34 +34,33 @@ def pointCount (p : ℕ) [NeZero p] : ℕ := (affinePoints p).card + 1
 /-- The trace of Frobenius a_p = p + 1 - #E(𝔽_p). -/
 def tracePairing (p : ℕ) [NeZero p] : ℤ := (p : ℤ) + 1 - (pointCount p : ℤ)
 
--- The Finset cardinalities below range over `ZMod p × ZMod p`; kernel
--- `decide` unfolds this far too slowly to be practical, so these are
--- closed by `native_decide` (compiled evaluation, still a genuine
--- computational check, not an assumption).
+-- The Finset cardinalities below range over `ZMod p × ZMod p`; each is
+-- closed by `decide +kernel` (kernel evaluation of the cardinality, a genuine
+-- computational check that adds no axiom beyond the standard three).
 
-theorem pointCount_three : pointCount 3 = 4 := by native_decide
-theorem tracePairing_three : tracePairing 3 = 0 := by native_decide
+theorem pointCount_three : pointCount 3 = 4 := by decide +kernel
+theorem tracePairing_three : tracePairing 3 = 0 := by decide +kernel
 
-theorem pointCount_five : pointCount 5 = 8 := by native_decide
-theorem tracePairing_five : tracePairing 5 = -2 := by native_decide
+theorem pointCount_five : pointCount 5 = 8 := by decide +kernel
+theorem tracePairing_five : tracePairing 5 = -2 := by decide +kernel
 
-theorem pointCount_seven : pointCount 7 = 8 := by native_decide
-theorem tracePairing_seven : tracePairing 7 = 0 := by native_decide
+theorem pointCount_seven : pointCount 7 = 8 := by decide +kernel
+theorem tracePairing_seven : tracePairing 7 = 0 := by decide +kernel
 
-theorem pointCount_eleven : pointCount 11 = 12 := by native_decide
-theorem tracePairing_eleven : tracePairing 11 = 0 := by native_decide
+theorem pointCount_eleven : pointCount 11 = 12 := by decide +kernel
+theorem tracePairing_eleven : tracePairing 11 = 0 := by decide +kernel
 
-theorem pointCount_thirteen : pointCount 13 = 8 := by native_decide
-theorem tracePairing_thirteen : tracePairing 13 = 6 := by native_decide
+theorem pointCount_thirteen : pointCount 13 = 8 := by decide +kernel
+theorem tracePairing_thirteen : tracePairing 13 = 6 := by decide +kernel
 
-theorem pointCount_seventeen : pointCount 17 = 16 := by native_decide
-theorem tracePairing_seventeen : tracePairing 17 = 2 := by native_decide
+theorem pointCount_seventeen : pointCount 17 = 16 := by decide +kernel
+theorem tracePairing_seventeen : tracePairing 17 = 2 := by decide +kernel
 
-theorem pointCount_nineteen : pointCount 19 = 20 := by native_decide
-theorem tracePairing_nineteen : tracePairing 19 = 0 := by native_decide
+theorem pointCount_nineteen : pointCount 19 = 20 := by decide +kernel
+theorem tracePairing_nineteen : tracePairing 19 = 0 := by decide +kernel
 
-theorem pointCount_twentythree : pointCount 23 = 24 := by native_decide
-theorem tracePairing_twentythree : tracePairing 23 = 0 := by native_decide
+theorem pointCount_twentythree : pointCount 23 = 24 := by decide +kernel
+theorem tracePairing_twentythree : tracePairing 23 = 0 := by decide +kernel
 
 /-- The Hasse bound |a_p| ≤ 2√p, stated integrally as a_p² ≤ 4p to avoid
     irrational square roots, verified at each test prime above. -/
@@ -92,23 +91,23 @@ def tracePairingGen (p : ℕ) [NeZero p] (a b : ℤ) : ℤ :=
     independently via Python brute-force point counting before being
     written as Lean theorems. -/
 
-theorem pointCount_neg4x_three : pointCountGen 3 (-4) 0 = 4 := by native_decide
-theorem pointCount_neg4x_five : pointCountGen 5 (-4) 0 = 4 := by native_decide
-theorem pointCount_neg4x_seven : pointCountGen 7 (-4) 0 = 8 := by native_decide
-theorem pointCount_neg4x_eleven : pointCountGen 11 (-4) 0 = 12 := by native_decide
-theorem pointCount_neg4x_thirteen : pointCountGen 13 (-4) 0 = 20 := by native_decide
-theorem pointCount_neg4x_seventeen : pointCountGen 17 (-4) 0 = 16 := by native_decide
-theorem pointCount_neg4x_nineteen : pointCountGen 19 (-4) 0 = 20 := by native_decide
-theorem pointCount_neg4x_twentythree : pointCountGen 23 (-4) 0 = 24 := by native_decide
+theorem pointCount_neg4x_three : pointCountGen 3 (-4) 0 = 4 := by decide +kernel
+theorem pointCount_neg4x_five : pointCountGen 5 (-4) 0 = 4 := by decide +kernel
+theorem pointCount_neg4x_seven : pointCountGen 7 (-4) 0 = 8 := by decide +kernel
+theorem pointCount_neg4x_eleven : pointCountGen 11 (-4) 0 = 12 := by decide +kernel
+theorem pointCount_neg4x_thirteen : pointCountGen 13 (-4) 0 = 20 := by decide +kernel
+theorem pointCount_neg4x_seventeen : pointCountGen 17 (-4) 0 = 16 := by decide +kernel
+theorem pointCount_neg4x_nineteen : pointCountGen 19 (-4) 0 = 20 := by decide +kernel
+theorem pointCount_neg4x_twentythree : pointCountGen 23 (-4) 0 = 24 := by decide +kernel
 
-theorem pointCount_plusx_three : pointCountGen 3 1 0 = 4 := by native_decide
-theorem pointCount_plusx_five : pointCountGen 5 1 0 = 4 := by native_decide
-theorem pointCount_plusx_seven : pointCountGen 7 1 0 = 8 := by native_decide
-theorem pointCount_plusx_eleven : pointCountGen 11 1 0 = 12 := by native_decide
-theorem pointCount_plusx_thirteen : pointCountGen 13 1 0 = 20 := by native_decide
-theorem pointCount_plusx_seventeen : pointCountGen 17 1 0 = 16 := by native_decide
-theorem pointCount_plusx_nineteen : pointCountGen 19 1 0 = 20 := by native_decide
-theorem pointCount_plusx_twentythree : pointCountGen 23 1 0 = 24 := by native_decide
+theorem pointCount_plusx_three : pointCountGen 3 1 0 = 4 := by decide +kernel
+theorem pointCount_plusx_five : pointCountGen 5 1 0 = 4 := by decide +kernel
+theorem pointCount_plusx_seven : pointCountGen 7 1 0 = 8 := by decide +kernel
+theorem pointCount_plusx_eleven : pointCountGen 11 1 0 = 12 := by decide +kernel
+theorem pointCount_plusx_thirteen : pointCountGen 13 1 0 = 20 := by decide +kernel
+theorem pointCount_plusx_seventeen : pointCountGen 17 1 0 = 16 := by decide +kernel
+theorem pointCount_plusx_nineteen : pointCountGen 19 1 0 = 20 := by decide +kernel
+theorem pointCount_plusx_twentythree : pointCountGen 23 1 0 = 24 := by decide +kernel
 
 /-- Hasse bound for E : y² = x³ - 4x, folded through the point counts above. -/
 theorem hasse_bound_neg4x_thirteen : tracePairingGen 13 (-4) 0 ^ 2 ≤ 4 * 13 := by
