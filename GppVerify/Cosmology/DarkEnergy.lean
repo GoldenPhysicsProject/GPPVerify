@@ -56,6 +56,7 @@ theorem weyl_fermion_decomp : (36 : ℕ) + 12 = 48 := by norm_num
 
 /-- 48 Weyl fermions / 16 per generation = 3 generations -/
 theorem three_gen_conformally_coupled : (48 : ℕ) / 16 = 3 := by decide +kernel
+#print axioms three_gen_conformally_coupled
 
 /-! ## Dark energy equation of state constraints -/
 

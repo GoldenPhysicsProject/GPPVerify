@@ -78,6 +78,7 @@ theorem georgi_jarlskog_casimir :
 
 /-- 48 Weyl fermions for 4D Weyl anomaly cancellation; 16 per generation → 3 generations -/
 theorem three_gen_anomaly : (48 : ℕ) / 16 = 3 := by decide +kernel
+#print axioms three_gen_anomaly
 
 /-- The 48 = 3 × 16 split is exact -/
 theorem three_gen_exact : (3 : ℕ) * 16 = 48 := by norm_num
@@ -138,6 +139,7 @@ theorem cp_seed_order_12 : (12 : ℕ) * 1 = 12 := by norm_num
 /-- The CP phase 137π/360 in degrees: 137/360 of a full cycle -/
 theorem cp_phase_fraction_simplified :
     Nat.gcd 137 360 = 1 := by decide +kernel
+#print axioms cp_phase_fraction_simplified
 
 /-! ## Axioms (deep: GUT symmetry, exceptional algebras, Jacobi sums) -/
 

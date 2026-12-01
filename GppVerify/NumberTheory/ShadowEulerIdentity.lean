@@ -158,14 +158,17 @@ lemma shadow_coupling_sq_rational (k N : ℤ) :
 
 /-- The shadow coupling for k=1, N=3 (SU(3) case) is 1/4. -/
 lemma shadow_coupling_su3 : shadowCoupling 1 3 = 1/4 := by decide +kernel
+#print axioms shadow_coupling_su3
 
 /-- Verification: (k=1,N=2) gives numerator 1, denominator 6, coupling 1/6.
     |1 + 2 - 2·1·2| = |3 - 4| = 1; 2(1+2) = 6. -/
 lemma shadow_coupling_k1_N2 : shadowCoupling 1 2 = 1/6 := by decide +kernel
+#print axioms shadow_coupling_k1_N2
 
 /-- Verification: (k=3,N=3) gives coupling 1 (= 12/12).
     |3 + 3 - 18| = 12; 2(3+3) = 12. -/
 lemma shadow_coupling_k3_N3 : shadowCoupling 3 3 = 1 := by decide +kernel
+#print axioms shadow_coupling_k3_N3
 
 -- ============================================================
 -- §3  THE RH-CONDITIONAL PRODUCT CLUSTER

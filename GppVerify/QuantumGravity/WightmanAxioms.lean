@@ -56,6 +56,7 @@ theorem dim_gr24_complex : (4^2 - 1 - (2^2 + 2^2 - 1)) / 2 = (4 : ℕ) := by nor
 
 /-- Plücker embedding: Gr(2,4) ↪ P^5 = P(∧²ℂ⁴), dim P^5 = 5 -/
 theorem plucker_target_dim : Nat.choose 4 2 - 1 = (5 : ℕ) := by decide +kernel
+#print axioms plucker_target_dim
 
 /-- dim(SU(n)) = n²-1. Stated in the one way that carries content over `ℕ`: the
     truncated subtraction actually cancels, `(n²-1)+1 = n²`, which is false at `n = 0`

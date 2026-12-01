@@ -45,9 +45,11 @@ open Finset
 
 /-- Gr(2,4) embeds in P⁵ via the Plücker map (C(4,2) - 1 = 5) -/
 theorem plucker_ambient_dim : Nat.choose 4 2 - 1 = 5 := by decide +kernel
+#print axioms plucker_ambient_dim
 
 /-- ∧²ℂ⁴ has dimension C(4,2) = 6 -/
 theorem exterior_two_dim : Nat.choose 4 2 = 6 := by decide +kernel
+#print axioms exterior_two_dim
 
 /-- Euler characteristic χ(Gr(2,4)) = 1+0+1+0+2+0+1+0+1 = 6 (Betti sum) -/
 theorem gr24_euler_char : 1 + 1 + 2 + 1 + 1 = (6 : ℕ) := by norm_num
@@ -207,6 +209,7 @@ theorem cayley_dickson_dim_doubles :
 /-- Chain terminates at 8: next doubling gives 16, which is not a division algebra -/
 theorem chain_terminates_at_dim_8 :
     (16 : ℕ) ∉ ({1, 2, 4, 8} : Finset ℕ) := by decide +kernel
+#print axioms chain_terminates_at_dim_8
 
 /-- Exactly 3 fundamental constants from 3 Cayley–Dickson doublings:
     ℏ (R→C), c (C→H), G (H→O). Counted against the actual division-algebra dimension
