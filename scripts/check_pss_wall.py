@@ -32,6 +32,7 @@ PACKAGE = [
     "GppVerify.CelestialHolography.PSSStateSpace",
     "GppVerify.CelestialHolography.PSSTimeFlip",
     "GppVerify.CelestialHolography.PSSMellinDiag",
+    "GppVerify.CelestialHolography.PSSMixing",
     "GppVerify.Analysis.MellinPlancherelHalfLine",
     "GppVerify.Analysis.MellinPlancherelL2",
 ]
