@@ -27,6 +27,7 @@ PACKAGE = [
     "GppVerify.CelestialHolography.PSSNormalizability",
     "GppVerify.CelestialHolography.PSSCompleteness",
     "GppVerify.CelestialHolography.PSSShadowTransform",
+    "GppVerify.CelestialHolography.PSSPacketPlancherelOne",
     "GppVerify.Analysis.MellinPlancherelHalfLine",
     "GppVerify.Analysis.MellinPlancherelL2",
 ]
