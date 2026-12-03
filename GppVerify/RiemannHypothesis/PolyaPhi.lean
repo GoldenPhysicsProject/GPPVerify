@@ -1,4 +1,14 @@
-import Mathlib
+import Mathlib.NumberTheory.LSeries.HurwitzZetaEven
+import Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable
+import Mathlib.Analysis.Complex.Liouville
+import Mathlib.Analysis.Complex.RealDeriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.SpecialFunctions.Exponential
+import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
 # Pólya's `Φ`: the theta kernel on the log-scale axis, and its double-exponential decay
