@@ -97,7 +97,7 @@ noncomputable def Omega : Lp ℂ 2 μHalf := halfLineEquiv.symm PhiL2
 
 theorem mellinL2_Omega : mellinL2 Omega = 𝓕 PhiL2 := by
   unfold Omega mellinL2
-  simp
+  rw [LinearIsometryEquiv.trans_apply, LinearIsometryEquiv.apply_symm_apply]
   rfl
 
 /-- **The Mellin transform of Ω on the principal series is `ξ(½ + 2πiξ)`.** -/
