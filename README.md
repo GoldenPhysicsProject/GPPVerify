@@ -78,18 +78,21 @@ README with the map of that layer; this section is the index of them.
   and Plancherel on the adelic Schwartz class are proved. The remaining steps are
   named propositions in the statement file: Poisson summation for the whole class, the
   scaled Poisson formula, and GW-EF, the link from Poisson summation to the Weil form.
-- **The Riemann Hypothesis, one of the framework's targets.** Holographically, the
-  functional equation says the hologram is *symmetric*, and RH says it is also *positive*
-  (reflection-positive across the equator). The finite core is proved:
+- **The Riemann Hypothesis, one of the framework's targets.** In the d = 1 theory the
+  zeros are the values the conformal dimension takes: s = Δ, and the principal series
+  of the one-dimensional theory is the critical line. The finite core is proved:
   `GppHolographicRP.reflectionForm_nonneg_iff` shows that positivity across the equator
   holds **iff** there are no off-equator mirror pairs, and
   `GppWeilCriterion.rh_of_weil_pairedForm_nonneg` reduces RH to Weil positivity. The
   finite windows of that positivity are certified: the Schur sector form is positive
   for sectors K = 2 to 18, and the first two zero orbitals close the K = 5 diagonal in
   exact rational arithmetic (the AUG2 certificate, an independent tail sum over 138,067
-  further zeros confirms the closure is a fact about the zeros). The current target is
-  the positivity stated as unitarity of the global S-matrix; its open statement is
-  named (SPEC), with GW-EF as the named link to the Weil form.
+  further zeros confirms the closure is a fact about the zeros). The identification of
+  the celestial theory with the arithmetic one is the equality `e_corr` — the zero-sum
+  pairing equals the celestial pairing — stated in `ShadowTheory.lean` on its test
+  space, the pole-killed arch_far form domain with the window class as its dense core;
+  and the closing composition `riemannHypothesis_of_s_eq_delta` proves that a shadow
+  isomorphism with reflection positivity gives Mathlib's `RiemannHypothesis`.
 - **Physics on the same involution.** Half-flip / CPT and time reversal, Majorana
   conditions, complete positivity, Grassmannian `Gr(2,4)` geometry, and a
   Standard Model sector: [`StandardModel/`](GppVerify/StandardModel/README.md),
