@@ -1,10 +1,25 @@
 # GPPVerify
 
-Lean 4 + Mathlib formalization of **shadow holography**, the organizing idea of the Golden
-Physics Project. It is a library of kernel-checked theorems, with every open step named
-explicitly as it is built.
+The Golden Physics Project's Lean 4 + Mathlib library: **1,570 modules, 12,029
+kernel-checked theorems, 0 sorries, 0 custom axioms.** Every merge to `main` is gated
+on the full `lake build`; the only axioms in the tree are Lean's three standard ones
+(propext, Classical.choice, Quot.sound).
 
-**Public site:** https://lean.goldenphysics.org (plain-language overview) · technical blueprint at https://lean.goldenphysics.org/blueprint/ · [site map](sitemap.xml)  
+The library formalizes **shadow holography**: one involution, the shadow Δ ↦ d − Δ,
+whose fixed line at d = 1 is Re s = ½. Built whole in the tree is the d = 1 celestial
+theory in which s = Δ: the packet Plancherel theorem, the celestial state space with
+its unitary dilation action, Pólya's Φ and the state Ω whose Mellin transform is ξ on
+the principal series, the window formula, the Gaussian orbit sum, and the closing
+composition — a shadow isomorphism with reflection positivity implies Mathlib's
+`RiemannHypothesis`, kernel-checked as a theorem of this library.
+
+**Independent verification.** In November 2026 the full tree was recompiled and
+kernel-checked independently at the University of Waterloo (Michael Rubinstein),
+including an independent-kernel (nanoda) replay of 1,484,729 declarations: three
+standard axioms only, no errors.
+
+**Public site:** https://lean.goldenphysics.org (plain-language overview, live counts) · technical blueprint at https://lean.goldenphysics.org/blueprint/ · [site map](sitemap.xml)  
+**Papers:** *s = Δ* — https://doi.org/10.5281/zenodo.24673944 · *Which Way Is Forward?* — https://doi.org/10.5281/zenodo.24673853  
 **Source text:** Daniel Toupin, *On the Nature of Nature* — https://goldenphysics.org  
 **Author:** Daniel Toupin | ORCID: 0009-0003-7682-9579  
 **Exploratory companions:** the five numeric workbenches [GPPDiscovery](https://github.com/GoldenPhysicsProject/GPPDiscovery), [GPPDiscovery2](https://github.com/GoldenPhysicsProject/GPPDiscovery2), [GPPDiscovery3](https://github.com/GoldenPhysicsProject/GPPDiscovery3), [GPPDiscovery4](https://github.com/GoldenPhysicsProject/GPPDiscovery4), [GPPDiscovery5](https://github.com/GoldenPhysicsProject/GPPDiscovery5) (numerical exploration that feeds the formalization)
