@@ -2809,3 +2809,4 @@ import GppVerify.RiemannHypothesis.CelestialSphereIntegrals
 import GppVerify.RiemannHypothesis.PacketPairingWeilForm
 import GppVerify.RiemannHypothesis.PairingDensity
 import GppVerify.RiemannHypothesis.WindowCancellation
+import GppVerify.RiemannHypothesis.PairingDensityMoment
