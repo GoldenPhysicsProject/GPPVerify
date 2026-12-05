@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Rewrite every published count that is derived from the Lean tree, so it matches the tree.
 
-Three surfaces publish those counts, and a gate checks each of them:
+Five surfaces publish those counts, and a gate checks each of them:
 
 * `index.html` — the stat strip (`Lean Modules`, `Open Stubs`, `Axioms`) and the same numbers
   stated in prose in the `og:description` meta tag. Gated by `check_landing_claims.py`.
 * `blueprint/src/web.tex` — the sentence "There are currently \\textbf{N} such stubs."
   Gated by `check_stub_naming.py`.
-* `README.md` — the sentence "The library holds N Lean modules." and the per-directory
+* `README.md` — the top block ("N modules, M kernel-checked theorems, 0 sorries, 0 custom
+  axioms"), the sentence "The library holds N Lean modules." and the per-directory
   file counts in the Layout table. Gated by this script's own `--check` mode, which the
   Build workflow runs alongside the other two gates. The README counts joined the set on
   2026-11-23: the sentence still read "about 1,200" against a 1,459-module tree, and the
@@ -15,6 +16,17 @@ Three surfaces publish those counts, and a gate checks each of them:
   two surfaces, on the one surface nobody had thought to gate. A hand-written count is a
   claim about the tree that the tree keeps falsifying; the fix is the same as everywhere
   else in this script: the number is written from the tree, or it is not written.
+* `CITATION.cff` (the `abstract`) and `llms.txt` (the opening paragraph) — the same
+  "N modules, M proved theorems, 0 custom axioms" claim, for readers and tools that never open
+  the landing page. They joined the set on 2026-12-05 (Daniel's ruling: real counters, wired to
+  update automatically): the storefront PR #764 had hand-typed 1,570 modules / 12,029 theorems
+  into three files while main held 1,571 modules, and only one of those files was gated.
+
+The theorem count `M` is the number of *proved* declarations: every declaration the gates'
+own parser finds (`check_stub_naming.declarations`, comments stripped) whose statement is not
+an `open_… : True` stub. It is `check_landing_claims.file_counts`, the same function behind
+`status.json` on the landing page, so the page, the gates and the storefront text agree by
+construction.
 
 ## Why this exists
 
@@ -160,6 +172,25 @@ def sync_blueprint(tex: str, counts: dict[str, int]) -> str:
 
 
 README = REPO / "README.md"
+CITATION = REPO / "CITATION.cff"
+LLMS = REPO / "llms.txt"
+
+# The storefront claim, as it is written on README.md, CITATION.cff and llms.txt:
+# "1,571 modules, 12,048 kernel-checked theorems, 0 sorries, 0 custom axioms" (the README
+# wraps the line, llms.txt adds a `> ` quote marker, CITATION.cff says "proved theorems").
+CLAIM_THEOREMS = re.compile(
+    r"([\d,]+)( modules,\s+(?:> )?)([\d,]+)(\s+(?:kernel-checked|proved) theorems)"
+)
+CLAIM_AXIOMS = re.compile(r"\b\d+( custom axioms)")
+
+
+def sync_claim(text: str, counts: dict[str, int]) -> str:
+    """Rewrite the module, theorem and custom-axiom numbers of the storefront claim."""
+    text = CLAIM_THEOREMS.sub(
+        lambda m: f"{counts['modules']:,}{m.group(2)}{counts['proved']:,}{m.group(4)}", text
+    )
+    return CLAIM_AXIOMS.sub(lambda m: f"{counts['axioms']}{m.group(1)}", text)
+
 
 # The README's module sentence. The count is written exactly (no "about"): a rounded
 # number is still a claim, and it goes stale at the same speed as an exact one while
@@ -203,6 +234,7 @@ def _layout_row_dirs(first_cell: str) -> list[str]:
 
 def sync_readme(text: str, counts: dict[str, int]) -> str:
     """Rewrite the README's module sentence and its Layout-table file counts."""
+    text = sync_claim(text, counts)
     text = README_MODULES.sub(
         f"The library holds {counts['modules']:,} Lean modules", text
     )
@@ -222,7 +254,8 @@ def main() -> int:
     check_only = "--check" in sys.argv[1:]
     counts = tree_counts()
     summary = (
-        f"{counts['modules']} modules, {counts['stubs']} stubs, {counts['axioms']} axiom(s)"
+        f"{counts['modules']} modules, {counts['proved']} proved theorems, "
+        f"{counts['stubs']} stubs, {counts['axioms']} axiom(s)"
     )
 
     # (path, description, rewriter). A missing surface is not an error: the blueprint is a
@@ -231,6 +264,8 @@ def main() -> int:
         (LANDING, "landing page", lambda t: sync_og(sync_stats(t, counts), counts)),
         (REPO / BLUEPRINT, "blueprint", lambda t: sync_blueprint(t, counts)),
         (README, "README", lambda t: sync_readme(t, counts)),
+        (CITATION, "CITATION.cff", lambda t: sync_claim(t, counts)),
+        (LLMS, "llms.txt", lambda t: sync_claim(t, counts)),
     ]
 
     stale: list[str] = []

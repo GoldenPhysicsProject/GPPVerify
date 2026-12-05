@@ -94,19 +94,39 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_stub_naming import STUB, strip_comments, declarations  # noqa: E402
 
 
+def file_counts(path: Path) -> tuple[int, int, int]:
+    """`(axioms, stubs, proved)` for one Lean file: the one definition every count uses.
+
+    A declaration is a stub when its statement matches `STUB`, and proved otherwise. The
+    landing page's `status.json` (`landing_status.py`), the published counts
+    (`sync_published_counts.py`) and this gate all call this function, so no surface can
+    count the tree differently from another.
+    """
+    src = strip_comments(path.read_text(encoding="utf-8"))
+    axioms = len(re.findall(r"^axiom\s", src, re.M))
+    stubs = 0
+    proved = 0
+    for _name, _lineno, flat in declarations(src):
+        if STUB.search(flat):
+            stubs += 1
+        else:
+            proved += 1
+    return axioms, stubs, proved
+
+
 def tree_counts() -> dict[str, int]:
     """Numbers the landing page is allowed to state, computed from the tree."""
     modules = 0
     stubs = 0
     axioms = 0
+    proved = 0
     for path in LEAN_ROOT.rglob("*.lean"):
         modules += 1
-        src = strip_comments(path.read_text(encoding="utf-8"))
-        axioms += len(re.findall(r"^axiom\s", src, re.M))
-        for _name, _lineno, flat in declarations(src):
-            if STUB.search(flat):
-                stubs += 1
-    return {"modules": modules, "stubs": stubs, "axioms": axioms}
+        a, st, pr = file_counts(path)
+        axioms += a
+        stubs += st
+        proved += pr
+    return {"modules": modules, "stubs": stubs, "axioms": axioms, "proved": proved}
 
 
 # Stat labels the page may carry, mapped to the tree quantity they must equal.
