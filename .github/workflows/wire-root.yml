@@ -26,8 +26,9 @@
 # "this module was never checked" into "this module is in the build graph" without anyone
 # checking it.
 #
-# It also resyncs the published counts — `index.html`'s stat strip and og:description, and
-# the blueprint's stub sentence (`scripts/sync_published_counts.py`). A branch that adds a
+# It also resyncs the published counts — `index.html`'s stat strip and og:description, the
+# blueprint's stub sentence, and the README, `CITATION.cff` and `llms.txt` claims
+# (`scripts/sync_published_counts.py`). A branch that adds a
 # module or parks a stub makes those numbers stale as a side effect, so without this the
 # dispatch that exists to be a one-command fix ends red on the landing-claim gate and the
 # stub-naming gate, over numbers the run itself invalidated. A gate that reds on work nobody
@@ -74,7 +75,7 @@ jobs:
           set -o pipefail
           python3 scripts/wire_root.py | tee /tmp/wire.log
           python3 scripts/sync_published_counts.py | tee /tmp/stats.log
-          if git diff --quiet -- GppVerify.lean index.html blueprint/src/web.tex; then
+          if git diff --quiet -- GppVerify.lean index.html blueprint/src/web.tex README.md CITATION.cff llms.txt; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -85,7 +86,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add GppVerify.lean index.html blueprint/src/web.tex
+          git add GppVerify.lean index.html blueprint/src/web.tex README.md CITATION.cff llms.txt
           # The subject names what actually changed, and the body carries both reports, so
           # the commit says which modules were added and which published numbers moved —
           # rather than leaving a bare "wire root" in the history, or claiming a wiring that

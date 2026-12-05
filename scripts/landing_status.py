@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check_stub_naming import STUB, declarations, strip_comments  # noqa: E402
+from check_landing_claims import file_counts  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 ROOT = REPO / "GppVerify"
@@ -61,19 +61,15 @@ def main() -> int:
     totals = {"modules": 0, "proved": 0, "stubs": 0, "axioms": 0}
 
     for path in sorted(ROOT.rglob("*.lean")):
-        raw = path.read_text(encoding="utf-8")
-        src = strip_comments(raw)
+        axioms, stubs, proved = file_counts(path)
         a = areas.setdefault(area_of(path), {"modules": 0, "proved": 0, "stubs": 0})
         a["modules"] += 1
+        a["proved"] += proved
+        a["stubs"] += stubs
         totals["modules"] += 1
-        totals["axioms"] += len(re.findall(r"^axiom\s", src, re.M))
-        for _name, _line, flat in declarations(src):
-            if STUB.search(flat):
-                a["stubs"] += 1
-                totals["stubs"] += 1
-            else:
-                a["proved"] += 1
-                totals["proved"] += 1
+        totals["proved"] += proved
+        totals["stubs"] += stubs
+        totals["axioms"] += axioms
 
     status = {
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),

@@ -1,10 +1,25 @@
 # GPPVerify
 
-Lean 4 + Mathlib formalization of **shadow holography**, the organizing idea of the Golden
-Physics Project. It is a library of kernel-checked theorems, with every open step named
-explicitly as it is built.
+The Golden Physics Project's Lean 4 + Mathlib library: **1,571 modules, 12,048
+kernel-checked theorems, 0 sorries, 0 custom axioms.** Every merge to `main` is gated
+on the full `lake build`; the only axioms in the tree are Lean's three standard ones
+(propext, Classical.choice, Quot.sound).
 
-**Public site:** https://lean.goldenphysics.org (plain-language overview) · technical blueprint at https://lean.goldenphysics.org/blueprint/ · [site map](sitemap.xml)  
+The library formalizes **shadow holography**: one involution, the shadow Δ ↦ d − Δ,
+whose fixed line at d = 1 is Re s = ½. Built whole in the tree is the d = 1 celestial
+theory in which s = Δ: the packet Plancherel theorem, the celestial state space with
+its unitary dilation action, Pólya's Φ and the state Ω whose Mellin transform is ξ on
+the principal series, the window formula, the Gaussian orbit sum, and the closing
+composition — a shadow isomorphism with reflection positivity implies Mathlib's
+`RiemannHypothesis`, kernel-checked as a theorem of this library.
+
+**Independent verification.** In November 2026 the full tree was recompiled and
+kernel-checked independently at the University of Waterloo (Michael Rubinstein),
+including an independent-kernel (nanoda) replay of 1,484,729 declarations: three
+standard axioms only, no errors.
+
+**Public site:** https://lean.goldenphysics.org (plain-language overview, live counts) · technical blueprint at https://lean.goldenphysics.org/blueprint/ · [site map](sitemap.xml)  
+**Papers:** *s = Δ* — https://doi.org/10.5281/zenodo.24673944 · *Which Way Is Forward?* — https://doi.org/10.5281/zenodo.24673853  
 **Source text:** Daniel Toupin, *On the Nature of Nature* — https://goldenphysics.org  
 **Author:** Daniel Toupin | ORCID: 0009-0003-7682-9579  
 **Exploratory companions:** the five numeric workbenches [GPPDiscovery](https://github.com/GoldenPhysicsProject/GPPDiscovery), [GPPDiscovery2](https://github.com/GoldenPhysicsProject/GPPDiscovery2), [GPPDiscovery3](https://github.com/GoldenPhysicsProject/GPPDiscovery3), [GPPDiscovery4](https://github.com/GoldenPhysicsProject/GPPDiscovery4), [GPPDiscovery5](https://github.com/GoldenPhysicsProject/GPPDiscovery5) (numerical exploration that feeds the formalization)
@@ -63,18 +78,21 @@ README with the map of that layer; this section is the index of them.
   and Plancherel on the adelic Schwartz class are proved. The remaining steps are
   named propositions in the statement file: Poisson summation for the whole class, the
   scaled Poisson formula, and GW-EF, the link from Poisson summation to the Weil form.
-- **The Riemann Hypothesis, one of the framework's targets.** Holographically, the
-  functional equation says the hologram is *symmetric*, and RH says it is also *positive*
-  (reflection-positive across the equator). The finite core is proved:
+- **The Riemann Hypothesis, one of the framework's targets.** In the d = 1 theory the
+  zeros are the values the conformal dimension takes: s = Δ, and the principal series
+  of the one-dimensional theory is the critical line. The finite core is proved:
   `GppHolographicRP.reflectionForm_nonneg_iff` shows that positivity across the equator
   holds **iff** there are no off-equator mirror pairs, and
   `GppWeilCriterion.rh_of_weil_pairedForm_nonneg` reduces RH to Weil positivity. The
   finite windows of that positivity are certified: the Schur sector form is positive
   for sectors K = 2 to 18, and the first two zero orbitals close the K = 5 diagonal in
   exact rational arithmetic (the AUG2 certificate, an independent tail sum over 138,067
-  further zeros confirms the closure is a fact about the zeros). The current target is
-  the positivity stated as unitarity of the global S-matrix; its open statement is
-  named (SPEC), with GW-EF as the named link to the Weil form.
+  further zeros confirms the closure is a fact about the zeros). The identification of
+  the celestial theory with the arithmetic one is the equality `e_corr` — the zero-sum
+  pairing equals the celestial pairing — stated in `ShadowTheory.lean` on its test
+  space, the pole-killed arch_far form domain with the window class as its dense core;
+  and the closing composition `riemannHypothesis_of_s_eq_delta` proves that a shadow
+  isomorphism with reflection positivity gives Mathlib's `RiemannHypothesis`.
 - **Physics on the same involution.** Half-flip / CPT and time reversal, Majorana
   conditions, complete positivity, Grassmannian `Gr(2,4)` geometry, and a
   Standard Model sector: [`StandardModel/`](GppVerify/StandardModel/README.md),

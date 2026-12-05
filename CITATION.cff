@@ -1,13 +1,20 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "GPPVerify: Lean 4 formalization of shadow holography (Golden Physics Project)"
-abstract: "A Lean 4 + Mathlib library of kernel-checked theorems formalizing the shadow-holography framework of the Golden Physics Project, with every open step named as an explicit open_ stub and zero custom axioms."
+abstract: "A Lean 4 + Mathlib library of kernel-checked theorems formalizing the shadow-holography framework of the Golden Physics Project: the d = 1 celestial theory in which s = Δ, built whole as theorems — 1,571 modules, 12,048 proved theorems, 0 sorries, 0 custom axioms."
 authors:
   - family-names: "Toupin"
     given-names: "Daniel"
     orcid: "https://orcid.org/0009-0003-7682-9579"
-url: "https://github.com/GoldenPhysicsProject/GPPVerify"
+url: "https://lean.goldenphysics.org"
 repository-code: "https://github.com/GoldenPhysicsProject/GPPVerify"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24673944"
+    description: "s = Δ paper (Zenodo)"
+  - type: doi
+    value: "10.5281/zenodo.24673853"
+    description: "Which Way Is Forward? (Zenodo)"
 keywords:
   - "Lean 4"
   - "formalization"

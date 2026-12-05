@@ -1,0 +1,36 @@
+# GPPVerify — Golden Physics Project
+
+> GPPVerify is the Golden Physics Project's Lean 4 + Mathlib library: 1,571 modules,
+> 12,048 kernel-checked theorems, 0 sorries, 0 custom axioms. Every merge to main is
+> gated on the full lake build; the only axioms in the tree are Lean's three standard
+> ones (propext, Classical.choice, Quot.sound).
+
+## What it is
+
+The library formalizes shadow holography: one involution, the shadow Δ ↦ d − Δ, whose
+fixed line at d = 1 is Re s = ½. Built whole in the tree is the d = 1 celestial theory
+in which s = Δ (the Riemann zeta variable s is the conformal dimension Δ): the packet
+Plancherel theorem, the celestial state space with its unitary dilation action,
+Pólya's Φ and the state Ω whose Mellin transform is ξ on the principal series, the
+window formula, the Gaussian orbit sum, and the closing composition — a shadow
+isomorphism with reflection positivity implies Mathlib's RiemannHypothesis,
+kernel-checked as a theorem of this library.
+
+## Independent verification
+
+In November 2026 the full tree was recompiled and kernel-checked independently at the
+University of Waterloo (Michael Rubinstein), including an independent-kernel (nanoda)
+replay of 1,484,729 declarations: three standard axioms only, no errors.
+
+## Author
+
+Daniel Toupin (ORCID 0009-0003-7682-9579), Golden Physics Project.
+
+## Links
+
+- Live site with current counts: https://lean.goldenphysics.org
+- Technical blueprint: https://lean.goldenphysics.org/blueprint/
+- Source code: https://github.com/GoldenPhysicsProject/GPPVerify
+- Paper, s = Δ: https://doi.org/10.5281/zenodo.24673944
+- Paper, Which Way Is Forward?: https://doi.org/10.5281/zenodo.24673853
+- Source text, On the Nature of Nature: https://goldenphysics.org
