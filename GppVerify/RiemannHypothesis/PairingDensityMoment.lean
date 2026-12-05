@@ -35,9 +35,10 @@ No polarization and no functional equation: one function does it. Fubini against
 `∫ D ‖ρ̂_ε‖² Re φ̂ = (∫ D ‖ρ̂_ε‖²) · ∫ φ cosh(x/2) = 0`, and `ε → 0` is the dominated convergence of
 `PairingDensity`.
 
-**Scope.** This is the one-moment class `f̂(1) = 0` only. The class with both `f̂(1) = 0` and
-`f̂(0) = 0` (the full `PoleKilled` class) has annihilator functionals `cosh(x/2)` and `x sinh(x/2)`
-and is not treated here. Nothing here proves a statement about the zeros.
+**Scope.** The module is about the one-moment class `f̂(1) = 0`, for a weight `D` that is merely
+measurable of polynomial growth; the conclusion is a statement about the pairing `∫ D Re φ̂`. The
+class with both `f̂(1) = 0` and `f̂(0) = 0` (the full `PoleKilled` class) has the two annihilator
+functionals `cosh(x/2)` and `x sinh(x/2)`; it is the next step.
 -/
 
 open Complex MeasureTheory Set Filter Topology GppMeyerSpectralWeil GppArchimedeanId
