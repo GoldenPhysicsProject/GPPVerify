@@ -130,3 +130,7 @@ theorem rhoBar_eq_shadow_time_delay (t : ℝ) :
   ring
 
 end GppShadowTimeDelay
+
+#print axioms GppShadowTimeDelay.gInf_pair
+#print axioms GppShadowTimeDelay.shadow_line_hasDerivAt
+#print axioms GppShadowTimeDelay.rhoBar_eq_shadow_time_delay
