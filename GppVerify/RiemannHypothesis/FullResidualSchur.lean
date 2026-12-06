@@ -29,7 +29,12 @@ theorem full_residual_expansion
       Zᵀ * D * Z + Zᵀ * R + Rᵀ * Z + Rᵀ * E * R := by
   rw [hB, Matrix.transpose_add, Matrix.transpose_mul, hD]
   simp only [Matrix.add_mul, Matrix.mul_add]
-  simp [Matrix.mul_assoc, hDE, hED]
+  -- Under simp's right-association the pattern `E * D` never appears syntactically in
+  -- `E * (D * Z)`, so close that term with an explicit cancellation lemma.
+  have hcancel : ∀ X : Matrix m n ℝ, E * (D * X) = X := fun X => by
+    rw [← Matrix.mul_assoc, hED, Matrix.one_mul]
+  simp [Matrix.mul_assoc, hDE, hcancel]
+  abel
 
 /-- Galerkin orthogonality removes both mixed terms from the exact expansion.
 No coercivity or positivity is asserted in this algebraic lemma. -/
