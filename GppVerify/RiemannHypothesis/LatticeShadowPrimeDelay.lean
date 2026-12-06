@@ -99,7 +99,6 @@ theorem lamLog_split {s : ℂ} (hs : s.re = 1) (hs1 : s ≠ 1) :
     GppCompletedZetaReality.completedZeta_eq_GammaR_mul_zeta hpos,
     GppShadowTimeDelay.deriv_gammaR_eq hp hG0]
   field_simp
-  ring
 
 /-- **The delay splits** into the local shadow delay and the prime delay. -/
 theorem lattice_delay_split (τ : ℝ) (hτ : τ ≠ 0) :
