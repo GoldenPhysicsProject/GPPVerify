@@ -58,8 +58,8 @@ lemma gInf_pair (t : ℝ) :
     have hzim : (GppArchimedeanFrequencySplit.zq t).im = t / 2 := by
       simp [GppArchimedeanFrequencySplit.zq]
     apply Complex.ext
-    · rw [Complex.conj_re, hzre]; simp <;> norm_num
-    · rw [Complex.conj_im, hzim]; simp <;> ring
+    · rw [Complex.conj_re, hzre]; (simp; norm_num)
+    · rw [Complex.conj_im, hzim]; (simp; ring)
   have hnp : ∀ m : ℕ, GppArchimedeanFrequencySplit.zq t ≠ -m := by
     intro m h
     have := congrArg Complex.re h
@@ -83,8 +83,8 @@ theorem shadow_line_hasDerivAt (t : ℝ) :
     HasDerivAt (fun u : ℝ => S (1 / 2 + u * I))
       (-(I * (GppPacketPairing.rhoBar t : ℂ)) * S (1 / 2 + t * I)) t := by
   set s0 : ℂ := 1 / 2 + t * I with hs0
-  have hre : 0 < s0.re := by simp [hs0] <;> norm_num
-  have hre' : 0 < (1 - s0).re := by simp [hs0] <;> norm_num
+  have hre : 0 < s0.re := by simp [hs0]
+  have hre' : 0 < (1 - s0).re := by (simp [hs0]; norm_num)
   have hp := half_ne_neg_nat hre
   have hSfun : S = fun x : ℂ => Gammaℝ (1 - x) / Gammaℝ x := by funext x; rfl
   have hp' := half_ne_neg_nat hre'

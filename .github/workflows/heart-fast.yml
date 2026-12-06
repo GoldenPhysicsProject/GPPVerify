@@ -20,9 +20,30 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: the shadow time delay (rhoBar = -d/dt arg S_inf)
+      # Front: the archimedean celestial half and the bound-state assembly
       MODULES: >-
-        GppVerify.RiemannHypothesis.ShadowTimeDelay
+        GppVerify.RiemannHypothesis.ArchimedeanCelestial
+        GppVerify.RiemannHypothesis.UnitaryHologramAssembly
+        GppVerify.RiemannHypothesis.BeurlingDilationInvariance
+        GppVerify.RiemannHypothesis.ZeroEigenvectorCorrespondence
+        GppVerify.RiemannHypothesis.EtaInversionReal
+        GppVerify.RiemannHypothesis.EtaInversionLog
+        GppVerify.RiemannHypothesis.MoebiusTsum
+        GppVerify.RiemannHypothesis.MoebiusEulerSum
+        GppVerify.RiemannHypothesis.MoebiusBoundaryDatum
+        GppVerify.RiemannHypothesis.VonMangoldtOrbit
+        GppVerify.RiemannHypothesis.MertensMellin
+        GppVerify.RiemannHypothesis.ConformalShadow
+        GppVerify.RiemannHypothesis.ConformalPrincipalSeries
+        GppVerify.RiemannHypothesis.UnitaryDilationWeights
+        GppVerify.RiemannHypothesis.ZeroHilbertSpace
+        GppVerify.RiemannHypothesis.InstantiatedFromRH
+        GppVerify.RiemannHypothesis.WeilFormHilbert
+        GppVerify.RiemannHypothesis.WeilDilationGroup
+        GppVerify.RiemannHypothesis.WeilZeroEmbedding
+        GppVerify.RiemannHypothesis.ExponentialSumUnique
+        GppVerify.RiemannHypothesis.WeilZeroSurjective
+        GppVerify.RiemannHypothesis.KreinZeroIdentification
 
     steps:
       - uses: actions/checkout@v4
