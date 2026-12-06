@@ -128,3 +128,5 @@ theorem schur_row_bound (m : ℕ) (hm : 0 < m) :
     _ = zeta2 ^ 2 := by ring
 
 end GppBohrSchur
+
+#print axioms GppBohrSchur.schur_row_bound
