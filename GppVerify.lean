@@ -2819,3 +2819,4 @@ import GppVerify.RiemannHypothesis.EcorrNoConstantWeight
 -- Exact finite-dimensional algebra for the full-residual Schur expansion.
 import GppVerify.RiemannHypothesis.FullResidualSchur
 import GppVerify.RiemannHypothesis.ShadowTimeDelay
+import GppVerify.RiemannHypothesis.LatticeShadowPrimeDelay
