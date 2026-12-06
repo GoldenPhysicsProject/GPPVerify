@@ -53,8 +53,13 @@ lemma gInf_pair (t : ℝ) :
   have hz : (1 / 2 + (t : ℂ) * I) / 2 = GppArchimedeanFrequencySplit.zq t := by
     unfold GppArchimedeanFrequencySplit.zq; push_cast; ring
   have hzc : (1 - (1 / 2 + (t : ℂ) * I)) / 2 = conj (GppArchimedeanFrequencySplit.zq t) := by
-    unfold GppArchimedeanFrequencySplit.zq
-    apply Complex.ext <;> simp <;> ring
+    have hzre : (GppArchimedeanFrequencySplit.zq t).re = 1 / 4 := by
+      simp [GppArchimedeanFrequencySplit.zq]
+    have hzim : (GppArchimedeanFrequencySplit.zq t).im = t / 2 := by
+      simp [GppArchimedeanFrequencySplit.zq]
+    apply Complex.ext
+    · rw [Complex.conj_re, hzre]; simp <;> norm_num
+    · rw [Complex.conj_im, hzim]; simp <;> ring
   have hnp : ∀ m : ℕ, GppArchimedeanFrequencySplit.zq t ≠ -m := by
     intro m h
     have := congrArg Complex.re h
@@ -69,7 +74,7 @@ lemma gInf_pair (t : ℝ) :
   rw [hlog]
   set w := digamma (GppArchimedeanFrequencySplit.zq t)
   have hw : conj w + w = 2 * (w.re : ℂ) := by
-    rw [add_comm]; exact Complex.add_conj w
+    rw [add_comm]; exact_mod_cast Complex.add_conj w
   push_cast
   linear_combination (1 / 2 : ℂ) * hw
 
@@ -78,9 +83,10 @@ theorem shadow_line_hasDerivAt (t : ℝ) :
     HasDerivAt (fun u : ℝ => S (1 / 2 + u * I))
       (-(I * (GppPacketPairing.rhoBar t : ℂ)) * S (1 / 2 + t * I)) t := by
   set s0 : ℂ := 1 / 2 + t * I with hs0
-  have hre : 0 < s0.re := by simp [hs0]; norm_num
-  have hre' : 0 < (1 - s0).re := by simp [hs0]; norm_num
+  have hre : 0 < s0.re := by simp [hs0] <;> norm_num
+  have hre' : 0 < (1 - s0).re := by simp [hs0] <;> norm_num
   have hp := half_ne_neg_nat hre
+  have hSfun : S = fun x : ℂ => Gammaℝ (1 - x) / Gammaℝ x := by funext x; rfl
   have hp' := half_ne_neg_nat hre'
   have hG0 : Gammaℝ s0 ≠ 0 := Gammaℝ_ne_zero_of_re_pos hre
   have hG1 : Gammaℝ (1 - s0) ≠ 0 := Gammaℝ_ne_zero_of_re_pos hre'
@@ -93,20 +99,20 @@ theorem shadow_line_hasDerivAt (t : ℝ) :
     dG'.comp s0 hsub
   have hS : HasDerivAt S ((deriv Gammaℝ (1 - s0) * (-1) * Gammaℝ s0 -
       Gammaℝ (1 - s0) * deriv Gammaℝ s0) / Gammaℝ s0 ^ 2) s0 := by
-    have := hnum.div dG hG0
-    simpa [S] using this
+    rw [hSfun]
+    exact hnum.div dG hG0
   have hline : HasDerivAt (fun u : ℝ => (1 / 2 : ℂ) + (u : ℂ) * I) I t := by
     have h1 : HasDerivAt (fun u : ℝ => (u : ℂ)) 1 t := (hasDerivAt_id t).ofReal_comp
     simpa using (h1.mul_const I).const_add (1 / 2 : ℂ)
   have hc := hS.comp t hline
   have hfun : (S ∘ fun u : ℝ => (1 / 2 : ℂ) + (u : ℂ) * I) = fun u : ℝ => S (1 / 2 + u * I) := rfl
   rw [hfun] at hc
-  convert hc using 1
+  refine hc.congr_deriv ?_
   rw [deriv_gammaR_eq hp hG0, deriv_gammaR_eq hp' hG1]
   have hpair := gInf_pair t
   rw [← hs0] at hpair
   rw [← hpair]
-  simp only [S]
+  rw [hSfun]
   field_simp
   ring
 
@@ -120,9 +126,7 @@ theorem rhoBar_eq_shadow_time_delay (t : ℝ) :
     rw [h, norm_zero] at this
     exact zero_ne_one this
   rw [(shadow_line_hasDerivAt t).deriv]
-  field_simp
-  ring_nf
-  rw [I_sq]
+  rw [mul_div_assoc, div_self hS0, mul_one, mul_neg, ← mul_assoc, I_mul_I]
   ring
 
 end GppShadowTimeDelay
