@@ -91,8 +91,11 @@ theorem lamLog_split {s : ℂ} (hs : s.re = 1) (hs1 : s ≠ 1) :
   have hZ := differentiableAt_riemannZeta hs1
   have hG0 : Gammaℝ s ≠ 0 := Gammaℝ_ne_zero_of_re_pos hpos
   have hZ0 : riemannZeta s ≠ 0 := riemannZeta_ne_zero_of_one_le_re hs.ge
+  have hm : HasDerivAt (fun z => Gammaℝ z * riemannZeta z)
+      (deriv Gammaℝ s * riemannZeta s + Gammaℝ s * deriv riemannZeta s) s :=
+    hG.hasDerivAt.mul hZ.hasDerivAt
   unfold lamLog
-  rw [hev.deriv_eq, (hG.hasDerivAt.mul hZ.hasDerivAt).deriv,
+  rw [hev.deriv_eq, hm.deriv,
     GppCompletedZetaReality.completedZeta_eq_GammaR_mul_zeta hpos,
     GppShadowTimeDelay.deriv_gammaR_eq hp hG0]
   field_simp
