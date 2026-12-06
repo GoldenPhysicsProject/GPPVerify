@@ -2815,3 +2815,6 @@ import GppVerify.RiemannHypothesis.PairingDensityTwoMoments
 import GppVerify.RiemannHypothesis.PairingDensityAssembly
 import GppVerify.RiemannHypothesis.EcorrScalingEstimates
 import GppVerify.RiemannHypothesis.EcorrNoConstantWeight
+
+-- Exact finite-dimensional algebra for the full-residual Schur expansion.
+import GppVerify.RiemannHypothesis.FullResidualSchur
