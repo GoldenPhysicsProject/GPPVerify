@@ -184,4 +184,13 @@ theorem connected_cmoebius_image {F : Type*} [NormedAddCommGroup F] [InnerProduc
     csynthesis_tsum_norm v C hC hcov _ (cmoebiusState_norm_sq_summable hs)
       (cmoebiusState_zero s)⟩
 
+#print axioms csynthesis_sq
+#print axioms csynthesis_norm
+#print axioms csynthesis_summable
+#print axioms csynthesis_tsum_norm
+#print axioms csynthesis_intertwines
+#print axioms ccoherent_split
+#print axioms cmoebiusState_norm_sq_summable
+#print axioms connected_cmoebius_image
+
 end GppBohrSchurSynthesisComplex
