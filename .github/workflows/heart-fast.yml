@@ -23,6 +23,7 @@ jobs:
       # Front: the archimedean celestial half and the bound-state assembly
       MODULES: >-
         GppVerify.RiemannHypothesis.BohrSchurSynthesis
+        GppVerify.RiemannHypothesis.BohrSchurSynthesisComplex
 
     steps:
       - uses: actions/checkout@v4
