@@ -53,3 +53,6 @@ theorem norm_phi_eq_one {Δ : ℂ} (h : re Δ = 1) : ‖phi Δ‖ = 1 := by
 
 end GppLatticeShadowUnitary
 
+
+#print axioms GppLatticeShadowUnitary.completedRiemannZeta_conj
+#print axioms GppLatticeShadowUnitary.norm_phi_eq_one
