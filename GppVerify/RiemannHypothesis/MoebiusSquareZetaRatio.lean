@@ -149,4 +149,8 @@ theorem tendsto_residue_zeta_div_zeta_two_mul :
   refine hmul.congr (fun s ↦ ?_)
   rw [div_eq_mul_inv, mul_assoc]
 
+#print axioms tsum_moebius_sq_cpow
+#print axioms tsum_moebius_sq_rpow
+#print axioms tendsto_residue_zeta_div_zeta_two_mul
+
 end GppMoebiusSquareZeta
