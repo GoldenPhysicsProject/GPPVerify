@@ -21,10 +21,14 @@ map `foldMap g = e^{−|x|/2} · g` carries one to the other exactly.
 * `fold_log`: `e^{−|log n|/2} = n^{−1/2}` for `n ≥ 1`.
 * `prime_reweight`, `prime_reweight_even`, `prime_tsum_reweight`: the edge prime term of `g`
   equals the line prime term of `foldMap g`, termwise and summed.
+* `fold_two_cosh`, `poleIntegral_foldMap`: the pole half. Weil's pole weight `2 cosh(u/2)` through
+  the fold is `1 + e^{−|u|}` (`fold_two_cosh`), so for integrable `g` the line pole term of
+  `foldMap g` is `∫ g + ∫ g e^{−|u|}`: the lattice's `δ`-pole plus one Cauchy term
+  (`poleIntegral_foldMap`).
 
 Not here (named gaps, GPPDiscovery5 `f271666`): the archimedean match (Poisson smoothing of
-`Re ψ(¼ + it/2)` to `Re ψ(½ + iτ/2)`), the pole terms, positive-definiteness transport, and the
-`2π` constants against `common_form`. No `sorry`, no axiom.
+`Re ψ(¼ + it/2)` to `Re ψ(½ + iτ/2)`), positive-definiteness transport, and the `2π` constants
+against `common_form`. No `sorry`, no axiom.
 -/
 
 namespace GppEdgeLineFold
