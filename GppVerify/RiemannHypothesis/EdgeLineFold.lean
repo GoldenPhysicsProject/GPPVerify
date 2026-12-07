@@ -5,6 +5,9 @@ Authors: Daniel Toupin (with AI assistance from Grok, seat D5 Heart of the Cosmo
 -/
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 /-!
 # The edge-to-line fold `e^{−|x|/2}` (e_corr, prime part)
@@ -105,6 +108,40 @@ theorem prime_tsum_reweight (g : ℝ → ℝ) :
       ∑' n : ℕ, (Λ n : ℝ) * (n : ℝ) ^ (-(1 / 2 : ℝ)) * foldMap g (Real.log n) :=
   tsum_congr (prime_reweight g)
 
+/-! ### The pole half: Weil's pole weight through the fold -/
+
+/-- `e^{−|u|/2} · 2 cosh(u/2) = 1 + e^{−|u|}`: Weil's pole weight on `foldMap g` is the lattice's
+`δ`-pole (`1`) plus one Cauchy term (`e^{−|u|}`). -/
+theorem fold_two_cosh (u : ℝ) : fold u * (2 * Real.cosh (u / 2)) = 1 + Real.exp (-|u|) := by
+  rw [fold, Real.cosh_eq]
+  rcases le_total 0 u with h | h
+  · rw [abs_of_nonneg h]
+    calc Real.exp (-u / 2) * (2 * ((Real.exp (u / 2) + Real.exp (-(u / 2))) / 2))
+        = Real.exp (-u / 2 + u / 2) + Real.exp (-u / 2 + -(u / 2)) := by
+          rw [Real.exp_add, Real.exp_add]; ring
+      _ = 1 + Real.exp (-u) := by
+          congr 1
+          · simp [neg_div]
+          · congr 1; ring
+  · rw [abs_of_nonpos h]
+    calc Real.exp (-(-u) / 2) * (2 * ((Real.exp (u / 2) + Real.exp (-(u / 2))) / 2))
+        = Real.exp (-(-u) / 2 + -(u / 2)) + Real.exp (-(-u) / 2 + u / 2) := by
+          rw [Real.exp_add, Real.exp_add]; ring
+      _ = 1 + Real.exp (-(-u)) := by
+          congr 1
+          · simp
+          · congr 1; ring
+
+/-- **The pole term of the folded test function.** With `poleTerm h = ∫ h(u)·2cosh(u/2)`
+(`ArithmeticReflectionPositivity`): `poleTerm (foldMap g) = ∫ g + ∫ g e^{−|u|}`. -/
+theorem poleIntegral_foldMap {g : ℝ → ℝ} (hg : MeasureTheory.Integrable g)
+    (hg' : MeasureTheory.Integrable fun u => g u * Real.exp (-|u|)) :
+    ∫ u, foldMap g u * (2 * Real.cosh (u / 2)) = (∫ u, g u) + ∫ u, g u * Real.exp (-|u|) := by
+  rw [← MeasureTheory.integral_add hg hg']
+  congr 1; funext u
+  simp only [foldMap]
+  rw [mul_comm (fold u) (g u), mul_assoc, fold_two_cosh]; ring
+
 end GppEdgeLineFold
 
 #print axioms GppEdgeLineFold.foldEquiv
@@ -113,3 +150,5 @@ end GppEdgeLineFold
 #print axioms GppEdgeLineFold.prime_reweight
 #print axioms GppEdgeLineFold.prime_reweight_even
 #print axioms GppEdgeLineFold.prime_tsum_reweight
+#print axioms GppEdgeLineFold.fold_two_cosh
+#print axioms GppEdgeLineFold.poleIntegral_foldMap
