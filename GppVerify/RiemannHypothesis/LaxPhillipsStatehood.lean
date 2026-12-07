@@ -44,3 +44,7 @@ theorem rate_re_zero_iff (ρ : ℂ) : ((1 / 2 : ℂ) - ρ).re = 0 ↔ ρ.re = 1 
 
 end GppLaxPhillipsStatehood
 
+
+#print axioms GppLaxPhillipsStatehood.re_eq_zero_of_isometric_eigen
+#print axioms GppLaxPhillipsStatehood.re_eq_zero_of_intertwined
+#print axioms GppLaxPhillipsStatehood.rate_re_zero_iff
