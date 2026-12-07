@@ -238,10 +238,11 @@ theorem integrable_prod_edge {g : ℝ → ℝ} (hg : IsTestFunction g) :
         ≤ ‖hline g p.1‖ * ((4 + |p.1|) * Real.exp (1 / 4) * Real.exp (-p.2 / 4)) := by gcongr
       _ = (4 + |p.1|) * ‖hline g p.1‖ * Real.exp (1 / 4) * Real.exp (-p.2 / 4) := by ring
 
-/-- **The Archimedean term from the digamma line integral.** For every test function `g`,
-`(1/2π) ∫ h(r) ψ(1/4 + i r/2) dr = archimedeanTerm g + g(0) log π`, where
-`h(r) = ĝ(1/2 + i r)`. (For even `g` this is the classical
-`archimedeanTerm g = -g(0) log π + (1/2π) ∫ h(r) Re ψ(1/4 + i r/2) dr`.) -/
+/-- **The archimedean term of the folded test function, from the digamma line integral at
+`Re z = ½`.** For every test function `g`,
+`(1/2π) ∫ h(r) ψ(1/2 + i r/2) dr = archimedeanTerm (foldMap g) + g(0) log π`, where
+`h(r) = ĝ(1/2 + i r) = ∫ g(u) e^{i r u} du` and `foldMap g = e^{-|u|/2} g`. (For even `g` this is
+`archimedeanTerm_foldMap_even` below, with `Re ψ(1/2 + i r/2)` in place of `ψ`.) -/
 theorem archimedean_edge_identification {g : ℝ → ℝ} (hg : IsTestFunction g) :
     ((1 / (2 * Real.pi) : ℝ) : ℂ) *
         ∫ r : ℝ, hline g r * Complex.digamma ((1 / 2 : ℂ) + (r / 2 : ℝ) * Complex.I) =
