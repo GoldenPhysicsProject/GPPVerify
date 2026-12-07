@@ -2821,3 +2821,4 @@ import GppVerify.RiemannHypothesis.FullResidualSchur
 import GppVerify.RiemannHypothesis.ShadowTimeDelay
 import GppVerify.RiemannHypothesis.LatticeShadowPrimeDelay
 import GppVerify.RiemannHypothesis.BohrSchurGcdBound
+import GppVerify.RiemannHypothesis.BohrSchurSynthesis
