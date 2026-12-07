@@ -115,3 +115,10 @@ theorem connected_moebius_lower (v : ℕ → E) (δ : ℝ) (hδ : 0 ≤ δ)
 end GppMoebiusStateGram
 
 end
+
+#print axioms GppMoebiusStateGram.tsum_moebius_gram
+#print axioms GppMoebiusStateGram.gram_same_sigma
+#print axioms GppMoebiusStateGram.moebiusState_norm_sq_eq
+#print axioms GppMoebiusStateGram.moebiusState_norm_sq_eq_re
+#print axioms GppMoebiusStateGram.connected_moebius_upper
+#print axioms GppMoebiusStateGram.connected_moebius_lower
