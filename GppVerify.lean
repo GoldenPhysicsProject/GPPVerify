@@ -2846,3 +2846,4 @@ import GppVerify.RiemannHypothesis.TateGlobalFE
 import GppVerify.RiemannHypothesis.TateGaussian
 import GppVerify.RiemannHypothesis.TateGlobalGeneral
 import GppVerify.RiemannHypothesis.IdeleFundamentalDomain
+import GppVerify.RiemannHypothesis.IdeleMeasure
