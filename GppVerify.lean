@@ -2843,3 +2843,4 @@ import GppVerify.RiemannHypothesis.LatticeShadowPhase
 import GppVerify.RiemannHypothesis.MeyerAveraging
 import GppVerify.RiemannHypothesis.TateGlobalZeta
 import GppVerify.RiemannHypothesis.TateGlobalFE
+import GppVerify.RiemannHypothesis.TateGaussian
