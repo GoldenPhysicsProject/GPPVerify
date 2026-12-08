@@ -216,19 +216,26 @@ theorem isFundamentalDomain_fundDom : IsFundamentalDomain diag.range fundDom muI
     rw [← hq, ← hq'] at hh
     rw [← hq, ← hq', diag_eq_of_mul_mem_fundDom hd hd' hh]
 
+/-- `ℚˣ ≃ diag.range`, `q ↦ diag q`. -/
+noncomputable def ratEquiv : ℚˣ ≃ diag.range :=
+  Equiv.ofBijective (fun q : ℚˣ => (⟨diag q, q, rfl⟩ : diag.range))
+    ⟨fun _ _ h => diag_injective (congrArg Subtype.val h), fun ⟨_, q, hq⟩ => ⟨q, Subtype.ext hq⟩⟩
+
+theorem ratEquiv_inv_apply (q : ℚˣ) :
+    ((ratEquiv (Equiv.inv ℚˣ q))⁻¹ : diag.range) = ⟨diag q, q, rfl⟩ := by
+  apply Subtype.ext
+  show ((diag q⁻¹)⁻¹ : Idele) = diag q
+  rw [map_inv, inv_inv]
+
 /-- **The unfolding identity over `ℚˣ`:** `∫_{𝔸ˣ} F dμ = Σ_{q ∈ ℚˣ} ∫_{ℝ₊ × ∏ℤ_p^×} F(diag q · d) dμ(d)`. -/
 theorem integral_idele_eq_tsum {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (F : Idele → E)
     (hF : Integrable F muIdele) :
     ∫ a, F a ∂muIdele = ∑' q : ℚˣ, ∫ d in fundDom, F (diag q * d) ∂muIdele := by
   have h := isFundamentalDomain_fundDom.integral_eq_tsum' F hF
   rw [h]
-  let e : ℚˣ ≃ diag.range := (MonoidHom.ofInjective diag_injective).toEquiv
-  rw [← e.tsum_eq, ← (Equiv.inv ℚˣ).tsum_eq]
+  rw [← ratEquiv.tsum_eq, ← (Equiv.inv ℚˣ).tsum_eq]
   refine tsum_congr fun q => ?_
-  have : ((e (Equiv.inv ℚˣ q))⁻¹ : diag.range) = ⟨diag q, q, rfl⟩ := by
-    apply Subtype.ext
-    simp [e, MonoidHom.ofInjective_apply]
-  rw [this]
+  rw [ratEquiv_inv_apply]
   rfl
 
 end GppIdeleQ
@@ -237,4 +244,5 @@ end GppIdeleQ
 #print axioms GppIdeleQ.sigmaFinite_hInf
 #print axioms GppIdeleQ.afUnits_eq_iUnion
 #print axioms GppIdeleQ.isFundamentalDomain_fundDom
+#print axioms GppIdeleQ.ratEquiv_inv_apply
 #print axioms GppIdeleQ.integral_idele_eq_tsum
