@@ -2838,3 +2838,4 @@ import GppVerify.RiemannHypothesis.PoleHalfFold
 import GppVerify.RiemannHypothesis.LatticeEdgeArchPairing
 import GppVerify.RiemannHypothesis.LatticeEdgePrimePairing
 import GppVerify.RiemannHypothesis.LatticeEdgeAssembly
+import GppVerify.RiemannHypothesis.InversionSelfDual
