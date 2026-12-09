@@ -85,7 +85,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          { echo "Toolchain fast-lane errors on $GITHUB_SHA:"; echo '```'; grep -E "error:|error " /tmp/fast.log | head -n 300; echo '```'; } > /tmp/errors.md
+          { echo "Toolchain fast-lane errors on $GITHUB_SHA:"; echo '```'; grep -A 8 -E "error:" /tmp/fast.log | head -n 1200; echo '```'; } > /tmp/errors.md
           gh pr comment 804 --repo "$GITHUB_REPOSITORY" --body-file /tmp/errors.md || true
 
       - name: Sorry gate (front modules)
