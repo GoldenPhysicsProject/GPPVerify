@@ -15,6 +15,7 @@ import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
 import Mathlib.Analysis.MellinTransform
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Tactic
+import Mathlib.Analysis.Analytic.Order
 
 open Complex MeasureTheory Set HurwitzZeta
 open scoped Real ComplexConjugate
