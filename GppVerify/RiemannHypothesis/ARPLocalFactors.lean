@@ -257,8 +257,7 @@ theorem mirror_product_tendsto_zero {m : ℝ} (hm0 : 0 < m) (hm1 : m < 1 / 2) :
         Rsq ((p : ℝ) ^ (-m)) ((p : ℝ) ^ (-(1 - m))) ≤
         ∏ p ∈ (Finset.range N).filter Nat.Prime,
           Real.exp (-(1 - Rsq ((p : ℝ) ^ (-m)) ((p : ℝ) ^ (-(1 - m))))) := by
-      refine Finset.prod_le_prod (fun p hp => Rsq_nonneg hm0 hm1 (Finset.mem_filter.mp hp).2)
-        (fun p hp => ?_)
+      refine Finset.prod_le_prod (fun p hp => ?_)
       have := Real.add_one_le_exp (-(1 - Rsq ((p : ℝ) ^ (-m)) ((p : ℝ) ^ (-(1 - m)))))
       linarith
     have heq : ∏ p ∈ (Finset.range N).filter Nat.Prime,
