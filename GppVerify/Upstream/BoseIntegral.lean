@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Daniel Toupin. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Daniel Toupin (with AI assistance from Golden Eye)
+Authors: Daniel Toupin
 -/
 import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
