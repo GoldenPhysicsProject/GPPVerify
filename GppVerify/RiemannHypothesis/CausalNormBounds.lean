@@ -105,14 +105,14 @@ theorem enorm_g (j : ℕ) (t : ℝ) : ‖g j t‖ₑ = ENNReal.ofReal (g j t) :=
   rw [← ofReal_norm, Real.norm_eq_abs, abs_of_nonneg (g_nonneg j t)]
 
 theorem eLpNorm_g_one {j : ℕ} (hj : 1 ≤ j) : eLpNorm (g j) 1 volume = 1 := by
-  rw [eLpNorm_one_eq_lintegral_enorm, lintegral_causal _ (fun t ht => by simp [g_of_neg ht])]
+  rw [eLpNorm_one_eq_lintegral_enorm ((measurable_g j).aestronglyMeasurable), lintegral_causal _ (fun t ht => by simp [g_of_neg ht])]
   simp_rw [enorm_g]
   rw [← ofReal_integral_eq_lintegral_ofReal (integrableOn_g hj)
     (Filter.Eventually.of_forall fun t => g_nonneg j t), integral_g j hj]
   simp
 
 theorem eLpNorm_g_two_le {j : ℕ} (hj : 1 ≤ j) : eLpNorm (g j) 2 volume ≤ 1 := by
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num)]
+  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num) ((measurable_g j).aestronglyMeasurable)]
   have h1 : ∫⁻ t, ‖g j t‖ₑ ^ (ENNReal.toReal 2) ≤ 1 := by
     have : ∀ t, ‖g j t‖ₑ ^ (ENNReal.toReal 2) ≤ ‖g j t‖ₑ := by
       intro t
@@ -124,25 +124,34 @@ theorem eLpNorm_g_two_le {j : ℕ} (hj : 1 ≤ j) : eLpNorm (g j) 2 volume ≤ 1
         _ ≤ ‖g j t‖ₑ * 1 := by gcongr
         _ = _ := mul_one _
     calc ∫⁻ t, ‖g j t‖ₑ ^ (ENNReal.toReal 2) ≤ ∫⁻ t, ‖g j t‖ₑ := lintegral_mono this
-      _ = eLpNorm (g j) 1 volume := eLpNorm_one_eq_lintegral_enorm.symm
+      _ = eLpNorm (g j) 1 volume := (eLpNorm_one_eq_lintegral_enorm ((measurable_g j).aestronglyMeasurable)).symm
       _ = 1 := eLpNorm_g_one hj
   calc (∫⁻ t, ‖g j t‖ₑ ^ (ENNReal.toReal 2)) ^ (1 / ENNReal.toReal 2) ≤ 1 ^ (1 / ENNReal.toReal 2) := by
         gcongr
     _ = 1 := by simp
 
 
-theorem eLpNorm_two_eq' (f : ℝ → ℝ) :
+theorem eLpNorm_two_eq' (f : ℝ → ℝ) (hf : AEStronglyMeasurable f volume) :
     eLpNorm f 2 volume = (∫⁻ t, ‖f t‖ₑ ^ 2) ^ (1 / 2 : ℝ) := by
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num)]
+  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num) hf]
   have e2 : ENNReal.toReal 2 = ((2:ℕ) : ℝ) := by simp
   simp only [e2, ENNReal.rpow_natCast]
   norm_num
+
+theorem measurable_rconv (k f : ℝ → ℝ) (hk : Measurable k) (hf : Measurable f) :
+    Measurable (GppCausalTail.rconv k f) := by
+  have hG : Measurable (fun p : ℝ × ℝ => k p.2 * f (p.1 - p.2)) :=
+    (hk.comp measurable_snd).mul (hf.comp (measurable_fst.sub measurable_snd))
+  have := (hG.stronglyMeasurable.integral_prod_right' (ν := volume)).measurable
+  have e : GppCausalTail.rconv k f = fun t => ∫ s, k s * f (t - s) := by
+    funext t; exact GppCausalTail.rconv_apply k f t
+  rw [e]; exact this
 
 /-- Young `L¹ ∗ L² → L²` in `eLpNorm` form, for the real convolution `rconv`. -/
 theorem eLpNorm_rconv_two_le (k f : ℝ → ℝ) (hk : Measurable k) (hf : Measurable f) :
     eLpNorm (GppCausalTail.rconv k f) 2 volume ≤ eLpNorm k 1 volume * eLpNorm f 2 volume := by
   have h := GppCausalTail.lintegral_sq_rconv_le k f hk hf
-  rw [eLpNorm_two_eq', eLpNorm_two_eq', eLpNorm_one_eq_lintegral_enorm]
+  rw [eLpNorm_two_eq' _ (measurable_rconv k f hk hf).aestronglyMeasurable, eLpNorm_two_eq' _ hf.aestronglyMeasurable, eLpNorm_one_eq_lintegral_enorm hk.aestronglyMeasurable]
   calc (∫⁻ t, ‖GppCausalTail.rconv k f t‖ₑ ^ 2) ^ (1 / 2 : ℝ)
       ≤ ((∫⁻ s, ‖k s‖ₑ) ^ 2 * ∫⁻ t, ‖f t‖ₑ ^ 2) ^ (1 / 2 : ℝ) := by gcongr
     _ = (∫⁻ s, ‖k s‖ₑ) * (∫⁻ t, ‖f t‖ₑ ^ 2) ^ (1 / 2 : ℝ) := by
@@ -153,7 +162,7 @@ theorem eLpNorm_rconv_two_le (k f : ℝ → ℝ) (hk : Measurable k) (hf : Measu
 /-- `L¹ ∗ L¹ → L¹` in `eLpNorm` form. -/
 theorem eLpNorm_rconv_one_le (k f : ℝ → ℝ) (hk : Measurable k) (hf : Measurable f) :
     eLpNorm (GppCausalTail.rconv k f) 1 volume ≤ eLpNorm k 1 volume * eLpNorm f 1 volume := by
-  rw [eLpNorm_one_eq_lintegral_enorm, eLpNorm_one_eq_lintegral_enorm, eLpNorm_one_eq_lintegral_enorm]
+  rw [eLpNorm_one_eq_lintegral_enorm (measurable_rconv k f hk hf).aestronglyMeasurable, eLpNorm_one_eq_lintegral_enorm hk.aestronglyMeasurable, eLpNorm_one_eq_lintegral_enorm hf.aestronglyMeasurable]
   have hpt : ∀ t, ‖GppCausalTail.rconv k f t‖ₑ ≤ ∫⁻ s, ‖k s‖ₑ * ‖f (t - s)‖ₑ := by
     intro t
     rw [GppCausalTail.rconv_apply]
@@ -181,8 +190,7 @@ theorem eLpNorm_comb2 {p : ℝ≥0∞} (hp : 1 ≤ p) (μ : Measure ℝ) (a b : 
     (ha : AEStronglyMeasurable a μ) (hb : AEStronglyMeasurable b μ) (α β : ℝ) :
     eLpNorm (fun t => α * a t + β * b t) p μ ≤
       ENNReal.ofReal |α| * eLpNorm a p μ + ENNReal.ofReal |β| * eLpNorm b p μ := by
-  have h := eLpNorm_add_le (f := fun t => α * a t) (g := fun t => β * b t) (μ := μ)
-    (ha.const_mul α) (hb.const_mul β) hp
+  have h := eLpNorm_add_le (f := fun t => α * a t) (g := fun t => β * b t) (μ := μ) hp
   rw [eLpNorm_mul_const', eLpNorm_mul_const'] at h
   exact h
 
@@ -207,7 +215,7 @@ noncomputable def ff0 : ℝ → ℝ := (Ioi (0:ℝ)).indicator ff
 theorem measurable_ff0 : Measurable ff0 := measurable_ff.indicator measurableSet_Ioi
 
 theorem eLpNorm_ff0_le : eLpNorm ff0 1 volume ≤ ENNReal.ofReal 2 := by
-  rw [eLpNorm_one_eq_lintegral_enorm]
+  rw [eLpNorm_one_eq_lintegral_enorm measurable_ff0.aestronglyMeasurable]
   have h1 : ∀ u, ‖ff0 u‖ₑ = (Ioi (0:ℝ)).indicator (fun u => ENNReal.ofReal (ff u)) u := by
     intro u
     by_cases hu : u ∈ Ioi (0:ℝ)
@@ -326,15 +334,6 @@ theorem eLpNorm_u2g : eLpNorm u2g 1 volume ≤ ENNReal.ofReal (15 / 2) := by
   congr 1; norm_num [abs_of_neg]
 
 
-theorem measurable_rconv (k f : ℝ → ℝ) (hk : Measurable k) (hf : Measurable f) :
-    Measurable (GppCausalTail.rconv k f) := by
-  have hG : Measurable (fun p : ℝ × ℝ => k p.2 * f (p.1 - p.2)) :=
-    (hk.comp measurable_snd).mul (hf.comp (measurable_fst.sub measurable_snd))
-  have := (hG.stronglyMeasurable.integral_prod_right' (ν := volume)).measurable
-  have e : GppCausalTail.rconv k f = fun t => ∫ s, k s * f (t - s) := by
-    funext t; exact GppCausalTail.rconv_apply k f t
-  rw [e]; exact this
-
 theorem measurable_u1g : Measurable u1g := by
   unfold u1g; have := measurable_g; fun_prop
 
@@ -356,11 +355,11 @@ theorem u2g_eq {x : ℝ} (hx : 0 ≤ x) : u2g x = u2 x := by
 theorem sq_of_eLpNorm (μ : Measure ℝ) (f : ℝ → ℝ) (hf : AEStronglyMeasurable f μ) {C : ℝ}
     (hC : 0 ≤ C) (h : eLpNorm f 2 μ ≤ ENNReal.ofReal C) :
     Integrable (fun t => f t ^ 2) μ ∧ ∫ t, f t ^ 2 ∂μ ≤ C ^ 2 := by
-  have hmem : MemLp f 2 μ := ⟨hf, h.trans_lt ENNReal.ofReal_lt_top⟩
+  have hmem : MemLp f 2 μ := h.trans_lt ENNReal.ofReal_lt_top
   have hint := hmem.integrable_sq
   refine ⟨hint, ?_⟩
   have h1 : ∫⁻ t, ‖f t‖ₑ ^ 2 ∂μ = (eLpNorm f 2 μ) ^ 2 := by
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num)]
+    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num) hf]
     have e2 : ENNReal.toReal 2 = ((2:ℕ) : ℝ) := by simp
     simp only [e2, ENNReal.rpow_natCast]
     rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
@@ -378,10 +377,10 @@ theorem sq_of_eLpNorm (μ : Measure ℝ) (f : ℝ → ℝ) (hf : AEStronglyMeasu
 theorem L1_of_eLpNorm (μ : Measure ℝ) (f : ℝ → ℝ) (hf : AEStronglyMeasurable f μ) {C : ℝ}
     (hC : 0 ≤ C) (h : eLpNorm f 1 μ ≤ ENNReal.ofReal C) :
     Integrable f μ ∧ ∫ t, |f t| ∂μ ≤ C := by
-  have hint : Integrable f μ := memLp_one_iff_integrable.1 ⟨hf, h.trans_lt ENNReal.ofReal_lt_top⟩
+  have hint : Integrable f μ := memLp_one_iff_integrable.1 (h.trans_lt ENNReal.ofReal_lt_top)
   refine ⟨hint, ?_⟩
   have h2 := ofReal_integral_norm_eq_lintegral_enorm hint
-  rw [← eLpNorm_one_eq_lintegral_enorm] at h2
+  rw [← eLpNorm_one_eq_lintegral_enorm hf] at h2
   have h3 : ENNReal.ofReal (∫ t, ‖f t‖ ∂μ) ≤ ENNReal.ofReal C := h2.le.trans h
   have := (ENNReal.ofReal_le_ofReal_iff hC).1 h3
   simpa [Real.norm_eq_abs] using this
