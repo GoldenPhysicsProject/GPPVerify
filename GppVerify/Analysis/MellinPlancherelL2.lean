@@ -191,18 +191,6 @@ theorem lintegral_S (g : ℝ → ℂ) :
   rw [lintegral_halfLine]
   exact lintegral_congr fun u => enorm_sq_S g u
 
-theorem eLpNorm_T (f : ℝ → ℂ) : eLpNorm (T f) 2 volume = eLpNorm f 2 μHalf := by
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top,
-    eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top]
-  simp only [ENNReal.toReal_ofNat]
-  rw [lintegral_T]
-
-theorem eLpNorm_S (g : ℝ → ℂ) : eLpNorm (S g) 2 μHalf = eLpNorm g 2 volume := by
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top,
-    eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top]
-  simp only [ENNReal.toReal_ofNat]
-  rw [lintegral_S]
-
 theorem aestronglyMeasurable_T {f : ℝ → ℂ} (hf : AEStronglyMeasurable f μHalf) :
     AEStronglyMeasurable (T f) volume := by
   have h := hf.comp_quasiMeasurePreserving quasiMeasurePreserving_exp_neg
@@ -215,25 +203,41 @@ theorem aestronglyMeasurable_S {g : ℝ → ℂ} (hg : AEStronglyMeasurable g vo
   have hm : Measurable fun x : ℝ => ((x ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) := by fun_prop
   exact hm.aestronglyMeasurable.mul h
 
+theorem eLpNorm_T {f : ℝ → ℂ} (hf : AEStronglyMeasurable f μHalf) :
+    eLpNorm (T f) 2 volume = eLpNorm f 2 μHalf := by
+  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top
+        (aestronglyMeasurable_T hf),
+      eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top hf]
+  simp only [ENNReal.toReal_ofNat]
+  rw [lintegral_T]
+
+theorem eLpNorm_S {g : ℝ → ℂ} (hg : AEStronglyMeasurable g volume) :
+    eLpNorm (S g) 2 μHalf = eLpNorm g 2 volume := by
+  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top
+        (aestronglyMeasurable_S hg),
+      eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top hg]
+  simp only [ENNReal.toReal_ofNat]
+  rw [lintegral_S]
+
 theorem T_ae_congr {f f' : ℝ → ℂ} (h : f =ᵐ[μHalf] f') : T f =ᵐ[volume] T f' := by
-  have h' := quasiMeasurePreserving_exp_neg.ae_eq h
+  have h' := quasiMeasurePreserving_exp_neg.ae_eq_comp h
   filter_upwards [h'] with u hu
   simp only [T, Function.comp_apply] at hu ⊢
   rw [hu]
 
 theorem S_ae_congr {g g' : ℝ → ℂ} (h : g =ᵐ[volume] g') : S g =ᵐ[μHalf] S g' := by
-  have h' := quasiMeasurePreserving_neg_log.ae_eq h
+  have h' := quasiMeasurePreserving_neg_log.ae_eq_comp h
   filter_upwards [h'] with x hx
   simp only [S, Function.comp_apply] at hx ⊢
   rw [hx]
 
 /-! ## The `L²` unitary -/
 
-theorem memLp_T (f : Lp ℂ 2 μHalf) : MemLp (T f) 2 volume :=
-  ⟨aestronglyMeasurable_T (Lp.aestronglyMeasurable f), by rw [eLpNorm_T]; exact Lp.eLpNorm_lt_top f⟩
+theorem memLp_T (f : Lp ℂ 2 μHalf) : MemLp (T f) 2 volume := by
+  rw [eLpNorm_T (Lp.aestronglyMeasurable f)]; exact Lp.eLpNorm_lt_top f
 
-theorem memLp_S (g : Lp ℂ 2 (volume : Measure ℝ)) : MemLp (S g) 2 μHalf :=
-  ⟨aestronglyMeasurable_S (Lp.aestronglyMeasurable g), by rw [eLpNorm_S]; exact Lp.eLpNorm_lt_top g⟩
+theorem memLp_S (g : Lp ℂ 2 (volume : Measure ℝ)) : MemLp (S g) 2 μHalf := by
+  rw [eLpNorm_S (Lp.aestronglyMeasurable g)]; exact Lp.eLpNorm_lt_top g
 
 /-- `T` as a linear isometry `L²((0,∞), dx) → L²(ℝ, du)`. -/
 noncomputable def Tli : Lp ℂ 2 μHalf →ₗᵢ[ℂ] Lp ℂ 2 (volume : Measure ℝ) where
@@ -250,7 +254,7 @@ noncomputable def Tli : Lp ℂ 2 μHalf →ₗᵢ[ℂ] Lp ℂ 2 (volume : Measur
     rwa [T_smul] at h
   norm_map' f := by
     show ‖(memLp_T f).toLp (T f)‖ = ‖f‖
-    rw [Lp.norm_toLp, eLpNorm_T, Lp.norm_def]
+    rw [Lp.norm_toLp, eLpNorm_T (Lp.aestronglyMeasurable f), Lp.norm_def]
 
 /-- `S` as a linear isometry `L²(ℝ, du) → L²((0,∞), dx)`. -/
 noncomputable def Sli : Lp ℂ 2 (volume : Measure ℝ) →ₗᵢ[ℂ] Lp ℂ 2 μHalf where
@@ -267,7 +271,7 @@ noncomputable def Sli : Lp ℂ 2 (volume : Measure ℝ) →ₗᵢ[ℂ] Lp ℂ 2 
     rwa [S_smul] at h
   norm_map' g := by
     show ‖(memLp_S g).toLp (S g)‖ = ‖g‖
-    rw [Lp.norm_toLp, eLpNorm_S, Lp.norm_def]
+    rw [Lp.norm_toLp, eLpNorm_S (Lp.aestronglyMeasurable g), Lp.norm_def]
 
 theorem Tli_Sli (g : Lp ℂ 2 (volume : Measure ℝ)) : Tli (Sli g) = g := by
   have h1 : (Tli (Sli g) : ℝ → ℂ) =ᵐ[volume] T (Sli g) := MemLp.coeFn_toLp (memLp_T (Sli g))
