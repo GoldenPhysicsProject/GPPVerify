@@ -128,7 +128,7 @@ theorem tendsto_zero_of_antitone_of_root {t : ℕ → ℝ} (hpos : ∀ n, 0 < t 
       have hprod : L ^ K ≤ ∏ j ∈ range K, t j := by
         calc L ^ K = ∏ _j ∈ range K, L := by rw [prod_const, card_range]
           _ ≤ ∏ j ∈ range K, t j :=
-            prod_le_prod (fun _ _ => hL0) fun j _ => ciInf_le hbdd j
+            prod_le_prod fun j _ => ciInf_le hbdd j
       calc L = (L ^ K) ^ ((1 : ℝ) / K) := by
             rw [one_div, Real.pow_rpow_inv_natCast hL0 (by omega)]
         _ ≤ _ := Real.rpow_le_rpow (by positivity) hprod (by positivity)
