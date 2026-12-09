@@ -9,6 +9,11 @@ name: Flint Fast Lane
 # Edit MODULES when the active front changes -- the current front and its target files
 # live in Supabase `public.claude_fronts` (see website/GPPVERIFY.md, "Work rotation").
 
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
 on:
   push:
     branches: ["flint/**"]
@@ -22,10 +27,27 @@ jobs:
     env:
       # Front: ob6-audit (Discovery 3 front)
       MODULES: >-
-        GppVerify.RiemannHypothesis.TwoSpaceForm
-        GppVerify.RiemannHypothesis.ShiftPresentation
-        GppVerify.RiemannHypothesis.Ob6CofinalWidths
-        GppVerify.RiemannHypothesis.BoundaryFinitePart
+        GppVerify.NumberTheory.ShadowEulerIdentity
+        GppVerify.RHSpectralMultiplicity
+        GppVerify.StandardModel.OrientationCliffordCore
+        GppVerify.RiemannHypothesis.IdeleGroup
+        GppVerify.Upstream.LogDerivativeLandau
+        GppVerify.Analysis.MellinPlancherelL2
+        GppVerify.CelestialHolography.PSSPacketPlancherelOne
+        GppVerify.CelestialHolography.RaisedBoxMiddleMeasurability
+        GppVerify.CelestialHolography.RaisedBoxOuterSectionIntegrability
+        GppVerify.NumberTheory.EulerSumCapstone
+        GppVerify.RiemannHypothesis.ARPLocalFactors
+        GppVerify.RiemannHypothesis.CausalNormBounds
+        GppVerify.RiemannHypothesis.CayleyDickson
+        GppVerify.RiemannHypothesis.GcdPacketClosability
+        GppVerify.RiemannHypothesis.IdeleQ
+        GppVerify.RiemannHypothesis.PivotFloor
+        GppVerify.RiemannHypothesis.PrimeTfdDictionary
+        GppVerify.RiemannHypothesis.TaylorBandBound
+        GppVerify.Upstream.BoseIntegral
+        GppVerify.Upstream.RatFiniteAdeleRingSchwartzBruhat
+        GppVerify.Upstream.TriangleFunction
 
     steps:
       - uses: actions/checkout@v4
@@ -57,6 +79,14 @@ jobs:
 
       - name: Build front modules
         run: set -o pipefail && lake build $MODULES 2>&1 | tee /tmp/fast.log
+
+      - name: Report errors to PR 804 (toolchain iteration diagnostic, revert before merge)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo "Toolchain fast-lane errors on $GITHUB_SHA:"; echo '```'; grep -E "error:|error " /tmp/fast.log | head -n 300; echo '```'; } > /tmp/errors.md
+          gh pr comment 804 --repo "$GITHUB_REPOSITORY" --body-file /tmp/errors.md || true
 
       - name: Sorry gate (front modules)
         run: |
