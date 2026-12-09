@@ -121,7 +121,7 @@ theorem summable_q_iff {β : ℝ} : Summable (q β) ↔ 1 < β := by
 theorem prod_one_sub_le_exp (B : Finset ℕ) (β : ℝ) (hβ : 0 ≤ β) :
     ∏ i ∈ B, (1 - q β i) ≤ Real.exp (-∑ i ∈ B, q β i) := by
   rw [← Finset.sum_neg_distrib, Real.exp_sum]
-  refine Finset.prod_le_prod (fun i _ => by linarith [q_le_one hβ i]) fun i _ => ?_
+  refine Finset.prod_le_prod fun i _ => ?_
   linarith [Real.add_one_le_exp (-q β i)]
 
 /-- **Finite-block discriminator**: for `0 < θ < ½` and `ε > 0` there is a finite block `B` with
