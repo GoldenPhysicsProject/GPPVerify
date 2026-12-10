@@ -281,16 +281,18 @@ theorem exists_blaschke_decomposition {f : ℂ → ℂ} (hf : Differentiable ℂ
   have hcdiff : ∀ i ∈ t, DifferentiableAt ℂ (canonicalFactor R i) z := fun i hi =>
     (analyticOnNhd_canonicalFactor R i z (by simpa using hzi i hi)).differentiableAt
   have hlogP : logDeriv P z = ∑ i ∈ t, (Dv i : ℂ) * logDeriv (canonicalFactor R i) z := by
-    rw [hP, show (fun w => ∏ i ∈ t, canonicalFactor R i w ^ Dv i) =
-        ∏ i ∈ t, (fun w => canonicalFactor R i w ^ Dv i) from by
-        funext w; rw [Finset.prod_apply], logDeriv_prod (f := fun i w => canonicalFactor R i w ^ Dv i) (s := t)
-      (fun i hi => zpow_ne_zero _ (hcz i hi)) hcd]
-    exact Finset.sum_congr rfl fun i hi => logDeriv_fun_zpow (hcdiff i hi) (Dv i)
+    have hprod : (fun w => ∏ i ∈ t, canonicalFactor R i w ^ Dv i)
+        = ∏ i ∈ t, (fun w => canonicalFactor R i w ^ Dv i) :=
+      (Finset.prod_fn t _).symm
+    rw [hP, hprod]
+    exact (logDeriv_prod t (fun i w => canonicalFactor R i w ^ Dv i) z
+      (fun i hi => zpow_ne_zero _ (hcz i hi)) hcd).trans
+      (Finset.sum_congr rfl fun i hi => logDeriv_fun_zpow (hcdiff i hi) (Dv i))
   have hsplit : logDeriv g z = logDeriv P z + logDeriv f z := by
     have : logDeriv g z = logDeriv (fun w => P w * f w) z := by
       rw [logDeriv_apply, logDeriv_apply, hgP.deriv_eq, hgP.eq_of_nhds]
-    rw [this, show (fun w => P w * f w) = P * f from rfl,
-      logDeriv_mul z hPz hfz hPd (hf.differentiableAt)]
+    rw [this]
+    exact logDeriv_mul (f := P) (g := f) z hPz hfz hPd hf.differentiableAt
   have key : logDeriv f z = logDeriv g z - ∑ i ∈ t, (Dv i : ℂ) * logDeriv (canonicalFactor R i) z := by
     rw [hsplit, hlogP]; ring
   exact key
