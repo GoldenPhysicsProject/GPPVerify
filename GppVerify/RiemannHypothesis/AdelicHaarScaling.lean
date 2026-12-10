@@ -75,7 +75,7 @@ theorem finScaling_mul {u v : Afˣ} (hu : FinScaling u) (hv : FinScaling v) :
   have e : (⇑(mulHomeo (u * v)) : Af → Af) = (mulHomeo u) ∘ (mulHomeo v) :=
     funext fun x => mulHomeo_mul u v x
   rw [e, ← Measure.map_map (mulHomeo u).continuous.measurable (mulHomeo v).continuous.measurable,
-    hv, Measure.map_smul, hu, smul_smul, finNorm_mul, mul_inv, ENNReal.ofReal_mul (inv_nonneg.2 (finNorm_nonneg u)), mul_comm]
+    hv, Measure.map_smul _ (mulHomeo u).continuous.measurable.aemeasurable, hu, smul_smul, finNorm_mul, mul_inv, ENNReal.ofReal_mul (inv_nonneg.2 (finNorm_nonneg u)), mul_comm]
 
 /-- Units of `∏ ℤ_p` preserve `∏ ℤ_p`. -/
 theorem finScaling_of_mem_unitBall {w : Afˣ} (hw : w ∈ unitBall.units) : FinScaling w := by
