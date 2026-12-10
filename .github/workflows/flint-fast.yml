@@ -1,1 +1,76 @@
-bmFtZTogRmxpbnQgRmFzdCBMYW5lCgojIFRhcmdldGVkIGdhdGUgZm9yIHRoZSBmcm9udCBjdXJyZW50bHkgaW4gZmxpZ2h0LCBtaXJyb3JpbmcgdGhlIGRlZGljYXRlZC1sYW5lIHBhdHRlcm4KIyBHUFBWZXJpZnkyIHVzZXMgKGNvZGV4LWZhc3QueW1sLCBjb2RleC1zZWNoLWNsb3NlZC55bWwsIC4uLikuIFRoZSBmdWxsIGBCdWlsZGAgd29ya2Zsb3cKIyByZWJ1aWxkcyB+Myw0MDAgbW9kdWxlcyBhbmQgdGFrZXMgfjggbWludXRlczsgdGhpcyBidWlsZHMgb25seSB0aGUgbW9kdWxlcyBuYW1lZCBiZWxvdwojIGFuZCByZXR1cm5zIGluIH4yLiBJdCBpcyBhbiBJVEVSQVRJT04gYWlkLCBub3QgYSByZXBsYWNlbWVudDogYEJ1aWxkYCAod2l0aCBpdHMgc29ycnkKIyBnYXRlIGFuZCBheGlvbSBhdWRpdCkgaXMgc3RpbGwgdGhlIG1lcmdlIGdhdGUsIGFuZCBzdGlsbCBoYXMgdG8gYmUgZ3JlZW4uCiMKIyBFZGl0IE1PRFVMRVMgd2hlbiB0aGUgYWN0aXZlIGZyb250IGNoYW5nZXMgLS0gdGhlIGN1cnJlbnQgZnJvbnQgYW5kIGl0cyB0YXJnZXQgZmlsZXMKIyBsaXZlIGluIFN1cGFiYXNlIGBwdWJsaWMuY2xhdWRlX2Zyb250c2AgKHNlZSB3ZWJzaXRlL0dQUFZFUklGWS5tZCwgIldvcmsgcm90YXRpb24iKS4KCm9uOgogIHB1c2g6CiAgICBicmFuY2hlczogWyJmbGludC8qKiJdCiAgd29ya2Zsb3dfZGlzcGF0Y2g6Cgpqb2JzOgogIGZhc3Q6CiAgICBuYW1lOiB0YXJnZXRlZCBidWlsZAogICAgcnVucy1vbjogdWJ1bnR1LWxhdGVzdAoKICAgIGVudjoKICAgICAgIyBGcm9udDogb2I2LWF1ZGl0IChEaXNjb3ZlcnkgMyBmcm9udCkKICAgICAgTU9EVUxFUzogPi0KICAgICAgICBHcHBWZXJpZnkuUmllbWFubkh5cG90aGVzaXMuVHdvU3BhY2VGb3JtCiAgICAgICAgR3BwVmVyaWZ5LlJpZW1hbm5IeXBvdGhlc2lzLlNoaWZ0UHJlc2VudGF0aW9uCiAgICAgICAgR3BwVmVyaWZ5LlJpZW1hbm5IeXBvdGhlc2lzLk9iNkNvZmluYWxXaWR0aHMKICAgICAgICBHcHBWZXJpZnkuUmllbWFubkh5cG90aGVzaXMuQm91bmRhcnlGaW5pdGVQYXJ0CgogICAgc3RlcHM6CiAgICAgIC0gdXNlczogYWN0aW9ucy9jaGVja291dEB2NAoKICAgICAgLSBuYW1lOiBJbnN0YWxsIGVsYW4KICAgICAgICBydW46IHwKICAgICAgICAgIGN1cmwgLXNTZkwgLS1yZXRyeSA1IC0tcmV0cnktYWxsLWVycm9ycyAtLXJldHJ5LWRlbGF5IDEwIFwKICAgICAgICAgICAgaHR0cHM6Ly9naXRodWIuY29tL2xlYW5wcm92ZXIvZWxhbi9yZWxlYXNlcy9sYXRlc3QvZG93bmxvYWQvZWxhbi14ODZfNjQtdW5rbm93bi1saW51eC1nbnUudGFyLmd6IFwKICAgICAgICAgICAgfCB0YXIgeHoKICAgICAgICAgIC4vZWxhbi1pbml0IC15IC0tZGVmYXVsdC10b29sY2hhaW4gbm9uZQogICAgICAgICAgZWNobyAiJEhPTUUvLmVsYW4vYmluIiA+PiAkR0lUSFVCX1BBVEgKCiAgICAgIC0gbmFtZTogQ2FjaGUgTGVhbiB0b29sY2hhaW4KICAgICAgICB1c2VzOiBhY3Rpb25zL2NhY2hlQHY0CiAgICAgICAgd2l0aDoKICAgICAgICAgIHBhdGg6IH4vLmVsYW4vdG9vbGNoYWlucwogICAgICAgICAga2V5OiBsZWFuLXRvb2xjaGFpbi0ke3sgaGFzaEZpbGVzKCdsZWFuLXRvb2xjaGFpbicpIH19CgogICAgICAtIG5hbWU6IENhY2hlIGxha2UgcGFja2FnZXMKICAgICAgICB1c2VzOiBhY3Rpb25zL2NhY2hlQHY0CiAgICAgICAgd2l0aDoKICAgICAgICAgIHBhdGg6IC5sYWtlCiAgICAgICAgICBrZXk6IGxha2UtJHt7IGhhc2hGaWxlcygnbGFrZWZpbGUudG9tbCcsICdsZWFuLXRvb2xjaGFpbicpIH19LSR7eyBydW5uZXIub3MgfX0KICAgICAgICAgIHJlc3RvcmUta2V5czogfAogICAgICAgICAgICBsYWtlLSR7eyBoYXNoRmlsZXMoJ2xha2VmaWxlLnRvbWwnLCAnbGVhbi10b29sY2hhaW4nKSB9fS0KCiAgICAgIC0gbmFtZTogR2V0IE1hdGhsaWIgY2FjaGUKICAgICAgICBydW46IGxha2UgZXhlIGNhY2hlIGdldCB8fCB0cnVlCgogICAgICAtIG5hbWU6IEJ1aWxkIGZyb250IG1vZHVsZXMKICAgICAgICBydW46IHNldCAtbyBwaXBlZmFpbCAmJiBsYWtlIGJ1aWxkICRNT0RVTEVTIDI+JjEgfCB0ZWUgL3RtcC9mYXN0LmxvZwoKICAgICAgLSBuYW1lOiBTb3JyeSBnYXRlIChmcm9udCBtb2R1bGVzKQogICAgICAgIHJ1bjogfAogICAgICAgICAgaWYgZ3JlcCAtRiAiZGVjbGFyYXRpb24gdXNlcyAnc29ycnknIiAvdG1wL2Zhc3QubG9nOyB0aGVuCiAgICAgICAgICAgIGVjaG8gIjo6ZXJyb3I6OkEgZGVjbGFyYXRpb24gdXNlcyAnc29ycnknLiBTdGFuZGluZyBydWxlOiBubyBzb3JyeSBldmVyIGNvbW1pdHRlZC4iCiAgICAgICAgICAgIGV4aXQgMQogICAgICAgICAgZmkKICAgICAgICAgIGVjaG8gIk5vIHNvcnJ5IGluIGZyb250IG1vZHVsZXMuIgoKICAgICAgLSBuYW1lOiBBeGlvbSBnYXRlIChmcm9udCBtb2R1bGVzIG11c3Qgbm90IGdhaW4gYSBjdXN0b20gYXhpb20pCiAgICAgICAgcnVuOiB8CiAgICAgICAgICBmaWxlcz0kKGVjaG8gJE1PRFVMRVMgfCBzZWQgJ3N8XC58L3xnOyBzfCR8LmxlYW58JykKICAgICAgICAgIGlmIGdyZXAgLUUgIl5heGlvbSAiICRmaWxlczsgdGhlbgogICAgICAgICAgICBlY2hvICI6OmVycm9yOjpBIGZyb250IG1vZHVsZSBkZWNsYXJlcyBhIGJhcmUgYXhpb20uIFN0YW5kaW5nIHJ1bGU6IHN0YW5kYXJkIHRocmVlIG9ubHkuIgogICAgICAgICAgICBleGl0IDEKICAgICAgICAgIGZpCiAgICAgICAgICBlY2hvICJGcm9udCBtb2R1bGVzIGF4aW9tLWZyZWUuIgo=
+name: Flint Fast Lane
+
+# Targeted gate for the front currently in flight, mirroring the dedicated-lane pattern
+# GPPVerify2 uses (codex-fast.yml, codex-sech-closed.yml, ...). The full `Build` workflow
+# rebuilds ~3,400 modules and takes ~8 minutes; this builds only the modules named below
+# and returns in ~2. It is an ITERATION aid, not a replacement: `Build` (with its sorry
+# gate and axiom audit) is still the merge gate, and still has to be green.
+#
+# Edit MODULES when the active front changes -- the current front and its target files
+# live in Supabase `public.claude_fronts` (see website/GPPVERIFY.md, "Work rotation").
+
+on:
+  push:
+    branches: ["flint/**"]
+  workflow_dispatch:
+
+jobs:
+  fast:
+    name: targeted build
+    runs-on: ubuntu-latest
+
+    env:
+      # Front: ob6-audit (Discovery 3 front)
+      MODULES: >-
+        GppVerify.RiemannHypothesis.TwoSpaceForm
+        GppVerify.RiemannHypothesis.ShiftPresentation
+        GppVerify.RiemannHypothesis.Ob6CofinalWidths
+        GppVerify.RiemannHypothesis.BoundaryFinitePart
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSfL --retry 5 --retry-all-errors --retry-delay 10 \
+            https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz \
+            | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Cache Lean toolchain
+        uses: actions/cache@v4
+        with:
+          path: ~/.elan/toolchains
+          key: lean-toolchain-${{ hashFiles('lean-toolchain') }}
+
+      - name: Cache lake packages
+        uses: actions/cache@v4
+        with:
+          path: .lake
+          key: lake-${{ hashFiles('lakefile.toml', 'lean-toolchain') }}-${{ runner.os }}
+          restore-keys: |
+            lake-${{ hashFiles('lakefile.toml', 'lean-toolchain') }}-
+
+      - name: Get Mathlib cache
+        run: lake exe cache get || true
+
+      - name: Build front modules
+        run: set -o pipefail && lake build $MODULES 2>&1 | tee /tmp/fast.log
+
+      - name: Sorry gate (front modules)
+        run: |
+          if grep -F "declaration uses 'sorry'" /tmp/fast.log; then
+            echo "::error::A declaration uses 'sorry'. Standing rule: no sorry ever committed."
+            exit 1
+          fi
+          echo "No sorry in front modules."
+
+      - name: Axiom gate (front modules must not gain a custom axiom)
+        run: |
+          files=$(echo $MODULES | sed 's|\.|/|g; s|$|.lean|')
+          if grep -E "^axiom " $files; then
+            echo "::error::A front module declares a bare axiom. Standing rule: standard three only."
+            exit 1
+          fi
+          echo "Front modules axiom-free."
