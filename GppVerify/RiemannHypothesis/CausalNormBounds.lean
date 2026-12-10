@@ -187,7 +187,7 @@ theorem eLpNorm_mul_const' (α : ℝ) (a : ℝ → ℝ) (p : ℝ≥0∞) (μ : M
 
 /-- Triangle inequality for a two-term real combination. -/
 theorem eLpNorm_comb2 {p : ℝ≥0∞} (hp : 1 ≤ p) (μ : Measure ℝ) (a b : ℝ → ℝ)
-    (ha : AEStronglyMeasurable a μ) (hb : AEStronglyMeasurable b μ) (α β : ℝ) :
+    (_ha : AEStronglyMeasurable a μ) (_hb : AEStronglyMeasurable b μ) (α β : ℝ) :
     eLpNorm (fun t => α * a t + β * b t) p μ ≤
       ENNReal.ofReal |α| * eLpNorm a p μ + ENNReal.ofReal |β| * eLpNorm b p μ := by
   have h := eLpNorm_add_le (f := fun t => α * a t) (g := fun t => β * b t) (μ := μ) hp
