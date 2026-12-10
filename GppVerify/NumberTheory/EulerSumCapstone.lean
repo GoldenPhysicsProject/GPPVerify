@@ -109,7 +109,7 @@ theorem summable_term_subtype (s : Set (ℕ × ℕ)) :
     which plain `rw` cannot do. -/
 theorem tsum_term_setCongr {s t : Set (ℕ × ℕ)} (h : s = t) :
     ∑' x : s, term (x : ℕ × ℕ) = ∑' x : t, term (x : ℕ × ℕ) := by
-  simpa using (Equiv.setCongr h).tsum_eq (fun x : t => term (x : ℕ × ℕ))
+  subst h; rfl
 
 theorem tsum_term_offdiag :
     ∑' x : (Dgᶜ : Set (ℕ × ℕ)), term (x : ℕ × ℕ) = (Real.pi ^ 2 / 6) ^ 2 - Real.pi ^ 4 / 90 := by
