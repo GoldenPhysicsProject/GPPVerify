@@ -117,21 +117,25 @@ theorem shadow_maps_to_functional_equation (s : Int) :
 /-- A finite toy measure model used by the historical scaffold. -/
 def Measure (A : Type) := A → Nat
 
-def IsInvariant {A : Type} (mu : Measure A) (f : A → A) : Prop :=
+/-- Invariance of a toy measure under a map. Renamed from `IsInvariant`:
+that root-namespace name collides with Mathlib's `IsInvariant`
+(`Mathlib.Dynamics.Flow`, pulled in transitively by the Alpöge GRH
+dependency), which made the root module fail to import both. -/
+def ToyMeasureInvariant {A : Type} (mu : Measure A) (f : A → A) : Prop :=
   ∀ x, mu (f x) = mu x
 
 /-- Legacy name. Under the explicit hypotheses that both `mu` and `nu` are identically one,
 they agree pointwise. This is not the general uniqueness theorem for Haar measure. -/
 theorem haar_uniqueness {A : Type} (f : A → A) (mu nu : Measure A)
     (_hf  : IsInvolution f)
-    (_hmu : IsInvariant mu f) (_hnu : IsInvariant nu f)
+    (_hmu : ToyMeasureInvariant mu f) (_hnu : ToyMeasureInvariant nu f)
     (hmu1 : ∀ x, mu x = 1)   (hnu1 : ∀ x, nu x = 1) :
     ∀ x, mu x = nu x :=
   fun x => (hmu1 x).trans (hnu1 x).symm
 
 /-- Invariance under `perp` is exactly the pointwise equality stated here. -/
 theorem haar_self_duality {A : Type} (perp : A → A) (mu : Measure A)
-    (h_invar : IsInvariant mu perp) :
+    (h_invar : ToyMeasureInvariant mu perp) :
     ∀ x : A, mu (perp x) = mu x :=
   h_invar
 
