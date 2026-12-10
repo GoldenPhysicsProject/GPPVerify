@@ -1,7 +1,10 @@
 import Mathlib.NumberTheory.SumPrimeReciprocals
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Data.Nat.GCD.BigOperators
+
+
 
 /-!
 # Critical GCD Gram: Euler packets collapse, so the first coefficient is unbounded for `ε ≤ 1/2`
@@ -203,7 +206,7 @@ theorem prod_primes_tends_small {ε : ℝ} (hε0 : 0 < ε) (hε : ε ≤ 1 / 2) 
     have : (p : ℝ) ^ (-2 * ε) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hp1 (by linarith)
     linarith
   calc ∏ p ∈ Nat.primesBelow N, (1 - (p : ℝ) ^ (-2 * ε))
-      ≤ ∏ p ∈ Nat.primesBelow N, Real.exp (-(1 / (p : ℝ))) := prod_le_prod hnn hle
+      ≤ ∏ p ∈ Nat.primesBelow N, Real.exp (-(1 / (p : ℝ))) := Finset.prod_le_prod₀ hnn hle
     _ = Real.exp (-∑ p ∈ Nat.primesBelow N, (1 : ℝ) / p) := by
         rw [← Real.exp_sum, sum_neg_distrib]
     _ ≤ Real.exp (Real.log δ - 1) := Real.exp_le_exp.mpr (by linarith)
