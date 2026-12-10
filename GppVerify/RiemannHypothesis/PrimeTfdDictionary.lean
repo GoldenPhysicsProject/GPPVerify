@@ -121,8 +121,9 @@ theorem energy_of_mass (p : ℝ) (hp : 1 < p) :
 theorem mu_eq_one_iff (p : ℝ) (hp : 1 < p) : mu p = 1 ↔ p = 5 := by
   have hsq := mass_sq p hp
   have hmu : 0 ≤ mu p := by
-    unfold mu; have := Real.sinh_nonneg_iff.mpr (Real.arsinh_nonneg_iff.mpr
-      (one_div_nonneg.mpr (Real.sqrt_nonneg _) : (0:ℝ) ≤ 1 / Real.sqrt (p - 1))); positivity
+    have hk : 0 ≤ kappa p :=
+      Real.arsinh_nonneg_iff.mpr (one_div_nonneg.mpr (Real.sqrt_nonneg _))
+    exact mul_nonneg (by norm_num) (Real.sinh_nonneg_iff.mpr hk)
   constructor
   · intro h
     rw [h] at hsq
