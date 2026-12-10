@@ -105,9 +105,13 @@ jobs:
         # what the theorem depends on. It is also how vacuous declarations disguise
         # themselves: `(rh : RiemannHypothesis)` in the signature makes ¬(0 < 0) read as a
         # result about zeta. Meaningful only because of the clean-build step above.
+        # Scoped to this package's own files: since the Alpöge GRH dependency was
+        # wired into the root import graph, the build log also carries the
+        # dependency's elaboration warnings (paths under `src/`), which are not
+        # this tree's binders to fix and must not fail this gate.
         run: |
           echo "=== Unused-hypothesis gate ==="
-          if grep -E "is not explicitly referenced" /tmp/build.log; then
+          if grep -E "^warning: (GppVerify/|GppVerify\.lean:).*is not explicitly referenced" /tmp/build.log; then
             echo "::error::Unused binder(s). Either the hypothesis is not needed — drop it, and"
             echo "the theorem gets stronger — or the statement should be using it. Silence a"
             echo "deliberately-unused binder by prefixing its name with an underscore."
