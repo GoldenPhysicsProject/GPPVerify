@@ -322,20 +322,8 @@ lemma isCompact_unitBall : IsCompact (unitBall : Set Af) := by
   exact hP.image continuous_incl
 
 /-- **`∏_p ℤ_p^×` is compact in the finite idèles.** -/
-lemma isCompact_unitIdeles : IsCompact (unitBall.units : Set Afˣ) := by
-  first
-    | exact Submonoid.isCompact_units isCompact_unitBall
-    | haveI : CompactSpace unitBall := isCompact_iff_compactSpace.mp isCompact_unitBall
-      have hrange : (unitBall.units : Set Afˣ) = Set.range (Units.map unitBall.subtype) := by
-        ext u
-        constructor
-        · intro hu
-          exact ⟨⟨⟨u, hu.1⟩, ⟨u⁻¹, hu.2⟩, Subtype.ext u.mul_inv, Subtype.ext u.inv_mul⟩,
-            Units.ext rfl⟩
-        · rintro ⟨w, rfl⟩
-          exact ⟨w.1.2, w.2.2⟩
-      rw [hrange]
-      exact isCompact_range (by fun_prop)
+lemma isCompact_unitIdeles : IsCompact (unitBall.units : Set Afˣ) :=
+  Submonoid.units_isCompact isCompact_unitBall
 
 lemma finNorm_eq_one {u : Afˣ} (hu : ∀ v, lnorm v ((u : Af) v) = 1) : finNorm u = 1 := by
   rw [finNorm]; simp_rw [hu]; exact finprod_one
