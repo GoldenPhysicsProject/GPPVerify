@@ -92,7 +92,7 @@ theorem integral_norm_le {L : ℝ} (hL : 0 ≤ L) (f : Lp ℂ 2 (volume.restrict
   have h1 : ∫ x in Iset L, ‖(f : ℝ → ℂ) x‖ =
       (eLpNorm (f : ℝ → ℂ) 1 (volume.restrict (Iset L))).toReal := by
     rw [integral_norm_eq_lintegral_enorm (Lp.aestronglyMeasurable f),
-      eLpNorm_one_eq_lintegral_enorm]
+      eLpNorm_one_eq_lintegral_enorm (Lp.aestronglyMeasurable f)]
   rw [h1]
   have h2 : ‖f‖ = (eLpNorm (f : ℝ → ℂ) 2 (volume.restrict (Iset L))).toReal := Lp.norm_def f
   have hfin : eLpNorm (f : ℝ → ℂ) 2 (volume.restrict (Iset L)) ≠ ⊤ := (Lp.memLp f).eLpNorm_ne_top

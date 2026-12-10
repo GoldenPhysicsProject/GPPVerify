@@ -4,6 +4,8 @@ import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 import Mathlib.Topology.Algebra.Valued.LocallyCompact
 import Mathlib.Data.Int.WithZero
 import Mathlib.RingTheory.Valuation.RankOne
+import Mathlib.Topology.Algebra.Group.Units
+import Mathlib.Topology.Algebra.Group.Basic
 
 /-!
 # The idele group of ℚ: first steps

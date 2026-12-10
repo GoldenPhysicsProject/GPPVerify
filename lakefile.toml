@@ -5,7 +5,12 @@ defaultTargets = ["GppVerify"]
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.33.1"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[require]]
+name = "GRH"
+git = "https://github.com/GoldenPhysicsProject/GPP-Review"
+rev = "8c75841b77780c8c9611e3e9fbc5137430d47862"
 
 [[lean_lib]]
 name = "GppVerify"

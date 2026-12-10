@@ -119,9 +119,12 @@ theorem setIntegral_Ioc_div_exp_sub_one_le {b : ℝ} (hb : 0 ≤ b) :
             (fun x _ => by
               have := (((hasDerivAt_id' x).sub ((hasDerivAt_pow 2 x).div_const 4)).add
                 ((hasDerivAt_pow 3 x).div_const 36))
-              convert this using 1
-              · funext y; simp only [Pi.add_apply, Pi.sub_apply]
-              · norm_num; ring)
+              convert this using 1 <;>
+                first
+                  | ring
+                  | (funext y
+                     simp only [Pi.add_apply, Pi.sub_apply, id_eq]
+                     ring))
             ((by fun_prop : Continuous fun x : ℝ => 1 - x / 2 + x ^ 2 / 12).intervalIntegrable
               _ _)]
         ring

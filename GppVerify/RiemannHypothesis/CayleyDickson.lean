@@ -304,12 +304,7 @@ def quaternionEquiv : CD (CD ℝ (-1)) (-1) ≃+* ℍ[ℝ] where
   left_inv x := by ext <;> rfl
   right_inv q := by ext <;> rfl
   map_mul' x y := by
-    ext <;> simp [toQuat, star_trivial] <;>
-      first
-      | (erw [QuaternionAlgebra.re_mul]; ring)
-      | (erw [QuaternionAlgebra.imI_mul]; ring)
-      | (erw [QuaternionAlgebra.imJ_mul]; ring)
-      | (erw [QuaternionAlgebra.imK_mul]; ring)
+    ext <;> simp [toQuat, star_trivial] <;> ring
   map_add' x y := by ext <;> rfl
 
 theorem quaternionEquiv_apply (x : CD (CD ℝ (-1)) (-1)) : quaternionEquiv x = toQuat x := rfl

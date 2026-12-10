@@ -1,7 +1,10 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Topology.Order.MonotoneConvergence
 import Mathlib.Topology.Algebra.Order.LiminfLimsup
+
+
 
 /-!
 # Last-coordinate pivots: monotonicity, coercive floors, and why a constant barrier fails
@@ -128,7 +131,7 @@ theorem tendsto_zero_of_antitone_of_root {t : ℕ → ℝ} (hpos : ∀ n, 0 < t 
       have hprod : L ^ K ≤ ∏ j ∈ range K, t j := by
         calc L ^ K = ∏ _j ∈ range K, L := by rw [prod_const, card_range]
           _ ≤ ∏ j ∈ range K, t j :=
-            prod_le_prod (fun _ _ => hL0) fun j _ => ciInf_le hbdd j
+            Finset.prod_le_prod₀ (fun _ _ => hL0) fun j _ => ciInf_le hbdd j
       calc L = (L ^ K) ^ ((1 : ℝ) / K) := by
             rw [one_div, Real.pow_rpow_inv_natCast hL0 (by omega)]
         _ ≤ _ := Real.rpow_le_rpow (by positivity) hprod (by positivity)

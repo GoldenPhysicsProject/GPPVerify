@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Daniel Toupin (with AI assistance from Claude Code)
 -/
 import GppVerify.Upstream.RatFiniteAdeleRingNhds
+import Mathlib.Topology.LocallyConstant.Basic
 
 /-!
 # Locally constant, compactly supported functions on the finite adeles of `ℚ`

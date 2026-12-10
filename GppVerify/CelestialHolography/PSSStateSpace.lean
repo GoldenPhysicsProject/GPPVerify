@@ -165,7 +165,7 @@ theorem dilL2_eq_unitaryDil {l : ℝ} (hl : 0 < l) (F : ℝ → (Fin 1 → ℝ) 
         exact ⟨h1, pos_of_mul_pos_left h2 (inv_pos.mpr hl).le⟩
     rw [hpre, Real.volume_preimage_mul_right (inv_ne_zero hl.ne'), hs0']
     simp
-  have h2 : (fun x => (f : ℝ → ℂ) (x / l)) =ᵐ[μHalf] fun x => F (x / l) w := hq.ae_eq_comp hf
+  have h2 : (fun x => (f : ℝ → ℂ) (x / l)) =ᵐ[μHalf] fun x => F (x / l) w := MeasureTheory.QuasiMeasurePreserving.ae_eq_comp hq hf
   filter_upwards [h2] with x hx
   rw [unitaryDil_apply hl, hx]
 
