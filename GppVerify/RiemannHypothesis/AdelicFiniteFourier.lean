@@ -218,6 +218,7 @@ end lattices
 noncomputable def cosetIndicator (N : ℕ) (a : Af) : Af → ℂ :=
   {y : Af | y - a ∈ natMulIntegral N}.indicator fun _ => (1 : ℂ)
 
+set_option maxHeartbeats 800000 in
 open Classical in
 /-- **The finite Fourier transform of a coset indicator**:
 `𝓕 1_{a + N∏ℤ_v} (b) = ψ_f(-ab) · N⁻¹ · 1_{(1/N)∏ℤ_v}(b)`. -/
@@ -243,12 +244,16 @@ theorem finFourier_cosetIndicator {N : ℕ} (hN : N ≠ 0) (a b : Af) :
         apply hx
         have : a + x - a ∈ natMulIntegral N := h'
         rwa [add_sub_cancel_left] at this
-      simp [hF, cosetIndicator, Set.indicator_of_notMem hx, Set.indicator_of_notMem hx']
+      simp only [hF, cosetIndicator, Set.indicator_of_notMem hx', Set.indicator_of_notMem hx,
+        mul_zero]
   simp_rw [hpt, integral_const_mul]
   rw [integral_natMulIntegral_char hN b]
   by_cases hb : b ∈ integralDivNat N
-  · simp [hb]
-  · simp [hb]
+  · rw [if_pos hb, Set.indicator_of_mem hb]
+    push_cast
+    ring
+  · rw [if_neg hb, Set.indicator_of_notMem hb]
+    simp
 
 open Classical in
 /-- **Transforming twice**: `𝓕 (𝓕 1_{a + N∏ℤ_v}) = 1_{-a + N∏ℤ_v}`. -/
