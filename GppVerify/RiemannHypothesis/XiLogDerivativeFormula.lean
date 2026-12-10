@@ -50,7 +50,7 @@ theorem logDeriv_Gammaℝ {s : ℂ} (hs : 0 < s.re) :
     rw [Ne, cpow_eq_zero_iff]
     tauto
   have hGam : Gammaℝ = fun w : ℂ => (Real.pi : ℂ) ^ (-w / 2) * Complex.Gamma (w / 2) := rfl
-  rw [hGam, logDeriv_mul s hpne hGne h1.differentiableAt h2.differentiableAt]
+  rw [hGam, logDeriv_fun_mul s hpne hGne h1.differentiableAt h2.differentiableAt]
   rw [logDeriv_apply, logDeriv_apply, h1.deriv, h2.deriv]
   rw [digamma_def, logDeriv_apply]
   have hlog : Complex.log (Real.pi : ℂ) = (Real.log Real.pi : ℂ) := by
@@ -116,9 +116,9 @@ theorem logDeriv_xi_eq {s : ℂ} (hre : 0 < s.re) (hs1 : s ≠ 1) (hxi : xi s �
   have hlog1 : logDeriv xi s =
       logDeriv (fun w => (w * (w - 1) / 2 * Gammaℝ w) * riemannZeta w) s := by
     rw [logDeriv_apply, logDeriv_apply, hev.deriv_eq, hev.eq_of_nhds]
-  rw [hlog1, logDeriv_mul (f := fun w : ℂ => w * (w - 1) / 2 * Gammaℝ w) (g := riemannZeta) s
+  rw [hlog1, logDeriv_fun_mul (f := fun w : ℂ => w * (w - 1) / 2 * Gammaℝ w) (g := riemannZeta) s
       (mul_ne_zero hP hGne) hzne (hPd.differentiableAt.mul hGd) hzd,
-    logDeriv_mul (f := fun w : ℂ => w * (w - 1) / 2) (g := Gammaℝ) s hP hGne
+    logDeriv_fun_mul (f := fun w : ℂ => w * (w - 1) / 2) (g := Gammaℝ) s hP hGne
       hPd.differentiableAt hGd, hlogP, logDeriv_Gammaℝ hre]
 
 end GppXiZeroCounting
