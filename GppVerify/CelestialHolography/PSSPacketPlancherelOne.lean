@@ -348,8 +348,8 @@ theorem contDiffAt_kinv {k : Fin 2 → ℝ} (hk : k ∈ kImage) : ContDiffAt ℝ
   have hk' : 0 < rad k + k 1 := hk
   have hr := contDiffAt_rad hk
   have h1 : ContDiffAt ℝ ∞ (fun q : Fin 2 → ℝ => rad q + q 1) k :=
-    hr.add (contDiff_apply ℝ (fun _ : Fin 2 => ℝ) 1).contDiffAt
-  have h0 : ContDiffAt ℝ ∞ (fun q : Fin 2 → ℝ => q 0) k := (contDiff_apply ℝ (fun _ : Fin 2 => ℝ) 0).contDiffAt
+    hr.add (by fun_prop)
+  have h0 : ContDiffAt ℝ ∞ (fun q : Fin 2 → ℝ => q 0) k := by fun_prop
   refine contDiffAt_pi.2 (fun i => ?_)
   fin_cases i
   · simpa [kinv] using h1.div_const 2
@@ -482,7 +482,7 @@ theorem Fp_props {F : ℝ → (Fin 1 → ℝ) → ℂ}
     ContDiff ℝ ∞ (Fp F) ∧ HasCompactSupport (Fp F) ∧ tsupport (Fp F) ⊆ halfSpace := by
   have hpsi : ContDiff ℝ ∞ psi := by
     show ContDiff ℝ ∞ (fun p : Fin 2 → ℝ => (p 0, fun _ : Fin 1 => p 1))
-    exact (contDiff_apply ℝ (fun _ : Fin 2 => ℝ) 0).prodMk (contDiff_pi.2 fun _ => contDiff_apply ℝ (fun _ : Fin 2 => ℝ) 1)
+    fun_prop
   refine ⟨hs.comp hpsi, ?_, ?_⟩
   · exact hc.comp_homeomorph psi
   · intro p hp
@@ -851,7 +851,7 @@ theorem nested_eq {F G : ℝ → (Fin 1 → ℝ) → ℂ}
   have hφ2 : ContDiff ℝ ∞ (Fp G) := by
     have : ContDiff ℝ ∞ psi := by
       show ContDiff ℝ ∞ (fun p : Fin 2 → ℝ => (p 0, fun _ : Fin 1 => p 1))
-      exact (contDiff_apply ℝ (fun _ : Fin 2 => ℝ) 0).prodMk (contDiff_pi.2 fun _ => contDiff_apply ℝ (fun _ : Fin 2 => ℝ) 1)
+      fun_prop
     exact hsG.comp this
   have hint := integrable_mul_conj hφ1 hφc1 hφ2
   rw [← integral_iterated_eq hint]
