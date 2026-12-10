@@ -38,7 +38,7 @@ theorem memLp_mulUnimod {m : ℝ → ℂ} (hm : Measurable m) (hu : ∀ x, ‖m 
     (g : Lp ℂ 2 (volume : Measure ℝ)) : MemLp (fun x => m x * (g : ℝ → ℂ) x) 2 volume := by
   have hmt : MemLp m ∞ volume :=
     memLp_top_of_bound hm.aestronglyMeasurable 1 (Filter.Eventually.of_forall fun x => (hu x).le)
-  exact MemLp.mul' (p := ∞) (q := 2) (r := 2) (Lp.memLp g) hmt
+  exact MemLp.fun_mul (p := ∞) (q := 2) (r := 2) hmt (Lp.memLp g)
 
 
 /-- Multiplication by a measurable unimodular function, as a linear isometry of `L²(ℝ)`. -/
@@ -59,7 +59,8 @@ noncomputable def mulUnimod (m : ℝ → ℂ) (hm : Measurable m) (hu : ∀ x, �
     show ‖(memLp_mulUnimod hm hu g).toLp (fun x => m x * (g : ℝ → ℂ) x)‖ = ‖g‖
     rw [Lp.norm_toLp, Lp.norm_def]
     congr 1
-    refine eLpNorm_congr_norm_ae (Filter.Eventually.of_forall fun x => ?_)
+    refine eLpNorm_congr_norm_ae (memLp_mulUnimod hm hu g).aestronglyMeasurable
+      (Lp.memLp g).aestronglyMeasurable (Filter.Eventually.of_forall fun x => ?_)
     simp [hu x]
 
 theorem mulUnimod_ae {m : ℝ → ℂ} (hm : Measurable m) (hu : ∀ x, ‖m x‖ = 1)
@@ -186,7 +187,8 @@ noncomputable def conjLp : Lp ℂ 2 (volume : Measure ℝ) →ₛₗᵢ[starRing
     show ‖(memLp_conj_vol f).toLp _‖ = ‖f‖
     rw [Lp.norm_toLp, Lp.norm_def]
     congr 1
-    refine eLpNorm_congr_norm_ae (Filter.Eventually.of_forall fun x => ?_)
+    refine eLpNorm_congr_norm_ae (memLp_conj_vol f).aestronglyMeasurable
+      (Lp.memLp f).aestronglyMeasurable (Filter.Eventually.of_forall fun x => ?_)
     simp
 
 theorem conjLp_ae (g : Lp ℂ 2 (volume : Measure ℝ)) :
