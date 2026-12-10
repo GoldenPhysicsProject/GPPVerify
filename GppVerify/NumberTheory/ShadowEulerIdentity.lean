@@ -3,6 +3,21 @@ import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
+/-- Toolchain port helper: nonnegative factorwise product monotonicity
+(the ring form of `Finset.prod_le_prod` is not visible under the module system). -/
+theorem prodLeProdNonneg_aux {ι : Type*} {s : Finset ι} {f g : ι → ℝ}
+    (h0 : ∀ i ∈ s, 0 ≤ f i) (h1 : ∀ i ∈ s, f i ≤ g i) :
+    ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i := by
+  induction s using Finset.cons_induction with
+  | empty => simp
+  | cons a s has ih =>
+      simp only [Finset.prod_cons, Finset.forall_mem_cons] at h0 h1 ⊢
+      gcongr
+      · exact Finset.prod_nonneg h0.2
+      · exact h0.1.trans h1.1
+      · exact h1.1
+      · exact ih h0.2 h1.2
+
 /-!
 # Shadow Euler Identity  (thm:shadow-euler)
 ## Golden Physics Project — Shadow Framework Formalization
@@ -432,9 +447,9 @@ lemma one_lt_shadow_factor {a g : ℝ} (ha : a ≠ 0) (hg : g ≠ 0) :
 /-- A finite shadow product is at least 1. -/
 lemma one_le_shadow_prod {ι : Type*} (S : Finset ι) (g : ι → ℝ) (a : ℝ) :
     1 ≤ ∏ j ∈ S, (1 + a ^ 2 / (g j) ^ 2) := by
-  have h := Finset.prod_le_prod (s := S) (f := fun _ : ι => (1 : ℝ))
+  have h := prodLeProdNonneg_aux (s := S) (f := fun _ : ι => (1 : ℝ))
       (g := fun j => 1 + a ^ 2 / (g j) ^ 2)
-      (fun j _ => one_le_shadow_factor a (g j))
+      (fun j _ => zero_le_one) (fun j _ => one_le_shadow_factor a (g j))
   simpa using h
 
 /-- A finite shadow product is *strictly* above 1 as soon as one ordinate in the index set
@@ -628,9 +643,12 @@ lemma shadow_prod_geomean {ι : Type*} (S : Finset ι) (gam : ι → ℝ) (b c a
       ≤ (∏ j ∈ S, (1 + a ^ 2 / (gam j) ^ 2)) ^ 2 := by
   have hstep : ∏ j ∈ S, ((1 + b ^ 2 / (gam j) ^ 2) * (1 + c ^ 2 / (gam j) ^ 2))
       ≤ ∏ j ∈ S, (1 + a ^ 2 / (gam j) ^ 2) ^ 2 := by
-    refine Finset.prod_le_prod
+    refine prodLeProdNonneg_aux
       (f := fun j => (1 + b ^ 2 / (gam j) ^ 2) * (1 + c ^ 2 / (gam j) ^ 2))
-      (g := fun j => (1 + a ^ 2 / (gam j) ^ 2) ^ 2) (fun j _ => ?_)
+      (g := fun j => (1 + a ^ 2 / (gam j) ^ 2) ^ 2) (fun j _ => ?_) (fun j _ => ?_)
+    · have h1 : (0:ℝ) ≤ b ^ 2 / (gam j) ^ 2 := div_nonneg (sq_nonneg b) (sq_nonneg _)
+      have h2 : (0:ℝ) ≤ c ^ 2 / (gam j) ^ 2 := div_nonneg (sq_nonneg c) (sq_nonneg _)
+      positivity
     · exact shadow_factor_geomean (gam j) b c a h
   calc (∏ j ∈ S, (1 + b ^ 2 / (gam j) ^ 2)) * (∏ j ∈ S, (1 + c ^ 2 / (gam j) ^ 2))
       = ∏ j ∈ S, ((1 + b ^ 2 / (gam j) ^ 2) * (1 + c ^ 2 / (gam j) ^ 2)) :=
@@ -674,8 +692,8 @@ theorem one_le_of_real_hasProd {r : ℕ → ℝ} {w : ℂ} (hr : ∀ n, 1 ≤ r 
     (h : HasProd (fun n => (r n : ℂ)) w) : ∃ x : ℝ, w = x ∧ 1 ≤ x := by
   obtain ⟨x, hx, ht⟩ := real_hasProd_limit h
   refine ⟨x, hx, ge_of_tendsto' ht (fun S => ?_)⟩
-  simpa using Finset.prod_le_prod (s := S) (f := fun _ => (1:ℝ)) (g := r)
-    (fun n _ => hr n)
+  simpa using prodLeProdNonneg_aux (s := S) (f := fun _ => (1:ℝ)) (g := r)
+    (fun n _ => zero_le_one) (fun n _ => hr n)
 
 /-- Factorwise `p n * q n ≤ (a n)^2` (all nonnegative) passes to the limits of the products. -/
 theorem mul_le_sq_of_real_hasProd {p q a : ℕ → ℝ} {wp wq wa : ℂ}
@@ -693,7 +711,7 @@ theorem mul_le_sq_of_real_hasProd {p q a : ℕ → ℝ} {wp wq wa : ℂ}
       (nhds (z ^ 2)) := hz.pow 2
   refine le_of_tendsto_of_tendsto' hxy hzz (fun S => ?_)
   rw [← Finset.prod_mul_distrib, ← Finset.prod_pow]
-  exact Finset.prod_le_prod (fun n _ => (hle n).2)
+  exact prodLeProdNonneg_aux (fun n _ => (hle n).1) (fun n _ => (hle n).2)
 
 /-- **thm:hadamard-shadow** (Toupin 2026, Theorem 3.5), conditional form: in the variable `Δ`,
     `ξ(Δ/2)/ξ(1/2) = ∏ₙ (1 + 4γₙ² − Δ(2−Δ)) / (4γₙ²)`. The factor identity is
