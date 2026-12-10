@@ -7,6 +7,8 @@ import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 import Mathlib.Topology.Algebra.ProperAction.Basic
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+import Mathlib.Topology.Algebra.Group.Units
+import Mathlib.Topology.Algebra.Group.Quotient
 
 /-!
 # The idèles of `ℚ` and Fujisaki's lemma: `𝔸¹/ℚˣ` is compact
@@ -537,7 +539,7 @@ instance : DiscreteTopology Qdiag := by
   exact isOpen_nbhdOne.preimage (continuous_subtype_val.comp continuous_subtype_val)
 
 /-- `ℚˣ` is closed in `𝔸¹`. -/
-instance : IsClosed (Qdiag : Set A1) := Subgroup.isClosed_of_discrete
+instance : IsClosed (Qdiag : Set A1) := Subgroup.isClosed_of_discreteTopology
 
 /-- The norm-one idèle class group is Hausdorff. -/
 example : T2Space (A1 ⧸ Qdiag) := inferInstance
@@ -576,7 +578,7 @@ theorem T_preserves_L2 {f : A1 ⧸ Qdiag → ℂ} (hf : MeasureTheory.MemLp f 2 
     MeasureTheory.MemLp (fun x => f x⁻¹) 2 haarK1 ∧
       MeasureTheory.eLpNorm (fun x => f x⁻¹) 2 haarK1 = MeasureTheory.eLpNorm f 2 haarK1 :=
   ⟨hf.comp_measurePreserving (MeasureTheory.Measure.measurePreserving_inv haarK1),
-    MeasureTheory.eLpNorm_comp_measurePreserving hf.1
+    MeasureTheory.eLpNorm_comp_measurePreserving hf.aestronglyMeasurable
       (MeasureTheory.Measure.measurePreserving_inv haarK1)⟩
 
 end GppIdeleQ
