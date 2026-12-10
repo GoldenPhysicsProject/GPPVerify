@@ -171,7 +171,7 @@ theorem conjL2_dilL2 {l : ℝ} (hl : 0 < l) (f : Lp ℂ 2 μHalf) :
   have h1 := dilL2_ae hl f
   have h2 := dilL2_ae hl (conjL2 f)
   have h3 : (fun x => ((conjL2 f : Lp ℂ 2 μHalf) : ℝ → ℂ) (x / l)) =ᵐ[μHalf]
-      fun x => (starRingEnd ℂ) ((f : ℝ → ℂ) (x / l)) := hq.ae_eq_comp (conjL2_ae f)
+      fun x => (starRingEnd ℂ) ((f : ℝ → ℂ) (x / l)) := MeasureTheory.QuasiMeasurePreserving.ae_eq_comp hq (conjL2_ae f)
   refine Lp.ext ?_
   filter_upwards [conjL2_ae (dilL2 l f), h1, h2, h3] with x a b c d
   rw [a, b, c, d]
