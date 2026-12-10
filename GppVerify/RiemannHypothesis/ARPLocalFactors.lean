@@ -1,23 +1,10 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.NumberTheory.SumPrimeReciprocals
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Tactic
 
-/-- Toolchain port helper: nonnegative factorwise product monotonicity
-(the ring form of `Finset.prod_le_prod` is not visible under the module system). -/
-theorem prodLeProdNonneg_aux {ι : Type*} {s : Finset ι} {f g : ι → ℝ}
-    (h0 : ∀ i ∈ s, 0 ≤ f i) (h1 : ∀ i ∈ s, f i ≤ g i) :
-    ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i := by
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons a s has ih =>
-      simp only [Finset.prod_cons, Finset.forall_mem_cons] at h0 h1 ⊢
-      gcongr
-      · exact Finset.prod_nonneg h0.2
-      · exact h0.1.trans h1.1
-      · exact h1.1
-      · exact ih h0.2 h1.2
 
 
 /-!
@@ -273,7 +260,7 @@ theorem mirror_product_tendsto_zero {m : ℝ} (hm0 : 0 < m) (hm1 : m < 1 / 2) :
         Rsq ((p : ℝ) ^ (-m)) ((p : ℝ) ^ (-(1 - m))) ≤
         ∏ p ∈ (Finset.range N).filter Nat.Prime,
           Real.exp (-(1 - Rsq ((p : ℝ) ^ (-m)) ((p : ℝ) ^ (-(1 - m))))) := by
-      refine prodLeProdNonneg_aux (fun p hp => Rsq_nonneg hm0 hm1 (Finset.mem_filter.mp hp).2) (fun p hp => ?_)
+      refine Finset.prod_le_prod₀ (fun p hp => Rsq_nonneg hm0 hm1 (Finset.mem_filter.mp hp).2) (fun p hp => ?_)
       have := Real.add_one_le_exp (-(1 - Rsq ((p : ℝ) ^ (-m)) ((p : ℝ) ^ (-(1 - m)))))
       linarith
     have heq : ∏ p ∈ (Finset.range N).filter Nat.Prime,
