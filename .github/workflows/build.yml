@@ -1,5 +1,10 @@
 name: Build
 
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
 on:
   push:
     branches: ["main"]
@@ -233,3 +238,30 @@ jobs:
         # that script in --check mode, so a hand-edited or drifted count fails
         # here instead of being discovered months later.
         run: python3 scripts/sync_published_counts.py --check
+
+      - name: Report root errors to PR 804 (toolchain iteration diagnostic, revert before merge)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          {
+            echo "Toolchain root lake-build errors on $GITHUB_SHA:"
+            echo '```'
+            grep -A 8 -E "error:|is not explicitly referenced|declaration uses 'sorry'" /tmp/build.log 2>/dev/null | head -n 800
+            echo "--- source gates rerun ---"
+            for s in check_import_graph check_native_decide check_sorries check_stub_naming check_vacuity check_blueprint_refs check_landing_claims check_status_claims check_named_pointers; do
+              echo "== $s"
+              python3 "scripts/$s.py" > /tmp/gate.out 2>&1
+              echo "exit:$?"
+              tail -n 20 /tmp/gate.out
+            done
+            echo "== sync_published_counts --check"
+            python3 scripts/sync_published_counts.py --check > /tmp/gate.out 2>&1
+            echo "exit:$?"
+            tail -n 20 /tmp/gate.out
+            echo "--- build.log tail ---"
+            tail -n 120 /tmp/build.log 2>/dev/null
+            echo '```'
+          } > /tmp/errors.md
+          gh pr comment 804 --repo "$GITHUB_REPOSITORY" --body-file /tmp/errors.md || true
