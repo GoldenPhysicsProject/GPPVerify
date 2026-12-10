@@ -120,7 +120,7 @@ theorem setIntegral_Ioc_div_exp_sub_one_le {b : ℝ} (hb : 0 ≤ b) :
               have := (((hasDerivAt_id' x).sub ((hasDerivAt_pow 2 x).div_const 4)).add
                 ((hasDerivAt_pow 3 x).div_const 36))
               convert this using 1
-              ring)
+              norm_num)
             ((by fun_prop : Continuous fun x : ℝ => 1 - x / 2 + x ^ 2 / 12).intervalIntegrable
               _ _)]
         ring
