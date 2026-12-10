@@ -138,7 +138,8 @@ noncomputable def conjL2 : Lp ℂ 2 μHalf →ₛₗᵢ[starRingEnd ℂ] Lp ℂ 
     show ‖(memLp_conj_half f).toLp _‖ = ‖f‖
     rw [Lp.norm_toLp, Lp.norm_def]
     congr 1
-    refine eLpNorm_congr_norm_ae (Filter.Eventually.of_forall fun x => ?_)
+    refine eLpNorm_congr_norm_ae (memLp_conj_half f).aestronglyMeasurable
+      (Lp.memLp f).aestronglyMeasurable (Filter.Eventually.of_forall fun x => ?_)
     simp
 
 theorem conjL2_ae (f : Lp ℂ 2 μHalf) :
