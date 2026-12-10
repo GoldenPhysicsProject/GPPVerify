@@ -2,7 +2,7 @@ import Mathlib.Probability.BorelCantelli
 import Mathlib.Probability.ProductMeasure
 import Mathlib.Probability.Distributions.Geometric
 import Mathlib.NumberTheory.SumPrimeReciprocals
-import Mathlib.Logic.Denumerable
+import Mathlib.Basic.Denumerable
 
 /-!
 # The unlabeled all-prime tail event separates the centered and shifted occupation laws
