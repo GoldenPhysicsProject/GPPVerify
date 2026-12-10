@@ -285,7 +285,7 @@ theorem exists_blaschke_decomposition {f : ℂ → ℂ} (hf : Differentiable ℂ
         = ∏ i ∈ t, (fun w => canonicalFactor R i w ^ Dv i) :=
       (Finset.prod_fn t _).symm
     rw [hP, hprod]
-    exact (logDeriv_prod t (fun i w => canonicalFactor R i w ^ Dv i) z
+    exact (logDeriv_prod (s := t) (f := fun i w => canonicalFactor R i w ^ Dv i) (x := z)
       (fun i hi => zpow_ne_zero _ (hcz i hi)) hcd).trans
       (Finset.sum_congr rfl fun i hi => logDeriv_fun_zpow (hcdiff i hi) (Dv i))
   have hsplit : logDeriv g z = logDeriv P z + logDeriv f z := by
