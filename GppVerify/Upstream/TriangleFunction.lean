@@ -52,14 +52,12 @@ theorem integral_max_sub_abs {a : ℝ} (ha : 0 ≤ a) : ∫ x, max (a - |x|) 0 =
     intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun x : ℝ => a * x + x ^ 2 / 2)
       (fun x _ => by
         convert ((hasDerivAt_id' x).const_mul a).add ((hasDerivAt_pow 2 x).div_const 2) using 1
-        · ring
-        · norm_num)
+        ring)
       ((by fun_prop : Continuous fun x : ℝ => a + x).intervalIntegrable _ _),
     intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun x : ℝ => a * x - x ^ 2 / 2)
       (fun x _ => by
         convert ((hasDerivAt_id' x).const_mul a).sub ((hasDerivAt_pow 2 x).div_const 2) using 1
-        · ring
-        · norm_num)
+        ring)
       ((by fun_prop : Continuous fun x : ℝ => a - x).intervalIntegrable _ _)]
   ring
 
