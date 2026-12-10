@@ -80,8 +80,9 @@ theorem intervalInnerIntegral_norm_le_integratedMajorant
     have hxsum : x1 + x2 + x3 ≤ 1 := by linarith
     have hslack : 0 ≤ 1 - x1 - x2 - x3 := by linarith
     have hQ : 0 ≤ Q S T x1 x2 x3 := by
-      unfold Q
-      positivity
+      unfold Q x4
+      exact add_nonneg (mul_nonneg (mul_nonneg hS.le hx1.le) hx3.le)
+        (mul_nonneg (mul_nonneg hT.le hx2) hslack)
     have hnonneg : 0 ≤ integrand ε S T x1 x2 x3 := by
       unfold integrand
       exact Real.rpow_nonneg hQ _
