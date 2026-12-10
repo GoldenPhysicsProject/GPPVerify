@@ -2849,3 +2849,6 @@ import GppVerify.RiemannHypothesis.TateGlobalGeneral
 import GppVerify.RiemannHypothesis.IdeleFundamentalDomain
 import GppVerify.RiemannHypothesis.IdeleMeasure
 import GppVerify.RiemannHypothesis.TateIdeleIntegral
+
+-- Alpöge GRH dependency import (pinned GPP-Review GRH package).
+import GppVerify.RiemannHypothesis.AlpogeGRHImport
