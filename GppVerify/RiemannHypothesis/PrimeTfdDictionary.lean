@@ -122,7 +122,7 @@ theorem mu_eq_one_iff (p : ℝ) (hp : 1 < p) : mu p = 1 ↔ p = 5 := by
   have hsq := mass_sq p hp
   have hmu : 0 ≤ mu p := by
     unfold mu; have := Real.sinh_nonneg_iff.mpr (Real.arsinh_nonneg_iff.mpr
-      (by positivity : (0:ℝ) ≤ 1 / Real.sqrt (p - 1))); positivity
+      (one_div_nonneg.mpr (Real.sqrt_nonneg _) : (0:ℝ) ≤ 1 / Real.sqrt (p - 1))); positivity
   constructor
   · intro h
     rw [h] at hsq
