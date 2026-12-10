@@ -3,6 +3,22 @@ import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Topology.Order.MonotoneConvergence
 import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
+/-- Toolchain port helper: nonnegative factorwise product monotonicity
+(the ring form of `Finset.prod_le_prod` is not visible under the module system). -/
+theorem prodLeProdNonneg_aux {ι : Type*} {s : Finset ι} {f g : ι → ℝ}
+    (h0 : ∀ i ∈ s, 0 ≤ f i) (h1 : ∀ i ∈ s, f i ≤ g i) :
+    ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i := by
+  induction s using Finset.cons_induction with
+  | empty => simp
+  | cons a s has ih =>
+      simp only [Finset.prod_cons, Finset.forall_mem_cons] at h0 h1 ⊢
+      gcongr
+      · exact Finset.prod_nonneg h0.2
+      · exact h0.1.trans h1.1
+      · exact h1.1
+      · exact ih h0.2 h1.2
+
+
 /-!
 # Last-coordinate pivots: monotonicity, coercive floors, and why a constant barrier fails
 
@@ -128,7 +144,7 @@ theorem tendsto_zero_of_antitone_of_root {t : ℕ → ℝ} (hpos : ∀ n, 0 < t 
       have hprod : L ^ K ≤ ∏ j ∈ range K, t j := by
         calc L ^ K = ∏ _j ∈ range K, L := by rw [prod_const, card_range]
           _ ≤ ∏ j ∈ range K, t j :=
-            prod_le_prod fun j _ => ciInf_le hbdd j
+            prodLeProdNonneg_aux (fun _ _ => hL0) fun j _ => ciInf_le hbdd j
       calc L = (L ^ K) ^ ((1 : ℝ) / K) := by
             rw [one_div, Real.pow_rpow_inv_natCast hL0 (by omega)]
         _ ≤ _ := Real.rpow_le_rpow (by positivity) hprod (by positivity)
