@@ -1,5 +1,21 @@
 import GppVerify.RiemannHypothesis.PrimeOccupationTail
 
+/-- Toolchain port helper: nonnegative factorwise product monotonicity
+(the ring form of `Finset.prod_le_prod` is not visible under the module system). -/
+theorem prodLeProdNonneg_aux {ι : Type*} {s : Finset ι} {f g : ι → ℝ}
+    (h0 : ∀ i ∈ s, 0 ≤ f i) (h1 : ∀ i ∈ s, f i ≤ g i) :
+    ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i := by
+  induction s using Finset.cons_induction with
+  | empty => simp
+  | cons a s has ih =>
+      simp only [Finset.prod_cons, Finset.forall_mem_cons] at h0 h1 ⊢
+      gcongr
+      · exact Finset.prod_nonneg h0.2
+      · exact h0.1.trans h1.1
+      · exact h1.1
+      · exact ih h0.2 h1.2
+
+
 /-!
 # Finite swap-invariant prime blocks discriminate centered from shifted occupation, for any joining
 
@@ -121,7 +137,7 @@ theorem summable_q_iff {β : ℝ} : Summable (q β) ↔ 1 < β := by
 theorem prod_one_sub_le_exp (B : Finset ℕ) (β : ℝ) (hβ : 0 ≤ β) :
     ∏ i ∈ B, (1 - q β i) ≤ Real.exp (-∑ i ∈ B, q β i) := by
   rw [← Finset.sum_neg_distrib, Real.exp_sum]
-  refine Finset.prod_le_prod fun i _ => ?_
+  refine prodLeProdNonneg_aux (fun i _ => by linarith [q_le_one hβ i]) fun i _ => ?_
   linarith [Real.add_one_le_exp (-q β i)]
 
 /-- **Finite-block discriminator**: for `0 < θ < ½` and `ε > 0` there is a finite block `B` with
