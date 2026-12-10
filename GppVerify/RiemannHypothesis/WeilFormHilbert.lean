@@ -54,7 +54,7 @@ theorem summable_primeSide_terms {a : ℝ → ℝ} (ha : HasCompactSupport a) :
     Summable (fun n : ℕ => (ArithmeticFunction.vonMangoldt n / Real.sqrt n) *
       (a (Real.log n) + a (-(Real.log n)))) := by
   obtain ⟨L, hL⟩ := exists_supportIn ha
-  refine summable_of_finite_support ?_
+  refine summable_of_hasFiniteSupport ?_
   refine (Set.finite_Iic ⌈Real.exp L⌉₊).subset ?_
   intro n hn
   by_contra hlt
