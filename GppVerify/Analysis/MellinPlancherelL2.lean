@@ -220,13 +220,13 @@ theorem eLpNorm_S {g : ℝ → ℂ} (hg : AEStronglyMeasurable g volume) :
   rw [lintegral_S]
 
 theorem T_ae_congr {f f' : ℝ → ℂ} (h : f =ᵐ[μHalf] f') : T f =ᵐ[volume] T f' := by
-  have h' := quasiMeasurePreserving_exp_neg.ae_eq_comp h
+  have h' := MeasureTheory.QuasiMeasurePreserving.ae_eq_comp quasiMeasurePreserving_exp_neg h
   filter_upwards [h'] with u hu
   simp only [T, Function.comp_apply] at hu ⊢
   rw [hu]
 
 theorem S_ae_congr {g g' : ℝ → ℂ} (h : g =ᵐ[volume] g') : S g =ᵐ[μHalf] S g' := by
-  have h' := quasiMeasurePreserving_neg_log.ae_eq_comp h
+  have h' := MeasureTheory.QuasiMeasurePreserving.ae_eq_comp quasiMeasurePreserving_neg_log h
   filter_upwards [h'] with x hx
   simp only [S, Function.comp_apply] at hx ⊢
   rw [hx]
@@ -234,9 +234,11 @@ theorem S_ae_congr {g g' : ℝ → ℂ} (h : g =ᵐ[volume] g') : S g =ᵐ[μHal
 /-! ## The `L²` unitary -/
 
 theorem memLp_T (f : Lp ℂ 2 μHalf) : MemLp (T f) 2 volume := by
+  show eLpNorm (T f) 2 volume < ⊤
   rw [eLpNorm_T (Lp.aestronglyMeasurable f)]; exact Lp.eLpNorm_lt_top f
 
 theorem memLp_S (g : Lp ℂ 2 (volume : Measure ℝ)) : MemLp (S g) 2 μHalf := by
+  show eLpNorm (S g) 2 μHalf < ⊤
   rw [eLpNorm_S (Lp.aestronglyMeasurable g)]; exact Lp.eLpNorm_lt_top g
 
 /-- `T` as a linear isometry `L²((0,∞), dx) → L²(ℝ, du)`. -/
