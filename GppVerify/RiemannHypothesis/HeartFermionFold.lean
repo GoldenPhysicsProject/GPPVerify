@@ -347,13 +347,13 @@ theorem exists_real_energy_iff {ρ : ℂ} (him : ρ.im ≠ 0) :
 (iii) all `λ` real and positive. -/
 theorem line_iff_lam_real :
     (∀ ρ, xi ρ = 0 → ρ.re = 1 / 2) ↔ (∀ ρ, xi ρ = 0 → (lam ρ).im = 0) :=
-  forall_congr' fun ρ => imp_congr_right fun h =>
+  forall_congr' fun _ρ => imp_congr_right fun h =>
     (lam_real_iff (im_ne_zero_of_xi_eq_zero h)).symm
 
 theorem line_iff_lam_pos :
     (∀ ρ, xi ρ = 0 → ρ.re = 1 / 2) ↔
       (∀ ρ, xi ρ = 0 → 0 < (lam ρ).re ∧ (lam ρ).im = 0) :=
-  forall_congr' fun ρ => imp_congr_right fun h =>
+  forall_congr' fun _ρ => imp_congr_right fun h =>
     (lam_pos_iff (im_ne_zero_of_xi_eq_zero h)).symm
 
 section Finite
