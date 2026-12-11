@@ -58,6 +58,16 @@ noncomputable def spectralTransform (g : ℝ → ℝ) (s : ℂ) : ℂ :=
 (Corrected 2026-11-07 from `ContDiff ℝ ⊤`, the analytic class, which made the class `{0}`.) -/
 def IsTestFunction (g : ℝ → ℝ) : Prop := ContDiff ℝ ∞ g ∧ HasCompactSupport g
 
+/-- Even test functions. The trace fields of `MeyerSpectralWeil` are stated on
+this class only: `archimedeanTerm` is even-normalized (it uses `r 0` and
+`r u` for `u > 0` only), so for an odd test function the pole term, prime
+side and zero sum all vanish while `archimedeanTerm g` need not, and the
+character identity as originally stated (all test functions) is false for
+odd `g` (THM7_BLUEPRINT.md §4.3, Heart of the Cosmos, 2026-12-09).
+`rh_of_meyer` uses only `minus_zeros`, so it is unaffected. -/
+def IsEvenTestFunction (g : ℝ → ℝ) : Prop :=
+  IsTestFunction g ∧ ∀ u, g (-u) = g u
+
 /-- The test class is not `{0}`. -/
 theorem exists_isTestFunction_ne_zero : ∃ g : ℝ → ℝ, IsTestFunction g ∧ g 0 = 1 := by
   obtain ⟨f, h1, h2, h3⟩ := exists_test_function_ne_zero
@@ -77,13 +87,13 @@ structure MeyerSpectralWeil where
   /-- `π₋` carries exactly the nontrivial zeros. -/
   minus_zeros : ∀ s, multMinus s ≠ 0 ↔ s ∈ GppWeilCriterion.nontrivialZeros
   /-- Spectral expansion of `tr π₊`. -/
-  tracePlus_spectral : ∀ g, IsTestFunction g →
+  tracePlus_spectral : ∀ g, IsEvenTestFunction g →
     tracePlus g = spectralTransform g 0 + spectralTransform g 1
   /-- Spectral expansion of `tr π₋`, zeros counted with multiplicity. -/
-  traceMinus_spectral : ∀ g, IsTestFunction g →
+  traceMinus_spectral : ∀ g, IsEvenTestFunction g →
     traceMinus g = ∑' ρ : ℂ, (multMinus ρ : ℂ) * spectralTransform g ρ
   /-- The character identity (explicit formula, rearranged). -/
-  character_identity : ∀ g, IsTestFunction g →
+  character_identity : ∀ g, IsEvenTestFunction g →
     tracePlus g - traceMinus g = (primeSide g : ℂ) - (archimedeanTerm g : ℂ)
 
 /-- The target (Sameness, form MEY): the zero part of `π₋` is realized by weight states of a
