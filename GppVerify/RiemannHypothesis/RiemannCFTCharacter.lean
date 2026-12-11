@@ -28,7 +28,7 @@ open GppMeyerSpectralWeil GppWeilCriterion GppXiZeroCounting
 /-- L1B.1. A test function times an exponential is integrable. -/
 theorem integrable_test_mul_exp {g : ℝ → ℝ} (hg : IsTestFunction g) (c : ℂ) :
     Integrable (fun u : ℝ => (g u : ℂ) * Complex.exp (c * u)) :=
-  ((hg.1.continuous.ofReal).mul (by fun_prop)).integrable_of_hasCompactSupport
+  ((Complex.continuous_ofReal.comp hg.1.continuous).mul (by fun_prop)).integrable_of_hasCompactSupport
     ((hg.2.comp_left Complex.ofReal_zero).mul_right)
 
 /-- L1B.2. The pole part of the spectral transform is `poleTerm`. -/
@@ -55,6 +55,7 @@ theorem hole_character {g : ℝ → ℝ} (hg : IsEvenTest g) :
 theorem zeroMult_pos {ρ : ℂ} (hρ : ρ ∈ nontrivialZeros) : 0 < zeroMult ρ :=
   GppXiZeroCounting.one_le_zeroMult hρ
 
+open Classical in
 /-- The `π₋` multiplicity: `zeroMult` on nontrivial zeros, `0` elsewhere. -/
 noncomputable def multMinus (ρ : ℂ) : ℕ :=
   if ρ ∈ nontrivialZeros then zeroMult ρ else 0
@@ -63,12 +64,15 @@ noncomputable def multMinus (ρ : ℂ) : ℕ :=
 theorem tsum_subtype_eq (g : ℝ → ℝ) :
     ∑' ρ : nontrivialZeros, (zeroMult ρ : ℂ) * spectralTransform g ρ =
       ∑' ρ : ℂ, (multMinus ρ : ℂ) * spectralTransform g ρ := by
-  rw [tsum_subtype nontrivialZeros
-    (fun ρ => (multMinus ρ : ℂ) * spectralTransform g ρ)]
-  · refine tsum_congr fun ρ => ?_
-    simp [multMinus, ρ.2]
-  · intro ρ hρ
-    simp [multMinus, hρ]
+  calc ∑' ρ : nontrivialZeros, (zeroMult ρ : ℂ) * spectralTransform g ρ
+      = ∑' ρ : nontrivialZeros, (multMinus ρ : ℂ) * spectralTransform g ρ :=
+        tsum_congr fun ρ => by simp [multMinus, ρ.2]
+    _ = ∑' ρ : ℂ, nontrivialZeros.indicator
+          (fun ρ => (multMinus ρ : ℂ) * spectralTransform g ρ) ρ :=
+        tsum_subtype nontrivialZeros (fun ρ => (multMinus ρ : ℂ) * spectralTransform g ρ)
+    _ = ∑' ρ : ℂ, (multMinus ρ : ℂ) * spectralTransform g ρ :=
+        tsum_congr fun ρ => by
+          by_cases hρ : ρ ∈ nontrivialZeros <;> simp [Set.indicator, hρ, multMinus]
 
 /-- The Meyer structure, inhabited with the true multiplicities on the
 even test class (blueprint §4.3 fix + L1B instance). -/
@@ -81,8 +85,10 @@ noncomputable def meyerTrace : MeyerSpectralWeil where
     by_cases hs : s = 0 ∨ s = 1 <;> simp [hs]
   minus_zeros s := by
     by_cases hs : s ∈ nontrivialZeros
-    · simp [multMinus, hs, Nat.pos_iff_ne_zero.mp (zeroMult_pos hs)]
-    · simp [multMinus, hs]
+    · unfold multMinus; rw [if_pos hs]
+      exact ⟨fun _ => hs, fun _ => Nat.pos_iff_ne_zero.mp (zeroMult_pos hs)⟩
+    · unfold multMinus; rw [if_neg hs]
+      exact ⟨fun h => absurd hs (by simpa using h), fun h => absurd h hs⟩
   tracePlus_spectral _ _ := rfl
   traceMinus_spectral _ _ := rfl
   character_identity g hg := by
