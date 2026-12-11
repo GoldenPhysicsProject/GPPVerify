@@ -2853,3 +2853,5 @@ import GppVerify.StandardModel.PauliExclusion
 
 -- Alpöge GRH dependency import (pinned GPP-Review GRH package).
 import GppVerify.RiemannHypothesis.AlpogeGRHImport
+import GppVerify.RiemannHypothesis.HeartFermionFold
+import GppVerify.RiemannHypothesis.HeartFoldHorizon
