@@ -96,8 +96,8 @@ theorem hole_count_unitary (hRH : RiemannHypothesis) :
       ¬ GppUnitaryHologram.IsNormalizable ρ) ∧
     (∀ ρ ∈ strip, 0 < zeroMult ρ → ρ ∈ nontrivialZeros ∧ HoleOrderGE ρ (zeroMult ρ)) ∧
     nontrivialZeros.Countable :=
-  ⟨fun ρ hρ => hole_is_state hRH hρ,
-   fun ρ hρ h => counted_is_hole h hρ,
+  ⟨fun _ρ hρ => hole_is_state hRH hρ,
+   fun _ρ hρ h => counted_is_hole h hρ,
    holes_countable⟩
 
 end GppRiemannCFTThm7
