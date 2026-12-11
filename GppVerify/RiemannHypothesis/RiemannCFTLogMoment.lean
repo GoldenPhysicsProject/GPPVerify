@@ -41,21 +41,23 @@ theorem norm_logPartner_le {θ : ℝ} (hθ : 0 < θ) (j : ℕ) (t : ℝ) :
         mul_le_mul_of_nonneg_left h h1
     _ = (1 + θ) * |Real.log t| ^ j := by ring
 
-theorem measurable_logPartner (θ : ℝ) (j : ℕ) : Measurable (logPartner θ j) :=
-  (measurable_const.pow_const j).smul (measurable_beurling θ) |>.congr
-    (fun t => by simp [logPartner])
+theorem measurable_logPartner (θ : ℝ) (j : ℕ) : Measurable (logPartner θ j) := by
+  unfold logPartner
+  exact (measurable_id.log.pow_const j).smul (measurable_beurling θ)
 
 theorem locallyIntegrableOn_logPartner {θ : ℝ} (hθ : 0 < θ) (j : ℕ) :
     LocallyIntegrableOn (logPartner θ j) (Ioi 0) := by
   have hbound : LocallyIntegrableOn (fun t : ℝ => (1 + θ) * |Real.log t| ^ j)
       (Ioi 0) := by
-    apply ContinuousOn.locallyIntegrableOn _ isOpen_Ioi measurableSet_Ioi
+    apply ContinuousOn.locallyIntegrableOn _ measurableSet_Ioi
     apply ContinuousOn.mul continuousOn_const
     apply ContinuousOn.pow
-    exact continuousOn_abs.comp
-      (Real.continuousOn_log.mono fun t ht => ne_of_gt ht) (fun _ _ => trivial)
-  exact hbound.mono (measurable_logPartner θ j).aestronglyMeasurable
-    (Eventually.of_forall fun t => norm_logPartner_le hθ j t)
+    exact ContinuousOn.abs
+      (Real.continuousOn_log.mono fun t ht => ne_of_gt ht)
+  refine hbound.mono (measurable_logPartner θ j).aestronglyMeasurable
+    (Eventually.of_forall fun t => ?_)
+  rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (by linarith) (pow_nonneg (abs_nonneg _) j))]
+  exact norm_logPartner_le hθ j t
 
 theorem isBigO_logPartner_atTop {θ : ℝ} (hθ : 0 < θ) (hθ1 : θ ≤ 1) (j : ℕ)
     (a : ℝ) : logPartner θ j =O[atTop] (· ^ (-a)) := by
@@ -98,7 +100,8 @@ theorem mellin_logPartner_eq {θ : ℝ} (hθ : 0 < θ) (hθ1 : θ ≤ 1)
     mellin (logPartner θ j) s =
       ∫ x in Ioc (0 : ℝ) 1, (x : ℂ) ^ (s - 1) * (Real.log x : ℂ) ^ j * beurling θ x := by
   have hconv := mellinConvergent_logPartner hθ hθ1 j hs
-  unfold mellin MellinConvergent at hconv ⊢
+  unfold mellin
+  unfold MellinConvergent at hconv
   have hsplit : Ioi (0 : ℝ) = Ioc 0 1 ∪ Ioi 1 := (Ioc_union_Ioi_eq_Ioi zero_le_one).symm
   rw [hsplit, setIntegral_union (Ioc_disjoint_Ioi le_rfl) measurableSet_Ioi
     (hconv.mono_set (by rw [hsplit]; exact subset_union_left))
@@ -123,7 +126,8 @@ theorem hasDerivAt_mellin_logPartner {θ : ℝ} (hθ : 0 < θ) (hθ1 : θ ≤ 1)
     (by linarith [hs.1])).2
   have heq : (fun t : ℝ => Real.log t • logPartner θ j t) = logPartner θ (j + 1) := by
     funext t
-    simp [logPartner, pow_succ, smul_smul, mul_comm]
+    simp [logPartner, pow_succ, mul_comm]
+    ring
   rwa [heq] at h
 
 /-- On the strip, the `j`-th derivative of the hole functional is the
@@ -138,7 +142,7 @@ theorem iteratedDeriv_holeFn_eq_mellin {θ : ℝ} (hθ : 0 < θ) (hθ1 : θ ≤ 
     simp [holeFn]
   | succ j ih =>
     intro s hs
-    rw [iteratedDeriv_succ']
+    rw [iteratedDeriv_succ]
     have hev : iteratedDeriv j (holeFn θ) =ᶠ[𝓝 s] mellin (logPartner θ j) :=
       (EqOn.eventuallyEq_of_mem (fun t ht => ih t ht) (strip_isOpen.mem_nhds hs))
     rw [hev.deriv_eq, (hasDerivAt_mellin_logPartner hθ hθ1 j hs).deriv]
