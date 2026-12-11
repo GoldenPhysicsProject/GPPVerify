@@ -50,7 +50,7 @@ theorem riemannCFT_thm7 (hRH : RiemannHypothesis) :
       ¬ GppUnitaryHologram.IsNormalizable ρ) ∧
     (∀ ρ ∈ strip, 0 < zeroMult ρ → ρ ∈ nontrivialZeros ∧ HoleOrderGE ρ (zeroMult ρ)) ∧
     nontrivialZeros.Countable) :=
-  ⟨fun ρ hρ m => holeOrder_iff hρ m,
+  ⟨fun _ρ hρ m => holeOrder_iff hρ m,
    fun _ hg => hole_character hg,
    weil_count_iff_line,
    semilocal_count,
@@ -59,7 +59,26 @@ theorem riemannCFT_thm7 (hRH : RiemannHypothesis) :
 
 /-- Theorem 7 unconditional, with `hRH` discharged by Alpöge's imported
 proof. The statement is `riemannCFT_thm7`'s, at `hRH := riemannHypothesis`. -/
-theorem riemannCFT_thm7_unconditional :=
+theorem riemannCFT_thm7_unconditional :
+    (∀ ρ ∈ strip, ∀ m : ℕ, HoleOrderGE ρ m ↔ m ≤ zeroMult ρ) ∧
+    (∀ g : ℝ → ℝ, IsEvenTest g →
+      Summable (fun ρ : nontrivialZeros => (zeroMult ρ : ℂ) * spectralTransform g ρ) ∧
+        (spectralTransform g 0 + spectralTransform g 1) -
+            ∑' ρ : nontrivialZeros, (zeroMult ρ : ℂ) * spectralTransform g ρ =
+          (primeSide g : ℂ) - (archimedeanTerm g : ℂ)) ∧
+    (ArithmeticReflectionPositivity ↔ ∀ ρ ∈ nontrivialZeros, ρ.re = 1 / 2) ∧
+    (∀ {f : ℝ → ℝ}, IsTestFunction f → ∀ {L : ℝ},
+      (∀ y : ℝ, L / 2 < |y| → f y = 0) → ∀ {N : ℕ}, L < Real.log (N + 1) →
+      weilForm (autocorr f) = poleTerm (autocorr f) + archimedeanTerm (autocorr f) -
+        ∑ n ∈ Finset.range (N + 1),
+          (Λ n / Real.sqrt n) * (autocorr f (Real.log n) + autocorr f (-(Real.log n)))) ∧
+    ArithmeticReflectionPositivity ∧
+    ((∀ ρ ∈ nontrivialZeros, ρ.re = 1 / 2 ∧ GppUnitaryWeights.IsWeight ρ ∧
+      (∃ M, ∀ᶠ R in atTop, GppCesaroPrincipalSeriesSelector.cesaroMean ρ.re R ≤ M) ∧
+      (∀ᶠ R in atTop, GppCesaroPrincipalSeriesSelector.cesaroMean ρ.re R = 1) ∧
+      ¬ GppUnitaryHologram.IsNormalizable ρ) ∧
+    (∀ ρ ∈ strip, 0 < zeroMult ρ → ρ ∈ nontrivialZeros ∧ HoleOrderGE ρ (zeroMult ρ)) ∧
+    nontrivialZeros.Countable) :=
   riemannCFT_thm7 GppAlpogeImport.riemannHypothesis_alpoge
 
 end GppRiemannCFTThm7
