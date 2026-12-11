@@ -53,7 +53,7 @@ theorem riemannCFT_thm7 (hRH : RiemannHypothesis) :
   ⟨fun ρ hρ m => holeOrder_iff hρ m,
    fun _ hg => hole_character hg,
    weil_count_iff_line,
-   fun hf hsupp hN => semilocal_count hf hsupp hN,
+   semilocal_count,
    weil_positive hRH,
    hole_count_unitary hRH⟩
 
