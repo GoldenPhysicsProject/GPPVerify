@@ -256,18 +256,16 @@ theorem mem_cI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
 set_option maxHeartbeats 0 in
 theorem flintC_247_neg : flintC (247 / 400) < 0 := by
   have h := mem_cI (a := 247 / 400) (by norm_num [Set.mem_Icc])
-  norm_num only [Rat.cast_div, Rat.cast_ofNat] at h
-  refine lt_of_le_of_lt h.2 ?_
+  refine lt_of_le_of_lt (by simpa using h.2) ?_
   have hdec : (cI (247 / 400)).hi < 0 := by decide +kernel
-  exact_mod_cast hdec
+  simpa using (Rat.cast_lt.mpr hdec : ((cI (247 / 400)).hi : ℝ) < ((0 : ℚ) : ℝ))
 
 set_option maxHeartbeats 0 in
 theorem flintC_99_pos : 0 < flintC (99 / 160) := by
   have h := mem_cI (a := 99 / 160) (by norm_num [Set.mem_Icc])
-  norm_num only [Rat.cast_div, Rat.cast_ofNat] at h
-  refine lt_of_lt_of_le ?_ h.1
+  refine lt_of_lt_of_le ?_ (by simpa using h.1)
   have hdec : 0 < (cI (99 / 160)).lo := by decide +kernel
-  exact_mod_cast hdec
+  simpa using (Rat.cast_lt.mpr hdec : ((0 : ℚ) : ℝ) < ((cI (99 / 160)).lo : ℝ))
 
 /-- Flint's crossing bracket: `C` has a zero in `(247/400, 99/160) = (0.6175, 0.61875)`. -/
 theorem exists_crossing_bracket :
@@ -277,18 +275,16 @@ theorem exists_crossing_bracket :
 set_option maxHeartbeats 0 in
 theorem flintC_35_neg : flintC (3 / 5) < 0 := by
   have h := mem_cI (a := 3 / 5) (by norm_num [Set.mem_Icc])
-  norm_num only [Rat.cast_div, Rat.cast_ofNat] at h
-  refine lt_of_le_of_lt h.2 ?_
+  refine lt_of_le_of_lt (by simpa using h.2) ?_
   have hdec : (cI (3 / 5)).hi < 0 := by decide +kernel
-  exact_mod_cast hdec
+  simpa using (Rat.cast_lt.mpr hdec : ((cI (3 / 5)).hi : ℝ) < ((0 : ℚ) : ℝ))
 
 set_option maxHeartbeats 0 in
 theorem flintC_1320_pos : 0 < flintC (13 / 20) := by
   have h := mem_cI (a := 13 / 20) (by norm_num [Set.mem_Icc])
-  norm_num only [Rat.cast_div, Rat.cast_ofNat] at h
-  refine lt_of_lt_of_le ?_ h.1
+  refine lt_of_lt_of_le ?_ (by simpa using h.1)
   have hdec : 0 < (cI (13 / 20)).lo := by decide +kernel
-  exact_mod_cast hdec
+  simpa using (Rat.cast_lt.mpr hdec : ((0 : ℚ) : ℝ) < ((cI (13 / 20)).lo : ℝ))
 
 theorem exists_crossing_coarse :
     ∃ a ∈ Ioo (3 / 5 : ℝ) (13 / 20), flintC a = 0 :=

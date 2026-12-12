@@ -75,16 +75,16 @@ def momentI (k : ℕ) : Ivl :=
 
 /-- The banked literal moment enclosures. -/
 def momentLit : ℕ → Ivl
-  | 0 => ⟨443993786507 / 10 ^ 12, 443993845829 / 10 ^ 12⟩
-  | 1 => ⟨70201445488 / 10 ^ 12, 70201508018 / 10 ^ 12⟩
-  | 2 => ⟨23523566194 / 10 ^ 12, 23523632948 / 10 ^ 12⟩
-  | 3 => ⟨10239786986 / 10 ^ 12, 10239860041 / 10 ^ 12⟩
-  | 4 => ⟨5135422699 / 10 ^ 12, 5135505826 / 10 ^ 12⟩
-  | 5 => ⟨2820906773 / 10 ^ 12, 2821006073 / 10 ^ 12⟩
-  | 6 => ⟨1652535869 / 10 ^ 12, 1652660407 / 10 ^ 12⟩
-  | 7 => ⟨1016067260 / 10 ^ 12, 1016229700 / 10 ^ 12⟩
-  | 8 => ⟨648889942 / 10 ^ 12, 649107185 / 10 ^ 12⟩
-  | 9 => ⟨427312097 / 10 ^ 12, 427605911 / 10 ^ 12⟩
+  | 0 => ⟨443993766676 / 10 ^ 12, 443993865661 / 10 ^ 12⟩
+  | 1 => ⟨70201424852 / 10 ^ 12, 70201528653 / 10 ^ 12⟩
+  | 2 => ⟨23523544505 / 10 ^ 12, 23523654638 / 10 ^ 12⟩
+  | 3 => ⟨10239763721 / 10 ^ 12, 10239883306 / 10 ^ 12⟩
+  | 4 => ⟨5135396916 / 10 ^ 12, 5135531609 / 10 ^ 12⟩
+  | 5 => ⟨2820876946 / 10 ^ 12, 2821035899 / 10 ^ 12⟩
+  | 6 => ⟨1652499733 / 10 ^ 12, 1652696542 / 10 ^ 12⟩
+  | 7 => ⟨1016021648 / 10 ^ 12, 1016275313 / 10 ^ 12⟩
+  | 8 => ⟨648830629 / 10 ^ 12, 649166498 / 10 ^ 12⟩
+  | 9 => ⟨427233641 / 10 ^ 12, 427684366 / 10 ^ 12⟩
   | _ + 10 => ⟨0, 0⟩
 
 theorem errHalf_bound {k : ℕ} (hk : k ≤ 9) :
@@ -131,7 +131,7 @@ theorem simpsonNodes_mem {a w : ℚ} (hw : 0 ≤ w) {N : ℕ} {p : ℚ × ℚ}
   have hi1 : (i : ℚ) + 1 ≤ N := by exact_mod_cast hi
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl | rfl <;> constructor <;> dsimp only <;>
-    nlinarith [hw, hiR, hi1, mul_nonneg hw (Nat.cast_nonneg i),
+    push_cast only [Nat.cast_add, Nat.cast_one] <;> nlinarith [hw, hiR, hi1, mul_nonneg hw (Nat.cast_nonneg i),
       mul_le_mul_of_nonneg_right hiR hw, mul_le_mul_of_nonneg_right hi1 hw]
 
 /-- The interval Simpson computation encloses the Simpson sum. -/
@@ -207,7 +207,7 @@ theorem abs_tail_le (k : ℕ) :
         abs_of_nonneg (pow_nonneg (by linarith [hu.1]) _)]
       calc bumpProfile u * u ^ (2 * k) ≤ (1 / 10 ^ 13) * 1 := by
             refine mul_le_mul (bumpProfile_le_tail ⟨hu.1.le, hu.2⟩)
-              (pow_le_one₀ (by linarith [hu.1]) hu.2) (by positivity) (by positivity)
+              (pow_le_one₀ (by linarith [hu.1]) hu.2) (pow_nonneg (by linarith [hu.1]) _) (by norm_num)
         _ = 1 / 10 ^ 13 := mul_one _)
   rw [Real.norm_eq_abs] at h
   refine le_trans h (le_of_eq ?_)
@@ -231,6 +231,8 @@ theorem mem_moment_half {k : ℕ} (hk : k ≤ 9) :
       norm_num
   have hmem := mem_momentSimpsonI (k := k) hnodes
   rw [simpson_list_sum (fun u => bumpProfile u * u ^ (2 * k))] at hmem
+  norm_num only [Nat.cast_ofNat, Rat.cast_div, Rat.cast_ofNat, Rat.cast_zero]
+    at hmem hsimpson
   have hsimpson := simpson_composite_error_le (f := bumpMomentDeriv k 0)
     (f₁ := bumpMomentDeriv k 1) (f₂ := bumpMomentDeriv k 2) (f₃ := bumpMomentDeriv k 3)
     (f₄ := bumpMomentDeriv k 4) (a := 0) (w := 1 / 160) (M := momentBoundHalf k)
@@ -262,7 +264,7 @@ theorem mem_moment_half {k : ℕ} (hk : k ≤ 9) :
         push_cast
         ring
     · norm_num
-  exact herr
+  simpa using herr
 
 /-- The other Simpson half of the moment enclosure. -/
 theorem mem_moment_right {k : ℕ} (hk : k ≤ 9) :
@@ -278,6 +280,8 @@ theorem mem_moment_right {k : ℕ} (hk : k ≤ 9) :
       norm_num
   have hmem := mem_momentSimpsonI (k := k) hnodes
   rw [simpson_list_sum (fun u => bumpProfile u * u ^ (2 * k))] at hmem
+  norm_num only [Nat.cast_ofNat, Rat.cast_div, Rat.cast_ofNat, Rat.cast_zero]
+    at hmem hsimpson
   have hsimpson := simpson_composite_error_le (f := bumpMomentDeriv k 0)
     (f₁ := bumpMomentDeriv k 1) (f₂ := bumpMomentDeriv k 2) (f₃ := bumpMomentDeriv k 3)
     (f₄ := bumpMomentDeriv k 4) (a := 1 / 2) (w := 31 / 10240) (M := momentBound k)
@@ -314,7 +318,7 @@ theorem mem_moment_right {k : ℕ} (hk : k ≤ 9) :
         push_cast
         ring
     · norm_num
-  exact herr
+  simpa using herr
 
 theorem moment_eq (k : ℕ) :
     moment k = 2 * ((∫ u in (0 : ℝ)..(1 / 2), bumpProfile u * u ^ (2 * k))
