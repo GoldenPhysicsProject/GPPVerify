@@ -100,7 +100,6 @@ theorem abs_le_of_hasDerivAt_bound {R S : ℝ → ℝ} {m h M c : ℝ} {k : ℕ}
           have h1 := hbase.pow (k + 1)
           refine h1.congr_deriv ?_
           rw [Nat.add_sub_cancel]
-          simp only [id_eq]
           push_cast
           ring
         have h2 := (hpow.const_mul (-M * c)).div_const ((k : ℝ) + 1)
@@ -309,7 +308,7 @@ theorem simpson_error_le {f f₁ f₂ f₃ f₄ : ℝ → ℝ} {m h M : ℝ} (hh
       have h1 := integral_comp_sub_right (fun x => M * x ^ 4 / 24) m (a := m - h) (b := m + h)
       rw [show m - h - m = -h by ring, show m + h - m = h by ring] at h1
       rw [h1, show (fun x : ℝ => M * x ^ 4 / 24) = fun x => (M / 24) * x ^ 4
-        from funext fun x => by ring, intervalIntegral.integral_const_mul, intervalIntegral.integral_pow]
+        from funext fun x => by ring, intervalIntegral.integral_const_mul, integral_pow]
       ring
     calc |∫ x in (m - h)..(m + h), R x| = ‖∫ x in (m - h)..(m + h), R x‖ := by
           rw [Real.norm_eq_abs]
@@ -362,18 +361,19 @@ theorem simpson_composite_error_le {f f₁ f₂ f₃ f₄ : ℝ → ℝ} {a w M 
   | zero => simp
   | succ N ih =>
     rw [Nat.cast_add, Nat.cast_one] at hM ⊢
+    have heq : a + ((N : ℝ) + 1) * w = a + N * w + w := by ring
+    rw [heq] at hM ⊢
     have hM' : ∀ x ∈ Icc a (a + N * w), |f₄ x| ≤ M := by
       intro x hx
       refine hM x ⟨hx.1, ?_⟩
-      have heq : a + (N + 1) * w = (a + N * w) + w := by ring
       linarith [hx.2, hw.le]
     have ih' := ih hM'
-    have hpanel : |(∫ x in (a + N * w)..(a + (N + 1) * w), f x)
+    have hpanel : |(∫ x in (a + N * w)..(a + N * w + w), f x)
           - ((w / 2) / 3) * (f (a + N * w) + 4 * f (a + N * w + w / 2)
-            + f (a + (N + 1) * w))|
+            + f (a + N * w + w))|
         ≤ M * w ^ 5 / 720 := by
       have hmid : a + N * w + w / 2 - w / 2 = a + N * w := by ring
-      have hmid2 : a + N * w + w / 2 + w / 2 = a + (N + 1) * w := by
+      have hmid2 : a + N * w + w / 2 + w / 2 = a + N * w + w := by
         push_cast
         ring
       have hNw : (0:ℝ) ≤ N * w := by positivity
@@ -383,32 +383,32 @@ theorem simpson_composite_error_le {f f₁ f₂ f₃ f₄ : ℝ → ℝ} {a w M 
       rw [hmid, hmid2] at h
       refine le_trans h (le_of_eq ?_)
       ring
-    have hIntSplit : ∫ x in a..(a + (N + 1) * w), f x
-        = (∫ x in a..(a + N * w), f x) + ∫ x in (a + N * w)..(a + (N + 1) * w), f x := by
+    have hIntSplit : ∫ x in a..(a + N * w + w), f x
+        = (∫ x in a..(a + N * w), f x) + ∫ x in (a + N * w)..(a + N * w + w), f x := by
       rw [integral_add_adjacent_intervals (hcont.intervalIntegrable a (a + N * w))
-        (hcont.intervalIntegrable (a + N * w) (a + (N + 1) * w))]
+        (hcont.intervalIntegrable (a + N * w) (a + N * w + w))]
     rw [Finset.sum_range_succ, hIntSplit]
     have hdecomp : (∫ x in a..(a + N * w), f x)
-          + ∫ x in (a + N * w)..(a + (N + 1) * w), f x
+          + ∫ x in (a + N * w)..(a + N * w + w), f x
           - (w / 6) * ((∑ i ∈ Finset.range N,
               (f (a + i * w) + 4 * f (a + i * w + w / 2) + f (a + (i + 1) * w)))
-            + (f (a + N * w) + 4 * f (a + N * w + w / 2) + f (a + (N + 1) * w)))
+            + (f (a + N * w) + 4 * f (a + N * w + w / 2) + f (a + N * w + w)))
         = ((∫ x in a..(a + N * w), f x)
             - (w / 6) * ∑ i ∈ Finset.range N,
               (f (a + i * w) + 4 * f (a + i * w + w / 2) + f (a + (i + 1) * w)))
-          + ((∫ x in (a + N * w)..(a + (N + 1) * w), f x)
+          + ((∫ x in (a + N * w)..(a + N * w + w), f x)
             - ((w / 2) / 3) * (f (a + N * w) + 4 * f (a + N * w + w / 2)
-              + f (a + (N + 1) * w))) := by ring
+              + f (a + N * w + w))) := by ring
     rw [hdecomp]
     calc |((∫ x in a..(a + N * w), f x)
             - (w / 6) * ∑ i ∈ Finset.range N,
               (f (a + i * w) + 4 * f (a + i * w + w / 2) + f (a + (i + 1) * w)))
-          + ((∫ x in (a + N * w)..(a + (N + 1) * w), f x)
+          + ((∫ x in (a + N * w)..(a + N * w + w), f x)
             - ((w / 2) / 3) * (f (a + N * w) + 4 * f (a + N * w + w / 2)
-              + f (a + (N + 1) * w)))|
+              + f (a + N * w + w)))|
         ≤ N * M * w ^ 5 / 720 + M * w ^ 5 / 720 :=
           le_trans (abs_add_le _ _) (add_le_add ih' hpanel)
-      _ = (N + 1) * M * w ^ 5 / 720 := by ring
+      _ = ((N : ℝ) + 1) * M * w ^ 5 / 720 := by ring
 
 end GppSimpson
 
