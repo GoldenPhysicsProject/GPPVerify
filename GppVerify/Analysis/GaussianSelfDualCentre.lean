@@ -29,6 +29,8 @@ of the trunk: invariant under the involution, normalized, positive, even.
 
 open Complex MeasureTheory Real
 
+open scoped FourierTransform
+
 namespace GppGaussianCentre
 
 /-- The Gaussian family at width parameter `b`: `gauss b x = exp (-π b x²)`. -/
@@ -75,20 +77,20 @@ theorem integral_gauss_one : ∫ x : ℝ, gauss 1 x = 1 := by
     have := integral_gaussian π
     rw [div_self Real.pi_ne_zero, Real.sqrt_one] at this
     convert this using 2 with x
-    ring_nf
-  have h2 : (∫ x : ℝ, gauss 1 x) = ((∫ x : ℝ, Real.exp (-π * x ^ 2) : ℝ) : ℂ) := by
-    rw [integral_ofReal]
-    apply integral_congr_ae
-    filter_upwards with x
+  have hfun : gauss 1 = fun x : ℝ => ((Real.exp (-π * x ^ 2) : ℝ) : ℂ) := by
+    funext x
     simp [gauss, Complex.ofReal_exp]
     ring_nf
-  rw [h2, h]
+  rw [hfun, integral_ofReal, h]
   norm_num
 
 /-- The centred Gaussian is positive: its real part is everywhere positive. -/
 theorem gauss_one_re_pos (x : ℝ) : 0 < (gauss 1 x).re := by
-  simp [gauss, Complex.exp_re]
-  positivity
+  have h : gauss 1 x = ((Real.exp (-π * x ^ 2) : ℝ) : ℂ) := by
+    simp [gauss, Complex.ofReal_exp]
+    ring_nf
+  rw [h]
+  simp [Real.exp_pos]
 
 /-- The centred Gaussian is even. -/
 theorem gauss_one_even : Function.Even (gauss 1) := by
