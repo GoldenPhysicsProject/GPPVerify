@@ -36,9 +36,10 @@ identification is therefore NOT assumed silently anywhere in this file:
 hypothesis `hQW : QWlam = A - Pr τ N c f`, under which the identity holds
 verbatim for `QWlam`.
 
-**Scope.** This is an algebraic identity about translates in an inner
-product space. It does not prove the sign target, positivity of any Weil
-form, or RH.
+**Scope.** The proved statements are the algebraic identity and its
+corollaries for translates in an inner product space, about the abstract
+`QW := A - Pr` above, and for `QWlam` under the explicit identification
+hypothesis `hQW`.
 -/
 
 open scoped InnerProductSpace
