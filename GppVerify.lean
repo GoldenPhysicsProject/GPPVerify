@@ -2867,3 +2867,4 @@ import GppVerify.RiemannHypothesis.IntervalEnclosure
 import GppVerify.RiemannHypothesis.BumpDerivativeBounds
 import GppVerify.RiemannHypothesis.WindowCrossingMoments
 import GppVerify.RiemannHypothesis.RhoBarEnclosure
+import GppVerify.RiemannHypothesis.HatPoleEnclosure

@@ -21,7 +21,7 @@ jobs:
     env:
       # Front: queue item 5, Flint's window-class crossing formalization
       MODULES: >-
-        GppVerify.RiemannHypothesis.WindowCrossing GppVerify.RiemannHypothesis.SimpsonQuadrature GppVerify.RiemannHypothesis.IntervalEnclosure GppVerify.RiemannHypothesis.BumpDerivativeBounds GppVerify.RiemannHypothesis.WindowCrossingMoments GppVerify.RiemannHypothesis.RhoBarEnclosure
+        GppVerify.RiemannHypothesis.WindowCrossing GppVerify.RiemannHypothesis.SimpsonQuadrature GppVerify.RiemannHypothesis.IntervalEnclosure GppVerify.RiemannHypothesis.BumpDerivativeBounds GppVerify.RiemannHypothesis.WindowCrossingMoments GppVerify.RiemannHypothesis.RhoBarEnclosure GppVerify.RiemannHypothesis.HatPoleEnclosure
 
     steps:
       - uses: actions/checkout@v4
