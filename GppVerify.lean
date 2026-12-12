@@ -2864,3 +2864,4 @@ import GppVerify.RiemannHypothesis.RiemannCFTWeilCount
 import GppVerify.RiemannHypothesis.WindowCrossing
 import GppVerify.RiemannHypothesis.SimpsonQuadrature
 import GppVerify.RiemannHypothesis.IntervalEnclosure
+import GppVerify.RiemannHypothesis.BumpDerivativeBounds
