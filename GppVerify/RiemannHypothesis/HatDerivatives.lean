@@ -46,7 +46,7 @@ theorem hasCompactSupport_flintBump {a : ℝ} (ha : 0 < a) :
   intro x hx
   by_contra hcon
   apply hx
-  simp only [Function.mem_support, not_not]
+  simp only [ne_eq, not_not]
   refine GppHat.flintBump_eq_zero_of_abs_ge ha ?_
   simp only [mem_Icc, not_and, not_le] at hcon
   rcases le_total x (-a) with h | h
@@ -129,7 +129,6 @@ theorem hasDerivAt_hatIntegrand {a : ℝ} {j : ℕ} (hj : j ≤ 3) (x t : ℝ) :
     refine (h.congr_of_eventuallyEq ?_).congr_deriv ?_
     · filter_upwards with s
       simp [hatIntegrand]
-      ring
     · simp only [hatIntegrand]
       ring
   · have h := (((Real.hasDerivAt_cos (t * x)).comp t hlin).const_mul (-x ^ 2)).const_mul
@@ -137,7 +136,6 @@ theorem hasDerivAt_hatIntegrand {a : ℝ} {j : ℕ} (hj : j ≤ 3) (x t : ℝ) :
     refine (h.congr_of_eventuallyEq ?_).congr_deriv ?_
     · filter_upwards with s
       simp [hatIntegrand]
-      ring
     · simp only [hatIntegrand]
       ring
   · have h := (((Real.hasDerivAt_sin (t * x)).comp t hlin).const_mul (x ^ 3)).const_mul
@@ -145,7 +143,6 @@ theorem hasDerivAt_hatIntegrand {a : ℝ} {j : ℕ} (hj : j ≤ 3) (x t : ℝ) :
     refine (h.congr_of_eventuallyEq ?_).congr_deriv ?_
     · filter_upwards with s
       simp [hatIntegrand]
-      ring
     · simp only [hatIntegrand]
       ring
 
@@ -202,7 +199,7 @@ theorem abs_hatDeriv_le {a : ℝ} (ha : a ∈ Icc (3 / 5) (13 / 20)) {j : ℕ} (
       show ‖hatIntegrand a j x t‖ ≤ flintBump a x * a ^ j
       rw [Real.norm_eq_abs]
       exact abs_hatIntegrand_le haR hj x t)) ?_
-  rw [← integral_mul_const, integral_flintBump haR]
+  rw [integral_mul_const, integral_flintBump haR]
   have hm0 := moment_zero_le
   have hnn := moment_nonneg 0
   have h1 : a * moment 0 * a ^ j ≤ 13 / 20 * (444 / 1000) * (13 / 20) ^ j := by
