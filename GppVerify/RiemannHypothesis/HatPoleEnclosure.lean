@@ -58,7 +58,7 @@ theorem abs_cos_sub_sum_le {y : ℝ} (hy : |y| ≤ 41 / 10) :
     rw [Real.cos_eq_tsum]
     have h := (Real.hasSum_cos y).summable.sum_add_tsum_nat_add 10
     linarith [h]
-  rw [htail]
+  rw [htail, ← Real.norm_eq_abs]
   refine le_trans (norm_tsum_le_tsum_norm ?_) ?_
   · exact Summable.of_norm_bounded
       (summable_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 1 / 25) (by norm_num)
@@ -291,7 +291,8 @@ theorem pole_eq {a : ℝ} (ha : 0 < a) :
       = a * (2 * ∫ u in (-1)..1, bumpProfile u * Real.cosh (a * u / 2)) by ring,
     ← intervalIntegral.integral_const_mul]
   congr 1
-  refine intervalIntegral.integral_congr fun u _ => ?_
+  apply intervalIntegral.integral_congr
+  intro u _
   unfold flintBump
   rw [mul_div_cancel_left₀ u (ne_of_gt ha)]
   ring
@@ -354,8 +355,10 @@ theorem mem_hatI {a t : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20))
           + ∫ u in (-1)..1, bumpProfile u
               * (Real.cos (a * t * u)
                 - ∑ k ∈ Finset.range 10, (-1) ^ k * (a * t * u) ^ (2 * k) / ((2 * k).factorial : ℝ)) := by
-      rw [← intervalIntegral.integral_add
-        (IntervalIntegrable.sum _ hint1) hint2]
+      have hadd := intervalIntegral.integral_add
+        (IntervalIntegrable.sum _ hint1) hint2
+      simp only [Finset.sum_apply] at hadd
+      rw [← hadd]
       refine intervalIntegral.integral_congr fun u _ => ?_
       rw [Finset.mul_sum]
       congr 1
@@ -375,8 +378,8 @@ theorem mem_hatI {a t : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20))
         * (Real.cos (a * t * u)
           - ∑ k ∈ Finset.range 10, (-1) ^ k * (a * t * u) ^ (2 * k) / ((2 * k).factorial : ℝ))|
       ≤ 1 / 1000000 := by
+    rw [← Real.norm_eq_abs]
     refine le_trans (intervalIntegral.norm_integral_le_integral_norm (by norm_num)) ?_
-    rw [Real.norm_eq_abs] at *
     refine le_trans (intervalIntegral.integral_mono_on (by norm_num)
       ?_ ?_ ?_) ?_
     · exact ((continuous_bumpProfile.mul (by fun_prop :
@@ -464,8 +467,10 @@ theorem mem_poleI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
           + ∫ u in (-1)..1, bumpProfile u
               * (Real.cosh (a * u / 2)
                 - ∑ k ∈ Finset.range 10, (a * u / 2) ^ (2 * k) / ((2 * k).factorial : ℝ)) := by
-      rw [← intervalIntegral.integral_add
-        (IntervalIntegrable.sum _ hint1) hint2]
+      have hadd := intervalIntegral.integral_add
+        (IntervalIntegrable.sum _ hint1) hint2
+      simp only [Finset.sum_apply] at hadd
+      rw [← hadd]
       refine intervalIntegral.integral_congr fun u _ => ?_
       rw [Finset.mul_sum]
       congr 1
@@ -485,8 +490,8 @@ theorem mem_poleI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
         * (Real.cosh (a * u / 2)
           - ∑ k ∈ Finset.range 10, (a * u / 2) ^ (2 * k) / ((2 * k).factorial : ℝ))|
       ≤ 1 / 10000000 := by
+    rw [← Real.norm_eq_abs]
     refine le_trans (intervalIntegral.norm_integral_le_integral_norm (by norm_num)) ?_
-    rw [Real.norm_eq_abs] at *
     refine le_trans (intervalIntegral.integral_mono_on (by norm_num)
       ?_ ?_ ?_) ?_
     · exact ((continuous_bumpProfile.mul (by fun_prop :
