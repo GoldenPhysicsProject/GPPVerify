@@ -68,7 +68,7 @@ theorem width_fixed_iff {b : ℝ} (hb : 0 < b) : 1 / b = b ↔ b = 1 := by
 
 /-- On the log-width coordinate the width inversion is negation — the span-1
 shadow involution at `d = 0`, centred at `log b = 0`. -/
-theorem log_width_inversion {b : ℝ} (hb : 0 < b) :
+theorem log_width_inversion {b : ℝ} (_hb : 0 < b) :
     Real.log (1 / b) = GppSelfDual.shadow 0 (Real.log b) := by
   simp [GppSelfDual.shadow, Real.log_inv]
 
