@@ -79,10 +79,12 @@ theorem integral_gauss_one : ∫ x : ℝ, gauss 1 x = 1 := by
     rw [div_self Real.pi_ne_zero, Real.sqrt_one] at this
     convert this using 2 with x
   have h2 : (∫ x : ℝ, gauss 1 x) = ((∫ x : ℝ, Real.exp (-π * x ^ 2) : ℝ) : ℂ) := by
-    rw [← integral_ofReal]
-    apply integral_congr_ae
-    filter_upwards with x
-    simp [gauss, Complex.ofReal_exp]
+    calc (∫ x : ℝ, gauss 1 x)
+        = ∫ x : ℝ, ((Real.exp (-π * x ^ 2) : ℝ) : ℂ) := by
+          apply integral_congr_ae
+          filter_upwards with x
+          simp [gauss, Complex.ofReal_exp]
+      _ = ((∫ x : ℝ, Real.exp (-π * x ^ 2) : ℝ) : ℂ) := integral_ofReal
   rw [h2, h]
   norm_num
 
