@@ -28,17 +28,25 @@ open MeasureTheory Set intervalIntegral
 
 namespace GppSimpson
 
-/-- **Iterated remainder bound.** If `R` vanishes at `m`, has derivative `S` everywhere,
-and `|S t| ≤ M * c * |t - m| ^ k` on `[m - h, m + h]`, then
+/-- **Iterated remainder bound.** If `R` vanishes at `m`, has derivative `S` on
+`[m - h, m + h]`, and `|S t| ≤ M * c * |t - m| ^ k` there, then
 `|R x| ≤ M * c * |x - m| ^ (k + 1) / (k + 1)` there. -/
-theorem abs_le_of_hasDerivAt_bound {R S : ℝ → ℝ} {m h M c : ℝ} {k : ℕ}
-    (hR : ∀ x, HasDerivAt R (S x) x) (hS : Continuous S) (hRm : R m = 0)
+theorem abs_le_of_hasDerivAt_bound {R S : ℝ → ℝ} {m h M c : ℝ} {k : ℕ} (hh : 0 ≤ h)
+    (hR : ∀ x ∈ Icc (m - h) (m + h), HasDerivAt R (S x) x)
+    (hS : ContinuousOn S (Icc (m - h) (m + h))) (hRm : R m = 0)
     (hbound : ∀ t ∈ Icc (m - h) (m + h), |S t| ≤ M * c * |t - m| ^ k)
     {x : ℝ} (hx : x ∈ Icc (m - h) (m + h)) :
     |R x| ≤ M * c * |x - m| ^ (k + 1) / (k + 1) := by
   have hk1 : ((k : ℝ) + 1) ≠ 0 := by positivity
   have hRx : R x = ∫ t in m..x, S t := by
-    rw [integral_eq_sub_of_hasDerivAt (fun y _ => hR y) (hS.intervalIntegrable m x), hRm, sub_zero]
+    have hintS : IntervalIntegrable S volume m x := by
+      rcases le_total m x with hmx | hmx
+      · exact (hS.mono (Icc_subset_Icc (by linarith [hx.1]) hx.2)).intervalIntegrable_of_Icc hmx
+      · exact ((hS.mono (Icc_subset_Icc hx.1 (by linarith [hx.2]))).intervalIntegrable_of_Icc
+          hmx).symm
+    rw [integral_eq_sub_of_hasDerivAt (fun y hy => hR y ?_) hintS, hRm, sub_zero]
+    rw [mem_uIcc] at hy
+    rcases hy with ⟨hy1, hy2⟩ | ⟨hy1, hy2⟩ <;> constructor <;> linarith [hx.1, hx.2]
   rcases le_total m x with hmx | hmx
   · have hbound' : ∀ᵐ t : ℝ, t ∈ Ioc m x → ‖S t‖ ≤ M * c * (t - m) ^ k := by
       refine Filter.Eventually.of_forall fun t ht => ?_
@@ -126,8 +134,10 @@ functions `f₁, f₂, f₃, f₄` and `|f₄| ≤ M` on `[m - h, m + h]`, the S
 `(h / 3) * (f (m - h) + 4 * f m + f (m + h))` differs from the integral by at most
 `2 * M * h ^ 5 / 45`. -/
 theorem simpson_error_le {f f₁ f₂ f₃ f₄ : ℝ → ℝ} {m h M : ℝ} (hh : 0 < h)
-    (h₁ : ∀ x, HasDerivAt f (f₁ x) x) (h₂ : ∀ x, HasDerivAt f₁ (f₂ x) x)
-    (h₃ : ∀ x, HasDerivAt f₂ (f₃ x) x) (h₄ : ∀ x, HasDerivAt f₃ (f₄ x) x)
+    (h₁ : ∀ x ∈ Icc (m - h) (m + h), HasDerivAt f (f₁ x) x)
+    (h₂ : ∀ x ∈ Icc (m - h) (m + h), HasDerivAt f₁ (f₂ x) x)
+    (h₃ : ∀ x ∈ Icc (m - h) (m + h), HasDerivAt f₂ (f₃ x) x)
+    (h₄ : ∀ x ∈ Icc (m - h) (m + h), HasDerivAt f₃ (f₄ x) x)
     (hM : ∀ x ∈ Icc (m - h) (m + h), |f₄ x| ≤ M) :
     |(∫ x in (m - h)..(m + h), f x) - (h / 3) * (f (m - h) + 4 * f m + f (m + h))|
       ≤ 2 * M * h ^ 5 / 45 := by
@@ -138,22 +148,25 @@ theorem simpson_error_le {f f₁ f₂ f₃ f₄ : ℝ → ℝ} {m h M : ℝ} (hh
   set R₁ : ℝ → ℝ := fun x => f₁ x - f₁ m - (x - m) * f₂ m - (x - m) ^ 2 / 2 * f₃ m with hR₁
   set R : ℝ → ℝ := fun x => f x - f m - (x - m) * f₁ m - (x - m) ^ 2 / 2 * f₂ m
     - (x - m) ^ 3 / 6 * f₃ m with hR
-  have hcont₃ : Continuous f₃ := continuous_iff_continuousAt.2 fun x => (h₄ x).continuousAt
-  have hcont₂ : Continuous f₂ := continuous_iff_continuousAt.2 fun x => (h₃ x).continuousAt
-  have hcont₁ : Continuous f₁ := continuous_iff_continuousAt.2 fun x => (h₂ x).continuousAt
-  have hcont : Continuous f := continuous_iff_continuousAt.2 fun x => (h₁ x).continuousAt
-  have hd₃ : ∀ x, HasDerivAt R₃ (f₄ x) x := fun x => (h₄ x).sub_const _
-  have hd₂ : ∀ x, HasDerivAt R₂ (R₃ x) x := by
-    intro x
+  have hcont₃ : ContinuousOn f₃ (Icc (m - h) (m + h)) :=
+    fun x hx => (h₄ x hx).continuousAt.continuousWithinAt
+  have hcont₂ : ContinuousOn f₂ (Icc (m - h) (m + h)) :=
+    fun x hx => (h₃ x hx).continuousAt.continuousWithinAt
+  have hcont₁ : ContinuousOn f₁ (Icc (m - h) (m + h)) :=
+    fun x hx => (h₂ x hx).continuousAt.continuousWithinAt
+  have hd₃ : ∀ x ∈ Icc (m - h) (m + h), HasDerivAt R₃ (f₄ x) x :=
+    fun x hx => (h₄ x hx).sub_const _
+  have hd₂ : ∀ x ∈ Icc (m - h) (m + h), HasDerivAt R₂ (R₃ x) x := by
+    intro x hx
     have hbase : HasDerivAt (fun t : ℝ => t - m) 1 x := by
       simpa using (hasDerivAt_id x).sub_const m
     have hterm := hbase.mul_const (f₃ m)
-    have h := ((h₃ x).sub_const (f₂ m)).sub hterm
+    have h := ((h₃ x hx).sub_const (f₂ m)).sub hterm
     refine h.congr_deriv ?_
     simp only [hR₃]
     ring
-  have hd₁ : ∀ x, HasDerivAt R₁ (R₂ x) x := by
-    intro x
+  have hd₁ : ∀ x ∈ Icc (m - h) (m + h), HasDerivAt R₁ (R₂ x) x := by
+    intro x hx
     have hbase : HasDerivAt (fun t : ℝ => t - m) 1 x := by
       simpa using (hasDerivAt_id x).sub_const m
     have hterm1 := hbase.mul_const (f₂ m)
@@ -164,12 +177,12 @@ theorem simpson_error_le {f f₁ f₂ f₃ f₄ : ℝ → ℝ} {m h M : ℝ} (hh
       have h := (hpow.div_const 2).mul_const (f₃ m)
       refine h.congr_deriv ?_
       ring
-    have h := (((h₂ x).sub_const (f₁ m)).sub hterm1).sub hterm2
+    have h := (((h₂ x hx).sub_const (f₁ m)).sub hterm1).sub hterm2
     refine h.congr_deriv ?_
     simp only [hR₂]
     ring
-  have hd : ∀ x, HasDerivAt R (R₁ x) x := by
-    intro x
+  have hd : ∀ x ∈ Icc (m - h) (m + h), HasDerivAt R (R₁ x) x := by
+    intro x hx
     have hbase : HasDerivAt (fun t : ℝ => t - m) 1 x := by
       simpa using (hasDerivAt_id x).sub_const m
     have hterm1 := hbase.mul_const (f₁ m)
@@ -188,26 +201,36 @@ theorem simpson_error_le {f f₁ f₂ f₃ f₄ : ℝ → ℝ} {m h M : ℝ} (hh
       have h := (hpow.div_const 6).mul_const (f₃ m)
       refine h.congr_deriv ?_
       ring
-    have h := ((((h₁ x).sub_const (f m)).sub hterm1).sub hterm2).sub hterm3
+    have h := ((((h₁ x hx).sub_const (f m)).sub hterm1).sub hterm2).sub hterm3
     refine h.congr_deriv ?_
     simp only [hR₁]
     ring
   -- Remainder bounds.
-  have hcontR₃ : Continuous R₃ := hcont₃.sub continuous_const
-  have hcontR₂ : Continuous R₂ := by
+  have hcontR₃ : ContinuousOn R₃ (Icc (m - h) (m + h)) :=
+    hcont₃.sub continuousOn_const
+  have hcontR₂ : ContinuousOn R₂ (Icc (m - h) (m + h)) := by
     rw [hR₂]
-    fun_prop
-  have hcontR₁ : Continuous R₁ := by
+    exact (hcont₂.sub continuousOn_const).sub
+      ((continuousOn_id.sub continuousOn_const).mul continuousOn_const)
+  have hcontR₁ : ContinuousOn R₁ (Icc (m - h) (m + h)) := by
     rw [hR₁]
-    fun_prop
-  have hcontR : Continuous R := by
+    exact ((hcont₁.sub continuousOn_const).sub
+      ((continuousOn_id.sub continuousOn_const).mul continuousOn_const)).sub
+      (((continuousOn_id.sub continuousOn_const).pow 2).div_const 2 |>.mul continuousOn_const)
+  have hcontR : ContinuousOn R (Icc (m - h) (m + h)) := by
+    have hcont : ContinuousOn f (Icc (m - h) (m + h)) :=
+      fun x hx => (h₁ x hx).continuousAt.continuousWithinAt
     rw [hR]
-    fun_prop
+    exact (((hcont.sub continuousOn_const).sub
+      ((continuousOn_id.sub continuousOn_const).mul continuousOn_const)).sub
+      (((continuousOn_id.sub continuousOn_const).pow 2).div_const 2 |>.mul
+        continuousOn_const)).sub
+      (((continuousOn_id.sub continuousOn_const).pow 3).div_const 6 |>.mul continuousOn_const)
   have hb₃ : ∀ x ∈ Icc (m - h) (m + h), |R₃ x| ≤ M * |x - m| := by
     intro x hx
     have hm_mem : m ∈ Icc (m - h) (m + h) := ⟨by linarith, by linarith⟩
     have h := (convex_Icc (m - h) (m + h)).norm_image_sub_le_of_norm_hasDerivWithin_le
-      (fun y _ => (hd₃ y).hasDerivWithinAt)
+      (fun y hy => (hd₃ y hy).hasDerivWithinAt)
       (fun y hy => by rw [Real.norm_eq_abs]; exact hM y hy) hx hm_mem
     have hRm : R₃ m = 0 := by simp [hR₃]
     rw [hRm, zero_sub, norm_neg, Real.norm_eq_abs, Real.norm_eq_abs,
@@ -215,19 +238,19 @@ theorem simpson_error_le {f f₁ f₂ f₃ f₄ : ℝ → ℝ} {m h M : ℝ} (hh
     exact h
   have hb₂ : ∀ x ∈ Icc (m - h) (m + h), |R₂ x| ≤ M * |x - m| ^ 2 / 2 := by
     intro x hx
-    have h := abs_le_of_hasDerivAt_bound (c := 1) (k := 1) hd₂ hcontR₃
+    have h := abs_le_of_hasDerivAt_bound hh.le (c := 1) (k := 1) hd₂ hcontR₃
       (by simp [hR₂]) (fun t ht => by simpa using hb₃ t ht) hx
     refine le_trans h (le_of_eq ?_)
     ring
   have hb₁ : ∀ x ∈ Icc (m - h) (m + h), |R₁ x| ≤ M * |x - m| ^ 3 / 6 := by
     intro x hx
-    have h := abs_le_of_hasDerivAt_bound (c := 1 / 2) (k := 2) hd₁ hcontR₂
+    have h := abs_le_of_hasDerivAt_bound hh.le (c := 1 / 2) (k := 2) hd₁ hcontR₂
       (by simp [hR₁]) (fun t ht => le_trans (hb₂ t ht) (le_of_eq (by ring))) hx
     refine le_trans h (le_of_eq ?_)
     ring
   have hb : ∀ x ∈ Icc (m - h) (m + h), |R x| ≤ M * |x - m| ^ 4 / 24 := by
     intro x hx
-    have h := abs_le_of_hasDerivAt_bound (c := 1 / 6) (k := 3) hd hcontR₁
+    have h := abs_le_of_hasDerivAt_bound hh.le (c := 1 / 6) (k := 3) hd hcontR₁
       (by simp [hR]) (fun t ht => le_trans (hb₁ t ht) (le_of_eq (by ring))) hx
     refine le_trans h (le_of_eq ?_)
     ring
@@ -290,7 +313,7 @@ theorem simpson_error_le {f f₁ f₂ f₃ f₄ : ℝ → ℝ} {m h M : ℝ} (hh
     · exact (by fun_prop : Continuous fun x =>
         f m + (x - m) * f₁ m + (x - m) ^ 2 / 2 * f₂ m
           + (x - m) ^ 3 / 6 * f₃ m).intervalIntegrable (m - h) (m + h)
-    · exact hcontR.intervalIntegrable (m - h) (m + h)
+    · exact hcontR.intervalIntegrable_of_Icc (by linarith)
   have hRint : |∫ x in (m - h)..(m + h), R x| ≤ M * h ^ 5 / 60 := by
     have hbound' : ∀ᵐ t : ℝ, t ∈ Ioc (m - h) (m + h) → ‖R t‖ ≤ M * (t - m) ^ 4 / 24 := by
       refine Filter.Eventually.of_forall fun t ht => ?_
@@ -348,45 +371,59 @@ theorem simpson_error_le {f f₁ f₂ f₃ f₄ : ℝ → ℝ} {m h M : ℝ} (hh
 
 /-- **Composite Simpson's rule with certified error.** `N` panels of width `w` starting
 at `a`; if `|f₄| ≤ M` on the whole interval, the error is at most `N * M * w ^ 5 / 720`. -/
-theorem simpson_composite_error_le {f f₁ f₂ f₃ f₄ : ℝ → ℝ} {a w M : ℝ} (hw : 0 < w)
-    (h₁ : ∀ x, HasDerivAt f (f₁ x) x) (h₂ : ∀ x, HasDerivAt f₁ (f₂ x) x)
-    (h₃ : ∀ x, HasDerivAt f₂ (f₃ x) x) (h₄ : ∀ x, HasDerivAt f₃ (f₄ x) x)
-    (N : ℕ) (hM : ∀ x ∈ Icc a (a + N * w), |f₄ x| ≤ M) :
-    |(∫ x in a..(a + N * w), f x)
-      - (w / 6) * ∑ i ∈ Finset.range N,
-          (f (a + i * w) + 4 * f (a + i * w + w / 2) + f (a + (i + 1) * w))|
-      ≤ N * M * w ^ 5 / 720 := by
-  have hcont : Continuous f := continuous_iff_continuousAt.2 fun x => (h₁ x).continuousAt
+theorem simpson_composite_error_le {f f₁ f₂ f₃ f₄ : ℝ → ℝ} {a w M : ℝ} (hw : 0 < w) :
+    ∀ N : ℕ, (∀ x ∈ Icc a (a + N * w), HasDerivAt f (f₁ x) x) →
+      (∀ x ∈ Icc a (a + N * w), HasDerivAt f₁ (f₂ x) x) →
+      (∀ x ∈ Icc a (a + N * w), HasDerivAt f₂ (f₃ x) x) →
+      (∀ x ∈ Icc a (a + N * w), HasDerivAt f₃ (f₄ x) x) →
+      (∀ x ∈ Icc a (a + N * w), |f₄ x| ≤ M) →
+      |(∫ x in a..(a + N * w), f x)
+        - (w / 6) * ∑ i ∈ Finset.range N,
+            (f (a + i * w) + 4 * f (a + i * w + w / 2) + f (a + (i + 1) * w))|
+        ≤ N * M * w ^ 5 / 720 := by
+  intro N
   induction N with
-  | zero => simp
+  | zero =>
+    intro _ _ _ _ _
+    simp
   | succ N ih =>
-    rw [Nat.cast_add, Nat.cast_one] at hM ⊢
+    intro h₁ h₂ h₃ h₄ hM
+    rw [Nat.cast_add, Nat.cast_one] at h₁ h₂ h₃ h₄ hM ⊢
     have heq : a + ((N : ℝ) + 1) * w = a + N * w + w := by ring
-    rw [heq] at hM ⊢
-    have hM' : ∀ x ∈ Icc a (a + N * w), |f₄ x| ≤ M := by
-      intro x hx
-      refine hM x ⟨hx.1, ?_⟩
-      linarith [hx.2, hw.le]
-    have ih' := ih hM'
+    rw [heq] at h₁ h₂ h₃ h₄ hM ⊢
+    have hNw : (0:ℝ) ≤ N * w := by positivity
+    have hsub : Icc a (a + N * w) ⊆ Icc a (a + N * w + w) :=
+      Icc_subset_Icc le_rfl (by linarith [hw.le])
+    have hM' : ∀ x ∈ Icc a (a + N * w), |f₄ x| ≤ M :=
+      fun x hx => hM x (hsub hx)
+    have ih' := ih (fun x hx => h₁ x (hsub hx)) (fun x hx => h₂ x (hsub hx))
+      (fun x hx => h₃ x (hsub hx)) (fun x hx => h₄ x (hsub hx)) hM'
     have hpanel : |(∫ x in (a + N * w)..(a + N * w + w), f x)
           - ((w / 2) / 3) * (f (a + N * w) + 4 * f (a + N * w + w / 2)
             + f (a + N * w + w))|
         ≤ M * w ^ 5 / 720 := by
       have hmid : a + N * w + w / 2 - w / 2 = a + N * w := by ring
-      have hmid2 : a + N * w + w / 2 + w / 2 = a + N * w + w := by
-        push_cast
-        ring
-      have hNw : (0:ℝ) ≤ N * w := by positivity
+      have hmid2 : a + N * w + w / 2 + w / 2 = a + N * w + w := by ring
+      have hmem : ∀ x ∈ Icc (a + N * w + w / 2 - w / 2) (a + N * w + w / 2 + w / 2),
+          x ∈ Icc a (a + N * w + w) := by
+        intro x hx
+        rw [hmid, hmid2] at hx
+        exact ⟨by linarith [hx.1, hNw], hx.2⟩
       have h := simpson_error_le (m := a + N * w + w / 2) (h := w / 2) (by positivity)
-        h₁ h₂ h₃ h₄ (fun x hx => hM x ⟨by rw [hmid] at hx; linarith [hx.1], by
-          rw [hmid2] at hx; exact hx.2⟩)
+        (fun x hx => h₁ x (hmem x hx)) (fun x hx => h₂ x (hmem x hx))
+        (fun x hx => h₃ x (hmem x hx)) (fun x hx => h₄ x (hmem x hx))
+        (fun x hx => hM x (hmem x hx))
       rw [hmid, hmid2] at h
       refine le_trans h (le_of_eq ?_)
       ring
     have hIntSplit : ∫ x in a..(a + N * w + w), f x
         = (∫ x in a..(a + N * w), f x) + ∫ x in (a + N * w)..(a + N * w + w), f x := by
-      rw [integral_add_adjacent_intervals (hcont.intervalIntegrable a (a + N * w))
-        (hcont.intervalIntegrable (a + N * w) (a + N * w + w))]
+      have hcont : ContinuousOn f (Icc a (a + N * w + w)) :=
+        fun x hx => (h₁ x hx).continuousAt.continuousWithinAt
+      rw [integral_add_adjacent_intervals
+        ((hcont.mono hsub).intervalIntegrable_of_Icc (by linarith [hNw]))
+        ((hcont.mono (Icc_subset_Icc (by linarith [hNw]) le_rfl)).intervalIntegrable_of_Icc
+          (by linarith [hw.le]))]
     rw [Finset.sum_range_succ, hIntSplit, heq]
     have hdecomp : (∫ x in a..(a + N * w), f x)
           + (∫ x in (a + N * w)..(a + N * w + w), f x)
