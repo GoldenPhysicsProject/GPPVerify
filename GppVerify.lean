@@ -2862,3 +2862,4 @@ import GppVerify.RiemannHypothesis.RiemannCFTThm7
 import GppVerify.RiemannHypothesis.RiemannCFTUnitaryCount
 import GppVerify.RiemannHypothesis.RiemannCFTWeilCount
 import GppVerify.RiemannHypothesis.WindowCrossing
+import GppVerify.RiemannHypothesis.SimpsonQuadrature
