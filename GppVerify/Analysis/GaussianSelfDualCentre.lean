@@ -43,7 +43,8 @@ theorem fourier_gauss {b : ℂ} (hb : 0 < b.re) :
   have h := fourier_gaussian_pi hb
   rw [show gauss b = fun x : ℝ => cexp (-π * b * x ^ 2) from rfl, h]
   funext t
-  simp [gauss]
+  have hb0 : b ≠ 0 := fun h0 => by simp [h0] at hb
+  simp [gauss, hb0]
   ring_nf
 
 /-- **The Gaussian at the centre is a Fourier fixed point:**
@@ -77,20 +78,21 @@ theorem integral_gauss_one : ∫ x : ℝ, gauss 1 x = 1 := by
     have := integral_gaussian π
     rw [div_self Real.pi_ne_zero, Real.sqrt_one] at this
     convert this using 2 with x
-  have hfun : gauss 1 = fun x : ℝ => ((Real.exp (-π * x ^ 2) : ℝ) : ℂ) := by
-    funext x
+  have h2 : (∫ x : ℝ, gauss 1 x) = ((∫ x : ℝ, Real.exp (-π * x ^ 2) : ℝ) : ℂ) := by
+    rw [← integral_ofReal]
+    apply integral_congr_ae
+    filter_upwards with x
     simp [gauss, Complex.ofReal_exp]
-    ring_nf
-  rw [hfun, integral_ofReal, h]
+  rw [h2, h]
   norm_num
 
 /-- The centred Gaussian is positive: its real part is everywhere positive. -/
 theorem gauss_one_re_pos (x : ℝ) : 0 < (gauss 1 x).re := by
   have h : gauss 1 x = ((Real.exp (-π * x ^ 2) : ℝ) : ℂ) := by
     simp [gauss, Complex.ofReal_exp]
-    ring_nf
   rw [h]
-  simp [Real.exp_pos]
+  simp only [Complex.ofReal_re]
+  exact Real.exp_pos _
 
 /-- The centred Gaussian is even. -/
 theorem gauss_one_even : Function.Even (gauss 1) := by
