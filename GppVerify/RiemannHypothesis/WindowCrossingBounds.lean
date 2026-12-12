@@ -44,34 +44,34 @@ theorem hasDerivAt_gDeriv {a : ℝ} (ha : 0 < a) {j : ℕ} (hj : j ≤ 3) (t : �
     fun i hi => hasDerivAt_rhoDeriv hi t
   interval_cases j
   · have h := (hh 0 (by norm_num)).mul (hr 0 (by norm_num))
-    refine h.congr_of_eventuallyEq ?_ ?_
+    refine (h.congr_of_eventuallyEq ?_).congr_deriv ?_
     · filter_upwards with s
       simp [gDeriv]
-    · simp [gDeriv]
+    · simp only [gDeriv]
       ring
   · have h := ((hh 1 (by norm_num)).mul (hr 0 (by norm_num))).add
       ((hh 0 (by norm_num)).mul (hr 1 (by norm_num)))
-    refine h.congr_of_eventuallyEq ?_ ?_
+    refine (h.congr_of_eventuallyEq ?_).congr_deriv ?_
     · filter_upwards with s
       simp [gDeriv]
-    · simp [gDeriv]
+    · simp only [gDeriv]
       ring
   · have h := (((hh 2 (by norm_num)).mul (hr 0 (by norm_num))).add
       (((hh 1 (by norm_num)).mul (hr 1 (by norm_num))).const_mul 2)).add
       ((hh 0 (by norm_num)).mul (hr 2 (by norm_num)))
-    refine h.congr_of_eventuallyEq ?_ ?_
+    refine (h.congr_of_eventuallyEq ?_).congr_deriv ?_
     · filter_upwards with s
       simp [gDeriv]
-    · simp [gDeriv]
+    · simp only [gDeriv]
       ring
   · have h := ((((hh 3 (by norm_num)).mul (hr 0 (by norm_num))).add
       (((hh 2 (by norm_num)).mul (hr 1 (by norm_num))).const_mul 3)).add
       (((hh 1 (by norm_num)).mul (hr 2 (by norm_num))).const_mul 3)).add
       ((hh 0 (by norm_num)).mul (hr 3 (by norm_num)))
-    refine h.congr_of_eventuallyEq ?_ ?_
+    refine (h.congr_of_eventuallyEq ?_).congr_deriv ?_
     · filter_upwards with s
       simp [gDeriv]
-    · simp [gDeriv]
+    · simp only [gDeriv]
       ring
 
 theorem abs_gDeriv_four_le {a : ℝ} (ha : a ∈ Icc (3 / 5) (13 / 20))
@@ -93,24 +93,32 @@ theorem abs_gDeriv_four_le {a : ℝ} (ha : a ∈ Icc (3 / 5) (13 / 20))
       · exact hr j hjpos hj
     · unfold hatBound
       positivity
+  have h40 := hterm 4 0 (by norm_num) (by norm_num) (by norm_num)
+  have h31 : |4 * (hatDeriv a 3 t * rhoDeriv 1 t)| ≤ 4 * (hatBound 3 * rhoBound 1) := by
+    rw [abs_mul, abs_of_nonneg (by norm_num : (0:ℝ) ≤ 4)]
+    exact mul_le_mul_of_nonneg_left
+      (hterm 3 1 (by norm_num) (by norm_num) (by norm_num)) (by norm_num)
+  have h22 : |6 * (hatDeriv a 2 t * rhoDeriv 2 t)| ≤ 6 * (hatBound 2 * rhoBound 2) := by
+    rw [abs_mul, abs_of_nonneg (by norm_num : (0:ℝ) ≤ 6)]
+    exact mul_le_mul_of_nonneg_left
+      (hterm 2 2 (by norm_num) (by norm_num) (by norm_num)) (by norm_num)
+  have h13 : |4 * (hatDeriv a 1 t * rhoDeriv 3 t)| ≤ 4 * (hatBound 1 * rhoBound 3) := by
+    rw [abs_mul, abs_of_nonneg (by norm_num : (0:ℝ) ≤ 4)]
+    exact mul_le_mul_of_nonneg_left
+      (hterm 1 3 (by norm_num) (by norm_num) (by norm_num)) (by norm_num)
+  have h04 := hterm 0 4 (by norm_num) (by norm_num) (by norm_num)
   simp only [gDeriv]
-  refine le_trans (abs_add_le _ _) ?_
-  refine le_trans (add_le_add (abs_add_le _ _) (hterm 0 4 (by norm_num) (by norm_num)
-    (by norm_num))) ?_
-  refine le_trans (add_le_add (add_le_add (abs_add_le _ _)
-    (by rw [abs_mul, abs_of_nonneg (by norm_num : (0:ℝ) ≤ 6)]
-        exact mul_le_mul_of_nonneg_left
-          (hterm 2 2 (by norm_num) (by norm_num) (by norm_num)) (by norm_num)))
-    (by rw [abs_mul, abs_of_nonneg (by norm_num : (0:ℝ) ≤ 4)]
-        exact mul_le_mul_of_nonneg_left
-          (hterm 1 3 (by norm_num) (by norm_num) (by norm_num)) (by norm_num))) le_rfl) ?_
-  refine le_trans (add_le_add (add_le_add (add_le_add
-    (hterm 4 0 (by norm_num) (by norm_num) (by norm_num))
-    (by rw [abs_mul, abs_of_nonneg (by norm_num : (0:ℝ) ≤ 4)]
-        exact mul_le_mul_of_nonneg_left
-          (hterm 3 1 (by norm_num) (by norm_num) (by norm_num)) (by norm_num)))
-    le_rfl) le_rfl) le_rfl) ?_
-  norm_num [hatBound, rhoBound]
+  calc |hatDeriv a 4 t * rhoDeriv 0 t + 4 * (hatDeriv a 3 t * rhoDeriv 1 t)
+        + 6 * (hatDeriv a 2 t * rhoDeriv 2 t) + 4 * (hatDeriv a 1 t * rhoDeriv 3 t)
+        + hatDeriv a 0 t * rhoDeriv 4 t|
+      ≤ hatBound 4 * rhoBound 0 + 4 * (hatBound 3 * rhoBound 1)
+        + 6 * (hatBound 2 * rhoBound 2) + 4 * (hatBound 1 * rhoBound 3)
+        + hatBound 0 * rhoBound 4 := by
+        refine le_trans (abs_add_le _ _) (add_le_add ?_ h04)
+        refine le_trans (abs_add_le _ _) (add_le_add ?_ h13)
+        refine le_trans (abs_add_le _ _) (add_le_add ?_ h22)
+        exact le_trans (abs_add_le _ _) (add_le_add h40 h31)
+    _ ≤ 635 := by norm_num [hatBound, rhoBound]
 
 /-- Simpson enclosure of `∫₀^{629/100} g a`. -/
 def gSimpsonI (a : ℚ) : Ivl :=
@@ -122,8 +130,14 @@ def piI : Ivl := ⟨3141592 / 1000000, 3141593 / 1000000⟩
 
 theorem mem_piI : Mem Real.pi piI := by
   constructor
-  · exact_mod_cast Real.pi_gt_d6.le
-  · exact_mod_cast Real.pi_lt_d6.le
+  · show ((3141592 / 1000000 : ℚ) : ℝ) ≤ Real.pi
+    push_cast
+    norm_num
+    linarith [Real.pi_gt_d6]
+  · show Real.pi ≤ ((3141593 / 1000000 : ℚ) : ℝ)
+    push_cast
+    norm_num
+    linarith [Real.pi_lt_d6]
 
 /-- Enclosure of `flintC a`. -/
 def cI (a : ℚ) : Ivl :=
@@ -148,8 +162,13 @@ theorem mem_cI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
     have h1 : (3 / 5 : ℚ) ≤ a := ha.1
     exact_mod_cast lt_of_lt_of_le (by norm_num : (0 : ℚ) < 3 / 5) h1
   have haIcc : (a : ℝ) ∈ Icc (3 / 5) (13 / 20) := by
-    constructor <;> exact_mod_cast ha.1
-    exact_mod_cast ha.2
+    constructor
+    · have h2 : ((3 / 5 : ℚ) : ℝ) ≤ (a : ℝ) := by exact_mod_cast ha.1
+      norm_num at h2
+      exact h2
+    · have h2 : (a : ℝ) ≤ ((13 / 20 : ℚ) : ℝ) := by exact_mod_cast ha.2
+      norm_num at h2
+      exact h2
   -- Simpson error on [0, 629/100]
   have hsimpson := simpson_composite_error_le (f := gDeriv a 0) (f₁ := gDeriv a 1)
     (f₂ := gDeriv a 2) (f₃ := gDeriv a 3) (f₄ := gDeriv a 4)
@@ -178,9 +197,12 @@ theorem mem_cI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
     convert hsimpson using 2
     · congr 1
       · norm_num
-      · refine Finset.sum_congr rfl fun i _ => ?_
-        simp only [gDeriv, hatDeriv_zero]
-        rfl
+      · congr 1
+        · norm_num
+        · refine Finset.sum_congr rfl fun i _ => ?_
+          simp only [gDeriv, hatDeriv_zero, rhoDeriv]
+          push_cast
+          ring
     · norm_num
   -- tail [t0, 629/100]
   have ht0 := t0_mem_Icc
@@ -215,9 +237,10 @@ theorem mem_cI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
     have hC : (0 : ℝ) ≤ hatBound 0 / 10000 := by
       unfold hatBound
       positivity
-    calc (629 / 100 - t0) * (hatBound 0 / 10000)
-        ≤ 1 / 100 * (hatBound 0 / 10000) :=
-          mul_le_mul_of_nonneg_right hlen hC
+    rw [abs_of_nonneg (by linarith [ht0.2] : (0:ℝ) ≤ 629 / 100 - t0)]
+    calc hatBound 0 / 10000 * (629 / 100 - t0)
+        ≤ hatBound 0 / 10000 * (1 / 100) :=
+          mul_le_mul_of_nonneg_left hlen hC
       _ ≤ 1 / 1000000 := by
           unfold hatBound
           norm_num
@@ -231,16 +254,19 @@ theorem mem_cI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
       rw [← integral_add_adjacent_intervals
         (f := gDeriv a 0) (a := 0) (b := t0) (c := 629 / 100) ?_ ?_]
       · ring
-      · exact ((continuousOn_of_forall_hasDerivAt fun t _ =>
-          hasDerivAt_gDeriv haR (by norm_num) t).intervalIntegrable _ _)
-      · exact ((continuousOn_of_forall_hasDerivAt fun t _ =>
-          hasDerivAt_gDeriv haR (by norm_num) t).intervalIntegrable _ _)
+      · exact (ContinuousOn.intervalIntegrable
+          (fun t _ => (hasDerivAt_gDeriv haR (by norm_num) t).continuousAt.continuousWithinAt)
+          _ _)
+      · exact (ContinuousOn.intervalIntegrable
+          (fun t _ => (hasDerivAt_gDeriv haR (by norm_num) t).continuousAt.continuousWithinAt)
+          _ _)
     rw [hsplit]
     have h1 := abs_le.mp herr_simpson
     have h2 := abs_le.mp htail
     rw [abs_le]
-    constructor <;> push_cast <;> linarith [h1.1, h1.2, h2.1, h2.2]
-  have hflintC : flintC a = poleTerm (flintBump a)
+    push_cast at h1
+    constructor <;> linarith [h1.1, h1.2, h2.1, h2.2]
+  have hflintC : flintC a = GppArithmeticReflection.poleTerm (flintBump a)
       + (∫ t in (0 : ℝ)..t0, gDeriv a 0 t) / Real.pi := by
     unfold flintC flintArchNeg
     congr 1
@@ -248,8 +274,8 @@ theorem mem_cI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
       ← intervalIntegral.integral_of_le t0_pos.le]
     rw [div_eq_inv_mul]
     congr 1
-    refine integral_congr fun t _ => ?_
-    simp [gDeriv, hatDeriv_zero, rhoDeriv]
+    refine intervalIntegral.integral_congr fun t _ => ?_
+    simp only [gDeriv, hatDeriv_zero, rhoDeriv]
   rw [hflintC]
   exact mem_addI (mem_poleI ha) (mem_divI harch mem_piI (by norm_num))
 
