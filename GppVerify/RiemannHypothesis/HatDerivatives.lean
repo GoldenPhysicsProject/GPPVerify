@@ -41,7 +41,7 @@ theorem continuous_flintBump' (a : ℝ) : Continuous (flintBump a) :=
 
 theorem hasCompactSupport_flintBump {a : ℝ} (ha : 0 < a) :
     HasCompactSupport (flintBump a) := by
-  refine isCompact_Icc.of_isClosed_subset isClosed_closure ?_
+  refine (isCompact_Icc (a := -a) (b := a)).of_isClosed_subset isClosed_closure ?_
   refine closure_minimal ?_ isClosed_Icc
   intro x hx
   by_contra hcon
@@ -63,7 +63,7 @@ theorem continuous_hatIntegrand {a : ℝ} {j : ℕ} (hj : j ≤ 4) (t : ℝ) :
 
 theorem hasCompactSupport_hatIntegrand {a : ℝ} (ha : 0 < a) {j : ℕ} (hj : j ≤ 4)
     (t : ℝ) : HasCompactSupport fun x => hatIntegrand a j x t := by
-  refine isCompact_Icc.of_isClosed_subset isClosed_closure ?_
+  refine (isCompact_Icc (a := -a) (b := a)).of_isClosed_subset isClosed_closure ?_
   refine closure_minimal ?_ isClosed_Icc
   intro x hx
   by_contra hcon
@@ -88,8 +88,8 @@ theorem integrable_hatIntegrand {a : ℝ} (ha : 0 < a) {j : ℕ} (hj : j ≤ 4) 
 theorem abs_hatIntegrand_le {a : ℝ} (ha : 0 < a) {j : ℕ} (hj : j ≤ 4) (x t : ℝ) :
     |hatIntegrand a j x t| ≤ flintBump a x * a ^ j := by
   rcases le_total a |x| with hx | hx
-  · rw [GppHat.flintBump_eq_zero_of_abs_ge ha hx]
-    interval_cases j <;> simp [hatIntegrand]
+  · interval_cases j <;>
+      simp [hatIntegrand, GppHat.flintBump_eq_zero_of_abs_ge ha hx]
   · have hfb : 0 ≤ flintBump a x := flintBump_nonneg a x
     have hpow : |x| ^ j ≤ a ^ j := pow_le_pow_left₀ (abs_nonneg x) hx j
     interval_cases j <;> simp only [hatIntegrand, abs_mul, abs_of_nonneg hfb] <;>
@@ -98,7 +98,7 @@ theorem abs_hatIntegrand_le {a : ℝ} (ha : 0 < a) {j : ℕ} (hj : j ≤ 4) (x t
         _ = a ^ 0 := by simp
     · rw [abs_neg]
       calc |x| * |Real.sin (t * x)| ≤ a ^ 1 * 1 :=
-            mul_le_mul hpow (Real.abs_sin_le_one _) (abs_nonneg _) (by positivity)
+            mul_le_mul (by simpa using hpow) (Real.abs_sin_le_one _) (abs_nonneg _) (by positivity)
         _ = a ^ 1 := mul_one _
     · rw [abs_neg, abs_pow]
       calc |x| ^ 2 * |Real.cos (t * x)| ≤ a ^ 2 * 1 :=
@@ -122,7 +122,7 @@ theorem hasDerivAt_hatIntegrand {a : ℝ} {j : ℕ} (hj : j ≤ 3) (x t : ℝ) :
     refine (h.congr_of_eventuallyEq ?_).congr_deriv ?_
     · filter_upwards with s
       simp [hatIntegrand]
-    · simp [hatIntegrand]
+    · simp only [hatIntegrand]
       ring
   · have h := (((Real.hasDerivAt_sin (t * x)).comp t hlin).const_mul (-x)).const_mul
       (flintBump a x)
@@ -130,7 +130,7 @@ theorem hasDerivAt_hatIntegrand {a : ℝ} {j : ℕ} (hj : j ≤ 3) (x t : ℝ) :
     · filter_upwards with s
       simp [hatIntegrand]
       ring
-    · simp [hatIntegrand]
+    · simp only [hatIntegrand]
       ring
   · have h := (((Real.hasDerivAt_cos (t * x)).comp t hlin).const_mul (-x ^ 2)).const_mul
       (flintBump a x)
@@ -138,7 +138,7 @@ theorem hasDerivAt_hatIntegrand {a : ℝ} {j : ℕ} (hj : j ≤ 3) (x t : ℝ) :
     · filter_upwards with s
       simp [hatIntegrand]
       ring
-    · simp [hatIntegrand]
+    · simp only [hatIntegrand]
       ring
   · have h := (((Real.hasDerivAt_sin (t * x)).comp t hlin).const_mul (x ^ 3)).const_mul
       (flintBump a x)
@@ -146,7 +146,7 @@ theorem hasDerivAt_hatIntegrand {a : ℝ} {j : ℕ} (hj : j ≤ 3) (x t : ℝ) :
     · filter_upwards with s
       simp [hatIntegrand]
       ring
-    · simp [hatIntegrand]
+    · simp only [hatIntegrand]
       ring
 
 theorem hasDerivAt_hatDeriv {a : ℝ} (ha : 0 < a) {j : ℕ} (hj : j ≤ 3) (t : ℝ) :
@@ -193,10 +193,13 @@ theorem abs_hatDeriv_le {a : ℝ} (ha : a ∈ Icc (3 / 5) (13 / 20)) {j : ℕ} (
   unfold hatDeriv hatBound
   rw [← Real.norm_eq_abs]
   refine le_trans (norm_integral_le_integral_norm _) ?_
+  have hbound_int : Integrable fun x => flintBump a x * a ^ j :=
+    ((continuous_flintBump' a).mul continuous_const).integrable_of_hasCompactSupport
+      (HasCompactSupport.mul_right (hasCompactSupport_flintBump haR))
   refine le_trans (integral_mono_ae (integrable_hatIntegrand haR hj t |>.norm)
-    (((continuous_flintBump' a).mul continuous_const).integrable_of_hasCompactSupport
-      (HasCompactSupport.mul_right (hasCompactSupport_flintBump haR)))
+    hbound_int
     (ae_of_all _ fun x => by
+      show ‖hatIntegrand a j x t‖ ≤ flintBump a x * a ^ j
       rw [Real.norm_eq_abs]
       exact abs_hatIntegrand_le haR hj x t)) ?_
   rw [← integral_mul_const, integral_flintBump haR]
