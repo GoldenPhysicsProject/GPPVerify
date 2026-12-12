@@ -387,9 +387,9 @@ theorem simpson_composite_error_le {f f₁ f₂ f₃ f₄ : ℝ → ℝ} {a w M 
         = (∫ x in a..(a + N * w), f x) + ∫ x in (a + N * w)..(a + N * w + w), f x := by
       rw [integral_add_adjacent_intervals (hcont.intervalIntegrable a (a + N * w))
         (hcont.intervalIntegrable (a + N * w) (a + N * w + w))]
-    rw [Finset.sum_range_succ, hIntSplit]
+    rw [Finset.sum_range_succ, hIntSplit, heq]
     have hdecomp : (∫ x in a..(a + N * w), f x)
-          + ∫ x in (a + N * w)..(a + N * w + w), f x
+          + (∫ x in (a + N * w)..(a + N * w + w), f x)
           - (w / 6) * ((∑ i ∈ Finset.range N,
               (f (a + i * w) + 4 * f (a + i * w + w / 2) + f (a + (i + 1) * w)))
             + (f (a + N * w) + 4 * f (a + N * w + w / 2) + f (a + N * w + w)))
