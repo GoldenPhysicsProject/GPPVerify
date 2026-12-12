@@ -257,16 +257,31 @@ theorem mem_moment_half {k : ℕ} (hk : k ≤ 9) :
                 * (0 + (i + 1) * (1 / 160 : ℚ) : ℝ) ^ (2 * k))|
       ≤ errHalfRat k := by
     refine le_trans ?_ (errHalf_bound hk)
-    convert hsimpson using 2
-    · congr 1
-      · rw [show (0 : ℝ) + 80 * (1 / 160) = 1 / 2 by norm_num]
-        exact integral_congr fun u _ => by simp [bumpMomentDeriv, bumpDeriv]
-      · refine Finset.sum_congr rfl fun i _ => ?_
+    have heq : (∫ u in (0 : ℝ)..(1 / 2), bumpProfile u * u ^ (2 * k))
+          - (1 / 160 / 6 : ℝ) * ∑ i ∈ Finset.range 80,
+              (bumpProfile (0 + i * (1 / 160 : ℚ)) * (0 + i * (1 / 160 : ℚ) : ℝ) ^ (2 * k)
+                + 4 * (bumpProfile (0 + i * (1 / 160 : ℚ) + (1 / 160 : ℚ) / 2)
+                  * (0 + i * (1 / 160 : ℚ) + (1 / 160 : ℚ) / 2 : ℝ) ^ (2 * k))
+                + bumpProfile (0 + (i + 1) * (1 / 160 : ℚ))
+                  * (0 + (i + 1) * (1 / 160 : ℚ) : ℝ) ^ (2 * k))
+        = (∫ x in (0 : ℝ)..(1 / 2), bumpMomentDeriv k 0 x)
+          - 1 / 960 * ∑ x ∈ Finset.range 80,
+              (bumpMomentDeriv k 0 (0 + x * (1 / 160))
+                + 4 * bumpMomentDeriv k 0 (0 + x * (1 / 160) + 1 / 320)
+                + bumpMomentDeriv k 0 (0 + (x + 1) * (1 / 160))) := by
+      congr 1
+      · exact integral_congr fun u _ => by simp [bumpMomentDeriv, bumpDeriv]
+      · have hfac : (1 / 160 / 6 : ℝ) = 1 / 960 := by norm_num
+        rw [hfac]
+        congr 1
+        refine Finset.sum_congr rfl fun i _ => ?_
         simp only [bumpMomentDeriv, bumpDeriv]
         push_cast
         ring
-    · norm_num
-  simpa using herr
+    rw [heq]
+    refine le_trans hsimpson ?_
+    norm_num
+  convert herr using 2 <;> norm_num [Finset.sum_congr]
 
 /-- The other Simpson half of the moment enclosure. -/
 theorem mem_moment_right {k : ℕ} (hk : k ≤ 9) :
@@ -313,16 +328,32 @@ theorem mem_moment_right {k : ℕ} (hk : k ≤ 9) :
                 * (1 / 2 + (i + 1) * (31 / 10240 : ℚ) : ℝ) ^ (2 * k))|
       ≤ errRightRat k := by
     refine le_trans ?_ (errRight_bound hk)
-    convert hsimpson using 2
-    · congr 1
-      · rw [show (1 / 2 : ℝ) + 160 * (31 / 10240) = 63 / 64 by norm_num]
-        exact integral_congr fun u _ => by simp [bumpMomentDeriv, bumpDeriv]
-      · refine Finset.sum_congr rfl fun i _ => ?_
+    have heq : (∫ u in (1 / 2 : ℝ)..(63 / 64), bumpProfile u * u ^ (2 * k))
+          - (31 / 10240 / 6 : ℝ) * ∑ i ∈ Finset.range 160,
+              (bumpProfile (1 / 2 + i * (31 / 10240 : ℚ))
+                  * (1 / 2 + i * (31 / 10240 : ℚ) : ℝ) ^ (2 * k)
+                + 4 * (bumpProfile (1 / 2 + i * (31 / 10240 : ℚ) + (31 / 10240 : ℚ) / 2)
+                  * (1 / 2 + i * (31 / 10240 : ℚ) + (31 / 10240 : ℚ) / 2 : ℝ) ^ (2 * k))
+                + bumpProfile (1 / 2 + (i + 1) * (31 / 10240 : ℚ))
+                  * (1 / 2 + (i + 1) * (31 / 10240 : ℚ) : ℝ) ^ (2 * k))
+        = (∫ x in (1 / 2 : ℝ)..(63 / 64), bumpMomentDeriv k 0 x)
+          - 31 / 61440 * ∑ x ∈ Finset.range 160,
+              (bumpMomentDeriv k 0 (1 / 2 + x * (31 / 10240))
+                + 4 * bumpMomentDeriv k 0 (1 / 2 + x * (31 / 10240) + 31 / 20480)
+                + bumpMomentDeriv k 0 (1 / 2 + (x + 1) * (31 / 10240))) := by
+      congr 1
+      · exact integral_congr fun u _ => by simp [bumpMomentDeriv, bumpDeriv]
+      · have hfac : (31 / 10240 / 6 : ℝ) = 31 / 61440 := by norm_num
+        rw [hfac]
+        congr 1
+        refine Finset.sum_congr rfl fun i _ => ?_
         simp only [bumpMomentDeriv, bumpDeriv]
         push_cast
         ring
-    · norm_num
-  simpa using herr
+    rw [heq]
+    refine le_trans hsimpson ?_
+    norm_num
+  convert herr using 2 <;> norm_num [Finset.sum_congr]
 
 theorem moment_eq (k : ℕ) :
     moment k = 2 * ((∫ u in (0 : ℝ)..(1 / 2), bumpProfile u * u ^ (2 * k))
