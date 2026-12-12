@@ -58,7 +58,7 @@ def constI (q : ℚ) : Ivl := ⟨roundDown q, roundUp q⟩
 theorem mem_constI (q : ℚ) : Mem q (constI q) :=
   ⟨by exact_mod_cast roundDown_le q, by exact_mod_cast le_roundUp q⟩
 
-theorem addI (I J : Ivl) : Ivl := ⟨roundDown (I.lo + J.lo), roundUp (I.hi + J.hi)⟩
+def addI (I J : Ivl) : Ivl := ⟨roundDown (I.lo + J.lo), roundUp (I.hi + J.hi)⟩
 
 theorem mem_addI {x y : ℝ} {I J : Ivl} (hx : Mem x I) (hy : Mem y J) :
     Mem (x + y) (addI I J) := by
@@ -99,69 +99,69 @@ theorem mem_mulI {x y : ℝ} {I J : Ivl} (hx : Mem x I) (hy : Mem y J) :
   set C : ℝ := I.hi * J.lo with hC
   set D : ℝ := I.hi * J.hi with hD
   have hmin : min (min A B) (min C D) ≤ x * y := by
-    rcases le_or_lt 0 x with hx0 | hx0 <;> rcases le_or_lt 0 y with hy0 | hy0
-    · rcases le_or_lt (I.lo : ℝ) 0 with h | h
+    rcases le_total 0 x with hx0 | hx0 <;> rcases le_total 0 y with hy0 | hy0
+    · rcases le_total (I.lo : ℝ) 0 with h | h
       · refine le_trans (le_trans (min_le_left _ _) (min_le_right _ _)) ?_
         nlinarith [mul_nonpos_of_nonpos_of_nonneg h (le_trans hy0 hy2), mul_nonneg hx0 hy0]
-      · rcases le_or_lt (J.lo : ℝ) 0 with h' | h'
+      · rcases le_total (J.lo : ℝ) 0 with h' | h'
         · refine le_trans (le_trans (min_le_right _ _) (min_le_left _ _)) ?_
           nlinarith [mul_nonpos_of_nonneg_of_nonpos (le_trans hx0 hx2) h', mul_nonneg hx0 hy0]
         · refine le_trans (le_trans (min_le_left _ _) (min_le_left _ _)) ?_
-          exact mul_le_mul hx1 hy1 h'.le hx0
+          exact mul_le_mul hx1 hy1 h' hx0
     · refine le_trans (le_trans (min_le_right _ _) (min_le_left _ _)) ?_
       have h1 : x * y ≥ x * J.lo := by
         exact mul_le_mul_of_nonneg_left hy1 hx0
       have h2 : x * J.lo ≥ I.hi * J.lo := by
-        exact mul_le_mul_of_nonpos_right hx2 (le_trans hy1 hy0.le)
+        exact mul_le_mul_of_nonpos_right hx2 (le_trans hy1 hy0)
       linarith
     · refine le_trans (le_trans (min_le_left _ _) (min_le_right _ _)) ?_
       have h1 : x * y ≥ I.lo * y := by
         exact mul_le_mul_of_nonneg_right hx1 hy0
       have h2 : I.lo * y ≥ I.lo * J.hi := by
-        exact mul_le_mul_of_nonpos_left hy2 (le_trans hx1 hx0.le)
+        exact mul_le_mul_of_nonpos_left hy2 (le_trans hx1 hx0)
       linarith
-    · rcases le_or_lt 0 (I.hi : ℝ) with h | h
+    · rcases le_total 0 (I.hi : ℝ) with h | h
       · refine le_trans (le_trans (min_le_right _ _) (min_le_left _ _)) ?_
-        nlinarith [mul_nonpos_of_nonneg_of_nonpos h (le_trans hy1 hy0.le),
-          mul_pos_of_neg_of_neg hx0 hy0]
-      · rcases le_or_lt 0 (J.hi : ℝ) with h' | h'
+        nlinarith [mul_nonpos_of_nonneg_of_nonpos h (le_trans hy1 hy0),
+          mul_nonneg_of_nonpos_of_nonpos hx0 hy0]
+      · rcases le_total 0 (J.hi : ℝ) with h' | h'
         · refine le_trans (le_trans (min_le_left _ _) (min_le_right _ _)) ?_
-          nlinarith [mul_nonpos_of_nonpos_of_nonneg (le_trans hx1 hx0.le) h',
-            mul_pos_of_neg_of_neg hx0 hy0]
+          nlinarith [mul_nonpos_of_nonpos_of_nonneg (le_trans hx1 hx0) h',
+            mul_nonneg_of_nonpos_of_nonpos hx0 hy0]
         · refine le_trans (le_trans (min_le_right _ _) (min_le_right _ _)) ?_
           nlinarith [mul_nonneg (sub_nonneg.mpr hx2) (sub_nonpos.mpr h),
             mul_nonneg (sub_nonpos.mpr h') (sub_nonneg.mpr hy2)]
   have hmax : x * y ≤ max (max A B) (max C D) := by
-    rcases le_or_lt 0 x with hx0 | hx0 <;> rcases le_or_lt 0 y with hy0 | hy0
+    rcases le_total 0 x with hx0 | hx0 <;> rcases le_total 0 y with hy0 | hy0
     · refine le_trans ?_ (le_trans (le_max_right _ _) (le_max_right _ _))
       exact mul_le_mul hx2 hy2 hy0 (le_trans hx0 hx2)
-    · rcases le_or_lt (I.lo : ℝ) 0 with h | h
+    · rcases le_total (I.lo : ℝ) 0 with h | h
       · refine le_trans ?_ (le_trans (le_max_left _ _) (le_max_left _ _))
-        nlinarith [mul_nonneg_of_nonpos_of_nonpos h (le_trans hy1 hy0.le),
-          mul_nonpos_of_nonneg_of_nonpos hx0 hy0.le]
-      · rcases le_or_lt 0 (J.hi : ℝ) with h' | h'
+        nlinarith [mul_nonneg_of_nonpos_of_nonpos h (le_trans hy1 hy0),
+          mul_nonpos_of_nonneg_of_nonpos hx0 hy0]
+      · rcases le_total 0 (J.hi : ℝ) with h' | h'
         · refine le_trans ?_ (le_trans (le_max_right _ _) (le_max_right _ _))
           nlinarith [mul_nonneg (le_trans hx0 hx2) h',
-            mul_nonpos_of_nonneg_of_nonpos hx0 hy0.le]
+            mul_nonpos_of_nonneg_of_nonpos hx0 hy0]
         · refine le_trans ?_ (le_trans (le_max_left _ _) (le_max_right _ _))
-          have h1 : x * y ≤ I.lo * y := mul_le_mul_of_nonpos_left hx1 hy0.le
-          have h2 : I.lo * y ≤ I.lo * J.hi := mul_le_mul_of_nonneg_left hy2 h.le
+          have h1 : x * y ≤ I.lo * y := mul_le_mul_of_nonpos_left hx1 hy0
+          have h2 : I.lo * y ≤ I.lo * J.hi := mul_le_mul_of_nonneg_left hy2 h
           linarith
-    · rcases le_or_lt (J.lo : ℝ) 0 with h | h
+    · rcases le_total (J.lo : ℝ) 0 with h | h
       · refine le_trans ?_ (le_trans (le_max_left _ _) (le_max_left _ _))
-        nlinarith [mul_nonneg_of_nonpos_of_nonpos (le_trans hx1 hx0.le) h,
-          mul_nonpos_of_nonpos_of_nonneg hx0.le hy0]
-      · rcases le_or_lt 0 (I.hi : ℝ) with h' | h'
+        nlinarith [mul_nonneg_of_nonpos_of_nonpos (le_trans hx1 hx0) h,
+          mul_nonpos_of_nonpos_of_nonneg hx0 hy0]
+      · rcases le_total 0 (I.hi : ℝ) with h' | h'
         · refine le_trans ?_ (le_trans (le_max_right _ _) (le_max_right _ _))
           nlinarith [mul_nonneg h' (le_trans hy0 hy2),
-            mul_nonpos_of_nonpos_of_nonneg hx0.le hy0]
+            mul_nonpos_of_nonpos_of_nonneg hx0 hy0]
         · refine le_trans ?_ (le_trans (le_max_right _ _) (le_max_left _ _))
-          have h1 : x * y ≤ x * J.lo := mul_le_mul_of_nonpos_left hy1 hx0.le
-          have h2 : x * J.lo ≤ I.hi * J.lo := mul_le_mul_of_nonneg_right hx2 h.le
+          have h1 : x * y ≤ x * J.lo := mul_le_mul_of_nonpos_left hy1 hx0
+          have h2 : x * J.lo ≤ I.hi * J.lo := mul_le_mul_of_nonneg_right hx2 h
           linarith
     · refine le_trans ?_ (le_trans (le_max_left _ _) (le_max_left _ _))
-      nlinarith [mul_nonneg (sub_nonneg.mpr hx1) (sub_nonpos.mpr (le_trans hy1 hy0.le)),
-        mul_nonneg (sub_nonpos.mpr (le_trans hx1 hx0.le)) (sub_nonneg.mpr hy1)]
+      nlinarith [mul_nonneg (sub_nonneg.mpr hx1) (sub_nonpos.mpr (le_trans hy1 hy0)),
+        mul_nonneg (sub_nonpos.mpr (le_trans hx1 hx0)) (sub_nonneg.mpr hy1)]
   constructor
   · have h1 : ((roundDown (min (min (I.lo * J.lo) (I.lo * J.hi))
         (min (I.hi * J.lo) (I.hi * J.hi))) : ℚ) : ℝ)
@@ -387,7 +387,7 @@ theorem mem_expI {q : ℚ} (hq : q ≤ 30) : Mem (Real.exp q) (expI q) := by
       rw [h6]
       calc (Real.exp 30)⁻¹ ≤ ((10 : ℝ) ^ 12)⁻¹ :=
             inv_anti₀ (by positivity) h3
-        _ = 1 / 10 ^ 12 := by rw [one_div]
+        _ = 1 / 10 ^ 12 := (one_div _).symm
   · simp only [expI, if_neg h1]
     refine mem_expAux 6 q ?_
     rw [abs_le]
@@ -434,14 +434,13 @@ theorem atanh_tail_le {z : ℝ} (hz : |z| < 1) (k : ℕ) :
   have hsumm : Summable f := hsum.summable
   have hsplit : (∑ i ∈ Finset.range k, f i) + ∑' i : ℕ, f (i + k)
       = Real.log (1 + z) - Real.log (1 - z) := by
-    rw [sum_add_tsum_nat_add k hsumm, hsum.tsum_eq]
+    rw [hsumm.sum_add_tsum_nat_add k, hsum.tsum_eq]
   have hfin : (∑ i ∈ Finset.range k, f i)
       = 2 * ∑ i ∈ Finset.range k, z ^ (2 * i + 1) / (2 * i + 1) := by
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     simp only [hf]
     field_simp
-    ring
   have hterm : ∀ i : ℕ, ‖f (i + k)‖
       ≤ (2 * |z| ^ (2 * k + 1) / (2 * k + 1)) * (|z| ^ 2) ^ i := by
     intro i
@@ -465,8 +464,7 @@ theorem atanh_tail_le {z : ℝ} (hz : |z| < 1) (k : ℕ) :
       linarith
     have hfrac : (2 * (|z| ^ (2 * k + 1) * (|z| ^ 2) ^ i)) / (2 * (i + k) + 1)
         ≤ (2 * (|z| ^ (2 * k + 1) * (|z| ^ 2) ^ i)) / (2 * k + 1) := by
-      apply div_le_div_of_nonneg_left _ hden hden2
-      positivity
+      exact div_le_div_of_nonneg_left (by positivity) hden hden2
     refine le_trans hfrac (le_of_eq ?_)
     field_simp
     ring
@@ -480,7 +478,7 @@ theorem atanh_tail_le {z : ℝ} (hz : |z| < 1) (k : ℕ) :
   have htail : ‖∑' i : ℕ, f (i + k)‖
       ≤ 2 * |z| ^ (2 * k + 1) / ((2 * k + 1) * (1 - z ^ 2)) := by
     refine le_trans (norm_tsum_le_tsum_norm hnorm_summ) ?_
-    refine le_trans (tsum_le_tsum hterm hnorm_summ hgeo) ?_
+    refine le_trans (hasSum_le hterm hnorm_summ.hasSum hgeo.hasSum) ?_
     rw [tsum_mul_left, tsum_geometric_of_lt_one (by positivity) hz2lt]
     have hz2 : (1 : ℝ) - |z| ^ 2 = 1 - z ^ 2 := by rw [sq_abs]
     rw [hz2]
@@ -512,7 +510,8 @@ theorem mem_logNearI {r : ℚ} (hr1 : 1 ≤ r) (hr2 : r < 2) :
     linarith
   have hzabs : |(z : ℝ)| < 1 := by
     rw [abs_of_nonneg (by exact_mod_cast hz0)]
-    have : (z : ℝ) < 1 / 3 := by exact_mod_cast hz1
+    have hcast : ((z : ℚ) : ℝ) < ((1 / 3 : ℚ) : ℝ) := by exact_mod_cast hz1
+    push_cast at hcast
     linarith
   have hlog : Real.log (r : ℝ) = Real.log (1 + z) - Real.log (1 - z) := by
     have hr1' : (1 : ℝ) ≤ r := by exact_mod_cast hr1
@@ -524,7 +523,8 @@ theorem mem_logNearI {r : ℚ} (hr1 : 1 ≤ r) (hr2 : r < 2) :
     rw [e0, Real.log_div]
     · have hz0' : (0 : ℝ) ≤ z := by exact_mod_cast hz0
       positivity
-    · have hz1' : (z : ℝ) < 1 / 3 := by exact_mod_cast hz1
+    · have hcast : ((z : ℚ) : ℝ) < ((1 / 3 : ℚ) : ℝ) := by exact_mod_cast hz1
+      push_cast at hcast
       exact ne_of_gt (by linarith)
   have htail := atanh_tail_le hzabs 12
   rw [← atanhSeries_cast 12 z] at htail
@@ -621,7 +621,7 @@ theorem mem_logAux : ∀ (fuel : ℕ) (r : ℚ), (1 / 2) ^ fuel ≤ r → r < 2 
         rw [hlog]
         exact mem_subI hmem mem_log2I
       · simp only [logAux, if_neg h2, if_neg h1]
-        exact mem_logNearI (le_of_not_lt h1) (lt_of_not_ge h2)
+        exact mem_logNearI (le_of_not_gt h1) (lt_of_not_ge h2)
 
 /-- Enclosure of `log q` for rational `q ∈ [2⁻²⁰, 2²¹)`. -/
 def logI (q : ℚ) : Ivl := logAux 20 q
