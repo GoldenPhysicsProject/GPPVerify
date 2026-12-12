@@ -64,7 +64,7 @@ theorem abs_cos_sub_sum_le {y : ℝ} (hy : |y| ≤ 41 / 10) :
       (summable_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 1 / 25) (by norm_num)
         |>.mul_left (|y| ^ 20 / ((20).factorial : ℝ)))
       (fun k => by
-        rw [Real.norm_eq_abs, abs_div, abs_pow, abs_pow]
+        rw [abs_norm, Real.norm_eq_abs, abs_div, abs_mul, abs_pow, abs_pow]
         simp only [abs_neg, abs_one, one_pow]
         have hterm : |y| ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ)
             ≤ |y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ k := by
@@ -105,10 +105,9 @@ theorem abs_cos_sub_sum_le {y : ℝ} (hy : |y| ≤ 41 / 10) :
               rw [abs_of_nonneg (by positivity)]
           _ ≤ |y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ k := hterm)
   · refine le_trans (tsum_le_of_ratio (fun k => by positivity) (fun k => ?_)) ?_
-    · rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_div, abs_div, abs_pow, abs_pow]
-      simp only [abs_neg, abs_one, one_pow, abs_of_nonneg (by positivity :
-        (0:ℝ) ≤ ((2 * (k + 10)).factorial : ℝ)), abs_of_nonneg (by positivity :
-        (0:ℝ) ≤ ((2 * (k + 1 + 10)).factorial : ℝ))]
+    · simp only [Real.norm_eq_abs, abs_div, abs_mul, abs_pow, abs_neg, abs_one, one_pow,
+        abs_of_nonneg (by positivity : (0:ℝ) ≤ ((2 * (k + 10)).factorial : ℝ)),
+        abs_of_nonneg (by positivity : (0:ℝ) ≤ ((2 * (k + 1 + 10)).factorial : ℝ))]
       have hfact : ((2 * (k + 1 + 10)).factorial : ℝ)
           = (2 * k + 22) * (2 * k + 21) * ((2 * (k + 10)).factorial : ℝ) := by
         have e1 : 2 * (k + 1 + 10) = (2 * (k + 10) + 1) + 1 := by ring
@@ -151,14 +150,14 @@ theorem abs_cosh_sub_sum_le {y : ℝ} (hy : |y| ≤ 1 / 3) :
     rw [Real.cosh_eq_tsum]
     have h := (Real.hasSum_cosh y).summable.sum_add_tsum_nat_add 10
     linarith [h]
-  rw [htail]
+  rw [htail, ← Real.norm_eq_abs]
   have hcos := abs_cos_sub_sum_le (y := y) (by linarith [hy, abs_nonneg y])
   refine le_trans (norm_tsum_le_tsum_norm ?_) ?_
   · exact Summable.of_norm_bounded
       (summable_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 1 / 25) (by norm_num)
         |>.mul_left (|y| ^ 20 / ((20).factorial : ℝ)))
       (fun k => by
-        rw [Real.norm_eq_abs, abs_div, abs_pow]
+        rw [abs_norm, Real.norm_eq_abs, abs_div, abs_pow]
         have hterm : |y| ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ)
             ≤ |y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ k := by
           induction k with
@@ -290,7 +289,9 @@ theorem pole_eq {a : ℝ} (ha : 0 < a) :
   rw [h2, show (2 * a) * (∫ u in (-1)..1, bumpProfile u * Real.cosh (a * u / 2))
       = a * (2 * ∫ u in (-1)..1, bumpProfile u * Real.cosh (a * u / 2)) by ring,
     ← intervalIntegral.integral_const_mul]
+  rw [intervalIntegral.integral_const_mul]
   congr 1
+  rw [← intervalIntegral.integral_const_mul]
   apply intervalIntegral.integral_congr
   intro u _
   unfold flintBump
@@ -360,13 +361,14 @@ theorem mem_hatI {a t : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20))
       simp only [Finset.sum_apply] at hadd
       rw [← hadd]
       refine intervalIntegral.integral_congr fun u _ => ?_
-      rw [Finset.mul_sum]
-      congr 1
-      rw [mul_sub, Finset.sum_congr rfl (g := fun k => bumpProfile u
-        * (((-1) ^ k * ((a : ℝ) * t) ^ (2 * k) / ((2 * k).factorial : ℝ)) * u ^ (2 * k)))]
-      · ring
-      · intro k _
-        ring
+      have hS : (∑ k ∈ Finset.range 10, bumpProfile u
+            * ((-1) ^ k * ((a : ℝ) * t) ^ (2 * k) / ((2 * k).factorial : ℝ) * u ^ (2 * k)))
+          = bumpProfile u * ∑ k ∈ Finset.range 10,
+              (-1) ^ k * (a * t * u) ^ (2 * k) / ((2 * k).factorial : ℝ) := by
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl fun k _ => by ring
+      rw [hS]
+      ring
     rw [hsum, intervalIntegral.integral_finsetSum hint1]
     congr 1
     refine Finset.sum_congr rfl fun k _ => ?_
@@ -472,13 +474,14 @@ theorem mem_poleI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
       simp only [Finset.sum_apply] at hadd
       rw [← hadd]
       refine intervalIntegral.integral_congr fun u _ => ?_
-      rw [Finset.mul_sum]
-      congr 1
-      rw [mul_sub, Finset.sum_congr rfl (g := fun k => bumpProfile u
-        * ((((a : ℝ) / 2) ^ (2 * k) / ((2 * k).factorial : ℝ)) * u ^ (2 * k)))]
-      · ring
-      · intro k _
-        ring
+      have hS : (∑ k ∈ Finset.range 10, bumpProfile u
+            * (((a : ℝ) / 2) ^ (2 * k) / ((2 * k).factorial : ℝ) * u ^ (2 * k)))
+          = bumpProfile u * ∑ k ∈ Finset.range 10,
+              (a * u / 2) ^ (2 * k) / ((2 * k).factorial : ℝ) := by
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl fun k _ => by ring
+      rw [hS]
+      ring
     rw [hsum, intervalIntegral.integral_finsetSum hint1]
     congr 1
     refine Finset.sum_congr rfl fun k _ => ?_
