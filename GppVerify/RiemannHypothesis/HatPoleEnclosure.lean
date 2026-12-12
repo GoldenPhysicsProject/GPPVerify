@@ -106,10 +106,11 @@ theorem abs_cos_sub_sum_le {y : ℝ} (hy : |y| ≤ 41 / 10) :
               _ = |y| ^ 20 / ((20).factorial : ℝ) * ((1 / 25) ^ k * (1 / 25)) := by ring
               _ ≤ |y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ (k + 1) := by
                     rw [pow_succ (1 / 25 : ℝ) k]
+                    exact le_rfl
         try simp only [one_mul]
         calc |y| ^ (2 * (k + 10)) / |((2 * (k + 10)).factorial : ℝ)|
             = |y| ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ) := by
-              rw [abs_of_nonneg (Nat.cast_nonneg ((2 * (k + 10)).factorial))]
+              nth_rewrite 2 [abs_of_nonneg (Nat.cast_nonneg ((2 * (k + 10)).factorial))]
           _ ≤ |y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ k := hterm)
   · refine le_trans (tsum_le_of_ratio (fun k => by positivity) (fun k => ?_)) ?_
     · simp only [Real.norm_eq_abs, abs_div, abs_mul, abs_pow, abs_neg, abs_one, one_pow,
@@ -211,10 +212,11 @@ theorem abs_cosh_sub_sum_le {y : ℝ} (hy : |y| ≤ 1 / 3) :
               _ = |y| ^ 20 / ((20).factorial : ℝ) * ((1 / 25) ^ k * (1 / 25)) := by ring
               _ ≤ |y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ (k + 1) := by
                     rw [pow_succ (1 / 25 : ℝ) k]
+                    exact le_rfl
         try simp only [one_mul]
         calc |y| ^ (2 * (k + 10)) / |((2 * (k + 10)).factorial : ℝ)|
             = |y| ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ) := by
-              rw [abs_of_nonneg (Nat.cast_nonneg ((2 * (k + 10)).factorial))]
+              nth_rewrite 2 [abs_of_nonneg (Nat.cast_nonneg ((2 * (k + 10)).factorial))]
           _ ≤ |y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ k := hterm)
   · refine le_trans (tsum_le_of_ratio (fun k => by positivity) (fun k => ?_)) ?_
     · rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_div, abs_div, abs_pow, abs_pow,
