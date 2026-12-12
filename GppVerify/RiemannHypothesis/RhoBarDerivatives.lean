@@ -1,0 +1,453 @@
+/-
+Copyright (c) 2026 Daniel Toupin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Daniel Toupin (with AI assistance: Touchstone)
+-/
+import GppVerify.RiemannHypothesis.RhoBarEnclosure
+import GppVerify.Upstream.DigammaVerticalBounds
+import Mathlib.Analysis.Calculus.SmoothSeries
+import Mathlib.NumberTheory.ZetaValues
+import Mathlib.Tactic
+
+/-!
+# Derivatives of `ρ̄` and their bounds
+
+`rhoBar t = rhoBar 0 + ∑' n, t² / ((n + 1/4) * (4 (n + 1/4)² + t²))` from the Gauss
+series real parts (`Complex.DigammaVertical.hasSum_reTerm`) at `a = 1/4`, `b = t/2`
+minus `b = 0`. Termwise differentiation gives the derivative chain `rhoDeriv j`, with
+`|rhoTerm j n t| ≤ C j / (n + 1/4) ^ (j + 1)` and `∑' n, 1 / (n + 1/4) ^ (j + 1)
+≤ 4 ^ (j + 1) + 2`, hence explicit bounds on `rhoDeriv j` for `j ≤ 4`.
+-/
+
+open Set Filter Topology GppPacketPairing GppWindowCancellation
+
+namespace GppRhoDeriv
+
+/-- The `j`-th derivative of the `n`-th kinetic-series term, `c = n + 1/4`. -/
+noncomputable def rhoTerm : ℕ → ℕ → ℝ → ℝ
+  | 0, n, t => t ^ 2 / ((n + 1 / 4) * (4 * (n + 1 / 4) ^ 2 + t ^ 2))
+  | 1, n, t => 8 * (n + 1 / 4) * t / (4 * (n + 1 / 4) ^ 2 + t ^ 2) ^ 2
+  | 2, n, t => 8 * (n + 1 / 4) * (4 * (n + 1 / 4) ^ 2 - 3 * t ^ 2)
+      / (4 * (n + 1 / 4) ^ 2 + t ^ 2) ^ 3
+  | 3, n, t => 96 * (n + 1 / 4) * t * (t ^ 2 - 4 * (n + 1 / 4) ^ 2)
+      / (4 * (n + 1 / 4) ^ 2 + t ^ 2) ^ 4
+  | 4, n, t => -96 * (n + 1 / 4)
+      * (5 * t ^ 4 - 40 * (n + 1 / 4) ^ 2 * t ^ 2 + 16 * (n + 1 / 4) ^ 4)
+      / (4 * (n + 1 / 4) ^ 2 + t ^ 2) ^ 5
+  | _ + 5, _, _ => 0
+
+/-- Term bound constants. -/
+def rhoC : ℕ → ℝ
+  | 0 => 1
+  | 1 => 7 / 20
+  | 2 => 3 / 5
+  | 3 => 2 / 3
+  | 4 => 8 / 5
+  | _ + 5 => 0
+
+/-- Bounds on `rhoDeriv j`. -/
+def rhoBound : ℕ → ℝ
+  | 0 => 27 / 5
+  | 1 => 63 / 10
+  | 2 => 198 / 5
+  | 3 => 172
+  | 4 => 8208 / 5
+  | _ + 5 => 0
+
+/-- The derivative chain of `rhoBar`. -/
+noncomputable def rhoDeriv : ℕ → ℝ → ℝ
+  | 0 => rhoBar
+  | j + 1 => fun t => ∑' n, rhoTerm (j + 1) n t
+
+theorem rhoC_nonneg {j : ℕ} (hj : j ≤ 4) : 0 ≤ rhoC j := by
+  interval_cases j <;> norm_num [rhoC]
+
+/-- Termwise bound `|rhoTerm j n t| ≤ rhoC j / (n + 1/4) ^ (j + 1)`. -/
+theorem abs_rhoTerm_le {j n : ℕ} (hj : j ≤ 4) (t : ℝ) :
+    |rhoTerm j n t| ≤ rhoC j / ((n : ℝ) + 1 / 4) ^ (j + 1) := by
+  set c : ℝ := n + 1 / 4 with hc
+  have hcpos : 0 < c := by positivity
+  have hD : (0 : ℝ) < 4 * c ^ 2 + t ^ 2 := by positivity
+  interval_cases j
+  · simp only [rhoTerm, rhoC]
+    rw [abs_div, abs_of_nonneg (by positivity : (0:ℝ) ≤ t ^ 2),
+      abs_of_nonneg (by positivity : (0:ℝ) ≤ c * (4 * c ^ 2 + t ^ 2))]
+    rw [div_le_iff₀ (by positivity : (0:ℝ) < c * (4 * c ^ 2 + t ^ 2))]
+    have h1 : t ^ 2 ≤ 4 * c ^ 2 + t ^ 2 := by nlinarith [sq_nonneg c]
+    calc t ^ 2 ≤ 4 * c ^ 2 + t ^ 2 := h1
+      _ = 1 / c ^ (0 + 1) * (c * (4 * c ^ 2 + t ^ 2)) := by field_simp; ring
+  · simp only [rhoTerm, rhoC]
+    rw [abs_div, abs_of_nonneg (by positivity : (0:ℝ) ≤ (4 * c ^ 2 + t ^ 2) ^ 2)]
+    rw [div_le_iff₀ (by positivity : (0:ℝ) < (4 * c ^ 2 + t ^ 2) ^ 2)]
+    have hnum : |8 * c * t| = 8 * c * |t| := by
+      rw [abs_mul, abs_mul, abs_of_pos hcpos]
+      norm_num
+    rw [hnum]
+    have key : 8 * c * |t| ≤ 7 / 20 / c ^ (1 + 1) * (4 * c ^ 2 + t ^ 2) ^ 2 := by
+      rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity : (0:ℝ) < c ^ (1 + 1))]
+      nlinarith [sq_nonneg (|t| - c), sq_nonneg (|t| ^ 2 - 4 * c ^ 2 / 3),
+        sq_nonneg (c - |t|), mul_nonneg hcpos.le (abs_nonneg t),
+        sq_abs t, pow_nonneg hcpos.le 2, pow_nonneg (abs_nonneg t) 2,
+        mul_pos hcpos hcpos]
+    exact key
+  · simp only [rhoTerm, rhoC]
+    rw [abs_div, abs_of_nonneg (by positivity : (0:ℝ) ≤ (4 * c ^ 2 + t ^ 2) ^ 3)]
+    rw [div_le_iff₀ (by positivity : (0:ℝ) < (4 * c ^ 2 + t ^ 2) ^ 3)]
+    have key : |8 * c * (4 * c ^ 2 - 3 * t ^ 2)|
+        ≤ 3 / 5 / c ^ (2 + 1) * (4 * c ^ 2 + t ^ 2) ^ 3 := by
+      rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity : (0:ℝ) < c ^ (2 + 1))]
+      rw [abs_le]
+      constructor <;>
+        nlinarith [sq_nonneg (t ^ 2 - 4 * c ^ 2), sq_nonneg c, sq_nonneg t,
+          pow_nonneg hcpos.le 2, pow_nonneg (sq_nonneg t) 2,
+          mul_nonneg (sq_nonneg c) (sq_nonneg t)]
+    exact key
+  · simp only [rhoTerm, rhoC]
+    rw [abs_div, abs_of_nonneg (by positivity : (0:ℝ) ≤ (4 * c ^ 2 + t ^ 2) ^ 4)]
+    rw [div_le_iff₀ (by positivity : (0:ℝ) < (4 * c ^ 2 + t ^ 2) ^ 4)]
+    have key : |96 * c * t * (t ^ 2 - 4 * c ^ 2)|
+        ≤ 2 / 3 / c ^ (3 + 1) * (4 * c ^ 2 + t ^ 2) ^ 4 := by
+      rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity : (0:ℝ) < c ^ (3 + 1))]
+      have hnum : |96 * c * t * (t ^ 2 - 4 * c ^ 2)|
+          = 96 * c * |t| * |t ^ 2 - 4 * c ^ 2| := by
+        rw [abs_mul, abs_mul, abs_mul, abs_of_pos hcpos]
+        norm_num
+        ring
+      rw [hnum]
+      nlinarith [sq_nonneg (|t| - 2 * c), sq_nonneg (|t| ^ 2 - 4 * c ^ 2),
+        sq_abs t, abs_nonneg t, hcpos.le,
+        mul_nonneg hcpos.le (abs_nonneg t),
+        pow_nonneg (abs_nonneg t) 2, pow_nonneg hcpos.le 2,
+        abs_le.mp (le_abs_self (t ^ 2 - 4 * c ^ 2))]
+    exact key
+  · simp only [rhoTerm, rhoC]
+    rw [abs_div, abs_of_nonneg (by positivity : (0:ℝ) ≤ (4 * c ^ 2 + t ^ 2) ^ 5)]
+    rw [div_le_iff₀ (by positivity : (0:ℝ) < (4 * c ^ 2 + t ^ 2) ^ 5)]
+    have key : |-96 * c * (5 * t ^ 4 - 40 * c ^ 2 * t ^ 2 + 16 * c ^ 4)|
+        ≤ 8 / 5 / c ^ (4 + 1) * (4 * c ^ 2 + t ^ 2) ^ 5 := by
+      rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity : (0:ℝ) < c ^ (4 + 1))]
+      rw [abs_le]
+      constructor <;>
+        nlinarith [sq_nonneg (t ^ 2 - 4 * c ^ 2), sq_nonneg (t ^ 2 - 2 * c ^ 2),
+          sq_nonneg c, sq_nonneg t, pow_nonneg (sq_nonneg t) 2,
+          pow_nonneg hcpos.le 2, mul_nonneg (sq_nonneg c) (sq_nonneg t),
+          mul_nonneg (pow_nonneg hcpos.le 2) (pow_nonneg (sq_nonneg t) 2)]
+    exact key
+
+theorem summable_one_div_sq_shift : Summable fun n : ℕ => (1 : ℝ) / ((n : ℝ) + 1) ^ 2 := by
+  have h := (summable_nat_add_iff 1).mp hasSum_zeta_two.summable
+  refine h.congr fun n => ?_
+  push_cast
+  ring_nf
+
+theorem tsum_one_div_sq_shift_le : ∑' n : ℕ, (1 : ℝ) / ((n : ℝ) + 1) ^ 2 ≤ 2 := by
+  have h := hasSum_zeta_two
+  have hsplit := h.summable.sum_add_tsum_nat_add 1
+  rw [h.tsum_eq] at hsplit
+  have hterm : (∑ i ∈ Finset.range 1, (1 : ℝ) / (i : ℝ) ^ 2) = 0 := by simp
+  rw [hterm, zero_add] at hsplit
+  have heq : (∑' n : ℕ, (1 : ℝ) / ((n : ℝ) + 1) ^ 2)
+      = ∑' n : ℕ, (1 : ℝ) / ((n + 1 : ℕ) : ℝ) ^ 2 := by
+    refine tsum_congr fun n => ?_
+    push_cast
+    ring_nf
+  rw [heq, ← hsplit]
+  have hpi : Real.pi ^ 2 / 6 ≤ 2 := by
+    have h1 : Real.pi ≤ 3.141593 := Real.pi_lt_d6.le
+    nlinarith [Real.pi_pos, h1]
+  exact hpi
+
+theorem summable_rho_majorant {j : ℕ} (hj1 : 1 ≤ j) (hj4 : j ≤ 4) :
+    Summable fun n : ℕ => rhoC j / ((n : ℝ) + 1 / 4) ^ (j + 1) := by
+  refine Summable.of_norm_bounded
+    (summable_one_div_sq_shift.mul_left (rhoC j * 4 ^ (j + 1))) fun n => ?_
+  have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+  have hC : 0 ≤ rhoC j := rhoC_nonneg hj4
+  rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+  have hbase : ((n : ℝ) + 1) ^ 2 / 4 ^ (j + 1) ≤ ((n : ℝ) + 1 / 4) ^ (j + 1) := by
+    have h1 : ((n : ℝ) + 1) / 4 ≤ (n : ℝ) + 1 / 4 := by linarith
+    have h2 : (((n : ℝ) + 1) / 4) ^ (j + 1) ≤ ((n : ℝ) + 1 / 4) ^ (j + 1) :=
+      pow_le_pow_left₀ (by positivity) h1 _
+    have h3 : ((n : ℝ) + 1) ^ 2 / 4 ^ (j + 1) ≤ (((n : ℝ) + 1) / 4) ^ (j + 1) := by
+      rw [div_pow]
+      refine div_le_div_of_nonneg_right ?_ (by positivity)
+      exact pow_le_pow_right₀ (by linarith : (1:ℝ) ≤ (n : ℝ) + 1) (by omega : 2 ≤ j + 1)
+    exact le_trans h3 h2
+  calc rhoC j / ((n : ℝ) + 1 / 4) ^ (j + 1)
+      ≤ rhoC j / (((n : ℝ) + 1) ^ 2 / 4 ^ (j + 1)) :=
+        div_le_div_of_nonneg_left hC (by positivity) hbase
+    _ = rhoC j * 4 ^ (j + 1) * (1 / ((n : ℝ) + 1) ^ 2) := by
+        field_simp
+        ring
+
+theorem summable_rhoTerm {j : ℕ} (hj1 : 1 ≤ j) (hj4 : j ≤ 4) (t : ℝ) :
+    Summable fun n => rhoTerm j n t :=
+  Summable.of_norm_bounded (summable_rho_majorant hj1 hj4) fun n => by
+    rw [Real.norm_eq_abs]
+    exact abs_rhoTerm_le hj4 t
+
+/-- `∑' n, rhoC j / (n + 1/4) ^ (j + 1) ≤ rhoC j * (4 ^ (j + 1) + 2)`. -/
+theorem tsum_rho_majorant_le {j : ℕ} (hj1 : 1 ≤ j) (hj4 : j ≤ 4) :
+    ∑' n : ℕ, rhoC j / ((n : ℝ) + 1 / 4) ^ (j + 1)
+      ≤ rhoC j * (4 ^ (j + 1) + 2) := by
+  have hsumm := summable_rho_majorant hj1 hj4
+  have hsplit := hsumm.sum_add_tsum_nat_add 1
+  rw [← hsplit]
+  have h0 : (∑ i ∈ Finset.range 1, rhoC j / ((i : ℝ) + 1 / 4) ^ (j + 1))
+      = rhoC j * 4 ^ (j + 1) := by
+    simp [Finset.sum_range_one]
+    field_simp
+    ring
+  rw [h0]
+  have htail : (∑' n : ℕ, rhoC j / (((n + 1 : ℕ) : ℝ) + 1 / 4) ^ (j + 1))
+      ≤ rhoC j * 2 := by
+    have hterm : ∀ n : ℕ, rhoC j / (((n + 1 : ℕ) : ℝ) + 1 / 4) ^ (j + 1)
+        ≤ rhoC j * (1 / ((n : ℝ) + 1) ^ 2) := by
+      intro n
+      have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+      have hC : 0 ≤ rhoC j := rhoC_nonneg hj4
+      have hbase : ((n : ℝ) + 1) ^ 2 ≤ (((n + 1 : ℕ) : ℝ) + 1 / 4) ^ (j + 1) := by
+        push_cast
+        refine le_trans (pow_le_pow_right₀ (by linarith : (1:ℝ) ≤ (n : ℝ) + 1)
+          (by omega : 2 ≤ j + 1)) ?_
+        exact pow_le_pow_left₀ (by positivity) (by linarith) _
+      calc rhoC j / (((n + 1 : ℕ) : ℝ) + 1 / 4) ^ (j + 1)
+          ≤ rhoC j / ((n : ℝ) + 1) ^ 2 :=
+            div_le_div_of_nonneg_left hC (by positivity) hbase
+        _ = rhoC j * (1 / ((n : ℝ) + 1) ^ 2) := by ring
+    calc (∑' n : ℕ, rhoC j / (((n + 1 : ℕ) : ℝ) + 1 / 4) ^ (j + 1))
+        ≤ ∑' n : ℕ, rhoC j * (1 / ((n : ℝ) + 1) ^ 2) :=
+          (summable_rho_majorant hj1 hj4 |>.comp_injective
+            (fun a b h => by omega : Function.Injective fun n : ℕ => n + 1)
+            |>.congr (fun n => by push_cast; ring_nf)).tsum_le_tsum hterm
+            (summable_one_div_sq_shift.mul_left _)
+      _ = rhoC j * ∑' n : ℕ, (1 : ℝ) / ((n : ℝ) + 1) ^ 2 := tsum_mul_left
+      _ ≤ rhoC j * 2 :=
+          mul_le_mul_of_nonneg_left tsum_one_div_sq_shift_le (rhoC_nonneg hj4)
+  have hC : 0 ≤ rhoC j := rhoC_nonneg hj4
+  linarith [htail]
+
+/-- The kinetic series for `rhoBar`. -/
+theorem rhoBar_eq_series (t : ℝ) :
+    rhoBar t = rhoBar 0 + ∑' n, rhoTerm 0 n t := by
+  have h1 := Complex.DigammaVertical.hasSum_reTerm (a := 1 / 4) (b := t / 2)
+    (by norm_num)
+  have h0 := Complex.DigammaVertical.hasSum_reTerm (a := 1 / 4) (b := 0)
+    (by norm_num)
+  have hdiff := h1.sub h0
+  -- termwise difference is `rhoTerm 0 (n+1) t`
+  have hterm : ∀ n : ℕ, Complex.DigammaVertical.reTerm (1 / 4) (t / 2) n
+        - Complex.DigammaVertical.reTerm (1 / 4) 0 n
+      = rhoTerm 0 (n + 1) t := by
+    intro n
+    simp only [Complex.DigammaVertical.reTerm, rhoTerm]
+    have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+    have hc : ((n : ℝ) + 1 + 1 / 4) ≠ 0 := by positivity
+    have hD : ((n : ℝ) + 1 + 1 / 4) ^ 2 + (t / 2) ^ 2 ≠ 0 := by positivity
+    have hD0 : ((n : ℝ) + 1 + 1 / 4) ^ 2 + (0 : ℝ) ^ 2 ≠ 0 := by positivity
+    field_simp
+    push_cast
+    ring
+  rw [HasSum.congr_fun hdiff hterm] at hdiff
+  -- value side
+  have hval : (Complex.digamma ⟨1 / 4, t / 2⟩).re
+        + Real.eulerMascheroniConstant + (1 / 4) / ((1 / 4) ^ 2 + (t / 2) ^ 2)
+        - ((Complex.digamma ⟨1 / 4, 0⟩).re
+          + Real.eulerMascheroniConstant + (1 / 4) / ((1 / 4) ^ 2 + 0 ^ 2))
+      = (rhoBar t - rhoBar 0) - rhoTerm 0 0 t := by
+    have hz1 : rhoBar t = (Complex.digamma ⟨1 / 4, t / 2⟩).re - Real.log Real.pi := by
+      unfold rhoBar
+      rw [GppArchimedeanFrequencySplit.zq_eq]
+    have hz0 : rhoBar 0 = (Complex.digamma ⟨1 / 4, 0⟩).re - Real.log Real.pi := by
+      unfold rhoBar
+      rw [GppArchimedeanFrequencySplit.zq_eq]
+      norm_num
+    rw [hz1, hz0]
+    simp only [rhoTerm]
+    norm_num
+    field_simp
+    ring
+  rw [hval] at hdiff
+  have hsumm : Summable fun n => rhoTerm 0 n t := by
+    have h := hdiff.summable
+    refine (summable_nat_add_iff 1).mpr ?_
+    refine h.congr fun n => ?_
+    simp [add_comm]
+  have hsplit := hsumm.sum_add_tsum_nat_add 1
+  rw [hdiff.tsum_eq] at hsplit
+  have hfirst : (∑ i ∈ Finset.range 1, rhoTerm 0 i t) = rhoTerm 0 0 t := by
+    simp
+  rw [hfirst] at hsplit
+  have hshift : (∑' n, rhoTerm 0 (n + 1) t) = ∑' n, rhoTerm 0 (n + 1) t := rfl
+  linarith [hsplit]
+
+theorem hasDerivAt_rhoTerm {j n : ℕ} (hj : j ≤ 3) (t : ℝ) :
+    HasDerivAt (rhoTerm j n) (rhoTerm (j + 1) n t) t := by
+  set c : ℝ := n + 1 / 4 with hc
+  have hcpos : 0 < c := by positivity
+  have hD : (4 * c ^ 2 + t ^ 2) ≠ 0 := by positivity
+  interval_cases j
+  · have hnum : HasDerivAt (fun s : ℝ => s ^ 2) (2 * t) t := by
+      simpa using hasDerivAt_pow 2 t
+    have hden : HasDerivAt (fun s : ℝ => c * (4 * c ^ 2 + s ^ 2)) (c * (2 * t)) t := by
+      refine HasDerivAt.const_mul c ?_
+      simpa using (hasDerivAt_const t (4 * c ^ 2)).add (hasDerivAt_pow 2 t)
+    have h := hnum.div hden (by positivity)
+    refine h.congr_of_eventuallyEq ?_ ?_
+    · filter_upwards with s
+      simp [rhoTerm]
+    · simp only [rhoTerm]
+      field_simp
+      ring
+  · have hnum : HasDerivAt (fun s : ℝ => 8 * c * s) (8 * c) t := by
+      simpa using (hasDerivAt_id t).const_mul (8 * c)
+    have hbase : HasDerivAt (fun s : ℝ => 4 * c ^ 2 + s ^ 2) (2 * t) t := by
+      simpa using (hasDerivAt_const t (4 * c ^ 2)).add (hasDerivAt_pow 2 t)
+    have hden : HasDerivAt (fun s : ℝ => (4 * c ^ 2 + s ^ 2) ^ 2)
+        (2 * (4 * c ^ 2 + t ^ 2) * (2 * t)) t := by
+      simpa using hbase.pow 2
+    have h := hnum.div hden (by positivity)
+    refine h.congr_of_eventuallyEq ?_ ?_
+    · filter_upwards with s
+      simp [rhoTerm]
+    · simp only [rhoTerm]
+      field_simp
+      ring
+  · have hnum : HasDerivAt (fun s : ℝ => 8 * c * (4 * c ^ 2 - 3 * s ^ 2))
+        (8 * c * (-6 * t)) t := by
+      refine HasDerivAt.const_mul _ ?_
+      simpa using (hasDerivAt_const t (4 * c ^ 2)).sub
+        ((hasDerivAt_pow 2 t).const_mul 3)
+    have hbase : HasDerivAt (fun s : ℝ => 4 * c ^ 2 + s ^ 2) (2 * t) t := by
+      simpa using (hasDerivAt_const t (4 * c ^ 2)).add (hasDerivAt_pow 2 t)
+    have hden : HasDerivAt (fun s : ℝ => (4 * c ^ 2 + s ^ 2) ^ 3)
+        (3 * (4 * c ^ 2 + t ^ 2) ^ 2 * (2 * t)) t := by
+      simpa using hbase.pow 3
+    have h := hnum.div hden (by positivity)
+    refine h.congr_of_eventuallyEq ?_ ?_
+    · filter_upwards with s
+      simp [rhoTerm]
+    · simp only [rhoTerm]
+      field_simp
+      ring
+  · have hnum : HasDerivAt (fun s : ℝ => 96 * c * s * (s ^ 2 - 4 * c ^ 2))
+        (96 * c * (3 * t ^ 2 - 4 * c ^ 2)) t := by
+      have h1 : HasDerivAt (fun s : ℝ => s * (s ^ 2 - 4 * c ^ 2))
+          (3 * t ^ 2 - 4 * c ^ 2) t := by
+        have ha := hasDerivAt_id t
+        have hb : HasDerivAt (fun s : ℝ => s ^ 2 - 4 * c ^ 2) (2 * t) t := by
+          simpa using (hasDerivAt_pow 2 t).sub (hasDerivAt_const t (4 * c ^ 2))
+        have h := ha.mul hb
+        refine h.congr_deriv ?_
+        simp
+        ring
+      simpa using h1.const_mul (96 * c)
+    have hbase : HasDerivAt (fun s : ℝ => 4 * c ^ 2 + s ^ 2) (2 * t) t := by
+      simpa using (hasDerivAt_const t (4 * c ^ 2)).add (hasDerivAt_pow 2 t)
+    have hden : HasDerivAt (fun s : ℝ => (4 * c ^ 2 + s ^ 2) ^ 4)
+        (4 * (4 * c ^ 2 + t ^ 2) ^ 3 * (2 * t)) t := by
+      simpa using hbase.pow 4
+    have h := hnum.div hden (by positivity)
+    refine h.congr_of_eventuallyEq ?_ ?_
+    · filter_upwards with s
+      simp [rhoTerm]
+    · simp only [rhoTerm]
+      field_simp
+      ring
+
+theorem hasDerivAt_rhoDeriv {j : ℕ} (hj : j ≤ 3) (t : ℝ) :
+    HasDerivAt (rhoDeriv j) (rhoDeriv (j + 1) t) t := by
+  interval_cases j
+  · have heq : rhoDeriv 0 = fun s => rhoBar 0 + ∑' n, rhoTerm 0 n s := by
+      funext s
+      simp only [rhoDeriv]
+      rw [rhoBar_eq_series s]
+    rw [heq]
+    have h := hasDerivAt_tsum (u := fun n => rhoC 1 / ((n : ℝ) + 1 / 4) ^ (1 + 1))
+      (g := fun n => rhoTerm 0 n) (g' := fun n s => rhoTerm 1 n s)
+      (summable_rho_majorant (by norm_num) (by norm_num))
+      (fun n s => hasDerivAt_rhoTerm (by norm_num) s)
+      (fun n s => by
+        rw [Real.norm_eq_abs]
+        exact abs_rhoTerm_le (by norm_num : 1 ≤ 4) s)
+      (by
+        have hs : Summable fun n => rhoTerm 0 n 0 := by
+          refine Summable.of_norm_bounded
+            (summable_rho_majorant (by norm_num : 1 ≤ 1) (by norm_num)) fun n => ?_
+          rw [Real.norm_eq_abs]
+          simp only [rhoTerm]
+          norm_num
+          positivity
+        exact hs)
+      t
+    have hconst : HasDerivAt (fun _ : ℝ => rhoBar 0) 0 t := hasDerivAt_const t _
+    have := hconst.add h
+    refine this.congr_deriv ?_
+    simp [rhoDeriv]
+  · have heq : rhoDeriv 1 = fun s => ∑' n, rhoTerm 1 n s := rfl
+    rw [heq]
+    have h := hasDerivAt_tsum (u := fun n => rhoC 2 / ((n : ℝ) + 1 / 4) ^ (2 + 1))
+      (g := fun n => rhoTerm 1 n) (g' := fun n s => rhoTerm 2 n s)
+      (summable_rho_majorant (by norm_num) (by norm_num))
+      (fun n s => hasDerivAt_rhoTerm (by norm_num) s)
+      (fun n s => by
+        rw [Real.norm_eq_abs]
+        exact abs_rhoTerm_le (by norm_num : 2 ≤ 4) s)
+      (summable_rhoTerm (by norm_num) (by norm_num) t) t
+    refine h.congr_deriv ?_
+    simp [rhoDeriv]
+  · have heq : rhoDeriv 2 = fun s => ∑' n, rhoTerm 2 n s := rfl
+    rw [heq]
+    have h := hasDerivAt_tsum (u := fun n => rhoC 3 / ((n : ℝ) + 1 / 4) ^ (3 + 1))
+      (g := fun n => rhoTerm 2 n) (g' := fun n s => rhoTerm 3 n s)
+      (summable_rho_majorant (by norm_num) (by norm_num))
+      (fun n s => hasDerivAt_rhoTerm (by norm_num) s)
+      (fun n s => by
+        rw [Real.norm_eq_abs]
+        exact abs_rhoTerm_le (by norm_num : 3 ≤ 4) s)
+      (summable_rhoTerm (by norm_num) (by norm_num) t) t
+    refine h.congr_deriv ?_
+    simp [rhoDeriv]
+  · have heq : rhoDeriv 3 = fun s => ∑' n, rhoTerm 3 n s := rfl
+    rw [heq]
+    have h := hasDerivAt_tsum (u := fun n => rhoC 4 / ((n : ℝ) + 1 / 4) ^ (4 + 1))
+      (g := fun n => rhoTerm 3 n) (g' := fun n s => rhoTerm 4 n s)
+      (summable_rho_majorant (by norm_num) (by norm_num))
+      (fun n s => hasDerivAt_rhoTerm (by norm_num) s)
+      (fun n s => by
+        rw [Real.norm_eq_abs]
+        exact abs_rhoTerm_le (by norm_num : 4 ≤ 4) s)
+      (summable_rhoTerm (by norm_num) (by norm_num) t) t
+    refine h.congr_deriv ?_
+    simp [rhoDeriv]
+
+theorem abs_rhoDeriv_le {j : ℕ} (hj1 : 1 ≤ j) (hj4 : j ≤ 4) (t : ℝ) :
+    |rhoDeriv j t| ≤ rhoBound j := by
+  have htsum : |∑' n, rhoTerm j n t|
+      ≤ ∑' n, rhoC j / ((n : ℝ) + 1 / 4) ^ (j + 1) := by
+    refine le_trans (norm_tsum_le_tsum_norm ?_) ?_
+    · exact Summable.of_norm_bounded (summable_rho_majorant hj1 hj4) fun n => by
+        rw [Real.norm_eq_abs, Real.norm_eq_abs]
+        exact abs_rhoTerm_le hj4 t
+    · refine Summable.tsum_le_tsum (fun n => ?_)
+        (Summable.of_norm_bounded (summable_rho_majorant hj1 hj4) fun n => by
+          rw [Real.norm_eq_abs, Real.norm_eq_abs]
+          exact abs_rhoTerm_le hj4 t)
+        (summable_rho_majorant hj1 hj4)
+      rw [Real.norm_eq_abs]
+      exact abs_rhoTerm_le hj4 t
+  have hbound := tsum_rho_majorant_le hj1 hj4
+  interval_cases j
+  · simp only [rhoDeriv, rhoBound, rhoC] at *
+    refine le_trans htsum (le_trans hbound (by norm_num))
+  · simp only [rhoDeriv, rhoBound, rhoC] at *
+    refine le_trans htsum (le_trans hbound (by norm_num))
+  · simp only [rhoDeriv, rhoBound, rhoC] at *
+    refine le_trans htsum (le_trans hbound (by norm_num))
+  · simp only [rhoDeriv, rhoBound, rhoC] at *
+    refine le_trans htsum (le_trans hbound (by norm_num))
+
+end GppRhoDeriv
+
+#print axioms GppRhoDeriv.hasDerivAt_rhoDeriv
+#print axioms GppRhoDeriv.abs_rhoDeriv_le
