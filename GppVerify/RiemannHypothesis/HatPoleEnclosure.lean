@@ -64,7 +64,7 @@ theorem abs_cos_sub_sum_le {y : ℝ} (hy : |y| ≤ 41 / 10) :
       (summable_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 1 / 25) (by norm_num)
         |>.mul_left (|y| ^ 20 / ((20).factorial : ℝ)))
       (fun k => by
-        rw [abs_norm, Real.norm_eq_abs, abs_div, abs_mul, abs_pow, abs_pow]
+        rw [norm_norm, Real.norm_eq_abs, abs_div, abs_mul, abs_pow, abs_pow]
         simp only [abs_neg, abs_one, one_pow]
         have hterm : |y| ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ)
             ≤ |y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ k := by
@@ -118,15 +118,21 @@ theorem abs_cos_sub_sum_le {y : ℝ} (hy : |y| ≤ 41 / 10) :
       have hpow : |y| ^ (2 * (k + 1 + 10)) = |y| ^ (2 * (k + 10)) * y ^ 2 := by
         rw [← sq_abs y, ← pow_add]
         congr 1
-        ring
-      rw [hpow, div_le_iff₀ (by positivity : (0:ℝ)
-        < (2 * k + 22) * (2 * k + 21) * ((2 * (k + 10)).factorial : ℝ))]
+      rw [hpow]
       have hy2 : y ^ 2 ≤ (41 / 10) ^ 2 := by
         rw [← sq_abs y]
         exact pow_le_pow_left₀ (abs_nonneg y) hy 2
       have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-      have hF : (0 : ℝ) ≤ ((2 * (k + 10)).factorial : ℝ) := by positivity
-      nlinarith [hy2, hk, hF, pow_nonneg (abs_nonneg y) (2 * (k + 10))]
+      have hF : (0 : ℝ) < ((2 * (k + 10)).factorial : ℝ) := by positivity
+      have hrhs : |y| ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ) / 25
+          = (|y| ^ (2 * (k + 10)) * ((2 * k + 22) * (2 * k + 21) / 25))
+            / ((2 * k + 22) * (2 * k + 21) * ((2 * (k + 10)).factorial : ℝ)) := by
+        field_simp
+        ring
+      rw [hrhs, div_le_div_iff_of_pos_right (by positivity :
+        (0:ℝ) < (2 * k + 22) * (2 * k + 21) * ((2 * (k + 10)).factorial : ℝ))]
+      refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg (abs_nonneg y) _)
+      nlinarith [hy2, hk]
     · have h0 : ‖(-1 : ℝ) ^ (0 + 10) * y ^ (2 * (0 + 10)) / ((2 * (0 + 10)).factorial : ℝ)‖
           = |y| ^ 20 / ((20).factorial : ℝ) := by
         norm_num [Real.norm_eq_abs, abs_div, abs_pow]
@@ -157,7 +163,7 @@ theorem abs_cosh_sub_sum_le {y : ℝ} (hy : |y| ≤ 1 / 3) :
       (summable_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 1 / 25) (by norm_num)
         |>.mul_left (|y| ^ 20 / ((20).factorial : ℝ)))
       (fun k => by
-        rw [abs_norm, Real.norm_eq_abs, abs_div, abs_pow]
+        rw [norm_norm, Real.norm_eq_abs, abs_div, abs_pow]
         have hterm : |y| ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ)
             ≤ |y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ k := by
           induction k with
@@ -208,15 +214,21 @@ theorem abs_cosh_sub_sum_le {y : ℝ} (hy : |y| ≤ 1 / 3) :
       have hpow : |y| ^ (2 * (k + 1 + 10)) = |y| ^ (2 * (k + 10)) * y ^ 2 := by
         rw [← sq_abs y, ← pow_add]
         congr 1
-        ring
-      rw [hpow, div_le_iff₀ (by positivity : (0:ℝ)
-        < (2 * k + 22) * (2 * k + 21) * ((2 * (k + 10)).factorial : ℝ))]
+      rw [hpow]
       have hy2 : y ^ 2 ≤ (41 / 10) ^ 2 := by
         rw [← sq_abs y]
         exact pow_le_pow_left₀ (abs_nonneg y) (by linarith [hy]) 2
       have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-      have hF : (0 : ℝ) ≤ ((2 * (k + 10)).factorial : ℝ) := by positivity
-      nlinarith [hy2, hk, hF, pow_nonneg (abs_nonneg y) (2 * (k + 10))]
+      have hF : (0 : ℝ) < ((2 * (k + 10)).factorial : ℝ) := by positivity
+      have hrhs : |y| ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ) / 25
+          = (|y| ^ (2 * (k + 10)) * ((2 * k + 22) * (2 * k + 21) / 25))
+            / ((2 * k + 22) * (2 * k + 21) * ((2 * (k + 10)).factorial : ℝ)) := by
+        field_simp
+        ring
+      rw [hrhs, div_le_div_iff_of_pos_right (by positivity :
+        (0:ℝ) < (2 * k + 22) * (2 * k + 21) * ((2 * (k + 10)).factorial : ℝ))]
+      refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg (abs_nonneg y) _)
+      nlinarith [hy2, hk]
     · have h0 : ‖y ^ (2 * (0 + 10)) / ((2 * (0 + 10)).factorial : ℝ)‖
           = |y| ^ 20 / ((20).factorial : ℝ) := by
         norm_num [Real.norm_eq_abs, abs_div, abs_pow]
@@ -294,6 +306,8 @@ theorem pole_eq {a : ℝ} (ha : 0 < a) :
   rw [← intervalIntegral.integral_const_mul]
   apply intervalIntegral.integral_congr
   intro u _
+  show flintBump a (a * u) * (2 * Real.cosh (a * u / 2))
+    = 2 * (bumpProfile u * Real.cosh (a * u / 2))
   unfold flintBump
   rw [mul_div_cancel_left₀ u (ne_of_gt ha)]
   ring
@@ -382,7 +396,8 @@ theorem mem_hatI {a t : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20))
       ≤ 1 / 1000000 := by
     rw [← Real.norm_eq_abs]
     refine le_trans (intervalIntegral.norm_integral_le_integral_norm (by norm_num)) ?_
-    refine le_trans (intervalIntegral.integral_mono_on (by norm_num)
+    refine le_trans (intervalIntegral.integral_mono_on
+      (g := fun u => bumpProfile u * (1 / 1000000)) (by norm_num)
       ?_ ?_ ?_) ?_
     · exact ((continuous_bumpProfile.mul (by fun_prop :
         Continuous fun u => Real.cos (a * t * u)
@@ -495,7 +510,8 @@ theorem mem_poleI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
       ≤ 1 / 10000000 := by
     rw [← Real.norm_eq_abs]
     refine le_trans (intervalIntegral.norm_integral_le_integral_norm (by norm_num)) ?_
-    refine le_trans (intervalIntegral.integral_mono_on (by norm_num)
+    refine le_trans (intervalIntegral.integral_mono_on
+      (g := fun u => bumpProfile u * (1 / 10000000)) (by norm_num)
       ?_ ?_ ?_) ?_
     · exact ((continuous_bumpProfile.mul (by fun_prop :
         Continuous fun u => Real.cosh (a * u / 2)
@@ -512,8 +528,8 @@ theorem mem_poleI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
             rw [abs_div, abs_mul, abs_of_pos haR]
             norm_num
         _ ≤ 13 / 20 * 1 / 2 := by
-            refine div_le_div_of_nonneg_right ?_ (by norm_num)
-            exact mul_le_mul ha65 hu1 (abs_nonneg u) (by norm_num)
+            have hmul := mul_le_mul ha65 hu1 (abs_nonneg u) (by norm_num)
+            linarith [hmul]
         _ ≤ 1 / 3 := by norm_num
     · rw [← intervalIntegral.integral_const_mul]
       have hm0 : (∫ u in (-1)..1, bumpProfile u) = moment 0 := by
