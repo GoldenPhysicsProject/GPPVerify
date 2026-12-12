@@ -216,7 +216,7 @@ theorem abs_tail_le (k : ℕ) :
 /-- The moment integrand derivative chain on the Simpson intervals. -/
 theorem moment_chain {k j : ℕ} (hj : j ≤ 3) {a b : ℝ} (ha : 0 ≤ a) (hb : b ≤ 63 / 64) :
     ∀ x ∈ Icc a b, HasDerivAt (bumpMomentDeriv k j) (bumpMomentDeriv k (j + 1) x) x :=
-  fun x hx => hasDerivAt_bumpMomentDeriv hj ⟨le_trans ha hx.1, le_trans hx.2 hb⟩
+  fun _x hx => hasDerivAt_bumpMomentDeriv hj ⟨le_trans ha hx.1, le_trans hx.2 hb⟩
 
 /-- One Simpson half of the moment enclosure. -/
 theorem mem_moment_half {k : ℕ} (hk : k ≤ 9) :
