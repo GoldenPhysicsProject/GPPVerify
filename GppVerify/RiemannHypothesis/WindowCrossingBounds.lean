@@ -266,15 +266,16 @@ theorem mem_cI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
     constructor <;> linarith [h1.1, h1.2, h2.1, h2.2]
   have hflintC : flintC a = GppArithmeticReflection.poleTerm (flintBump a)
       + (∫ t in (0 : ℝ)..t0, gDeriv a 0 t) / Real.pi := by
+    have hInt : (∫ t in Icc (0 : ℝ) t0, flintHat a t * rhoBar t)
+        = ∫ t in (0 : ℝ)..t0, gDeriv a 0 t := by
+      rw [integral_Icc_eq_integral_Ioc,
+        ← intervalIntegral.integral_of_le t0_pos.le]
+      refine intervalIntegral.integral_congr fun t _ => ?_
+      simp only [gDeriv, hatDeriv_zero, rhoDeriv]
     unfold flintC flintArchNeg
-    rw [div_eq_inv_mul, integral_Icc_eq_integral_Ioc,
-      ← intervalIntegral.integral_of_le t0_pos.le]
-    congr 1
-    congr 1
-    refine intervalIntegral.integral_congr fun t _ => ?_
-    simp only [gDeriv, hatDeriv_zero, rhoDeriv]
+    rw [hInt, div_eq_inv_mul]
   rw [hflintC]
-  exact mem_addI (mem_poleI ha) (mem_divI harch mem_piI (by norm_num))
+  exact mem_addI (mem_poleI ha) (mem_divI harch mem_piI (by unfold piI; norm_num))
 
 set_option maxHeartbeats 0 in
 theorem flintC_247_neg : flintC (247 / 400) < 0 := by
