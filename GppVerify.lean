@@ -2879,3 +2879,4 @@ import GppVerify.RiemannHypothesis.HatPoleEnclosure
 import GppVerify.RiemannHypothesis.RhoBarDerivatives
 import GppVerify.RiemannHypothesis.HatDerivatives
 import GppVerify.RiemannHypothesis.WindowCrossingBounds
+import GppVerify.Analysis.SelfDualFixedLocus
