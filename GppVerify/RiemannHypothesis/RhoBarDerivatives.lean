@@ -62,8 +62,8 @@ noncomputable def rhoDeriv : ℕ → ℝ → ℝ
 theorem rhoC_nonneg {j : ℕ} (hj : j ≤ 4) : 0 ≤ rhoC j := by
   interval_cases j <;> norm_num [rhoC]
 
-/-- Termwise bound `|rhoTerm j n t| ≤ rhoC j / (n + 1/4) ^ (j + 1)`. -/
 set_option maxHeartbeats 1600000 in
+/-- Termwise bound `|rhoTerm j n t| ≤ rhoC j / (n + 1/4) ^ (j + 1)`. -/
 theorem abs_rhoTerm_le {j n : ℕ} (hj : j ≤ 4) (t : ℝ) :
     |rhoTerm j n t| ≤ rhoC j / ((n : ℝ) + 1 / 4) ^ (j + 1) := by
   set c : ℝ := n + 1 / 4 with hc
@@ -118,8 +118,9 @@ theorem abs_rhoTerm_le {j n : ℕ} (hj : j ≤ 4) (t : ℝ) :
       rw [hnum]
       show 96 * c * |t| * |t ^ 2 - 4 * c ^ 2| * c ^ 4
         ≤ 2 / 3 * (4 * c ^ 2 + t ^ 2) ^ 4
-      rcases le_total (t ^ 2) (4 * c ^ 2) with h | h
-      · rw [abs_of_nonpos (by linarith : t ^ 2 - 4 * c ^ 2 ≤ 0)]
+      rw [← sq_abs t]
+      rcases le_total (|t| ^ 2) (4 * c ^ 2) with h | h
+      · rw [abs_of_nonpos (by linarith : |t| ^ 2 - 4 * c ^ 2 ≤ 0)]
         nlinarith [mul_nonneg (pow_nonneg hcpos.le 6) (sq_nonneg (|t| - c / 2)),
           mul_nonneg (pow_nonneg hcpos.le 6) (sq_nonneg (|t| - c)),
           mul_nonneg (pow_nonneg hcpos.le 6) (sq_nonneg (|t| - 3 * c / 2)),
@@ -138,7 +139,7 @@ theorem abs_rhoTerm_le {j n : ℕ} (hj : j ≤ 4) (t : ℝ) :
             (mul_nonneg (abs_nonneg t) (sq_nonneg (|t| - c))),
           mul_nonneg (pow_nonneg hcpos.le 3)
             (mul_nonneg (abs_nonneg t) (sq_nonneg (|t| ^ 2 - 4 * c ^ 2))), sq_abs t, h]
-      · rw [abs_of_nonneg (by linarith : (0:ℝ) ≤ t ^ 2 - 4 * c ^ 2)]
+      · rw [abs_of_nonneg (by linarith : (0:ℝ) ≤ |t| ^ 2 - 4 * c ^ 2)]
         nlinarith [mul_nonneg (pow_nonneg hcpos.le 6) (sq_nonneg (|t| - c / 2)),
           mul_nonneg (pow_nonneg hcpos.le 6) (sq_nonneg (|t| - c)),
           mul_nonneg (pow_nonneg hcpos.le 6) (sq_nonneg (|t| - 3 * c / 2)),
@@ -510,6 +511,7 @@ theorem hasDerivAt_rhoDeriv {j : ℕ} (hj : j ≤ 3) (t : ℝ) :
     refine h.congr_deriv ?_
     simp [rhoDeriv]
 
+set_option maxHeartbeats 1600000 in
 theorem abs_rhoDeriv_le {j : ℕ} (hj1 : 1 ≤ j) (hj4 : j ≤ 4) (t : ℝ) :
     |rhoDeriv j t| ≤ rhoBound j := by
   have htsum : |∑' n : ℕ, rhoTerm j n t|
