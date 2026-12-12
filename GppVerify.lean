@@ -2869,3 +2869,4 @@ import GppVerify.RiemannHypothesis.LowerBoundPhaseMean
 import GppVerify.RiemannHypothesis.LowerBoundTheoremA
 import GppVerify.RiemannHypothesis.LowerBoundTwoProjection
 import GppVerify.RiemannHypothesis.HeartTwinLemmas
+import GppVerify.Analysis.SelfDualFixedLocus
