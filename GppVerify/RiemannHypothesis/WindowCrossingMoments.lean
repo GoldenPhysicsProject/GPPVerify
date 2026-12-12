@@ -29,8 +29,9 @@ noncomputable def moment (k : ℕ) : ℝ :=
 
 /-- Simpson nodes with weights, as rational pairs. -/
 def simpsonNodes (a w : ℚ) (N : ℕ) : List (ℚ × ℚ) :=
-  (List.range N).flatMap fun i =>
-    [(a + i * w, 1), (a + i * w + w / 2, 4), (a + (i + 1) * w, 1)]
+  (List.range N).flatMap fun i : ℕ =>
+    [(a + (i : ℚ) * w, 1), (a + (i : ℚ) * w + w / 2, 4),
+      (a + ((i + 1 : ℕ) : ℚ) * w, 1)]
 
 /-- The Simpson sum for the moment integrand, as an interval computation. -/
 def momentSimpsonI (a w : ℚ) (N k : ℕ) : Ivl :=
@@ -136,7 +137,7 @@ theorem simpsonNodes_mem {a w : ℚ} (hw : 0 ≤ w) {N : ℕ} {p : ℚ × ℚ}
 /-- The interval Simpson computation encloses the Simpson sum. -/
 theorem mem_momentSimpsonI {a w : ℚ} {N k : ℕ}
     (hnodes : ∀ p ∈ simpsonNodes a w N, p.1 ∈ Icc (0 : ℚ) (63 / 64)) :
-    Mem ((w / 6 : ℝ) * ((simpsonNodes a w N).map
+    Mem (((w / 6 : ℚ) : ℝ) * ((simpsonNodes a w N).map
         fun p => (p.2 : ℝ) * (bumpProfile p.1 * (p.1 : ℝ) ^ (2 * k))).sum)
       (momentSimpsonI a w N k) := by
   refine mem_scaleI _ (mem_sumI (forall₂_map_of_forall fun p hp => ?_))
@@ -201,7 +202,7 @@ theorem abs_tail_le (k : ℕ) :
     |∫ u in (63 / 64)..1, bumpProfile u * u ^ (2 * k)| ≤ 1 / (64 * 10 ^ 13) := by
   have h := norm_integral_le_of_norm_le_const (a := 63 / 64) (b := 1)
     (C := 1 / 10 ^ 13) (f := fun u => bumpProfile u * u ^ (2 * k)) (fun u hu => by
-      rw [Set.uIcc_of_le (by norm_num : (63 / 64 : ℝ) ≤ 1)] at hu
+      rw [Set.uIoc_of_le (by norm_num : (63 / 64 : ℝ) ≤ 1)] at hu
       rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (bumpProfile_nonneg u),
         abs_of_nonneg (pow_nonneg (by linarith [hu.1]) _)]
       calc bumpProfile u * u ^ (2 * k) ≤ (1 / 10 ^ 13) * 1 := by
@@ -228,7 +229,7 @@ theorem mem_moment_half {k : ℕ} (hk : k ≤ 9) :
     · simpa using h.1
     · refine le_trans h.2 ?_
       norm_num
-  have hmem := mem_momentSimpsonI hnodes
+  have hmem := mem_momentSimpsonI (k := k) hnodes
   rw [simpson_list_sum] at hmem
   have hsimpson := simpson_composite_error_le (f := bumpMomentDeriv k 0)
     (f₁ := bumpMomentDeriv k 1) (f₂ := bumpMomentDeriv k 2) (f₃ := bumpMomentDeriv k 3)
@@ -275,7 +276,7 @@ theorem mem_moment_right {k : ℕ} (hk : k ≤ 9) :
     · linarith [h.1]
     · refine le_trans h.2 ?_
       norm_num
-  have hmem := mem_momentSimpsonI hnodes
+  have hmem := mem_momentSimpsonI (k := k) hnodes
   rw [simpson_list_sum] at hmem
   have hsimpson := simpson_composite_error_le (f := bumpMomentDeriv k 0)
     (f₁ := bumpMomentDeriv k 1) (f₂ := bumpMomentDeriv k 2) (f₃ := bumpMomentDeriv k 3)
@@ -326,6 +327,7 @@ theorem moment_eq (k : ℕ) :
       = ∫ u in (0 : ℝ)..1, bumpProfile u * u ^ (2 * k) := by
     have h := integral_comp_neg (a := (0 : ℝ)) (b := 1)
       (f := fun u => bumpProfile u * u ^ (2 * k))
+    simp only [neg_zero] at h
     rw [← h]
     refine integral_congr fun u _ => ?_
     rw [bumpProfile_even]
@@ -356,6 +358,7 @@ theorem mem_momentI {k : ℕ} (hk : k ≤ 9) : Mem (moment k) (momentI k) := by
   rw [moment_eq]
   exact mem_scaleI 2 (mem_addI (mem_addI (mem_moment_half hk) (mem_moment_right hk)) htail)
 
+set_option maxHeartbeats 0 in
 theorem mem_momentLit {k : ℕ} (hk : k ≤ 9) : Mem (moment k) (momentLit k) := by
   have hI := mem_momentI hk
   have hsub : (momentLit k).lo ≤ (momentI k).lo ∧ (momentI k).hi ≤ (momentLit k).hi := by
