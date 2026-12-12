@@ -34,28 +34,27 @@ theorem tsum_le_of_ratio {a : ℕ → ℝ} (ha : ∀ k, 0 ≤ a k)
       refine le_trans (hr k) ?_
       rw [pow_succ]
       have h25 : (0 : ℝ) ≤ 1 / 25 := by norm_num
-      calc a k / 25 ≤ (a 0 * (1 / 25) ^ k) / 25 :=
-            (div_le_div_right (by norm_num : (0:ℝ) < 25)).mpr ih
+      calc a k / 25 ≤ (a 0 * (1 / 25) ^ k) / 25 := by linarith [ih]
         _ = a 0 * ((1 / 25) ^ k * (1 / 25)) := by ring
   have hsumm : Summable a :=
-    Summable.of_norm_bounded (summable_geometric_of_lt_one (by norm_num) (by norm_num)
+    Summable.of_norm_bounded (summable_geometric_of_lt_one (r := (1 : ℝ) / 25) (by norm_num) (by norm_num)
       |>.mul_left (a 0)) (fun k => by
         rw [Real.norm_eq_abs, abs_of_nonneg (ha k)]
         exact hbound k)
   calc ∑' k, a k ≤ ∑' k, a 0 * (1 / 25) ^ k :=
         hsumm.tsum_le_tsum hbound
-          ((summable_geometric_of_lt_one (by norm_num) (by norm_num)).mul_left _)
+          ((summable_geometric_of_lt_one (r := (1 : ℝ) / 25) (by norm_num) (by norm_num)).mul_left _)
     _ = 25 / 24 * a 0 := by
-        rw [tsum_mul_left, tsum_geometric_of_lt_one (by norm_num) (by norm_num)]
+        rw [tsum_mul_left, tsum_geometric_of_lt_one (r := (1 : ℝ) / 25) (by norm_num) (by norm_num)]
         field_simp
         ring
 
 /-- Taylor tail for `cos` at ten terms. -/
 theorem abs_cos_sub_sum_le {y : ℝ} (hy : |y| ≤ 41 / 10) :
-    |Real.cos y - ∑ k ∈ Finset.range 10, (-1) ^ k * y ^ (2 * k) / (2 * k)!|
+    |Real.cos y - ∑ k ∈ Finset.range 10, (-1) ^ k * y ^ (2 * k) / ((2 * k).factorial : ℝ)|
       ≤ 1 / 1000000 := by
-  have htail : Real.cos y - ∑ k ∈ Finset.range 10, (-1) ^ k * y ^ (2 * k) / (2 * k)!
-      = ∑' k, (-1) ^ (k + 10) * y ^ (2 * (k + 10)) / (2 * (k + 10))! := by
+  have htail : Real.cos y - ∑ k ∈ Finset.range 10, (-1) ^ k * y ^ (2 * k) / ((2 * k).factorial : ℝ)
+      = ∑' k, (-1) ^ (k + 10) * y ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ) := by
     rw [Real.cos_eq_tsum]
     have h := (Real.hasSum_cos y).summable.sum_add_tsum_nat_add 10
     rw [← h]
@@ -64,19 +63,19 @@ theorem abs_cos_sub_sum_le {y : ℝ} (hy : |y| ≤ 41 / 10) :
   refine le_trans (norm_tsum_le_tsum_norm ?_) ?_
   · exact Summable.of_norm_bounded
       (summable_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 1 / 25) (by norm_num)
-        |>.mul_left (|y| ^ 20 / ((20)! : ℝ)))
+        |>.mul_left (|y| ^ 20 / ((20).factorial : ℝ)))
       (fun k => by
         rw [Real.norm_eq_abs, abs_div, abs_pow, abs_pow]
         simp only [abs_neg, abs_one, one_pow]
-        have hterm : |y| ^ (2 * (k + 10)) / ((2 * (k + 10))! : ℝ)
-            ≤ |y| ^ 20 / ((20)! : ℝ) * (1 / 25) ^ k := by
+        have hterm : |y| ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ)
+            ≤ |y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ k := by
           induction k with
           | zero => simp
           | succ k ih =>
-            have hratio : |y| ^ (2 * (k + 1 + 10)) / ((2 * (k + 1 + 10))! : ℝ)
-                ≤ (|y| ^ (2 * (k + 10)) / ((2 * (k + 10))! : ℝ)) / 25 := by
-              have hfact : ((2 * (k + 1 + 10))! : ℝ)
-                  = (2 * k + 22) * (2 * k + 21) * ((2 * (k + 10))! : ℝ) := by
+            have hratio : |y| ^ (2 * (k + 1 + 10)) / ((2 * (k + 1 + 10)).factorial : ℝ)
+                ≤ (|y| ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ)) / 25 := by
+              have hfact : ((2 * (k + 1 + 10)).factorial : ℝ)
+                  = (2 * k + 22) * (2 * k + 21) * ((2 * (k + 10)).factorial : ℝ) := by
                 have e1 : 2 * (k + 1 + 10) = (2 * (k + 10) + 1) + 1 := by ring
                 rw [e1, Nat.factorial_succ, Nat.factorial_succ]
                 push_cast
@@ -88,31 +87,31 @@ theorem abs_cos_sub_sum_le {y : ℝ} (hy : |y| ≤ 41 / 10) :
                 ring
               rw [hpow]
               rw [div_le_iff₀ (by positivity : (0:ℝ)
-                < (2 * k + 22) * (2 * k + 21) * ((2 * (k + 10))! : ℝ))]
+                < (2 * k + 22) * (2 * k + 21) * ((2 * (k + 10)).factorial : ℝ))]
               have hy2 : y ^ 2 ≤ (41 / 10) ^ 2 := by
                 rw [← sq_abs y]
                 exact pow_le_pow_left₀ (abs_nonneg y) hy 2
               have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-              have hF : (0 : ℝ) ≤ ((2 * (k + 10))! : ℝ) := by positivity
+              have hF : (0 : ℝ) ≤ ((2 * (k + 10)).factorial : ℝ) := by positivity
               nlinarith [hy2, hk, hF, mul_nonneg (pow_nonneg (abs_nonneg y) (2 * (k + 10))) hF,
                 pow_nonneg (abs_nonneg y) (2 * (k + 10))]
             refine le_trans hratio ?_
             rw [pow_succ]
-            calc (|y| ^ (2 * (k + 10)) / ((2 * (k + 10))! : ℝ)) / 25
-                ≤ (|y| ^ 20 / ((20)! : ℝ) * (1 / 25) ^ k) / 25 :=
-                  (div_le_div_right (by norm_num : (0:ℝ) < 25)).mpr ih
-              _ = |y| ^ 20 / ((20)! : ℝ) * ((1 / 25) ^ k * (1 / 25)) := by ring
-        calc |y| ^ (2 * (k + 10)) / |((2 * (k + 10))! : ℝ)|
-            = |y| ^ (2 * (k + 10)) / ((2 * (k + 10))! : ℝ) := by
+            calc (|y| ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ)) / 25
+                ≤ (|y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ k) / 25 := by
+                  linarith [ih]
+              _ = |y| ^ 20 / ((20).factorial : ℝ) * ((1 / 25) ^ k * (1 / 25)) := by ring
+        calc |y| ^ (2 * (k + 10)) / |((2 * (k + 10)).factorial : ℝ)|
+            = |y| ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ) := by
               rw [abs_of_nonneg (by positivity)]
-          _ ≤ |y| ^ 20 / ((20)! : ℝ) * (1 / 25) ^ k := hterm)
+          _ ≤ |y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ k := hterm)
   · refine le_trans (tsum_le_of_ratio (fun k => by positivity) (fun k => ?_)) ?_
     · rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_div, abs_div, abs_pow, abs_pow]
       simp only [abs_neg, abs_one, one_pow, abs_of_nonneg (by positivity :
-        (0:ℝ) ≤ ((2 * (k + 10))! : ℝ)), abs_of_nonneg (by positivity :
-        (0:ℝ) ≤ ((2 * (k + 1 + 10))! : ℝ))]
-      have hfact : ((2 * (k + 1 + 10))! : ℝ)
-          = (2 * k + 22) * (2 * k + 21) * ((2 * (k + 10))! : ℝ) := by
+        (0:ℝ) ≤ ((2 * (k + 10)).factorial : ℝ)), abs_of_nonneg (by positivity :
+        (0:ℝ) ≤ ((2 * (k + 1 + 10)).factorial : ℝ))]
+      have hfact : ((2 * (k + 1 + 10)).factorial : ℝ)
+          = (2 * k + 22) * (2 * k + 21) * ((2 * (k + 10)).factorial : ℝ) := by
         have e1 : 2 * (k + 1 + 10) = (2 * (k + 10) + 1) + 1 := by ring
         rw [e1, Nat.factorial_succ, Nat.factorial_succ]
         push_cast
@@ -123,32 +122,33 @@ theorem abs_cos_sub_sum_le {y : ℝ} (hy : |y| ≤ 41 / 10) :
         congr 1
         ring
       rw [hpow, div_le_iff₀ (by positivity : (0:ℝ)
-        < (2 * k + 22) * (2 * k + 21) * ((2 * (k + 10))! : ℝ))]
+        < (2 * k + 22) * (2 * k + 21) * ((2 * (k + 10)).factorial : ℝ))]
       have hy2 : y ^ 2 ≤ (41 / 10) ^ 2 := by
         rw [← sq_abs y]
         exact pow_le_pow_left₀ (abs_nonneg y) hy 2
       have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-      have hF : (0 : ℝ) ≤ ((2 * (k + 10))! : ℝ) := by positivity
+      have hF : (0 : ℝ) ≤ ((2 * (k + 10)).factorial : ℝ) := by positivity
       nlinarith [hy2, hk, hF, pow_nonneg (abs_nonneg y) (2 * (k + 10))]
     · have h0 : ‖(-1 : ℝ) ^ (0 + 10) * y ^ (2 * (0 + 10)) / (2 * (0 + 10))!‖
-          = |y| ^ 20 / ((20)! : ℝ) := by
+          = |y| ^ 20 / ((20).factorial : ℝ) := by
         norm_num [Real.norm_eq_abs, abs_div, abs_pow]
       rw [h0]
       have hy20 : |y| ^ 20 ≤ (41 / 10) ^ 20 :=
         pow_le_pow_left₀ (abs_nonneg y) hy 20
-      have hF : (0 : ℝ) < ((20)! : ℝ) := by positivity
-      calc 25 / 24 * (|y| ^ 20 / ((20)! : ℝ))
-          ≤ 25 / 24 * ((41 / 10) ^ 20 / ((20)! : ℝ)) := by
+      have hF : (0 : ℝ) < ((20).factorial : ℝ) := by positivity
+      calc 25 / 24 * (|y| ^ 20 / ((20).factorial : ℝ))
+          ≤ 25 / 24 * ((41 / 10) ^ 20 / ((20).factorial : ℝ)) := by
             refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
-            exact (div_le_div_right hF).mpr hy20
+            have hmul := mul_le_mul_of_nonneg_right hy20 (inv_nonneg.mpr hF.le)
+            simpa [div_eq_mul_inv] using hmul
         _ ≤ 1 / 1000000 := by norm_num [Nat.factorial]
 
 /-- Taylor tail for `cosh` at ten terms. -/
 theorem abs_cosh_sub_sum_le {y : ℝ} (hy : |y| ≤ 1 / 3) :
-    |Real.cosh y - ∑ k ∈ Finset.range 10, y ^ (2 * k) / (2 * k)!|
+    |Real.cosh y - ∑ k ∈ Finset.range 10, y ^ (2 * k) / ((2 * k).factorial : ℝ)|
       ≤ 1 / 10000000 := by
-  have htail : Real.cosh y - ∑ k ∈ Finset.range 10, y ^ (2 * k) / (2 * k)!
-      = ∑' k, y ^ (2 * (k + 10)) / (2 * (k + 10))! := by
+  have htail : Real.cosh y - ∑ k ∈ Finset.range 10, y ^ (2 * k) / ((2 * k).factorial : ℝ)
+      = ∑' k, y ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ) := by
     rw [Real.cosh_eq_tsum]
     have h := (Real.hasSum_cosh y).summable.sum_add_tsum_nat_add 10
     rw [← h]
@@ -158,18 +158,18 @@ theorem abs_cosh_sub_sum_le {y : ℝ} (hy : |y| ≤ 1 / 3) :
   refine le_trans (norm_tsum_le_tsum_norm ?_) ?_
   · exact Summable.of_norm_bounded
       (summable_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 1 / 25) (by norm_num)
-        |>.mul_left (|y| ^ 20 / ((20)! : ℝ)))
+        |>.mul_left (|y| ^ 20 / ((20).factorial : ℝ)))
       (fun k => by
         rw [Real.norm_eq_abs, abs_div, abs_pow]
-        have hterm : |y| ^ (2 * (k + 10)) / ((2 * (k + 10))! : ℝ)
-            ≤ |y| ^ 20 / ((20)! : ℝ) * (1 / 25) ^ k := by
+        have hterm : |y| ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ)
+            ≤ |y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ k := by
           induction k with
           | zero => simp
           | succ k ih =>
-            have hratio : |y| ^ (2 * (k + 1 + 10)) / ((2 * (k + 1 + 10))! : ℝ)
-                ≤ (|y| ^ (2 * (k + 10)) / ((2 * (k + 10))! : ℝ)) / 25 := by
-              have hfact : ((2 * (k + 1 + 10))! : ℝ)
-                  = (2 * k + 22) * (2 * k + 21) * ((2 * (k + 10))! : ℝ) := by
+            have hratio : |y| ^ (2 * (k + 1 + 10)) / ((2 * (k + 1 + 10)).factorial : ℝ)
+                ≤ (|y| ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ)) / 25 := by
+              have hfact : ((2 * (k + 1 + 10)).factorial : ℝ)
+                  = (2 * k + 22) * (2 * k + 21) * ((2 * (k + 10)).factorial : ℝ) := by
                 have e1 : 2 * (k + 1 + 10) = (2 * (k + 10) + 1) + 1 := by ring
                 rw [e1, Nat.factorial_succ, Nat.factorial_succ]
                 push_cast
@@ -180,29 +180,29 @@ theorem abs_cosh_sub_sum_le {y : ℝ} (hy : |y| ≤ 1 / 3) :
                 congr 1
                 ring
               rw [hpow, div_le_iff₀ (by positivity : (0:ℝ)
-                < (2 * k + 22) * (2 * k + 21) * ((2 * (k + 10))! : ℝ))]
+                < (2 * k + 22) * (2 * k + 21) * ((2 * (k + 10)).factorial : ℝ))]
               have hy2 : y ^ 2 ≤ (41 / 10) ^ 2 := by
                 rw [← sq_abs y]
                 exact pow_le_pow_left₀ (abs_nonneg y) (by linarith [hy]) 2
               have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-              have hF : (0 : ℝ) ≤ ((2 * (k + 10))! : ℝ) := by positivity
+              have hF : (0 : ℝ) ≤ ((2 * (k + 10)).factorial : ℝ) := by positivity
               nlinarith [hy2, hk, hF, pow_nonneg (abs_nonneg y) (2 * (k + 10))]
             refine le_trans hratio ?_
             rw [pow_succ]
-            calc (|y| ^ (2 * (k + 10)) / ((2 * (k + 10))! : ℝ)) / 25
-                ≤ (|y| ^ 20 / ((20)! : ℝ) * (1 / 25) ^ k) / 25 :=
-                  (div_le_div_right (by norm_num : (0:ℝ) < 25)).mpr ih
-              _ = |y| ^ 20 / ((20)! : ℝ) * ((1 / 25) ^ k * (1 / 25)) := by ring
-        calc |y| ^ (2 * (k + 10)) / |((2 * (k + 10))! : ℝ)|
-            = |y| ^ (2 * (k + 10)) / ((2 * (k + 10))! : ℝ) := by
+            calc (|y| ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ)) / 25
+                ≤ (|y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ k) / 25 := by
+                  linarith [ih]
+              _ = |y| ^ 20 / ((20).factorial : ℝ) * ((1 / 25) ^ k * (1 / 25)) := by ring
+        calc |y| ^ (2 * (k + 10)) / |((2 * (k + 10)).factorial : ℝ)|
+            = |y| ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ) := by
               rw [abs_of_nonneg (by positivity)]
-          _ ≤ |y| ^ 20 / ((20)! : ℝ) * (1 / 25) ^ k := hterm)
+          _ ≤ |y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ k := hterm)
   · refine le_trans (tsum_le_of_ratio (fun k => by positivity) (fun k => ?_)) ?_
     · rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_div, abs_div, abs_pow, abs_pow,
-        abs_of_nonneg (by positivity : (0:ℝ) ≤ ((2 * (k + 10))! : ℝ)),
-        abs_of_nonneg (by positivity : (0:ℝ) ≤ ((2 * (k + 1 + 10))! : ℝ))]
-      have hfact : ((2 * (k + 1 + 10))! : ℝ)
-          = (2 * k + 22) * (2 * k + 21) * ((2 * (k + 10))! : ℝ) := by
+        abs_of_nonneg (by positivity : (0:ℝ) ≤ ((2 * (k + 10)).factorial : ℝ)),
+        abs_of_nonneg (by positivity : (0:ℝ) ≤ ((2 * (k + 1 + 10)).factorial : ℝ))]
+      have hfact : ((2 * (k + 1 + 10)).factorial : ℝ)
+          = (2 * k + 22) * (2 * k + 21) * ((2 * (k + 10)).factorial : ℝ) := by
         have e1 : 2 * (k + 1 + 10) = (2 * (k + 10) + 1) + 1 := by ring
         rw [e1, Nat.factorial_succ, Nat.factorial_succ]
         push_cast
@@ -213,24 +213,25 @@ theorem abs_cosh_sub_sum_le {y : ℝ} (hy : |y| ≤ 1 / 3) :
         congr 1
         ring
       rw [hpow, div_le_iff₀ (by positivity : (0:ℝ)
-        < (2 * k + 22) * (2 * k + 21) * ((2 * (k + 10))! : ℝ))]
+        < (2 * k + 22) * (2 * k + 21) * ((2 * (k + 10)).factorial : ℝ))]
       have hy2 : y ^ 2 ≤ (41 / 10) ^ 2 := by
         rw [← sq_abs y]
         exact pow_le_pow_left₀ (abs_nonneg y) (by linarith [hy]) 2
       have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-      have hF : (0 : ℝ) ≤ ((2 * (k + 10))! : ℝ) := by positivity
+      have hF : (0 : ℝ) ≤ ((2 * (k + 10)).factorial : ℝ) := by positivity
       nlinarith [hy2, hk, hF, pow_nonneg (abs_nonneg y) (2 * (k + 10))]
     · have h0 : ‖y ^ (2 * (0 + 10)) / (2 * (0 + 10))!‖
-          = |y| ^ 20 / ((20)! : ℝ) := by
+          = |y| ^ 20 / ((20).factorial : ℝ) := by
         norm_num [Real.norm_eq_abs, abs_div, abs_pow]
       rw [h0]
       have hy20 : |y| ^ 20 ≤ (1 / 3) ^ 20 :=
         pow_le_pow_left₀ (abs_nonneg y) hy 20
-      have hF : (0 : ℝ) < ((20)! : ℝ) := by positivity
-      calc 25 / 24 * (|y| ^ 20 / ((20)! : ℝ))
-          ≤ 25 / 24 * ((1 / 3) ^ 20 / ((20)! : ℝ)) := by
+      have hF : (0 : ℝ) < ((20).factorial : ℝ) := by positivity
+      calc 25 / 24 * (|y| ^ 20 / ((20).factorial : ℝ))
+          ≤ 25 / 24 * ((1 / 3) ^ 20 / ((20).factorial : ℝ)) := by
             refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
-            exact (div_le_div_right hF).mpr hy20
+            have hmul := mul_le_mul_of_nonneg_right hy20 (inv_nonneg.mpr hF.le)
+            simpa [div_eq_mul_inv] using hmul
         _ ≤ 1 / 10000000 := by norm_num [Nat.factorial]
 
 /-- `flintBump a` vanishes outside `[-a, a]` for `a > 0`. -/
@@ -249,12 +250,12 @@ theorem integral_bump_eq {a : ℝ} (ha : 0 < a) {g : ℝ → ℝ}
   refine (setIntegral_eq_integral_of_forall_compl_eq_zero fun x hx => ?_).symm
   refine hg x (flintBump_eq_zero_of_abs_ge ha ?_)
   simp only [mem_Ioc, not_and, not_le] at hx
-  rcases le_or_lt x (-a) with h | h
-  · rw [abs_of_nonpos (by linarith [ha])]
+  rcases le_total x (-a) with h | h
+  · rw [abs_of_nonpos (by linarith [ha, h])]
     linarith
-  · have := hx h
-    rw [abs_of_nonneg (by linarith [ha])]
-    exact this.le
+  · have hax : a < x := hx h
+    rw [abs_of_nonneg (by linarith [ha, hax])]
+    exact hax.le
 
 theorem flintHat_eq {a t : ℝ} (ha : 0 < a) :
     flintHat a t = a * ∫ u in (-1)..1, bumpProfile u * Real.cos (a * t * u) := by
@@ -264,13 +265,15 @@ theorem flintHat_eq {a t : ℝ} (ha : 0 < a) :
   have h := intervalIntegral.integral_comp_mul_left (a := (-1 : ℝ)) (b := 1)
     (f := fun x => flintBump a x * Real.cos (t * x)) (c := a) (ne_of_gt ha)
   rw [show a * (-1 : ℝ) = -a by ring, mul_one] at h
-  rw [← h]
+  have h2 : (∫ x in (-a)..a, flintBump a x * Real.cos (t * x))
+      = a * ∫ u in (-1)..1, flintBump a (a * u) * Real.cos (t * (a * u)) := by
+    rw [h, smul_eq_mul, ← mul_assoc, mul_inv_cancel₀ (ne_of_gt ha), one_mul]
+  rw [h2]
   congr 1
-  · simp [smul_eq_mul]
-  · refine integral_congr fun u _ => ?_
-    unfold flintBump
-    rw [mul_div_cancel_left₀ u (ne_of_gt ha)]
-    ring_nf
+  refine integral_congr fun u _ => ?_
+  unfold flintBump
+  rw [mul_div_cancel_left₀ u (ne_of_gt ha)]
+  ring_nf
 
 theorem pole_eq {a : ℝ} (ha : 0 < a) :
     poleTerm (flintBump a)
@@ -281,25 +284,28 @@ theorem pole_eq {a : ℝ} (ha : 0 < a) :
   have h := intervalIntegral.integral_comp_mul_left (a := (-1 : ℝ)) (b := 1)
     (f := fun x => flintBump a x * (2 * Real.cosh (x / 2))) (c := a) (ne_of_gt ha)
   rw [show a * (-1 : ℝ) = -a by ring, mul_one] at h
-  rw [← h, ← intervalIntegral.integral_const_mul]
+  have h2 : (∫ x in (-a)..a, flintBump a x * (2 * Real.cosh (x / 2)))
+      = a * ∫ u in (-1)..1, flintBump a (a * u) * (2 * Real.cosh (a * u / 2)) := by
+    rw [h, smul_eq_mul, ← mul_assoc, mul_inv_cancel₀ (ne_of_gt ha), one_mul]
+  rw [h2, show (2 * a) * (∫ u in (-1)..1, bumpProfile u * Real.cosh (a * u / 2))
+      = a * (2 * ∫ u in (-1)..1, bumpProfile u * Real.cosh (a * u / 2)) by ring,
+    ← intervalIntegral.integral_const_mul]
   congr 1
-  · simp [smul_eq_mul]
-    ring
-  · refine integral_congr fun u _ => ?_
-    unfold flintBump
-    rw [mul_div_cancel_left₀ u (ne_of_gt ha)]
-    ring
+  refine integral_congr fun u _ => ?_
+  unfold flintBump
+  rw [mul_div_cancel_left₀ u (ne_of_gt ha)]
+  ring
 
 /-- Node enclosure of `flintHat a t` at rational `a, t`. -/
 def hatI (a t : ℚ) : Ivl :=
   scaleI a (addI (sumI ((List.range 10).map fun k =>
-      scaleI ((-1) ^ k * (a * t) ^ (2 * k) / (2 * k)!) (momentLit k)))
+      scaleI ((-1) ^ k * (a * t) ^ (2 * k) / ((2 * k).factorial : ℚ)) (momentLit k)))
     ⟨-1 / 1000000, 1 / 1000000⟩)
 
 /-- Enclosure of `poleTerm (flintBump a)` at rational `a`. -/
 def poleI (a : ℚ) : Ivl :=
   scaleI (2 * a) (addI (sumI ((List.range 10).map fun k =>
-      scaleI ((a / 2) ^ (2 * k) / (2 * k)!) (momentLit k)))
+      scaleI ((a / 2) ^ (2 * k) / ((2 * k).factorial : ℚ)) (momentLit k)))
     ⟨-1 / 10000000, 1 / 10000000⟩)
 
 theorem moment_zero_le : moment 0 ≤ 444 / 1000 := by
@@ -312,43 +318,43 @@ theorem mem_hatI {a t : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20))
   have haR : (0 : ℝ) < a := by
     have h1 : (3 / 5 : ℚ) ≤ a := ha.1
     exact_mod_cast lt_of_lt_of_le (by norm_num : (0 : ℚ) < 3 / 5) h1
-  have ha65 : (a : ℝ) ≤ 13 / 20 := by exact_mod_cast ha.2
-  have ht629 : (t : ℝ) ≤ 629 / 100 := by exact_mod_cast ht.2
-  have ht0 : (0 : ℝ) ≤ t := by exact_mod_cast ht.1
+  have ha65 : (a : ℝ) ≤ 13 / 20 := by have h := ha.2; exact_mod_cast h
+  have ht629 : (t : ℝ) ≤ 629 / 100 := by have h := ht.2; exact_mod_cast h
+  have ht0 : (0 : ℝ) ≤ t := by have h := ht.1; exact_mod_cast h
   -- decomposition of the integral
   have hdecomp : (∫ u in (-1)..1, bumpProfile u * Real.cos (a * t * u))
       = (∑ k ∈ Finset.range 10,
-          ((-1) ^ k * ((a : ℝ) * t) ^ (2 * k) / (2 * k)!) * moment k)
+          ((-1) ^ k * ((a : ℝ) * t) ^ (2 * k) / ((2 * k).factorial : ℝ)) * moment k)
         + ∫ u in (-1)..1, bumpProfile u
             * (Real.cos (a * t * u)
-              - ∑ k ∈ Finset.range 10, (-1) ^ k * (a * t * u) ^ (2 * k) / (2 * k)!) := by
+              - ∑ k ∈ Finset.range 10, (-1) ^ k * (a * t * u) ^ (2 * k) / ((2 * k).factorial : ℝ)) := by
     have hint1 : ∀ k ∈ Finset.range 10, IntervalIntegrable
         (fun u => bumpProfile u
-          * (((-1) ^ k * ((a : ℝ) * t) ^ (2 * k) / (2 * k)!) * u ^ (2 * k)))
+          * (((-1) ^ k * ((a : ℝ) * t) ^ (2 * k) / ((2 * k).factorial : ℝ)) * u ^ (2 * k)))
         volume (-1) 1 := by
       intro k _
       exact (continuous_bumpProfile.mul
         (continuous_const.mul (continuous_pow _))).intervalIntegrable _ _
     have hint2 : IntervalIntegrable (fun u => bumpProfile u
         * (Real.cos (a * t * u)
-          - ∑ k ∈ Finset.range 10, (-1) ^ k * (a * t * u) ^ (2 * k) / (2 * k)!))
+          - ∑ k ∈ Finset.range 10, (-1) ^ k * (a * t * u) ^ (2 * k) / ((2 * k).factorial : ℝ)))
         volume (-1) 1 := by
       refine (continuous_bumpProfile.mul ?_).intervalIntegrable _ _
       refine (Real.continuous_cos.comp (by fun_prop)).sub ?_
       exact continuous_finset_sum _ fun k _ => by fun_prop
     have hsum : (∫ u in (-1)..1, bumpProfile u * Real.cos (a * t * u))
         = (∫ u in (-1)..1, ∑ k ∈ Finset.range 10, bumpProfile u
-            * (((-1) ^ k * ((a : ℝ) * t) ^ (2 * k) / (2 * k)!) * u ^ (2 * k)))
+            * (((-1) ^ k * ((a : ℝ) * t) ^ (2 * k) / ((2 * k).factorial : ℝ)) * u ^ (2 * k)))
           + ∫ u in (-1)..1, bumpProfile u
               * (Real.cos (a * t * u)
-                - ∑ k ∈ Finset.range 10, (-1) ^ k * (a * t * u) ^ (2 * k) / (2 * k)!) := by
+                - ∑ k ∈ Finset.range 10, (-1) ^ k * (a * t * u) ^ (2 * k) / ((2 * k).factorial : ℝ)) := by
       rw [← intervalIntegral.integral_add
         (intervalIntegral.integrable_finset_sum _ hint1) hint2]
       refine integral_congr fun u _ => ?_
       rw [Finset.mul_sum]
       congr 1
       rw [mul_sub, Finset.sum_congr rfl (g := fun k => bumpProfile u
-        * (((-1) ^ k * ((a : ℝ) * t) ^ (2 * k) / (2 * k)!) * u ^ (2 * k)))]
+        * (((-1) ^ k * ((a : ℝ) * t) ^ (2 * k) / ((2 * k).factorial : ℝ)) * u ^ (2 * k)))]
       · ring
       · intro k _
         ring
@@ -361,7 +367,7 @@ theorem mem_hatI {a t : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20))
     ring
   have hrem : |∫ u in (-1)..1, bumpProfile u
         * (Real.cos (a * t * u)
-          - ∑ k ∈ Finset.range 10, (-1) ^ k * (a * t * u) ^ (2 * k) / (2 * k)!)|
+          - ∑ k ∈ Finset.range 10, (-1) ^ k * (a * t * u) ^ (2 * k) / ((2 * k).factorial : ℝ))|
       ≤ 1 / 1000000 := by
     refine le_trans (intervalIntegral.norm_integral_le_integral_norm (by norm_num)) ?_
     rw [Real.norm_eq_abs] at *
@@ -369,7 +375,7 @@ theorem mem_hatI {a t : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20))
       ?_ ?_ ?_) ?_
     · exact ((continuous_bumpProfile.mul (by fun_prop :
         Continuous fun u => Real.cos (a * t * u)
-          - ∑ k ∈ Finset.range 10, (-1) ^ k * (a * t * u) ^ (2 * k) / (2 * k)!)).norm).intervalIntegrable _ _
+          - ∑ k ∈ Finset.range 10, (-1) ^ k * (a * t * u) ^ (2 * k) / ((2 * k).factorial : ℝ))).norm).intervalIntegrable _ _
     · exact (continuous_bumpProfile.mul continuous_const).intervalIntegrable _ _
     · intro u hu
       rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (bumpProfile_nonneg u)]
@@ -396,17 +402,17 @@ theorem mem_hatI {a t : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20))
   rw [flintHat_eq haR, hdecomp]
   refine mem_scaleI a (mem_addI ?_ ?_)
   · have hlist : ((List.range 10).map fun k =>
-        ((-1) ^ k * ((a : ℝ) * t) ^ (2 * k) / (2 * k)!) * moment k).sum
+        ((-1) ^ k * ((a : ℝ) * t) ^ (2 * k) / ((2 * k).factorial : ℝ)) * moment k).sum
         = ∑ k ∈ Finset.range 10,
-            ((-1) ^ k * ((a : ℝ) * t) ^ (2 * k) / (2 * k)!) * moment k := by
+            ((-1) ^ k * ((a : ℝ) * t) ^ (2 * k) / ((2 * k).factorial : ℝ)) * moment k := by
       simp [Finset.sum_range_succ, List.sum_range_succ]
     rw [← hlist]
     refine mem_sumI (forall₂_map_of_forall fun k hk => ?_)
     simp only [List.mem_range] at hk
-    have h := mem_scaleI ((-1) ^ k * (a * t) ^ (2 * k) / (2 * k)!)
+    have h := mem_scaleI ((-1) ^ k * (a * t) ^ (2 * k) / ((2 * k).factorial : ℝ))
       (mem_momentLit (by omega : k ≤ 9))
-    have heq : ((-1) ^ k * ((a : ℝ) * t) ^ (2 * k) / (2 * k)!) * moment k
-        = (((-1) ^ k * (a * t) ^ (2 * k) / (2 * k)! : ℚ) : ℝ) * moment k := by
+    have heq : ((-1) ^ k * ((a : ℝ) * t) ^ (2 * k) / ((2 * k).factorial : ℝ)) * moment k
+        = (((-1) ^ k * (a * t) ^ (2 * k) / ((2 * k).factorial : ℝ) : ℚ) : ℝ) * moment k := by
       push_cast
       ring
     rw [heq]
@@ -422,40 +428,40 @@ theorem mem_poleI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
   have haR : (0 : ℝ) < a := by
     have h1 : (3 / 5 : ℚ) ≤ a := ha.1
     exact_mod_cast lt_of_lt_of_le (by norm_num : (0 : ℚ) < 3 / 5) h1
-  have ha65 : (a : ℝ) ≤ 13 / 20 := by exact_mod_cast ha.2
+  have ha65 : (a : ℝ) ≤ 13 / 20 := by have h := ha.2; exact_mod_cast h
   have hdecomp : (∫ u in (-1)..1, bumpProfile u * Real.cosh (a * u / 2))
       = (∑ k ∈ Finset.range 10,
-          (((a : ℝ) / 2) ^ (2 * k) / (2 * k)!) * moment k)
+          (((a : ℝ) / 2) ^ (2 * k) / ((2 * k).factorial : ℝ)) * moment k)
         + ∫ u in (-1)..1, bumpProfile u
             * (Real.cosh (a * u / 2)
-              - ∑ k ∈ Finset.range 10, (a * u / 2) ^ (2 * k) / (2 * k)!) := by
+              - ∑ k ∈ Finset.range 10, (a * u / 2) ^ (2 * k) / ((2 * k).factorial : ℝ)) := by
     have hint1 : ∀ k ∈ Finset.range 10, IntervalIntegrable
         (fun u => bumpProfile u
-          * ((((a : ℝ) / 2) ^ (2 * k) / (2 * k)!) * u ^ (2 * k)))
+          * ((((a : ℝ) / 2) ^ (2 * k) / ((2 * k).factorial : ℝ)) * u ^ (2 * k)))
         volume (-1) 1 := by
       intro k _
       exact (continuous_bumpProfile.mul
         (continuous_const.mul (continuous_pow _))).intervalIntegrable _ _
     have hint2 : IntervalIntegrable (fun u => bumpProfile u
         * (Real.cosh (a * u / 2)
-          - ∑ k ∈ Finset.range 10, (a * u / 2) ^ (2 * k) / (2 * k)!))
+          - ∑ k ∈ Finset.range 10, (a * u / 2) ^ (2 * k) / ((2 * k).factorial : ℝ)))
         volume (-1) 1 := by
       refine (continuous_bumpProfile.mul ?_).intervalIntegrable _ _
       refine (Real.continuous_cosh.comp (by fun_prop)).sub ?_
       exact continuous_finset_sum _ fun k _ => by fun_prop
     have hsum : (∫ u in (-1)..1, bumpProfile u * Real.cosh (a * u / 2))
         = (∫ u in (-1)..1, ∑ k ∈ Finset.range 10, bumpProfile u
-            * ((((a : ℝ) / 2) ^ (2 * k) / (2 * k)!) * u ^ (2 * k)))
+            * ((((a : ℝ) / 2) ^ (2 * k) / ((2 * k).factorial : ℝ)) * u ^ (2 * k)))
           + ∫ u in (-1)..1, bumpProfile u
               * (Real.cosh (a * u / 2)
-                - ∑ k ∈ Finset.range 10, (a * u / 2) ^ (2 * k) / (2 * k)!) := by
+                - ∑ k ∈ Finset.range 10, (a * u / 2) ^ (2 * k) / ((2 * k).factorial : ℝ)) := by
       rw [← intervalIntegral.integral_add
         (intervalIntegral.integrable_finset_sum _ hint1) hint2]
       refine integral_congr fun u _ => ?_
       rw [Finset.mul_sum]
       congr 1
       rw [mul_sub, Finset.sum_congr rfl (g := fun k => bumpProfile u
-        * ((((a : ℝ) / 2) ^ (2 * k) / (2 * k)!) * u ^ (2 * k)))]
+        * ((((a : ℝ) / 2) ^ (2 * k) / ((2 * k).factorial : ℝ)) * u ^ (2 * k)))]
       · ring
       · intro k _
         ring
@@ -468,7 +474,7 @@ theorem mem_poleI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
     ring
   have hrem : |∫ u in (-1)..1, bumpProfile u
         * (Real.cosh (a * u / 2)
-          - ∑ k ∈ Finset.range 10, (a * u / 2) ^ (2 * k) / (2 * k)!)|
+          - ∑ k ∈ Finset.range 10, (a * u / 2) ^ (2 * k) / ((2 * k).factorial : ℝ))|
       ≤ 1 / 10000000 := by
     refine le_trans (intervalIntegral.norm_integral_le_integral_norm (by norm_num)) ?_
     rw [Real.norm_eq_abs] at *
@@ -476,7 +482,7 @@ theorem mem_poleI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
       ?_ ?_ ?_) ?_
     · exact ((continuous_bumpProfile.mul (by fun_prop :
         Continuous fun u => Real.cosh (a * u / 2)
-          - ∑ k ∈ Finset.range 10, (a * u / 2) ^ (2 * k) / (2 * k)!)).norm).intervalIntegrable _ _
+          - ∑ k ∈ Finset.range 10, (a * u / 2) ^ (2 * k) / ((2 * k).factorial : ℝ))).norm).intervalIntegrable _ _
     · exact (continuous_bumpProfile.mul continuous_const).intervalIntegrable _ _
     · intro u hu
       rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (bumpProfile_nonneg u)]
@@ -506,17 +512,17 @@ theorem mem_poleI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
   rw [hscale]
   refine mem_scaleI (2 * a) (mem_addI ?_ ?_)
   · have hlist : ((List.range 10).map fun k =>
-        (((a : ℝ) / 2) ^ (2 * k) / (2 * k)!) * moment k).sum
+        (((a : ℝ) / 2) ^ (2 * k) / ((2 * k).factorial : ℝ)) * moment k).sum
         = ∑ k ∈ Finset.range 10,
-            (((a : ℝ) / 2) ^ (2 * k) / (2 * k)!) * moment k := by
+            (((a : ℝ) / 2) ^ (2 * k) / ((2 * k).factorial : ℝ)) * moment k := by
       simp [Finset.sum_range_succ, List.sum_range_succ]
     rw [← hlist]
     refine mem_sumI (forall₂_map_of_forall fun k hk => ?_)
     simp only [List.mem_range] at hk
-    have h := mem_scaleI ((a / 2) ^ (2 * k) / (2 * k)!)
+    have h := mem_scaleI ((a / 2) ^ (2 * k) / ((2 * k).factorial : ℝ))
       (mem_momentLit (by omega : k ≤ 9))
-    have heq : (((a : ℝ) / 2) ^ (2 * k) / (2 * k)!) * moment k
-        = (((a / 2) ^ (2 * k) / (2 * k)! : ℚ) : ℝ) * moment k := by
+    have heq : (((a : ℝ) / 2) ^ (2 * k) / ((2 * k).factorial : ℝ)) * moment k
+        = (((a / 2) ^ (2 * k) / ((2 * k).factorial : ℝ) : ℚ) : ℝ) * moment k := by
       push_cast
       ring
     rw [heq]

@@ -520,7 +520,7 @@ theorem abs_rhoDeriv_le {j : ℕ} (hj1 : 1 ≤ j) (hj4 : j ≤ 4) (t : ℝ) :
       Summable.of_norm_bounded (summable_rho_majorant hj1 hj4) fun n => by
         rw [Real.norm_eq_abs]
         exact abs_rhoTerm_le hj4 t
-    have hnorm := norm_tsum_le_tsum_norm hsumm
+    have hnorm := norm_tsum_le_tsum_norm hsumm.norm
     rw [Real.norm_eq_abs] at hnorm
     refine le_trans hnorm ?_
     refine Summable.tsum_le_tsum (fun n => ?_) hsumm.norm
@@ -529,16 +529,16 @@ theorem abs_rhoDeriv_le {j : ℕ} (hj1 : 1 ≤ j) (hj4 : j ≤ 4) (t : ℝ) :
     exact abs_rhoTerm_le hj4 t
   have hbound := tsum_rho_majorant_le hj1 hj4
   interval_cases j
-  · norm_num [rhoC] at hbound
+  · norm_num [rhoC] at hbound htsum
     show |∑' n : ℕ, rhoTerm 1 n t| ≤ 36 / 5
     refine le_trans htsum (by linarith [hbound])
-  · norm_num [rhoC] at hbound
+  · norm_num [rhoC] at hbound htsum
     show |∑' n : ℕ, rhoTerm 2 n t| ≤ 198 / 5
     refine le_trans htsum (by linarith [hbound])
-  · norm_num [rhoC] at hbound
+  · norm_num [rhoC] at hbound htsum
     show |∑' n : ℕ, rhoTerm 3 n t| ≤ 172
     refine le_trans htsum (by linarith [hbound])
-  · norm_num [rhoC] at hbound
+  · norm_num [rhoC] at hbound htsum
     show |∑' n : ℕ, rhoTerm 4 n t| ≤ 8208 / 5
     refine le_trans htsum (by linarith [hbound])
 

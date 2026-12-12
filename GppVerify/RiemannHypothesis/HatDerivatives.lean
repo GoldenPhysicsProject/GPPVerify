@@ -48,7 +48,7 @@ theorem hasCompactSupport_flintBump {a : ℝ} (ha : 0 < a) :
   simp only [Function.mem_support, not_not]
   refine flintBump_eq_zero_of_abs_ge ha ?_
   simp only [mem_Icc, not_and, not_le] at hcon
-  rcases le_or_lt x (-a) with h | h
+  rcases le_total x (-a) with h | h
   · rw [abs_of_nonpos (by linarith)]
     linarith
   · have := hcon h
@@ -69,7 +69,7 @@ theorem hasCompactSupport_hatIntegrand {a : ℝ} (ha : 0 < a) {j : ℕ} (hj : j 
   have h0 : flintBump a x = 0 := by
     refine flintBump_eq_zero_of_abs_ge ha ?_
     simp only [mem_Icc, not_and, not_le] at hcon
-    rcases le_or_lt x (-a) with h | h
+    rcases le_total x (-a) with h | h
     · rw [abs_of_nonpos (by linarith)]
       linarith
     · have := hcon h
@@ -84,11 +84,11 @@ theorem integrable_hatIntegrand {a : ℝ} (ha : 0 < a) {j : ℕ} (hj : j ≤ 4) 
 
 theorem abs_hatIntegrand_le {a : ℝ} (ha : 0 < a) {j : ℕ} (hj : j ≤ 4) (x t : ℝ) :
     |hatIntegrand a j x t| ≤ flintBump a x * a ^ j := by
-  rcases le_or_lt a |x| with hx | hx
+  rcases le_total a |x| with hx | hx
   · rw [flintBump_eq_zero_of_abs_ge ha hx]
     interval_cases j <;> simp [hatIntegrand]
   · have hfb : 0 ≤ flintBump a x := flintBump_nonneg a x
-    have hpow : |x| ^ j ≤ a ^ j := pow_le_pow_left₀ (abs_nonneg x) hx.le j
+    have hpow : |x| ^ j ≤ a ^ j := pow_le_pow_left₀ (abs_nonneg x) hx j
     interval_cases j <;> simp only [hatIntegrand, abs_mul, abs_of_nonneg hfb] <;>
       refine mul_le_mul_of_nonneg_left ?_ hfb
     · calc |Real.cos (t * x)| ≤ 1 := Real.abs_cos_le_one _
