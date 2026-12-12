@@ -119,20 +119,24 @@ theorem abs_rhoTerm_le {j n : ℕ} (hj : j ≤ 4) (t : ℝ) :
         ≤ 2 / 3 * (4 * c ^ 2 + t ^ 2) ^ 4
       rcases le_total (t ^ 2) (4 * c ^ 2) with h | h
       · rw [abs_of_nonpos (by linarith : t ^ 2 - 4 * c ^ 2 ≤ 0)]
-        nlinarith [sq_nonneg (|t| - 2 * c), sq_nonneg (t ^ 2 - 4 * c ^ 2), sq_abs t,
-          abs_nonneg t, hcpos.le, mul_nonneg hcpos.le (abs_nonneg t),
-          pow_nonneg (abs_nonneg t) 2, pow_nonneg hcpos.le 2, h,
-          mul_nonneg (abs_nonneg t) (sq_nonneg (t ^ 2 - 4 * c ^ 2)),
-          mul_nonneg (sq_nonneg (|t| - c)) (sq_nonneg c),
-          mul_nonneg (abs_nonneg t) (sq_nonneg (|t| - 2 * c))]
-      · rw [abs_of_nonneg (by linarith : (0:ℝ) ≤ t ^ 2 - 4 * c ^ 2)]
-        nlinarith [sq_nonneg (|t| - 2 * c), sq_nonneg (t ^ 2 - 4 * c ^ 2), sq_abs t,
-          abs_nonneg t, hcpos.le, mul_nonneg hcpos.le (abs_nonneg t),
-          pow_nonneg (abs_nonneg t) 2, pow_nonneg hcpos.le 2, h,
-          mul_nonneg (abs_nonneg t) (sq_nonneg (t ^ 2 - 4 * c ^ 2)),
-          mul_nonneg (sq_nonneg (|t| - c)) (sq_nonneg c),
-          mul_nonneg (abs_nonneg t) (sq_nonneg (|t| - 2 * c)),
-          sq_nonneg (|t| ^ 2 - 4 * c ^ 2)]
+        nlinarith [mul_nonneg (pow_nonneg hcpos.le 6) (sq_nonneg (|t| - c / 2)),
+          mul_nonneg (pow_nonneg hcpos.le 6) (sq_nonneg (|t| - c)),
+          mul_nonneg (pow_nonneg hcpos.le 6) (sq_nonneg (|t| - 3 * c / 2)),
+          mul_nonneg (pow_nonneg hcpos.le 4) (sq_nonneg (|t| ^ 2 - c ^ 2)),
+          mul_nonneg (pow_nonneg hcpos.le 4) (sq_nonneg (|t| ^ 2 - 2 * c ^ 2)),
+          mul_nonneg (pow_nonneg hcpos.le 4) (sq_nonneg (|t| * c - c ^ 2)),
+          mul_nonneg (pow_nonneg hcpos.le 2) (sq_nonneg (|t| ^ 3 - c ^ 3)),
+          mul_nonneg (pow_nonneg hcpos.le 2) (sq_nonneg (|t| ^ 2 * c - 2 * c ^ 3)),
+          sq_nonneg (|t| ^ 4 - 4 * c ^ 4),
+          mul_nonneg (pow_nonneg hcpos.le 7) (abs_nonneg t),
+          mul_nonneg (pow_nonneg hcpos.le 5) (pow_nonneg (abs_nonneg t) 3),
+          mul_nonneg (pow_nonneg hcpos.le 3) (pow_nonneg (abs_nonneg t) 5),
+          mul_nonneg hcpos.le (pow_nonneg (abs_nonneg t) 7),
+          pow_nonneg (abs_nonneg t) 8, pow_nonneg hcpos.le 8,
+          mul_nonneg (pow_nonneg hcpos.le 4)
+            (mul_nonneg (abs_nonneg t) (sq_nonneg (|t| - c))),
+          mul_nonneg (pow_nonneg hcpos.le 3)
+            (mul_nonneg (abs_nonneg t) (sq_nonneg (|t| ^ 2 - 4 * c ^ 2))), sq_abs t, h]
     exact key
   · simp only [rhoTerm, rhoC]
     rw [abs_div, abs_of_nonneg (by positivity : (0:ℝ) ≤ (4 * c ^ 2 + t ^ 2) ^ 5)]
@@ -155,7 +159,7 @@ theorem abs_rhoTerm_le {j n : ℕ} (hj : j ≤ 4) (t : ℝ) :
 
 theorem summable_one_div_sq_shift : Summable fun n : ℕ => (1 : ℝ) / ((n : ℝ) + 1) ^ 2 := by
   have h : Summable fun n : ℕ => (1 : ℝ) / ((n + 1 : ℕ) : ℝ) ^ 2 :=
-    (summable_nat_add_iff 1).mp (summable_one_div_nat_pow.mpr (by norm_num))
+    (summable_nat_add_iff 1).mpr (Real.summable_one_div_nat_pow.mpr (by norm_num))
   refine h.congr fun n => ?_
   push_cast
   ring
@@ -205,8 +209,8 @@ theorem summable_rhoTerm {j : ℕ} (hj1 : 1 ≤ j) (hj4 : j ≤ 4) (t : ℝ) :
     rw [Real.norm_eq_abs]
     exact abs_rhoTerm_le hj4 t
 
-/-- `∑' n, rhoC j / (n + 1/4) ^ (j + 1) ≤ rhoC j * (4 ^ (j + 1) + 2)`. -/
 set_option maxHeartbeats 800000 in
+/-- `∑' n, rhoC j / (n + 1/4) ^ (j + 1) ≤ rhoC j * (4 ^ (j + 1) + 2)`. -/
 theorem tsum_rho_majorant_le {j : ℕ} (hj1 : 1 ≤ j) (hj4 : j ≤ 4) :
     ∑' n : ℕ, rhoC j / ((n : ℝ) + 1 / 4) ^ (j + 1)
       ≤ rhoC j * (4 ^ (j + 1) + 2) := by
@@ -217,7 +221,7 @@ theorem tsum_rho_majorant_le {j : ℕ} (hj1 : 1 ≤ j) (hj4 : j ≤ 4) :
       = rhoC j * 4 ^ (j + 1) := by
     simp only [Finset.sum_range_one, Nat.cast_zero, zero_add]
     field_simp
-    rw [← mul_assoc, ← mul_pow]
+    rw [mul_assoc, ← mul_pow]
     norm_num
   rw [h0]
   have htail : (∑' n : ℕ, rhoC j / (((n + 1 : ℕ) : ℝ) + 1 / 4) ^ (j + 1))
@@ -238,7 +242,7 @@ theorem tsum_rho_majorant_le {j : ℕ} (hj1 : 1 ≤ j) (hj4 : j ≤ 4) :
         _ = rhoC j * (1 / ((n : ℝ) + 1) ^ 2) := by ring
     calc (∑' n : ℕ, rhoC j / (((n + 1 : ℕ) : ℝ) + 1 / 4) ^ (j + 1))
         ≤ ∑' n : ℕ, rhoC j * (1 / ((n : ℝ) + 1) ^ 2) :=
-          ((summable_nat_add_iff 1).mp hsumm).tsum_le_tsum hterm
+          ((summable_nat_add_iff 1).mpr hsumm).tsum_le_tsum hterm
             (summable_one_div_sq_shift.mul_left _)
       _ = rhoC j * ∑' n : ℕ, (1 : ℝ) / ((n : ℝ) + 1) ^ 2 := tsum_mul_left
       _ ≤ rhoC j * 2 :=
@@ -289,7 +293,7 @@ theorem rhoBar_eq_series (t : ℝ) :
   rw [hval] at hdiff
   have hsumm : Summable fun n => rhoTerm 0 n t := by
     have h := hdiff.summable
-    refine (summable_nat_add_iff 1).mpr ?_
+    refine (summable_nat_add_iff 1).mp ?_
     refine h.congr fun n => ?_
     rw [add_comm]
   have hsplit := hsumm.sum_add_tsum_nat_add 1
@@ -320,7 +324,7 @@ theorem hasDerivAt_rhoTerm {j n : ℕ} (hj : j ≤ 3) (t : ℝ) :
     refine (h.congr_of_eventuallyEq ?_).congr_deriv ?_
     · filter_upwards with s
       simp only [rhoTerm, Pi.div_apply]
-      rw [show (4 : ℝ)⁻¹ = 1 / 4 by norm_num, ← hc]
+      rw [← hc]
     · simp only [rhoTerm]
       field_simp
       ring
@@ -343,7 +347,7 @@ theorem hasDerivAt_rhoTerm {j n : ℕ} (hj : j ≤ 3) (t : ℝ) :
     refine (h.congr_of_eventuallyEq ?_).congr_deriv ?_
     · filter_upwards with s
       simp only [rhoTerm, Pi.div_apply]
-      rw [show (4 : ℝ)⁻¹ = 1 / 4 by norm_num, ← hc]
+      rw [← hc]
     · simp only [rhoTerm]
       field_simp
       ring
@@ -357,7 +361,6 @@ theorem hasDerivAt_rhoTerm {j n : ℕ} (hj : j ≤ 3) (t : ℝ) :
         simp [Pi.sub_apply, Pi.mul_apply]
         ring
       · simp
-        ring
     have hbase : HasDerivAt (fun s : ℝ => 4 * c ^ 2 + s ^ 2) (2 * t) t := by
       have h := (hasDerivAt_const t (4 * c ^ 2)).add (hasDerivAt_pow 2 t)
       refine (h.congr_of_eventuallyEq ?_).congr_deriv ?_
@@ -375,7 +378,7 @@ theorem hasDerivAt_rhoTerm {j n : ℕ} (hj : j ≤ 3) (t : ℝ) :
     refine (h.congr_of_eventuallyEq ?_).congr_deriv ?_
     · filter_upwards with s
       simp only [rhoTerm, Pi.div_apply]
-      rw [show (4 : ℝ)⁻¹ = 1 / 4 by norm_num, ← hc]
+      rw [← hc]
     · simp only [rhoTerm]
       field_simp
       ring
@@ -392,7 +395,6 @@ theorem hasDerivAt_rhoTerm {j n : ℕ} (hj : j ≤ 3) (t : ℝ) :
           · simp
         have h := ha.mul hb
         refine h.congr_deriv ?_
-        simp
         ring
       have h := h1.const_mul (96 * c)
       refine (h.congr_of_eventuallyEq ?_).congr_deriv ?_
@@ -417,7 +419,7 @@ theorem hasDerivAt_rhoTerm {j n : ℕ} (hj : j ≤ 3) (t : ℝ) :
     refine (h.congr_of_eventuallyEq ?_).congr_deriv ?_
     · filter_upwards with s
       simp only [rhoTerm, Pi.div_apply]
-      rw [show (4 : ℝ)⁻¹ = 1 / 4 by norm_num, ← hc]
+      rw [← hc]
     · simp only [rhoTerm]
       field_simp
       ring
@@ -490,20 +492,19 @@ theorem hasDerivAt_rhoDeriv {j : ℕ} (hj : j ≤ 3) (t : ℝ) :
 
 theorem abs_rhoDeriv_le {j : ℕ} (hj1 : 1 ≤ j) (hj4 : j ≤ 4) (t : ℝ) :
     |rhoDeriv j t| ≤ rhoBound j := by
-  have htsum : |∑' n, rhoTerm j n t|
-      ≤ ∑' n, rhoC j / ((n : ℝ) + 1 / 4) ^ (j + 1) := by
-    rw [Real.norm_eq_abs]
-    refine le_trans (norm_tsum_le_tsum_norm ?_) ?_
-    · exact Summable.of_norm_bounded (summable_rho_majorant hj1 hj4) fun n => by
-        rw [Real.norm_eq_abs, Real.norm_eq_abs]
+  have htsum : |∑' n : ℕ, rhoTerm j n t|
+      ≤ ∑' n : ℕ, rhoC j / ((n : ℝ) + 1 / 4) ^ (j + 1) := by
+    have hsumm : Summable fun n : ℕ => rhoTerm j n t :=
+      Summable.of_norm_bounded (summable_rho_majorant hj1 hj4) fun n => by
+        rw [Real.norm_eq_abs]
         exact abs_rhoTerm_le hj4 t
-    · refine Summable.tsum_le_tsum (fun n => ?_)
-        (Summable.of_norm_bounded (summable_rho_majorant hj1 hj4) fun n => by
-          rw [Real.norm_eq_abs, Real.norm_eq_abs]
-          exact abs_rhoTerm_le hj4 t)
-        (summable_rho_majorant hj1 hj4)
-      rw [Real.norm_eq_abs]
-      exact abs_rhoTerm_le hj4 t
+    have hnorm := norm_tsum_le_tsum_norm hsumm
+    rw [Real.norm_eq_abs] at hnorm
+    refine le_trans hnorm ?_
+    refine Summable.tsum_le_tsum (fun n => ?_) hsumm.norm
+      (summable_rho_majorant hj1 hj4)
+    rw [Real.norm_eq_abs]
+    exact abs_rhoTerm_le hj4 t
   have hbound := tsum_rho_majorant_le hj1 hj4
   interval_cases j
   · norm_num [rhoC] at hbound

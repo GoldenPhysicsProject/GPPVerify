@@ -270,7 +270,7 @@ theorem mem_moment_half {k : ℕ} (hk : k ≤ 9) :
                 + 4 * bumpMomentDeriv k 0 (0 + x * (1 / 160) + 1 / 320)
                 + bumpMomentDeriv k 0 (0 + (x + 1) * (1 / 160))) := by
       congr 1
-      · exact integral_congr fun u _ => by simp [bumpMomentDeriv, bumpDeriv]
+      · exact integral_congr fun u _ => rfl
       · have hfac : (1 / 160 / 6 : ℝ) = 1 / 960 := by norm_num
         rw [hfac]
         congr 1
@@ -342,7 +342,7 @@ theorem mem_moment_right {k : ℕ} (hk : k ≤ 9) :
                 + 4 * bumpMomentDeriv k 0 (1 / 2 + x * (31 / 10240) + 31 / 20480)
                 + bumpMomentDeriv k 0 (1 / 2 + (x + 1) * (31 / 10240))) := by
       congr 1
-      · exact integral_congr fun u _ => by simp [bumpMomentDeriv, bumpDeriv]
+      · exact integral_congr fun u _ => rfl
       · have hfac : (31 / 10240 / 6 : ℝ) = 31 / 61440 := by norm_num
         rw [hfac]
         congr 1
