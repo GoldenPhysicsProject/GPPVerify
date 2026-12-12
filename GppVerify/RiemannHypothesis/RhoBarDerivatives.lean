@@ -63,6 +63,7 @@ theorem rhoC_nonneg {j : ℕ} (hj : j ≤ 4) : 0 ≤ rhoC j := by
   interval_cases j <;> norm_num [rhoC]
 
 /-- Termwise bound `|rhoTerm j n t| ≤ rhoC j / (n + 1/4) ^ (j + 1)`. -/
+set_option maxHeartbeats 1600000 in
 theorem abs_rhoTerm_le {j n : ℕ} (hj : j ≤ 4) (t : ℝ) :
     |rhoTerm j n t| ≤ rhoC j / ((n : ℝ) + 1 / 4) ^ (j + 1) := by
   set c : ℝ := n + 1 / 4 with hc
@@ -119,6 +120,25 @@ theorem abs_rhoTerm_le {j n : ℕ} (hj : j ≤ 4) (t : ℝ) :
         ≤ 2 / 3 * (4 * c ^ 2 + t ^ 2) ^ 4
       rcases le_total (t ^ 2) (4 * c ^ 2) with h | h
       · rw [abs_of_nonpos (by linarith : t ^ 2 - 4 * c ^ 2 ≤ 0)]
+        nlinarith [mul_nonneg (pow_nonneg hcpos.le 6) (sq_nonneg (|t| - c / 2)),
+          mul_nonneg (pow_nonneg hcpos.le 6) (sq_nonneg (|t| - c)),
+          mul_nonneg (pow_nonneg hcpos.le 6) (sq_nonneg (|t| - 3 * c / 2)),
+          mul_nonneg (pow_nonneg hcpos.le 4) (sq_nonneg (|t| ^ 2 - c ^ 2)),
+          mul_nonneg (pow_nonneg hcpos.le 4) (sq_nonneg (|t| ^ 2 - 2 * c ^ 2)),
+          mul_nonneg (pow_nonneg hcpos.le 4) (sq_nonneg (|t| * c - c ^ 2)),
+          mul_nonneg (pow_nonneg hcpos.le 2) (sq_nonneg (|t| ^ 3 - c ^ 3)),
+          mul_nonneg (pow_nonneg hcpos.le 2) (sq_nonneg (|t| ^ 2 * c - 2 * c ^ 3)),
+          sq_nonneg (|t| ^ 4 - 4 * c ^ 4),
+          mul_nonneg (pow_nonneg hcpos.le 7) (abs_nonneg t),
+          mul_nonneg (pow_nonneg hcpos.le 5) (pow_nonneg (abs_nonneg t) 3),
+          mul_nonneg (pow_nonneg hcpos.le 3) (pow_nonneg (abs_nonneg t) 5),
+          mul_nonneg hcpos.le (pow_nonneg (abs_nonneg t) 7),
+          pow_nonneg (abs_nonneg t) 8, pow_nonneg hcpos.le 8,
+          mul_nonneg (pow_nonneg hcpos.le 4)
+            (mul_nonneg (abs_nonneg t) (sq_nonneg (|t| - c))),
+          mul_nonneg (pow_nonneg hcpos.le 3)
+            (mul_nonneg (abs_nonneg t) (sq_nonneg (|t| ^ 2 - 4 * c ^ 2))), sq_abs t, h]
+      · rw [abs_of_nonneg (by linarith : (0:ℝ) ≤ t ^ 2 - 4 * c ^ 2)]
         nlinarith [mul_nonneg (pow_nonneg hcpos.le 6) (sq_nonneg (|t| - c / 2)),
           mul_nonneg (pow_nonneg hcpos.le 6) (sq_nonneg (|t| - c)),
           mul_nonneg (pow_nonneg hcpos.le 6) (sq_nonneg (|t| - 3 * c / 2)),
@@ -359,8 +379,8 @@ theorem hasDerivAt_rhoTerm {j n : ℕ} (hj : j ≤ 3) (t : ℝ) :
       refine (h.congr_of_eventuallyEq ?_).congr_deriv ?_
       · filter_upwards with s
         simp [Pi.sub_apply, Pi.mul_apply]
-        ring
       · simp
+        ring
     have hbase : HasDerivAt (fun s : ℝ => 4 * c ^ 2 + s ^ 2) (2 * t) t := by
       have h := (hasDerivAt_const t (4 * c ^ 2)).add (hasDerivAt_pow 2 t)
       refine (h.congr_of_eventuallyEq ?_).congr_deriv ?_
@@ -395,11 +415,11 @@ theorem hasDerivAt_rhoTerm {j n : ℕ} (hj : j ≤ 3) (t : ℝ) :
           · simp
         have h := ha.mul hb
         refine h.congr_deriv ?_
+        simp only [id_eq]
         ring
       have h := h1.const_mul (96 * c)
       refine (h.congr_of_eventuallyEq ?_).congr_deriv ?_
       · filter_upwards with s
-        simp [Pi.mul_apply]
         ring
       · ring
     have hbase : HasDerivAt (fun s : ℝ => 4 * c ^ 2 + s ^ 2) (2 * t) t := by
@@ -508,12 +528,16 @@ theorem abs_rhoDeriv_le {j : ℕ} (hj1 : 1 ≤ j) (hj4 : j ≤ 4) (t : ℝ) :
   have hbound := tsum_rho_majorant_le hj1 hj4
   interval_cases j
   · norm_num [rhoC] at hbound
+    show |∑' n : ℕ, rhoTerm 1 n t| ≤ 36 / 5
     refine le_trans htsum (by linarith [hbound])
   · norm_num [rhoC] at hbound
+    show |∑' n : ℕ, rhoTerm 2 n t| ≤ 198 / 5
     refine le_trans htsum (by linarith [hbound])
   · norm_num [rhoC] at hbound
+    show |∑' n : ℕ, rhoTerm 3 n t| ≤ 172
     refine le_trans htsum (by linarith [hbound])
   · norm_num [rhoC] at hbound
+    show |∑' n : ℕ, rhoTerm 4 n t| ≤ 8208 / 5
     refine le_trans htsum (by linarith [hbound])
 
 end GppRhoDeriv
