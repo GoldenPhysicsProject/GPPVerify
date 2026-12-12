@@ -31,9 +31,9 @@ theorem mem_logPiI : Mem (Real.log Real.pi) logPiI := by
   have h2 := mem_logI (q := 3141593 / 1000000) (by norm_num) (by norm_num)
   constructor
   · refine le_trans h1.1 ?_
-    exact Real.log_le_log (by positivity) Real.pi_gt_d6.le
+    exact Real.log_le_log (by positivity) (by exact_mod_cast Real.pi_gt_d6.le)
   · refine le_trans ?_ h2.2
-    exact Real.log_le_log (by positivity) Real.pi_lt_d6.le
+    exact Real.log_le_log (by positivity) (by exact_mod_cast Real.pi_lt_d6.le)
 
 /-- The fourth-order digamma approximant at `M = 16`, as an interval computation. -/
 def rhoG4I (t : ℚ) : Ivl :=
@@ -59,7 +59,10 @@ theorem mem_rhoI {t : ℚ} (ht : t ∈ Icc 0 (629 / 100)) :
             (1 / 4 + k) / ((1 / 4 + k) ^ 2 + ((t : ℝ) / 2) ^ 2))
       (rhoG4I t) := by
     have h := mem_subI (mem_addI (mem_scaleI (1 / 2) (mem_logI hR hR2))
-      (mem_constI _)) (mem_constI _)
+      (mem_constI (((63 / 4) ^ 2 - (t / 2) ^ 2)
+        / (((63 / 4) ^ 2 + (t / 2) ^ 2) ^ 2) / 24)))
+      (mem_constI (∑ k ∈ Finset.range 16,
+        (1 / 4 + k) / ((1 / 4 + k) ^ 2 + (t / 2) ^ 2)))
     have heq : Real.log ((63 / 4 : ℝ) ^ 2 + ((t : ℝ) / 2) ^ 2) / 2
           + ((63 / 4 : ℝ) ^ 2 - ((t : ℝ) / 2) ^ 2)
             / (((63 / 4 : ℝ) ^ 2 + ((t : ℝ) / 2) ^ 2) ^ 2) / 24
@@ -81,7 +84,6 @@ theorem mem_rhoI {t : ℚ} (ht : t ∈ Icc 0 (629 / 100)) :
     unfold rhoBar
     rw [GppArchimedeanFrequencySplit.zq_eq]
     push_cast
-    ring_nf
   refine mem_widenI (mem_subI hG4 mem_logPiI) ?_
   rw [hrho]
   have herr : |(Complex.digamma ⟨1 / 4, (t : ℝ) / 2⟩).re - Real.log Real.pi
@@ -92,7 +94,7 @@ theorem mem_rhoI {t : ℚ} (ht : t ∈ Icc 0 (629 / 100)) :
               (1 / 4 + k) / ((1 / 4 + k) ^ 2 + ((t : ℝ) / 2) ^ 2)
           - Real.log Real.pi)|
       ≤ 1 / (32 * (63 / 4 : ℝ) ^ 4) := by
-    refine le_trans (le_of_eq ?_) hdig
+    refine le_trans (le_of_eq ?_) (le_trans hdig (by norm_num))
     congr 1
     · congr 1
       · push_cast
@@ -105,18 +107,21 @@ theorem mem_rhoI {t : ℚ} (ht : t ∈ Icc 0 (629 / 100)) :
 
 theorem rhoBar_628_neg : rhoBar (628 / 100) < 0 := by
   have h := mem_rhoI (t := 628 / 100) (by norm_num [Set.mem_Icc])
+  norm_num only [Rat.cast_div, Rat.cast_ofNat] at h
   refine lt_of_le_of_lt h.2 ?_
   have hdec : (rhoI (628 / 100)).hi < 0 := by decide +kernel
   exact_mod_cast hdec
 
 theorem rhoBar_629_pos : 0 < rhoBar (629 / 100) := by
   have h := mem_rhoI (t := 629 / 100) (by norm_num [Set.mem_Icc])
+  norm_num only [Rat.cast_div, Rat.cast_ofNat] at h
   refine lt_of_lt_of_le ?_ h.1
   have hdec : 0 < (rhoI (629 / 100)).lo := by decide +kernel
   exact_mod_cast hdec
 
 theorem rhoBar_629_le : rhoBar (629 / 100) ≤ 1 / 10000 := by
   have h := mem_rhoI (t := 629 / 100) (by norm_num [Set.mem_Icc])
+  norm_num only [Rat.cast_div, Rat.cast_ofNat] at h
   refine le_trans h.2 ?_
   have hdec : (rhoI (629 / 100)).hi ≤ 1 / 10000 := by decide +kernel
   exact_mod_cast hdec
