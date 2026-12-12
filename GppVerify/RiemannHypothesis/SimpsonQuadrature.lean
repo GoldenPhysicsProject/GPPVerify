@@ -42,13 +42,13 @@ theorem abs_le_of_hasDerivAt_bound {R S : ℝ → ℝ} {m h M c : ℝ} {k : ℕ}
   rcases le_total m x with hmx | hmx
   · have hbound' : ∀ᵐ t : ℝ, t ∈ Ioc m x → ‖S t‖ ≤ M * c * (t - m) ^ k := by
       refine Filter.Eventually.of_forall fun t ht => ?_
-      have htIcc : t ∈ Icc (m - h) (m + h) := ⟨by linarith [ht.1, hx.1], by linarith [ht.2, hx.2]⟩
+      have htIcc : t ∈ Icc (m - h) (m + h) := ⟨by linarith [ht.1, hx.1, hx.2], by linarith [ht.2, hx.1, hx.2]⟩
       have h1 := hbound t htIcc
       have habs : |t - m| = t - m := abs_of_nonneg (by linarith [ht.1])
-      rw [Real.norm_eq_abs, habs] at h1 ⊢
-      exact h1
+      rw [Real.norm_eq_abs]
+      rwa [habs] at h1
     have hint : IntervalIntegrable (fun t => M * c * (t - m) ^ k) volume m x :=
-      (by fun_prop : Continuous fun t => M * c * (t - m) ^ k).intervalIntegrable
+      (by fun_prop : Continuous fun t => M * c * (t - m) ^ k).intervalIntegrable m x
     have hInt : ∫ t in m..x, M * c * (t - m) ^ k
         = M * c * (x - m) ^ (k + 1) / (k + 1) := by
       have hderiv : ∀ y ∈ uIcc m x,
@@ -59,12 +59,12 @@ theorem abs_le_of_hasDerivAt_bound {R S : ℝ → ℝ} {m h M c : ℝ} {k : ℕ}
             (((k : ℝ) + 1) * (y - m) ^ k) y := by
           have h1 := ((hasDerivAt_id y).sub_const m).pow (k + 1)
           refine h1.congr_deriv ?_
+          rw [Nat.add_sub_cancel]
           push_cast
           ring
         have h2 := (hpow.const_mul (M * c)).div_const ((k : ℝ) + 1)
         refine h2.congr_deriv ?_
         field_simp
-        ring
       rw [integral_eq_sub_of_hasDerivAt hderiv hint]
       show M * c * (x - m) ^ (k + 1) / (k + 1) - M * c * (m - m) ^ (k + 1) / (k + 1) = _
       rw [sub_self, zero_pow (Nat.succ_ne_zero k)]
@@ -77,15 +77,15 @@ theorem abs_le_of_hasDerivAt_bound {R S : ℝ → ℝ} {m h M c : ℝ} {k : ℕ}
           rw [abs_of_nonneg (by linarith : (0:ℝ) ≤ x - m)]
   · have hbound' : ∀ᵐ t : ℝ, t ∈ Ioc x m → ‖S t‖ ≤ M * c * (m - t) ^ k := by
       refine Filter.Eventually.of_forall fun t ht => ?_
-      have htIcc : t ∈ Icc (m - h) (m + h) := ⟨by linarith [ht.1, hx.1], by linarith [ht.2, hx.2]⟩
+      have htIcc : t ∈ Icc (m - h) (m + h) := ⟨by linarith [ht.1, hx.1, hx.2], by linarith [ht.2, hx.1, hx.2]⟩
       have h1 := hbound t htIcc
       have habs : |t - m| = m - t := by
         rw [abs_of_nonpos (by linarith [ht.2] : t - m ≤ 0)]
         ring
-      rw [Real.norm_eq_abs, habs] at h1 ⊢
-      exact h1
+      rw [Real.norm_eq_abs]
+      rwa [habs] at h1
     have hint : IntervalIntegrable (fun t => M * c * (m - t) ^ k) volume x m :=
-      (by fun_prop : Continuous fun t => M * c * (m - t) ^ k).intervalIntegrable
+      (by fun_prop : Continuous fun t => M * c * (m - t) ^ k).intervalIntegrable x m
     have hInt : ∫ t in x..m, M * c * (m - t) ^ k
         = M * c * (m - x) ^ (k + 1) / (k + 1) := by
       have hderiv : ∀ y ∈ uIcc x m,
@@ -98,12 +98,12 @@ theorem abs_le_of_hasDerivAt_bound {R S : ℝ → ℝ} {m h M c : ℝ} {k : ℕ}
             simpa using (hasDerivAt_id y).const_sub m
           have h1 := hbase.pow (k + 1)
           refine h1.congr_deriv ?_
+          rw [Nat.add_sub_cancel]
           push_cast
           ring
         have h2 := (hpow.const_mul (-M * c)).div_const ((k : ℝ) + 1)
         refine h2.congr_deriv ?_
         field_simp
-        ring
       rw [integral_eq_sub_of_hasDerivAt hderiv hint]
       show -M * c * (m - m) ^ (k + 1) / (k + 1) - -M * c * (m - x) ^ (k + 1) / (k + 1) = _
       rw [sub_self, zero_pow (Nat.succ_ne_zero k)]
@@ -128,7 +128,7 @@ theorem simpson_error_le {f f₁ f₂ f₃ f₄ : ℝ → ℝ} {m h M : ℝ} (hh
     (h₁ : ∀ x, HasDerivAt f (f₁ x) x) (h₂ : ∀ x, HasDerivAt f₁ (f₂ x) x)
     (h₃ : ∀ x, HasDerivAt f₂ (f₃ x) x) (h₄ : ∀ x, HasDerivAt f₃ (f₄ x) x)
     (hM : ∀ x ∈ Icc (m - h) (m + h), |f₄ x| ≤ M) :
-    |∫ x in (m - h)..(m + h), f x - (h / 3) * (f (m - h) + 4 * f m + f (m + h))|
+    |(∫ x in (m - h)..(m + h), f x) - (h / 3) * (f (m - h) + 4 * f m + f (m + h))|
       ≤ 2 * M * h ^ 5 / 45 := by
   have hM0 : 0 ≤ M := le_trans (abs_nonneg _) (hM m ⟨by linarith, by linarith⟩)
   -- Taylor remainder functions around the midpoint `m`.
@@ -209,7 +209,8 @@ theorem simpson_error_le {f f₁ f₂ f₃ f₄ : ℝ → ℝ} {m h M : ℝ} (hh
       (fun y _ => (hd₃ y).hasDerivWithinAt)
       (fun y hy => by rw [Real.norm_eq_abs]; exact hM y hy) hx hm_mem
     have hRm : R₃ m = 0 := by simp [hR₃]
-    rw [hRm, sub_zero, Real.norm_eq_abs, Real.norm_eq_abs] at h
+    rw [hRm, zero_sub, norm_neg, Real.norm_eq_abs, Real.norm_eq_abs,
+      abs_sub_comm m x] at h
     exact h
   have hb₂ : ∀ x ∈ Icc (m - h) (m + h), |R₂ x| ≤ M * |x - m| ^ 2 / 2 := by
     intro x hx
@@ -305,7 +306,8 @@ theorem simpson_error_le {f f₁ f₂ f₃ f₄ : ℝ → ℝ} {m h M : ℝ} (hh
     have hInt : ∫ t in (m - h)..(m + h), M * (t - m) ^ 4 / 24 = M * h ^ 5 / 60 := by
       have h1 := integral_comp_sub_right (fun x => M * x ^ 4 / 24) m (a := m - h) (b := m + h)
       rw [show m - h - m = -h by ring, show m + h - m = h by ring] at h1
-      rw [h1, integral_div_const, integral_const_mul, integral_pow]
+      rw [h1, show (fun x : ℝ => M * x ^ 4 / 24) = fun x => (M / 24) * x ^ 4
+        from funext fun x => by ring, integral_const_mul, integral_pow]
       ring
     calc |∫ x in (m - h)..(m + h), R x| = ‖∫ x in (m - h)..(m + h), R x‖ := by
           rw [Real.norm_eq_abs]
@@ -327,13 +329,13 @@ theorem simpson_error_le {f f₁ f₂ f₃ f₄ : ℝ → ℝ} {m h M : ℝ} (hh
     simp only [hR]
     ring
   rw [hsplit, hcombo]
-  have hfin : |(2 * h * f m + h ^ 3 / 3 * f₂ m) + ∫ x in (m - h)..(m + h), R x
+  have hfin : |(2 * h * f m + h ^ 3 / 3 * f₂ m) + (∫ x in (m - h)..(m + h), R x)
         - ((2 * h * f m + h ^ 3 / 3 * f₂ m) + (h / 3) * (R (m - h) + R (m + h)))|
-      = |∫ x in (m - h)..(m + h), R x - (h / 3) * (R (m - h) + R (m + h))| := by
+      = |(∫ x in (m - h)..(m + h), R x) - (h / 3) * (R (m - h) + R (m + h))| := by
     congr 1
     ring
   rw [hfin]
-  calc |∫ x in (m - h)..(m + h), R x - (h / 3) * (R (m - h) + R (m + h))|
+  calc |(∫ x in (m - h)..(m + h), R x) - (h / 3) * (R (m - h) + R (m + h))|
       ≤ |∫ x in (m - h)..(m + h), R x| + |(h / 3) * (R (m - h) + R (m + h))| :=
         abs_sub _ _
     _ ≤ M * h ^ 5 / 60 + (h / 3) * (M * h ^ 4 / 24 + M * h ^ 4 / 24) := by
@@ -349,17 +351,14 @@ theorem simpson_composite_error_le {f f₁ f₂ f₃ f₄ : ℝ → ℝ} {a w M 
     (h₁ : ∀ x, HasDerivAt f (f₁ x) x) (h₂ : ∀ x, HasDerivAt f₁ (f₂ x) x)
     (h₃ : ∀ x, HasDerivAt f₂ (f₃ x) x) (h₄ : ∀ x, HasDerivAt f₃ (f₄ x) x)
     (N : ℕ) (hM : ∀ x ∈ Icc a (a + N * w), |f₄ x| ≤ M) :
-    |∫ x in a..(a + N * w), f x
+    |(∫ x in a..(a + N * w), f x)
       - (w / 6) * ∑ i ∈ Finset.range N,
           (f (a + i * w) + 4 * f (a + i * w + w / 2) + f (a + (i + 1) * w))|
       ≤ N * M * w ^ 5 / 720 := by
   have hcont : Continuous f := continuous_iff_continuousAt.2 fun x => (h₁ x).continuousAt
   induction N with
-  | zero =>
-    intro _
-    simp
+  | zero => simp
   | succ N ih =>
-    intro hM
     have hM' : ∀ x ∈ Icc a (a + N * w), |f₄ x| ≤ M := by
       intro x hx
       refine hM x ⟨hx.1, ?_⟩
@@ -367,7 +366,7 @@ theorem simpson_composite_error_le {f f₁ f₂ f₃ f₄ : ℝ → ℝ} {a w M 
       rw [hcast] at *
       linarith [hx.2]
     have ih' := ih hM'
-    have hpanel : |∫ x in (a + N * w)..(a + (N + 1) * w), f x
+    have hpanel : |(∫ x in (a + N * w)..(a + (N + 1) * w), f x)
           - ((w / 2) / 3) * (f (a + N * w) + 4 * f (a + N * w + w / 2)
             + f (a + (N + 1) * w))|
         ≤ M * w ^ 5 / 720 := by
