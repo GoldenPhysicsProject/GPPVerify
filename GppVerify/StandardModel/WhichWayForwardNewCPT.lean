@@ -69,8 +69,7 @@ theorem cp_is_nothing (l : Lab) :
   intro F G hF
   rw [hF (cpFlip l)]
   congr 1
-  · exact by revert l; decide
-  · exact by revert l; decide
+  exact by revert l; decide
 
 /-- **3. The horizon `t` flip.** `flipT` alone: `χ` reverses, `h` fixed.
 A left-handed electron (`h = false`) and its `t`-flipped partner are a
