@@ -5,7 +5,7 @@ Authors: Daniel Toupin (with AI assistance: Touchstone)
 -/
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.SpecialFunctions.Integrals
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-!
 # Simpson quadrature with a certified error bound
