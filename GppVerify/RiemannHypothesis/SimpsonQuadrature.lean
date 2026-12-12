@@ -60,6 +60,7 @@ theorem abs_le_of_hasDerivAt_bound {R S : ℝ → ℝ} {m h M c : ℝ} {k : ℕ}
           have h1 := ((hasDerivAt_id y).sub_const m).pow (k + 1)
           refine h1.congr_deriv ?_
           rw [Nat.add_sub_cancel]
+          simp only [id_eq]
           push_cast
           ring
         have h2 := (hpow.const_mul (M * c)).div_const ((k : ℝ) + 1)
@@ -99,6 +100,7 @@ theorem abs_le_of_hasDerivAt_bound {R S : ℝ → ℝ} {m h M c : ℝ} {k : ℕ}
           have h1 := hbase.pow (k + 1)
           refine h1.congr_deriv ?_
           rw [Nat.add_sub_cancel]
+          simp only [id_eq]
           push_cast
           ring
         have h2 := (hpow.const_mul (-M * c)).div_const ((k : ℝ) + 1)
@@ -307,7 +309,7 @@ theorem simpson_error_le {f f₁ f₂ f₃ f₄ : ℝ → ℝ} {m h M : ℝ} (hh
       have h1 := integral_comp_sub_right (fun x => M * x ^ 4 / 24) m (a := m - h) (b := m + h)
       rw [show m - h - m = -h by ring, show m + h - m = h by ring] at h1
       rw [h1, show (fun x : ℝ => M * x ^ 4 / 24) = fun x => (M / 24) * x ^ 4
-        from funext fun x => by ring, integral_const_mul, integral_pow]
+        from funext fun x => by ring, intervalIntegral.integral_const_mul, intervalIntegral.integral_pow]
       ring
     calc |∫ x in (m - h)..(m + h), R x| = ‖∫ x in (m - h)..(m + h), R x‖ := by
           rw [Real.norm_eq_abs]
@@ -342,7 +344,7 @@ theorem simpson_error_le {f f₁ f₂ f₃ f₄ : ℝ → ℝ} {m h M : ℝ} (hh
         refine add_le_add hRint ?_
         rw [abs_mul, abs_of_pos (by positivity : (0:ℝ) < h / 3)]
         refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-        exact le_trans (abs_add _ _) (add_le_add hRends.1 hRends.2)
+        exact le_trans (abs_add_le _ _) (add_le_add hRends.1 hRends.2)
     _ = 2 * M * h ^ 5 / 45 := by ring
 
 /-- **Composite Simpson's rule with certified error.** `N` panels of width `w` starting
@@ -359,12 +361,12 @@ theorem simpson_composite_error_le {f f₁ f₂ f₃ f₄ : ℝ → ℝ} {a w M 
   induction N with
   | zero => simp
   | succ N ih =>
+    rw [Nat.cast_add, Nat.cast_one] at hM ⊢
     have hM' : ∀ x ∈ Icc a (a + N * w), |f₄ x| ≤ M := by
       intro x hx
       refine hM x ⟨hx.1, ?_⟩
-      have hcast : ((N + 1 : ℕ) : ℝ) * w = N * w + w := by push_cast; ring
-      rw [hcast] at *
-      linarith [hx.2]
+      have heq : a + (N + 1) * w = (a + N * w) + w := by ring
+      linarith [hx.2, hw.le]
     have ih' := ih hM'
     have hpanel : |(∫ x in (a + N * w)..(a + (N + 1) * w), f x)
           - ((w / 2) / 3) * (f (a + N * w) + 4 * f (a + N * w + w / 2)
@@ -381,14 +383,11 @@ theorem simpson_composite_error_le {f f₁ f₂ f₃ f₄ : ℝ → ℝ} {a w M 
       rw [hmid, hmid2] at h
       refine le_trans h (le_of_eq ?_)
       ring
-    have hcast : ((N + 1 : ℕ) : ℝ) * w = N * w + w := by push_cast; ring
     have hIntSplit : ∫ x in a..(a + (N + 1) * w), f x
         = (∫ x in a..(a + N * w), f x) + ∫ x in (a + N * w)..(a + (N + 1) * w), f x := by
       rw [integral_add_adjacent_intervals (hcont.intervalIntegrable a (a + N * w))
         (hcont.intervalIntegrable (a + N * w) (a + (N + 1) * w))]
     rw [Finset.sum_range_succ, hIntSplit]
-    have hcastN : ((N + 1 : ℕ) : ℝ) = N + 1 := by push_cast; ring
-    rw [hcastN]
     have hdecomp : (∫ x in a..(a + N * w), f x)
           + ∫ x in (a + N * w)..(a + (N + 1) * w), f x
           - (w / 6) * ((∑ i ∈ Finset.range N,
@@ -408,7 +407,7 @@ theorem simpson_composite_error_le {f f₁ f₂ f₃ f₄ : ℝ → ℝ} {a w M 
             - ((w / 2) / 3) * (f (a + N * w) + 4 * f (a + N * w + w / 2)
               + f (a + (N + 1) * w)))|
         ≤ N * M * w ^ 5 / 720 + M * w ^ 5 / 720 :=
-          le_trans (abs_add _ _) (add_le_add ih' hpanel)
+          le_trans (abs_add_le _ _) (add_le_add ih' hpanel)
       _ = (N + 1) * M * w ^ 5 / 720 := by ring
 
 end GppSimpson
