@@ -59,7 +59,7 @@ theorem reflection_form_nonneg {m : ℕ} (φ : Fin m → ℂ) (c : Fin m → ℂ
       ((starRingEnd ℂ) (φ i) * φ j)).re := by
   rw [reflection_form_factorized]
   have h := Complex.mul_conj' (∑ i, c i * φ i)
-  rw [← h]
+  rw [mul_comm, h]
   simp [Complex.ofReal_re, sq_nonneg]
 
 /-- **Reflection positivity for the free Euclidean field.** The kernel

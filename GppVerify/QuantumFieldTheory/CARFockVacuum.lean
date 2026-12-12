@@ -196,10 +196,10 @@ theorem create_create_anticommute {i j : Fin n} (hij : i ≠ j)
       simp only [create]
       rw [if_pos hi, if_pos hji, if_pos hj, if_pos hij']
       rcases lt_or_gt_of_ne hij with h | h
-      · rw [Finset.erase_right_comm s i j, sign_erase_of_gt h (s.erase i),
+      · rw [Finset.erase_right_comm, sign_erase_of_gt h (s.erase i),
           sign_erase_of_lt h hi]
         ring
-      · rw [Finset.erase_right_comm s j i, sign_erase_of_gt h (s.erase j),
+      · rw [Finset.erase_right_comm, sign_erase_of_gt h (s.erase j),
           sign_erase_of_lt h hj]
         ring
     · simp only [create]
@@ -227,12 +227,12 @@ theorem annihilate_annihilate_anticommute {i j : Fin n} (hij : i ≠ j)
       rw [if_pos hj, add_zero, if_neg hi,
         if_pos (Finset.mem_insert.mpr (Or.inr hj)), mul_zero]
     · have hji : j ∉ insert i s := by
-        simp [Finset.mem_insert, hij, hj]
+        simp [Finset.mem_insert, Ne.symm hij, hj]
       have hij' : i ∉ insert j s := by
-        simp [Finset.mem_insert, Ne.symm hij, hi]
+        simp [Finset.mem_insert, hij, hi]
       simp only [annihilate]
       rw [if_neg hi, if_neg hji, if_neg hj, if_neg hij',
-        Finset.insert_right_comm]
+        Finset.insert_comm i j s]
       rcases lt_or_gt_of_ne hij with h | h
       · have hsign : sign (insert i s) j = -sign s j := by
           have := sign_erase_of_lt h (s := insert i s) (Finset.mem_insert_self i s)
@@ -262,11 +262,13 @@ theorem annihilate_create_anticommute {i j : Fin n} (hij : i ≠ j)
       have hij' : i ∉ s.erase j := fun h => hi (Finset.mem_of_mem_erase h)
       have herase : (insert i s).erase j = insert i (s.erase j) := by
         ext x
-        simp [Finset.mem_erase, Finset.mem_insert]
-        tauto
+        by_cases hxj : x = j
+        · simp [hxj, hij]
+        · by_cases hxi : x = i
+          · simp [hxi, hxj]
+          · simp [Finset.mem_erase, Finset.mem_insert, hxj, hxi]
       simp only [annihilate, create]
-      rw [if_neg hi, if_pos hji, herase, if_pos hj, if_neg hij',
-        Finset.insert_erase hj]
+      rw [if_neg hi, if_pos hji, herase, if_pos hj, if_neg hij']
       rcases lt_or_gt_of_ne hij with h | h
       · have hsign : sign (insert i (s.erase j)) j = -sign (s.erase j) j := by
           have := sign_erase_of_lt h (s := insert i (s.erase j))
