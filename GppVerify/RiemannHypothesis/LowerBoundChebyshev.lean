@@ -12,8 +12,8 @@ import Mathlib.Tactic
   `{t ∈ Icc (-T) T | A * sqrt V < |X t|}` is at most `2 * T / A ^ 2`.
 
 The mean-square bound itself (the cited Montgomery–Vaughan mean value
-theorem in Heart's blueprint, Piece 8) is carried as a hypothesis; it is
-not formalized here.
+theorem in Heart's blueprint, Piece 8) is carried as the explicit
+hypothesis `hmean`.
 -/
 
 namespace GppLowerBoundChebyshev
