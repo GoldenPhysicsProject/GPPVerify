@@ -106,18 +106,21 @@ theorem mem_rhoI {t : ℚ} (ht : t ∈ Icc 0 (629 / 100)) :
 
 theorem rhoBar_628_neg : rhoBar (628 / 100) < 0 := by
   have h := mem_rhoI (t := 628 / 100) (by norm_num [Set.mem_Icc])
+  simp only [Rat.cast_div, Rat.cast_ofNat] at h
   refine lt_of_le_of_lt h.2 ?_
   have hdec : (rhoI (628 / 100)).hi < 0 := by decide +kernel
-  simpa using (Rat.cast_le.mpr hdec : ((rhoI (629 / 100)).hi : ℝ) ≤ ((1 / 10000 : ℚ) : ℝ))
+  simpa using (Rat.cast_lt.mpr hdec : ((rhoI (628 / 100)).hi : ℝ) < ((0 : ℚ) : ℝ))
 
 theorem rhoBar_629_pos : 0 < rhoBar (629 / 100) := by
   have h := mem_rhoI (t := 629 / 100) (by norm_num [Set.mem_Icc])
+  simp only [Rat.cast_div, Rat.cast_ofNat] at h
   refine lt_of_lt_of_le ?_ h.1
   have hdec : 0 < (rhoI (629 / 100)).lo := by decide +kernel
-  simpa using (Rat.cast_le.mpr hdec : ((rhoI (629 / 100)).hi : ℝ) ≤ ((1 / 10000 : ℚ) : ℝ))
+  simpa using (Rat.cast_lt.mpr hdec : ((0 : ℚ) : ℝ) < ((rhoI (629 / 100)).lo : ℝ))
 
 theorem rhoBar_629_le : rhoBar (629 / 100) ≤ 1 / 10000 := by
   have h := mem_rhoI (t := 629 / 100) (by norm_num [Set.mem_Icc])
+  simp only [Rat.cast_div, Rat.cast_ofNat] at h
   refine le_trans h.2 ?_
   have hdec : (rhoI (629 / 100)).hi ≤ 1 / 10000 := by decide +kernel
   simpa using (Rat.cast_le.mpr hdec : ((rhoI (629 / 100)).hi : ℝ) ≤ ((1 / 10000 : ℚ) : ℝ))

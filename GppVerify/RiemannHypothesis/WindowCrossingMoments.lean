@@ -232,7 +232,7 @@ theorem mem_moment_half {k : ℕ} (hk : k ≤ 9) :
   have hmem := mem_momentSimpsonI (k := k) hnodes
   rw [simpson_list_sum (fun u => bumpProfile u * u ^ (2 * k))] at hmem
   norm_num only [Nat.cast_ofNat, Rat.cast_div, Rat.cast_ofNat, Rat.cast_zero]
-    at hmem hsimpson
+    at hmem
   have hsimpson := simpson_composite_error_le (f := bumpMomentDeriv k 0)
     (f₁ := bumpMomentDeriv k 1) (f₂ := bumpMomentDeriv k 2) (f₃ := bumpMomentDeriv k 3)
     (f₄ := bumpMomentDeriv k 4) (a := 0) (w := 1 / 160) (M := momentBoundHalf k)
@@ -245,6 +245,8 @@ theorem mem_moment_half {k : ℕ} (hk : k ≤ 9) :
       have : x ≤ 0 + 80 * (1 / 160 : ℝ) := hx.2
       norm_num at this
       exact this⟩)
+  norm_num only [Nat.cast_ofNat, Rat.cast_div, Rat.cast_ofNat, Rat.cast_zero]
+    at hsimpson
   refine mem_widenI hmem ?_
   have herr : |(∫ u in (0 : ℝ)..(1 / 2), bumpProfile u * u ^ (2 * k))
         - (1 / 160 / 6 : ℝ) * ∑ i ∈ Finset.range 80,
@@ -281,7 +283,7 @@ theorem mem_moment_right {k : ℕ} (hk : k ≤ 9) :
   have hmem := mem_momentSimpsonI (k := k) hnodes
   rw [simpson_list_sum (fun u => bumpProfile u * u ^ (2 * k))] at hmem
   norm_num only [Nat.cast_ofNat, Rat.cast_div, Rat.cast_ofNat, Rat.cast_zero]
-    at hmem hsimpson
+    at hmem
   have hsimpson := simpson_composite_error_le (f := bumpMomentDeriv k 0)
     (f₁ := bumpMomentDeriv k 1) (f₂ := bumpMomentDeriv k 2) (f₃ := bumpMomentDeriv k 3)
     (f₄ := bumpMomentDeriv k 4) (a := 1 / 2) (w := 31 / 10240) (M := momentBound k)
@@ -298,6 +300,8 @@ theorem mem_moment_right {k : ℕ} (hk : k ≤ 9) :
       have : x ≤ 1 / 2 + 160 * (31 / 10240 : ℝ) := hx.2
       norm_num at this
       exact this⟩)
+  norm_num only [Nat.cast_ofNat, Rat.cast_div, Rat.cast_ofNat, Rat.cast_zero]
+    at hsimpson
   refine mem_widenI hmem ?_
   have herr : |(∫ u in (1 / 2 : ℝ)..(63 / 64), bumpProfile u * u ^ (2 * k))
         - (31 / 10240 / 6 : ℝ) * ∑ i ∈ Finset.range 160,
