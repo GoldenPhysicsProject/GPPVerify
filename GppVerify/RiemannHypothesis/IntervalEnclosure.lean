@@ -55,7 +55,7 @@ theorem le_roundUp (q : ℚ) : q ≤ roundUp q := by
   rw [le_div_iff₀ (by norm_num : (0 : ℚ) < 10 ^ 12)]
   have h : -Rat.floor (-(q * 10 ^ 12)) = ⌈q * 10 ^ 12⌉ := by
     rw [Rat.ceil_def', Rat.floor_def, Rat.num_neg_eq_neg_num, Rat.den_neg_eq_den]
-  rw [h]
+  rw [← Int.cast_neg, h]
   exact Int.le_ceil _
 
 /-- The point interval around a rational, rounded outward. -/
@@ -149,11 +149,12 @@ theorem mem_mulI {x y : ℝ} {I J : Ivl} (hx : Mem x I) (hy : Mem y J) :
         · refine le_trans ?_ (le_trans (le_max_right _ _) (le_max_right _ _))
           nlinarith [mul_nonneg (le_trans hx0 hx2) h',
             mul_nonpos_of_nonneg_of_nonpos hx0 hy0]
-        · refine le_trans ?_ (le_trans (le_max_left _ _) (le_max_right _ _))
+        · refine le_trans ?_ (le_trans (le_max_right _ _) (le_max_left _ _))
           have h1 : x * y ≤ I.lo * y := by
             have htmp := mul_le_mul_of_nonpos_left hx1 hy0
             linarith
           have h2 : I.lo * y ≤ I.lo * J.hi := mul_le_mul_of_nonneg_left hy2 h
+          rw [hB]
           linarith
     · rcases le_total (J.lo : ℝ) 0 with h | h
       · refine le_trans ?_ (le_trans (le_max_left _ _) (le_max_left _ _))
@@ -163,9 +164,10 @@ theorem mem_mulI {x y : ℝ} {I J : Ivl} (hx : Mem x I) (hy : Mem y J) :
         · refine le_trans ?_ (le_trans (le_max_right _ _) (le_max_right _ _))
           nlinarith [mul_nonneg h' (le_trans hy0 hy2),
             mul_nonpos_of_nonpos_of_nonneg hx0 hy0]
-        · refine le_trans ?_ (le_trans (le_max_right _ _) (le_max_left _ _))
+        · refine le_trans ?_ (le_trans (le_max_left _ _) (le_max_right _ _))
           have h1 : x * y ≤ x * J.lo := mul_le_mul_of_nonpos_left hy1 hx0
           have h2 : x * J.lo ≤ I.hi * J.lo := mul_le_mul_of_nonneg_right hx2 h
+          rw [hC]
           linarith
     · refine le_trans ?_ (le_trans (le_max_left _ _) (le_max_left _ _))
       nlinarith [mul_nonneg_of_nonpos_of_nonpos (le_trans hx1 hx0) (sub_nonpos.mpr hy1),
@@ -468,7 +470,6 @@ theorem atanh_tail_le {z : ℝ} (hz : |z| < 1) (k : ℕ) :
     rw [hpow]
     have hden : (0 : ℝ) < 2 * k + 1 := by positivity
     have hden2 : (2 * (k : ℝ) + 1) ≤ 2 * (i + k) + 1 := by
-      push_cast
       have hi : (0 : ℝ) ≤ i := by exact_mod_cast Nat.zero_le i
       linarith
     have hfrac : (2 * (|z| ^ (2 * k + 1) * (|z| ^ 2) ^ i)) / (2 * (i + k) + 1)
