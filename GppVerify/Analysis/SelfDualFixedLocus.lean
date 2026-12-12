@@ -36,7 +36,7 @@ exactly the line `Re Δ = d / 2`:
   centre of the involution.
 -/
 
-open Complex
+open Complex ComplexConjugate
 
 namespace GppSelfDual
 
@@ -132,9 +132,6 @@ theorem mellin_weight_self_dual_iff {d σ : ℝ} :
     rw [Real.rpow_def_of_pos (Real.exp_pos 1),
       Real.rpow_def_of_pos (by positivity : (0:ℝ) < 1 / Real.exp 1)] at h1
     simp [Real.log_exp, Real.log_inv] at h1
-    have h2 : (2 * σ - d) * 1 = (2 * σ - d) * (-1) := by
-      have := Real.exp_injective h1
-      simpa using this
     linarith
   · intro h x hx
     have : 2 * σ - d = 0 := by linarith
