@@ -122,8 +122,9 @@ theorem numberOp_eq_create_annihilate (i : Fin n) (f : Finset (Fin n) → ℂ) :
     have h2 : annihilate i (create i f) s = 0 := by
       simp only [annihilate]
       rw [if_pos hi]
+    rw [h2, add_zero] at h
     simp only [numberOp]
-    rw [if_pos hi, h2, add_zero] at h
+    rw [if_pos hi]
     exact h.symm
   · simp only [numberOp, create]
     rw [if_neg hi, if_neg hi]
