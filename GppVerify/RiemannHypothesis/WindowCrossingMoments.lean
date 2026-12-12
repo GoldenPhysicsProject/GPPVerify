@@ -129,8 +129,8 @@ theorem simpsonNodes_mem {a w : ℚ} (hw : 0 ≤ w) {N : ℕ} {p : ℚ × ℚ}
   obtain ⟨i, hi, hp⟩ := hp
   have hiR : (i : ℚ) ≤ N := by exact_mod_cast hi.le
   have hi1 : (i : ℚ) + 1 ≤ N := by exact_mod_cast hi
-  simp only [List.mem_cons, List.mem_singleton, Prod.mk.injEq] at hp
-  rcases hp with ⟨rfl, -⟩ | ⟨rfl, -⟩ | ⟨rfl, -⟩ <;> constructor <;>
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+  rcases hp with rfl | rfl | rfl <;> constructor <;> dsimp only <;>
     nlinarith [hw, hiR, hi1, mul_nonneg hw (Nat.cast_nonneg i),
       mul_le_mul_of_nonneg_right hiR hw, mul_le_mul_of_nonneg_right hi1 hw]
 
@@ -144,7 +144,8 @@ theorem mem_momentSimpsonI {a w : ℚ} {N k : ℕ}
   have hpI := hnodes p hp
   have hp1 : |(p.1 : ℝ)| < 1 := by
     rw [abs_of_nonneg (by exact_mod_cast hpI.1)]
-    have : (p.1 : ℝ) ≤ 63 / 64 := by exact_mod_cast hpI.2
+    have : (p.1 : ℝ) ≤ 63 / 64 := by
+      simpa using (Rat.cast_le.mpr hpI.2 : ((p.1 : ℚ) : ℝ) ≤ ((63 / 64 : ℚ) : ℝ))
     linarith
   have hphi : bumpProfile p.1 = Real.exp (-1 / (1 - (p.1 : ℝ) ^ 2)) :=
     bumpProfile_apply_of_abs_lt hp1
@@ -193,7 +194,6 @@ theorem bumpProfile_le_tail {u : ℝ} (hu : u ∈ Icc (63 / 64) 1) :
           rw [← Real.exp_nat_mul]
           congr 1
           norm_num
-          ring
       _ ≤ (10 / 27) ^ 32 :=
           pow_le_pow_left₀ (Real.exp_nonneg _) hexp1 32
       _ ≤ 1 / 10 ^ 13 := by norm_num
@@ -206,7 +206,7 @@ theorem abs_tail_le (k : ℕ) :
       rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (bumpProfile_nonneg u),
         abs_of_nonneg (pow_nonneg (by linarith [hu.1]) _)]
       calc bumpProfile u * u ^ (2 * k) ≤ (1 / 10 ^ 13) * 1 := by
-            refine mul_le_mul (bumpProfile_le_tail hu)
+            refine mul_le_mul (bumpProfile_le_tail ⟨hu.1.le, hu.2⟩)
               (pow_le_one₀ (by linarith [hu.1]) hu.2) (by positivity) (by positivity)
         _ = 1 / 10 ^ 13 := mul_one _)
   rw [Real.norm_eq_abs] at h
@@ -230,7 +230,7 @@ theorem mem_moment_half {k : ℕ} (hk : k ≤ 9) :
     · refine le_trans h.2 ?_
       norm_num
   have hmem := mem_momentSimpsonI (k := k) hnodes
-  rw [simpson_list_sum] at hmem
+  rw [simpson_list_sum (fun u => bumpProfile u * u ^ (2 * k))] at hmem
   have hsimpson := simpson_composite_error_le (f := bumpMomentDeriv k 0)
     (f₁ := bumpMomentDeriv k 1) (f₂ := bumpMomentDeriv k 2) (f₃ := bumpMomentDeriv k 3)
     (f₄ := bumpMomentDeriv k 4) (a := 0) (w := 1 / 160) (M := momentBoundHalf k)
@@ -277,7 +277,7 @@ theorem mem_moment_right {k : ℕ} (hk : k ≤ 9) :
     · refine le_trans h.2 ?_
       norm_num
   have hmem := mem_momentSimpsonI (k := k) hnodes
-  rw [simpson_list_sum] at hmem
+  rw [simpson_list_sum (fun u => bumpProfile u * u ^ (2 * k))] at hmem
   have hsimpson := simpson_composite_error_le (f := bumpMomentDeriv k 0)
     (f₁ := bumpMomentDeriv k 1) (f₂ := bumpMomentDeriv k 2) (f₃ := bumpMomentDeriv k 3)
     (f₄ := bumpMomentDeriv k 4) (a := 1 / 2) (w := 31 / 10240) (M := momentBound k)

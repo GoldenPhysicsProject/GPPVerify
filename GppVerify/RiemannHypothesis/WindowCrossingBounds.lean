@@ -163,7 +163,7 @@ theorem mem_cI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
       norm_num at h2
       exact h2⟩)
   have hmem := mem_gSimpsonI ha
-  rw [simpson_list_sum] at hmem
+  rw [simpson_list_sum (fun t => flintHat a t * rhoBar t)] at hmem
   have herr_simpson : |(∫ t in (0 : ℝ)..(629 / 100), gDeriv a 0 t)
         - ((629 / 20000 / 6 : ℚ) : ℝ) * ∑ i ∈ Finset.range 200,
             (flintHat a (0 + (i : ℚ) * (629 / 20000))
