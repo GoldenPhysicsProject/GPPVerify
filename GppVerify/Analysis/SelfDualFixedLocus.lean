@@ -78,7 +78,7 @@ theorem shadow_eq_conj_iff {d : ℝ} {Δ : ℂ} :
 line, the Riemann critical line under the identification. -/
 theorem shadow_one_eq_conj_iff {Δ : ℂ} :
     shadow 1 Δ = conj Δ ↔ Δ.re = 1 / 2 := by
-  rw [shadow_eq_conj_iff]; norm_num
+  rw [shadow_eq_conj_iff]
 
 /-- At `d = 2` the unitary locus is `Re Δ = 1`: the book's `Δ` convention.
 One lemma, two dimensions — the `d = 1` and `d = 2` centres are the same
