@@ -45,16 +45,16 @@ theorem hasCompactSupport_flintBump {a : ℝ} (ha : 0 < a) :
   refine closure_minimal ?_ isClosed_Icc
   intro x hx
   by_contra hcon
-  apply hx
-  simp only [ne_eq, not_not]
-  refine GppHat.flintBump_eq_zero_of_abs_ge ha ?_
-  simp only [mem_Icc, not_and, not_le] at hcon
-  rcases le_total x (-a) with h | h
-  · rw [abs_of_nonpos (by linarith)]
-    linarith
-  · have := hcon h
-    rw [abs_of_nonneg (by linarith)]
-    exact this.le
+  have h0 : flintBump a x = 0 := by
+    refine GppHat.flintBump_eq_zero_of_abs_ge ha ?_
+    simp only [mem_Icc, not_and, not_le] at hcon
+    rcases le_total x (-a) with h | h
+    · rw [abs_of_nonpos (by linarith)]
+      linarith
+    · have := hcon h
+      rw [abs_of_nonneg (by linarith)]
+      exact this.le
+  exact hx h0
 
 theorem continuous_hatIntegrand {a : ℝ} {j : ℕ} (hj : j ≤ 4) (t : ℝ) :
     Continuous fun x => hatIntegrand a j x t := by
