@@ -63,9 +63,10 @@ theorem bumpProfile_apply_of_abs_lt {u : ℝ} (hu : |u| < 1) :
     have := (sq_lt_one_iff_abs_lt_one u).2 hu
     linarith
   unfold bumpProfile expNegInvGlue
-  rw [if_neg (not_le.2 h)]
-  congr 1
-  rw [neg_div, one_div]
+  split_ifs with hle
+  · exact absurd hle (not_le.2 h)
+  · congr 1
+    rw [neg_div, one_div]
 
 theorem bumpProfile_eq_zero_of_abs_ge {u : ℝ} (hu : 1 ≤ |u|) : bumpProfile u = 0 := by
   have h : (1 : ℝ) - u ^ 2 ≤ 0 := by
@@ -80,8 +81,9 @@ theorem bumpProfile_le (u : ℝ) : bumpProfile u ≤ Real.exp (-1) := by
     expNegInvGlue.monotone (by nlinarith [sq_nonneg u])
   have h2 : expNegInvGlue (1 : ℝ) = Real.exp (-1) := by
     unfold expNegInvGlue
-    rw [if_neg (by norm_num)]
-    norm_num
+    split_ifs with hle
+    · norm_num at hle
+    · norm_num
   rwa [h2] at h1
 
 theorem bumpProfile_even (u : ℝ) : bumpProfile (-u) = bumpProfile u := by
@@ -102,7 +104,7 @@ theorem flintBump_eq_zero_of_abs_ge {a x : ℝ} (ha : 0 < a) (hx : a ≤ |x|) :
   rw [abs_div, abs_of_pos ha]
   exact (one_le_div ha).2 hx
 
-theorem continuous_flintBump {a : ℝ} (ha : a ≠ 0) : Continuous (flintBump a) :=
+theorem continuous_flintBump (a : ℝ) : Continuous (flintBump a) :=
   continuous_bumpProfile.comp (continuous_id.div_const a)
 
 theorem integrable_flintBump_mul {a : ℝ} (ha : 0 < a) {w : ℝ → ℝ} (hw : Continuous w) :
@@ -120,7 +122,7 @@ theorem integrable_flintBump_mul {a : ℝ} (ha : 0 < a) {w : ℝ → ℝ} (hw : 
     · rw [indicator_of_mem hx]
     · rw [indicator_of_notMem hx, hsupp x hx]
   rw [← hind, integrable_indicator_iff measurableSet_Icc]
-  exact ((continuous_flintBump ha.ne').mul hw).integrableOn_Icc
+  exact ((continuous_flintBump a).mul hw).integrableOn_Icc
 
 /-- Continuity in the radius of a bump integral against a fixed continuous weight, by
 dominated convergence: near `a₀ > 0` the bumps live in `[-2a₀, 2a₀]` and are bounded by
@@ -137,7 +139,7 @@ theorem continuousAt_integral_flintBump_mul {a₀ : ℝ} (ha₀ : 0 < a₀) {w :
     (𝓝 (∫ x : ℝ, flintBump a₀ x * w x))
   refine tendsto_integral_filter_of_dominated_convergence B ?_ ?_ hB_int ?_
   · filter_upwards [eventually_gt_nhds ha₀] with a ha
-    exact ((continuous_flintBump ha.ne').mul hw).aestronglyMeasurable
+    exact ((continuous_flintBump a).mul hw).aestronglyMeasurable
   · filter_upwards [Ioo_mem_nhds (by linarith : a₀ / 2 < a₀) (by linarith : a₀ < 2 * a₀)]
       with a ha
     refine Filter.Eventually.of_forall fun x => ?_
@@ -172,7 +174,7 @@ theorem continuous_flintHat {a : ℝ} (ha : 0 < a) : Continuous (flintHat a) := 
     (𝓝 (∫ x : ℝ, flintBump a x * Real.cos (t₀ * x)))
   refine tendsto_integral_filter_of_dominated_convergence (fun x => flintBump a x) ?_ ?_ ?_ ?_
   · refine Filter.Eventually.of_forall fun t => ?_
-    exact ((continuous_flintBump ha.ne').mul
+    exact ((continuous_flintBump a).mul
       (Real.continuous_cos.comp (continuous_const.mul continuous_id))).aestronglyMeasurable
   · refine Filter.Eventually.of_forall fun t => Filter.Eventually.of_forall fun x => ?_
     rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (flintBump_nonneg a x)]
@@ -191,7 +193,7 @@ theorem abs_flintHat_le {a : ℝ} (ha : 0 < a) (t : ℝ) :
   refine le_trans (norm_integral_le_integral_norm _) ?_
   refine integral_mono_ae ?_ ?_ (Filter.Eventually.of_forall fun x => ?_)
   · have hcont : Continuous (fun x => ‖flintBump a x * Real.cos (t * x)‖) :=
-      ((continuous_flintBump ha.ne').mul (by fun_prop)).norm
+      ((continuous_flintBump a).mul (by fun_prop)).norm
     have hsupp : ∀ x ∉ Icc (-a) a, ‖flintBump a x * Real.cos (t * x)‖ = 0 := by
       intro x hx
       have hxabs : a < |x| := by
@@ -209,7 +211,8 @@ theorem abs_flintHat_le {a : ℝ} (ha : 0 < a) (t : ℝ) :
     exact hcont.integrableOn_Icc
   · have h := integrable_flintBump_mul ha (w := fun _ => (1 : ℝ)) continuous_const
     simpa using h
-  · rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (flintBump_nonneg a x)]
+  · show ‖flintBump a x * Real.cos (t * x)‖ ≤ flintBump a x
+    rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (flintBump_nonneg a x)]
     have hcos : |Real.cos (t * x)| ≤ 1 := Real.abs_cos_le_one _
     nlinarith [mul_nonneg (flintBump_nonneg a x) (sub_nonneg.mpr hcos)]
 
@@ -220,7 +223,9 @@ theorem continuousAt_flintArchNeg {a₀ : ℝ} (ha₀ : 0 < a₀) :
     simpa using h
   obtain ⟨C, hC⟩ : ∃ C : ℝ, ∀ᶠ a in 𝓝 a₀, ∫ x : ℝ, flintBump a x ≤ C := by
     refine ⟨(∫ x : ℝ, flintBump a₀ x) + 1, ?_⟩
-    have hev := hM.eventually_lt continuousAt_const (by linarith)
+    have hev : ∀ᶠ a in 𝓝 a₀, (∫ x : ℝ, flintBump a x) < (∫ x : ℝ, flintBump a₀ x) + 1 :=
+      hM.eventually_lt continuousAt_const
+        (by show (∫ x : ℝ, flintBump a₀ x) < (∫ x : ℝ, flintBump a₀ x) + 1; linarith)
     filter_upwards [hev] with a ha
     exact ha.le
   unfold flintArchNeg
@@ -249,7 +254,7 @@ theorem continuousAt_flintC {a₀ : ℝ} (ha₀ : 0 < a₀) : ContinuousAt flint
   (continuousAt_poleTerm_flintBump ha₀).add (continuousAt_flintArchNeg ha₀)
 
 theorem continuousOn_flintC : ContinuousOn flintC (Ioi 0) :=
-  fun a ha => (continuousAt_flintC ha).continuousWithinAt
+  fun _a ha => (continuousAt_flintC ha).continuousWithinAt
 
 /-- **A sign change of `C` on an interval gives a crossing radius in it.** With the
 certified sign evaluations at the bracket endpoints, this is Flint's crossing
