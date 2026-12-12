@@ -100,17 +100,14 @@ theorem abs_cos_sub_sum_le {y : ℝ} (hy : |y| ≤ 41 / 10) :
               refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg (abs_nonneg y) _)
               nlinarith [hy2, hk]
             refine le_trans hratio ?_
-            calc (|y| ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ)) / 25
-                ≤ (|y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ k) / 25 := by
-                  linarith [ih]
-              _ = |y| ^ 20 / ((20).factorial : ℝ) * ((1 / 25) ^ k * (1 / 25)) := by ring
-              _ ≤ |y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ (k + 1) :=
-                    le_of_eq (by rw [pow_succ (1 / 25 : ℝ) k])
+            rw [pow_succ (1 / 25 : ℝ) k]
+            have h2 : |y| ^ 20 / ((20).factorial : ℝ) * ((1 / 25) ^ k * (1 / 25))
+                = (|y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ k) / 25 := by ring
+            rw [h2]
+            linarith [ih]
         try simp only [one_mul]
-        calc |y| ^ (2 * (k + 10)) / |((2 * (k + 10)).factorial : ℝ)|
-            = |y| ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ) := by
-              nth_rewrite 2 [abs_of_nonneg (Nat.cast_nonneg ((2 * (k + 10)).factorial))]; rfl
-          _ ≤ |y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ k := hterm)
+        nth_rewrite 2 [abs_of_nonneg (Nat.cast_nonneg ((2 * (k + 10)).factorial))]
+        exact hterm)
   · refine le_trans (tsum_le_of_ratio (fun k => by positivity) (fun k => ?_)) ?_
     · simp only [Real.norm_eq_abs, abs_div, abs_mul, abs_pow, abs_neg, abs_one, one_pow,
         abs_of_nonneg (by positivity : (0:ℝ) ≤ ((2 * (k + 10)).factorial : ℝ)),
@@ -205,17 +202,14 @@ theorem abs_cosh_sub_sum_le {y : ℝ} (hy : |y| ≤ 1 / 3) :
               refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg (abs_nonneg y) _)
               nlinarith [hy2, hk]
             refine le_trans hratio ?_
-            calc (|y| ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ)) / 25
-                ≤ (|y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ k) / 25 := by
-                  linarith [ih]
-              _ = |y| ^ 20 / ((20).factorial : ℝ) * ((1 / 25) ^ k * (1 / 25)) := by ring
-              _ ≤ |y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ (k + 1) :=
-                    le_of_eq (by rw [pow_succ (1 / 25 : ℝ) k])
+            rw [pow_succ (1 / 25 : ℝ) k]
+            have h2 : |y| ^ 20 / ((20).factorial : ℝ) * ((1 / 25) ^ k * (1 / 25))
+                = (|y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ k) / 25 := by ring
+            rw [h2]
+            linarith [ih]
         try simp only [one_mul]
-        calc |y| ^ (2 * (k + 10)) / |((2 * (k + 10)).factorial : ℝ)|
-            = |y| ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ) := by
-              nth_rewrite 2 [abs_of_nonneg (Nat.cast_nonneg ((2 * (k + 10)).factorial))]; rfl
-          _ ≤ |y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ k := hterm)
+        nth_rewrite 2 [abs_of_nonneg (Nat.cast_nonneg ((2 * (k + 10)).factorial))]
+        exact hterm)
   · refine le_trans (tsum_le_of_ratio (fun k => by positivity) (fun k => ?_)) ?_
     · rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_div, abs_div, abs_pow, abs_pow,
         abs_of_nonneg (by positivity : (0:ℝ) ≤ ((2 * (k + 10)).factorial : ℝ)),
