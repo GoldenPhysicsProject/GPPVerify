@@ -57,8 +57,7 @@ theorem abs_cos_sub_sum_le {y : ℝ} (hy : |y| ≤ 41 / 10) :
       = ∑' k, (-1) ^ (k + 10) * y ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ) := by
     rw [Real.cos_eq_tsum]
     have h := (Real.hasSum_cos y).summable.sum_add_tsum_nat_add 10
-    rw [← h]
-    simp [add_comm]
+    linarith [h]
   rw [htail]
   refine le_trans (norm_tsum_le_tsum_norm ?_) ?_
   · exact Summable.of_norm_bounded
@@ -129,7 +128,7 @@ theorem abs_cos_sub_sum_le {y : ℝ} (hy : |y| ≤ 41 / 10) :
       have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
       have hF : (0 : ℝ) ≤ ((2 * (k + 10)).factorial : ℝ) := by positivity
       nlinarith [hy2, hk, hF, pow_nonneg (abs_nonneg y) (2 * (k + 10))]
-    · have h0 : ‖(-1 : ℝ) ^ (0 + 10) * y ^ (2 * (0 + 10)) / (2 * (0 + 10))!‖
+    · have h0 : ‖(-1 : ℝ) ^ (0 + 10) * y ^ (2 * (0 + 10)) / ((2 * (0 + 10)).factorial : ℝ)‖
           = |y| ^ 20 / ((20).factorial : ℝ) := by
         norm_num [Real.norm_eq_abs, abs_div, abs_pow]
       rw [h0]
@@ -151,8 +150,7 @@ theorem abs_cosh_sub_sum_le {y : ℝ} (hy : |y| ≤ 1 / 3) :
       = ∑' k, y ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ) := by
     rw [Real.cosh_eq_tsum]
     have h := (Real.hasSum_cosh y).summable.sum_add_tsum_nat_add 10
-    rw [← h]
-    simp [add_comm]
+    linarith [h]
   rw [htail]
   have hcos := abs_cos_sub_sum_le (y := y) (by linarith [hy, abs_nonneg y])
   refine le_trans (norm_tsum_le_tsum_norm ?_) ?_
@@ -220,7 +218,7 @@ theorem abs_cosh_sub_sum_le {y : ℝ} (hy : |y| ≤ 1 / 3) :
       have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
       have hF : (0 : ℝ) ≤ ((2 * (k + 10)).factorial : ℝ) := by positivity
       nlinarith [hy2, hk, hF, pow_nonneg (abs_nonneg y) (2 * (k + 10))]
-    · have h0 : ‖y ^ (2 * (0 + 10)) / (2 * (0 + 10))!‖
+    · have h0 : ‖y ^ (2 * (0 + 10)) / ((2 * (0 + 10)).factorial : ℝ)‖
           = |y| ^ 20 / ((20).factorial : ℝ) := by
         norm_num [Real.norm_eq_abs, abs_div, abs_pow]
       rw [h0]
@@ -253,9 +251,11 @@ theorem integral_bump_eq {a : ℝ} (ha : 0 < a) {g : ℝ → ℝ}
   rcases le_total x (-a) with h | h
   · rw [abs_of_nonpos (by linarith [ha, h])]
     linarith
-  · have hax : a < x := hx h
-    rw [abs_of_nonneg (by linarith [ha, hax])]
-    exact hax.le
+  · rcases lt_or_eq_of_le h with hlt | heq
+    · have hax : a < x := hx hlt
+      rw [abs_of_nonneg (by linarith [ha, hax])]
+      exact hax.le
+    · rw [← heq, abs_neg, abs_of_pos ha]
 
 theorem flintHat_eq {a t : ℝ} (ha : 0 < a) :
     flintHat a t = a * ∫ u in (-1)..1, bumpProfile u * Real.cos (a * t * u) := by
@@ -270,7 +270,7 @@ theorem flintHat_eq {a t : ℝ} (ha : 0 < a) :
     rw [h, smul_eq_mul, ← mul_assoc, mul_inv_cancel₀ (ne_of_gt ha), one_mul]
   rw [h2]
   congr 1
-  refine integral_congr fun u _ => ?_
+  refine intervalIntegral.integral_congr fun u _ => ?_
   unfold flintBump
   rw [mul_div_cancel_left₀ u (ne_of_gt ha)]
   ring_nf
@@ -291,7 +291,7 @@ theorem pole_eq {a : ℝ} (ha : 0 < a) :
       = a * (2 * ∫ u in (-1)..1, bumpProfile u * Real.cosh (a * u / 2)) by ring,
     ← intervalIntegral.integral_const_mul]
   congr 1
-  refine integral_congr fun u _ => ?_
+  refine intervalIntegral.integral_congr fun u _ => ?_
   unfold flintBump
   rw [mul_div_cancel_left₀ u (ne_of_gt ha)]
   ring
@@ -318,8 +318,14 @@ theorem mem_hatI {a t : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20))
   have haR : (0 : ℝ) < a := by
     have h1 : (3 / 5 : ℚ) ≤ a := ha.1
     exact_mod_cast lt_of_lt_of_le (by norm_num : (0 : ℚ) < 3 / 5) h1
-  have ha65 : (a : ℝ) ≤ 13 / 20 := by have h := ha.2; exact_mod_cast h
-  have ht629 : (t : ℝ) ≤ 629 / 100 := by have h := ht.2; exact_mod_cast h
+  have ha65 : (a : ℝ) ≤ 13 / 20 := by
+    have h2 : ((a : ℚ) : ℝ) ≤ ((13 / 20 : ℚ) : ℝ) := by exact_mod_cast ha.2
+    norm_num at h2
+    exact h2
+  have ht629 : (t : ℝ) ≤ 629 / 100 := by
+    have h2 : ((t : ℚ) : ℝ) ≤ ((629 / 100 : ℚ) : ℝ) := by exact_mod_cast ht.2
+    norm_num at h2
+    exact h2
   have ht0 : (0 : ℝ) ≤ t := by have h := ht.1; exact_mod_cast h
   -- decomposition of the integral
   have hdecomp : (∫ u in (-1)..1, bumpProfile u * Real.cos (a * t * u))
@@ -349,8 +355,8 @@ theorem mem_hatI {a t : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20))
               * (Real.cos (a * t * u)
                 - ∑ k ∈ Finset.range 10, (-1) ^ k * (a * t * u) ^ (2 * k) / ((2 * k).factorial : ℝ)) := by
       rw [← intervalIntegral.integral_add
-        (intervalIntegral.integrable_finset_sum _ hint1) hint2]
-      refine integral_congr fun u _ => ?_
+        (IntervalIntegrable.sum _ hint1) hint2]
+      refine intervalIntegral.integral_congr fun u _ => ?_
       rw [Finset.mul_sum]
       congr 1
       rw [mul_sub, Finset.sum_congr rfl (g := fun k => bumpProfile u
@@ -358,12 +364,12 @@ theorem mem_hatI {a t : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20))
       · ring
       · intro k _
         ring
-    rw [hsum, intervalIntegral.integral_finset_sum _ hint1]
+    rw [hsum, intervalIntegral.integral_finsetSum hint1]
     congr 1
     refine Finset.sum_congr rfl fun k _ => ?_
     unfold moment
     rw [← intervalIntegral.integral_const_mul]
-    refine integral_congr fun u _ => ?_
+    refine intervalIntegral.integral_congr fun u _ => ?_
     ring
   have hrem : |∫ u in (-1)..1, bumpProfile u
         * (Real.cos (a * t * u)
@@ -393,7 +399,7 @@ theorem mem_hatI {a t : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20))
     · rw [← intervalIntegral.integral_const_mul]
       have hm0 : (∫ u in (-1)..1, bumpProfile u) = moment 0 := by
         unfold moment
-        refine integral_congr fun u _ => ?_
+        refine intervalIntegral.integral_congr fun u _ => ?_
         simp
       rw [hm0]
       have := moment_zero_le
@@ -409,10 +415,10 @@ theorem mem_hatI {a t : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20))
     rw [← hlist]
     refine mem_sumI (forall₂_map_of_forall fun k hk => ?_)
     simp only [List.mem_range] at hk
-    have h := mem_scaleI ((-1) ^ k * (a * t) ^ (2 * k) / ((2 * k).factorial : ℝ))
+    have h := mem_scaleI ((-1) ^ k * (a * t) ^ (2 * k) / ((2 * k).factorial : ℚ))
       (mem_momentLit (by omega : k ≤ 9))
     have heq : ((-1) ^ k * ((a : ℝ) * t) ^ (2 * k) / ((2 * k).factorial : ℝ)) * moment k
-        = (((-1) ^ k * (a * t) ^ (2 * k) / ((2 * k).factorial : ℝ) : ℚ) : ℝ) * moment k := by
+        = (((-1) ^ k * (a * t) ^ (2 * k) / ((2 * k).factorial : ℚ) : ℚ) : ℝ) * moment k := by
       push_cast
       ring
     rw [heq]
@@ -428,7 +434,10 @@ theorem mem_poleI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
   have haR : (0 : ℝ) < a := by
     have h1 : (3 / 5 : ℚ) ≤ a := ha.1
     exact_mod_cast lt_of_lt_of_le (by norm_num : (0 : ℚ) < 3 / 5) h1
-  have ha65 : (a : ℝ) ≤ 13 / 20 := by have h := ha.2; exact_mod_cast h
+  have ha65 : (a : ℝ) ≤ 13 / 20 := by
+    have h2 : ((a : ℚ) : ℝ) ≤ ((13 / 20 : ℚ) : ℝ) := by exact_mod_cast ha.2
+    norm_num at h2
+    exact h2
   have hdecomp : (∫ u in (-1)..1, bumpProfile u * Real.cosh (a * u / 2))
       = (∑ k ∈ Finset.range 10,
           (((a : ℝ) / 2) ^ (2 * k) / ((2 * k).factorial : ℝ)) * moment k)
@@ -456,8 +465,8 @@ theorem mem_poleI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
               * (Real.cosh (a * u / 2)
                 - ∑ k ∈ Finset.range 10, (a * u / 2) ^ (2 * k) / ((2 * k).factorial : ℝ)) := by
       rw [← intervalIntegral.integral_add
-        (intervalIntegral.integrable_finset_sum _ hint1) hint2]
-      refine integral_congr fun u _ => ?_
+        (IntervalIntegrable.sum _ hint1) hint2]
+      refine intervalIntegral.integral_congr fun u _ => ?_
       rw [Finset.mul_sum]
       congr 1
       rw [mul_sub, Finset.sum_congr rfl (g := fun k => bumpProfile u
@@ -465,12 +474,12 @@ theorem mem_poleI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
       · ring
       · intro k _
         ring
-    rw [hsum, intervalIntegral.integral_finset_sum _ hint1]
+    rw [hsum, intervalIntegral.integral_finsetSum hint1]
     congr 1
     refine Finset.sum_congr rfl fun k _ => ?_
     unfold moment
     rw [← intervalIntegral.integral_const_mul]
-    refine integral_congr fun u _ => ?_
+    refine intervalIntegral.integral_congr fun u _ => ?_
     ring
   have hrem : |∫ u in (-1)..1, bumpProfile u
         * (Real.cosh (a * u / 2)
@@ -501,7 +510,7 @@ theorem mem_poleI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
     · rw [← intervalIntegral.integral_const_mul]
       have hm0 : (∫ u in (-1)..1, bumpProfile u) = moment 0 := by
         unfold moment
-        refine integral_congr fun u _ => ?_
+        refine intervalIntegral.integral_congr fun u _ => ?_
         simp
       rw [hm0]
       have := moment_zero_le
@@ -519,10 +528,10 @@ theorem mem_poleI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
     rw [← hlist]
     refine mem_sumI (forall₂_map_of_forall fun k hk => ?_)
     simp only [List.mem_range] at hk
-    have h := mem_scaleI ((a / 2) ^ (2 * k) / ((2 * k).factorial : ℝ))
+    have h := mem_scaleI ((a / 2) ^ (2 * k) / ((2 * k).factorial : ℚ))
       (mem_momentLit (by omega : k ≤ 9))
     have heq : (((a : ℝ) / 2) ^ (2 * k) / ((2 * k).factorial : ℝ)) * moment k
-        = (((a / 2) ^ (2 * k) / ((2 * k).factorial : ℝ) : ℚ) : ℝ) * moment k := by
+        = (((a / 2) ^ (2 * k) / ((2 * k).factorial : ℚ) : ℚ) : ℝ) * moment k := by
       push_cast
       ring
     rw [heq]
