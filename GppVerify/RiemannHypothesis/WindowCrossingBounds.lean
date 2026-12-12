@@ -48,7 +48,6 @@ theorem hasDerivAt_gDeriv {a : ℝ} (ha : 0 < a) {j : ℕ} (hj : j ≤ 3) (t : �
     · filter_upwards with s
       simp [gDeriv]
     · simp only [gDeriv]
-      ring
   · have h := ((hh 1 (by norm_num)).mul (hr 0 (by norm_num))).add
       ((hh 0 (by norm_num)).mul (hr 1 (by norm_num)))
     refine (h.congr_of_eventuallyEq ?_).congr_deriv ?_
@@ -203,7 +202,6 @@ theorem mem_cI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
           simp only [gDeriv, hatDeriv_zero, rhoDeriv]
           push_cast
           ring
-    · norm_num
   -- tail [t0, 629/100]
   have ht0 := t0_mem_Icc
   have htail : |∫ t in t0..(629 / 100), gDeriv a 0 t| ≤ 1 / 1000000 := by
@@ -254,12 +252,12 @@ theorem mem_cI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
       rw [← integral_add_adjacent_intervals
         (f := gDeriv a 0) (a := 0) (b := t0) (c := 629 / 100) ?_ ?_]
       · ring
-      · exact (ContinuousOn.intervalIntegrable
-          (fun t _ => (hasDerivAt_gDeriv haR (by norm_num) t).continuousAt.continuousWithinAt)
-          _ _)
-      · exact (ContinuousOn.intervalIntegrable
-          (fun t _ => (hasDerivAt_gDeriv haR (by norm_num) t).continuousAt.continuousWithinAt)
-          _ _)
+      · exact ContinuousOn.intervalIntegrable
+          (fun t _ => (hasDerivAt_gDeriv (j := 0) haR (by norm_num)
+            t).continuousAt.continuousWithinAt)
+      · exact ContinuousOn.intervalIntegrable
+          (fun t _ => (hasDerivAt_gDeriv (j := 0) haR (by norm_num)
+            t).continuousAt.continuousWithinAt)
     rw [hsplit]
     have h1 := abs_le.mp herr_simpson
     have h2 := abs_le.mp htail
@@ -269,10 +267,9 @@ theorem mem_cI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
   have hflintC : flintC a = GppArithmeticReflection.poleTerm (flintBump a)
       + (∫ t in (0 : ℝ)..t0, gDeriv a 0 t) / Real.pi := by
     unfold flintC flintArchNeg
-    congr 1
-    rw [integral_Icc_eq_integral_Ioc,
+    rw [div_eq_inv_mul, integral_Icc_eq_integral_Ioc,
       ← intervalIntegral.integral_of_le t0_pos.le]
-    rw [div_eq_inv_mul]
+    congr 1
     congr 1
     refine intervalIntegral.integral_congr fun t _ => ?_
     simp only [gDeriv, hatDeriv_zero, rhoDeriv]
