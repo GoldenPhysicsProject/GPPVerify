@@ -274,6 +274,9 @@ theorem mem_cI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
       simp only [gDeriv, hatDeriv_zero, rhoDeriv]
     unfold flintC flintArchNeg
     rw [hInt, div_eq_inv_mul]
+    congr 1
+    rw [div_eq_inv_mul]
+    ring
   rw [hflintC]
   exact mem_addI (mem_poleI ha) (mem_divI harch mem_piI (by unfold piI; norm_num))
 
