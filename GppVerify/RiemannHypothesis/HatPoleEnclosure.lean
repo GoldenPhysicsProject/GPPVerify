@@ -83,26 +83,34 @@ theorem abs_cos_sub_sum_le {y : ℝ} (hy : |y| ≤ 41 / 10) :
               have hpow : |y| ^ (2 * (k + 1 + 10)) = |y| ^ (2 * (k + 10)) * y ^ 2 := by
                 rw [← sq_abs y, ← pow_add]
                 congr 1
-                ring
               rw [hpow]
-              rw [div_le_iff₀ (by positivity : (0:ℝ)
-                < (2 * k + 22) * (2 * k + 21) * ((2 * (k + 10)).factorial : ℝ))]
               have hy2 : y ^ 2 ≤ (41 / 10) ^ 2 := by
                 rw [← sq_abs y]
                 exact pow_le_pow_left₀ (abs_nonneg y) hy 2
               have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-              have hF : (0 : ℝ) ≤ ((2 * (k + 10)).factorial : ℝ) := by positivity
-              nlinarith [hy2, hk, hF, mul_nonneg (pow_nonneg (abs_nonneg y) (2 * (k + 10))) hF,
-                pow_nonneg (abs_nonneg y) (2 * (k + 10))]
+              have hF : (0 : ℝ) < ((2 * (k + 10)).factorial : ℝ) := by positivity
+              have hrhs : |y| ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ) / 25
+                  = (|y| ^ (2 * (k + 10)) * ((2 * k + 22) * (2 * k + 21) / 25))
+                    / ((2 * k + 22) * (2 * k + 21)
+                      * ((2 * (k + 10)).factorial : ℝ)) := by
+                field_simp
+              rw [hrhs, div_le_div_iff_of_pos_right (by positivity :
+                (0:ℝ) < (2 * k + 22) * (2 * k + 21)
+                  * ((2 * (k + 10)).factorial : ℝ))]
+              refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg (abs_nonneg y) _)
+              nlinarith [hy2, hk]
             refine le_trans hratio ?_
             rw [pow_succ]
             calc (|y| ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ)) / 25
                 ≤ (|y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ k) / 25 := by
                   linarith [ih]
               _ = |y| ^ 20 / ((20).factorial : ℝ) * ((1 / 25) ^ k * (1 / 25)) := by ring
+              _ ≤ |y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ (k + 1) := by
+                    rw [pow_succ]
+        simp only [one_mul]
         calc |y| ^ (2 * (k + 10)) / |((2 * (k + 10)).factorial : ℝ)|
             = |y| ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ) := by
-              rw [abs_of_nonneg (by positivity)]
+              rw [abs_of_nonneg (Nat.cast_nonneg _)]
           _ ≤ |y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ k := hterm)
   · refine le_trans (tsum_le_of_ratio (fun k => by positivity) (fun k => ?_)) ?_
     · simp only [Real.norm_eq_abs, abs_div, abs_mul, abs_pow, abs_neg, abs_one, one_pow,
@@ -128,7 +136,7 @@ theorem abs_cos_sub_sum_le {y : ℝ} (hy : |y| ≤ 41 / 10) :
           = (|y| ^ (2 * (k + 10)) * ((2 * k + 22) * (2 * k + 21) / 25))
             / ((2 * k + 22) * (2 * k + 21) * ((2 * (k + 10)).factorial : ℝ)) := by
         field_simp
-        ring
+      simp only [one_mul]
       rw [hrhs, div_le_div_iff_of_pos_right (by positivity :
         (0:ℝ) < (2 * k + 22) * (2 * k + 21) * ((2 * (k + 10)).factorial : ℝ))]
       refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg (abs_nonneg y) _)
@@ -181,7 +189,6 @@ theorem abs_cosh_sub_sum_le {y : ℝ} (hy : |y| ≤ 1 / 3) :
               have hpow : |y| ^ (2 * (k + 1 + 10)) = |y| ^ (2 * (k + 10)) * y ^ 2 := by
                 rw [← sq_abs y, ← pow_add]
                 congr 1
-                ring
               rw [hpow, div_le_iff₀ (by positivity : (0:ℝ)
                 < (2 * k + 22) * (2 * k + 21) * ((2 * (k + 10)).factorial : ℝ))]
               have hy2 : y ^ 2 ≤ (41 / 10) ^ 2 := by
@@ -196,9 +203,12 @@ theorem abs_cosh_sub_sum_le {y : ℝ} (hy : |y| ≤ 1 / 3) :
                 ≤ (|y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ k) / 25 := by
                   linarith [ih]
               _ = |y| ^ 20 / ((20).factorial : ℝ) * ((1 / 25) ^ k * (1 / 25)) := by ring
+              _ ≤ |y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ (k + 1) := by
+                    rw [pow_succ]
+        simp only [one_mul]
         calc |y| ^ (2 * (k + 10)) / |((2 * (k + 10)).factorial : ℝ)|
             = |y| ^ (2 * (k + 10)) / ((2 * (k + 10)).factorial : ℝ) := by
-              rw [abs_of_nonneg (by positivity)]
+              rw [abs_of_nonneg (Nat.cast_nonneg _)]
           _ ≤ |y| ^ 20 / ((20).factorial : ℝ) * (1 / 25) ^ k := hterm)
   · refine le_trans (tsum_le_of_ratio (fun k => by positivity) (fun k => ?_)) ?_
     · rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_div, abs_div, abs_pow, abs_pow,
@@ -224,7 +234,7 @@ theorem abs_cosh_sub_sum_le {y : ℝ} (hy : |y| ≤ 1 / 3) :
           = (|y| ^ (2 * (k + 10)) * ((2 * k + 22) * (2 * k + 21) / 25))
             / ((2 * k + 22) * (2 * k + 21) * ((2 * (k + 10)).factorial : ℝ)) := by
         field_simp
-        ring
+      simp only [one_mul]
       rw [hrhs, div_le_div_iff_of_pos_right (by positivity :
         (0:ℝ) < (2 * k + 22) * (2 * k + 21) * ((2 * (k + 10)).factorial : ℝ))]
       refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg (abs_nonneg y) _)
@@ -416,7 +426,11 @@ theorem mem_hatI {a t : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20))
             refine mul_le_mul (mul_le_mul ha65 ht629 ht0 (by norm_num)) hu1
               (abs_nonneg u) (by positivity)
         _ ≤ 41 / 10 := by norm_num
-    · rw [← intervalIntegral.integral_const_mul]
+    · have hconst : (∫ u in (-1)..1, bumpProfile u * (1 / 1000000))
+          = (1 / 1000000) * ∫ u in (-1)..1, bumpProfile u := by
+        rw [← intervalIntegral.integral_const_mul]
+        refine intervalIntegral.integral_congr fun u _ => by ring
+      rw [hconst]
       have hm0 : (∫ u in (-1)..1, bumpProfile u) = moment 0 := by
         unfold moment
         refine intervalIntegral.integral_congr fun u _ => ?_
@@ -531,7 +545,11 @@ theorem mem_poleI {a : ℚ} (ha : a ∈ Icc (3 / 5) (13 / 20)) :
             have hmul := mul_le_mul ha65 hu1 (abs_nonneg u) (by norm_num)
             linarith [hmul]
         _ ≤ 1 / 3 := by norm_num
-    · rw [← intervalIntegral.integral_const_mul]
+    · have hconst : (∫ u in (-1)..1, bumpProfile u * (1 / 1000000))
+          = (1 / 1000000) * ∫ u in (-1)..1, bumpProfile u := by
+        rw [← intervalIntegral.integral_const_mul]
+        refine intervalIntegral.integral_congr fun u _ => by ring
+      rw [hconst]
       have hm0 : (∫ u in (-1)..1, bumpProfile u) = moment 0 := by
         unfold moment
         refine intervalIntegral.integral_congr fun u _ => ?_
