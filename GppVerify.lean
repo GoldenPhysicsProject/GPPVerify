@@ -2870,3 +2870,4 @@ import GppVerify.RiemannHypothesis.LowerBoundTheoremA
 import GppVerify.RiemannHypothesis.LowerBoundTwoProjection
 import GppVerify.RiemannHypothesis.HeartTwinLemmas
 import GppVerify.Analysis.SelfDualFixedLocus
+import GppVerify.Analysis.GaussianSelfDualCentre
