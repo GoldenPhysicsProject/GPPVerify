@@ -37,19 +37,25 @@ deriving DecidableEq
 def Mem (x : ℝ) (I : Ivl) : Prop := (I.lo : ℝ) ≤ x ∧ x ≤ I.hi
 
 /-- Round down to the `10⁻¹²` grid. -/
-def roundDown (q : ℚ) : ℚ := ⌊q * 10 ^ 12⌋ / 10 ^ 12
+def roundDown (q : ℚ) : ℚ := (Rat.floor (q * 10 ^ 12) : ℚ) / 10 ^ 12
 
 /-- Round up to the `10⁻¹²` grid. -/
-def roundUp (q : ℚ) : ℚ := ⌈q * 10 ^ 12⌉ / 10 ^ 12
+def roundUp (q : ℚ) : ℚ := (-Rat.floor (-(q * 10 ^ 12)) : ℚ) / 10 ^ 12
 
 theorem roundDown_le (q : ℚ) : roundDown q ≤ q := by
   unfold roundDown
   rw [div_le_iff₀ (by norm_num : (0 : ℚ) < 10 ^ 12)]
+  have h : Rat.floor (q * 10 ^ 12) = ⌊q * 10 ^ 12⌋ := by
+    rw [Rat.floor_def', Rat.floor_def]
+  rw [h]
   exact Int.floor_le _
 
 theorem le_roundUp (q : ℚ) : q ≤ roundUp q := by
   unfold roundUp
   rw [le_div_iff₀ (by norm_num : (0 : ℚ) < 10 ^ 12)]
+  have h : -Rat.floor (-(q * 10 ^ 12)) = ⌈q * 10 ^ 12⌉ := by
+    rw [Rat.ceil_def', Rat.floor_def, Rat.num_neg_eq_neg_num, Rat.den_neg_eq_den]
+  rw [h]
   exact Int.le_ceil _
 
 /-- The point interval around a rational, rounded outward. -/
@@ -129,8 +135,8 @@ theorem mem_mulI {x y : ℝ} {I J : Ivl} (hx : Mem x I) (hy : Mem y J) :
           nlinarith [mul_nonpos_of_nonpos_of_nonneg (le_trans hx1 hx0) h',
             mul_nonneg_of_nonpos_of_nonpos hx0 hy0]
         · refine le_trans (le_trans (min_le_right _ _) (min_le_right _ _)) ?_
-          nlinarith [mul_nonneg (sub_nonneg.mpr hx2) (sub_nonpos.mpr h),
-            mul_nonneg (sub_nonpos.mpr h') (sub_nonneg.mpr hy2)]
+          nlinarith [mul_nonneg_of_nonpos_of_nonpos hx0 (sub_nonpos.mpr hy2),
+            mul_nonneg_of_nonpos_of_nonpos h' (sub_nonpos.mpr hx2)]
   have hmax : x * y ≤ max (max A B) (max C D) := by
     rcases le_total 0 x with hx0 | hx0 <;> rcases le_total 0 y with hy0 | hy0
     · refine le_trans ?_ (le_trans (le_max_right _ _) (le_max_right _ _))
@@ -144,7 +150,9 @@ theorem mem_mulI {x y : ℝ} {I J : Ivl} (hx : Mem x I) (hy : Mem y J) :
           nlinarith [mul_nonneg (le_trans hx0 hx2) h',
             mul_nonpos_of_nonneg_of_nonpos hx0 hy0]
         · refine le_trans ?_ (le_trans (le_max_left _ _) (le_max_right _ _))
-          have h1 : x * y ≤ I.lo * y := mul_le_mul_of_nonpos_left hx1 hy0
+          have h1 : x * y ≤ I.lo * y := by
+            have htmp := mul_le_mul_of_nonpos_left hx1 hy0
+            linarith
           have h2 : I.lo * y ≤ I.lo * J.hi := mul_le_mul_of_nonneg_left hy2 h
           linarith
     · rcases le_total (J.lo : ℝ) 0 with h | h
@@ -160,8 +168,8 @@ theorem mem_mulI {x y : ℝ} {I J : Ivl} (hx : Mem x I) (hy : Mem y J) :
           have h2 : x * J.lo ≤ I.hi * J.lo := mul_le_mul_of_nonneg_right hx2 h
           linarith
     · refine le_trans ?_ (le_trans (le_max_left _ _) (le_max_left _ _))
-      nlinarith [mul_nonneg (sub_nonneg.mpr hx1) (sub_nonpos.mpr (le_trans hy1 hy0)),
-        mul_nonneg (sub_nonpos.mpr (le_trans hx1 hx0)) (sub_nonneg.mpr hy1)]
+      nlinarith [mul_nonneg_of_nonpos_of_nonpos (le_trans hx1 hx0) (sub_nonpos.mpr hy1),
+        mul_nonneg_of_nonpos_of_nonpos hy0 (sub_nonpos.mpr hx1)]
   constructor
   · have h1 : ((roundDown (min (min (I.lo * J.lo) (I.lo * J.hi))
         (min (I.hi * J.lo) (I.hi * J.hi))) : ℚ) : ℝ)
@@ -367,7 +375,8 @@ theorem mem_expI {q : ℚ} (hq : q ≤ 30) : Mem (Real.exp q) (expI q) := by
   · simp only [expI, if_pos h1]
     constructor
     · simp [Real.exp_nonneg]
-    · have h2 : Real.exp (q : ℝ) ≤ Real.exp (-30) := by
+    · show Real.exp (q : ℝ) ≤ ((1 / 10 ^ 12 : ℚ) : ℝ)
+      have h2 : Real.exp (q : ℝ) ≤ Real.exp (-30) := by
         apply Real.exp_le_exp.mpr
         exact_mod_cast h1
       refine le_trans h2 ?_
@@ -387,7 +396,7 @@ theorem mem_expI {q : ℚ} (hq : q ≤ 30) : Mem (Real.exp q) (expI q) := by
       rw [h6]
       calc (Real.exp 30)⁻¹ ≤ ((10 : ℝ) ^ 12)⁻¹ :=
             inv_anti₀ (by positivity) h3
-        _ = 1 / 10 ^ 12 := (one_div _).symm
+        _ = ((1 / 10 ^ 12 : ℚ) : ℝ) := by push_cast; ring
   · simp only [expI, if_neg h1]
     refine mem_expAux 6 q ?_
     rw [abs_le]
@@ -467,12 +476,11 @@ theorem atanh_tail_le {z : ℝ} (hz : |z| < 1) (k : ℕ) :
       exact div_le_div_of_nonneg_left (by positivity) hden hden2
     refine le_trans hfrac (le_of_eq ?_)
     field_simp
-    ring
   have hz2lt : |z| ^ 2 < 1 := pow_lt_one₀ (abs_nonneg z) hz two_ne_zero
   have hgeo : Summable fun i : ℕ => (2 * |z| ^ (2 * k + 1) / (2 * k + 1)) * (|z| ^ 2) ^ i :=
     Summable.mul_left _ (summable_geometric_of_lt_one (by positivity) hz2lt)
   have hnorm_summ : Summable fun i : ℕ => ‖f (i + k)‖ :=
-    Summable.of_norm_bounded _ hgeo (fun i => by
+    Summable.of_norm_bounded hgeo (fun i => by
       rw [Real.norm_eq_abs, abs_norm]
       exact hterm i)
   have htail : ‖∑' i : ℕ, f (i + k)‖
@@ -483,7 +491,7 @@ theorem atanh_tail_le {z : ℝ} (hz : |z| < 1) (k : ℕ) :
     have hz2 : (1 : ℝ) - |z| ^ 2 = 1 - z ^ 2 := by rw [sq_abs]
     rw [hz2]
     field_simp
-    ring
+    exact le_rfl
   have heq : Real.log (1 + z) - Real.log (1 - z)
         - 2 * ∑ i ∈ Finset.range k, z ^ (2 * i + 1) / (2 * i + 1)
       = ∑' i : ℕ, f (i + k) := by
@@ -587,11 +595,10 @@ theorem mem_logAux : ∀ (fuel : ℕ) (r : ℚ), (1 / 2) ^ fuel ≤ r → r < 2 
     intro r hr1 hr2
     by_cases h2 : 2 ≤ r
     · have hmem := ih (r / 2) (by
-        rw [pow_succ] at hr1
-        have hpos : (0 : ℚ) < (1 / 2) ^ fuel := by positivity
+        have hle1 : (1 / 2 : ℚ) ^ fuel ≤ 1 :=
+          pow_le_one₀ (by norm_num) (by norm_num)
         linarith) (by
         rw [pow_succ] at hr2
-        have hpos : (0 : ℚ) < (2 : ℚ) ^ (fuel + 1) := by positivity
         linarith)
       have hlog : Real.log (r : ℝ) = Real.log ((r / 2 : ℚ) : ℝ) + Real.log 2 := by
         have hrpos : (0 : ℝ) < r := by exact_mod_cast (by linarith : (0 : ℚ) < r)
@@ -605,10 +612,11 @@ theorem mem_logAux : ∀ (fuel : ℕ) (r : ℚ), (1 / 2) ^ fuel ≤ r → r < 2 
     · by_cases h1 : r < 1
       · have hmem := ih (2 * r) (by
           rw [pow_succ] at hr1
-          have hpos : (0 : ℚ) < (1 / 2) ^ fuel := by positivity
           linarith) (by
-          rw [pow_succ] at hr2
-          have hpos : (0 : ℚ) < (2 : ℚ) ^ (fuel + 1) := by positivity
+          have hge : (2 : ℚ) ≤ 2 ^ (fuel + 1) := by
+            calc (2 : ℚ) = 2 ^ 1 := by norm_num
+              _ ≤ 2 ^ (fuel + 1) :=
+                  pow_le_pow_right₀ (by norm_num) (by omega)
           linarith)
         have hlog : Real.log (r : ℝ) = Real.log ((2 * r : ℚ) : ℝ) - Real.log 2 := by
           have hrpos : (0 : ℝ) < r := by
@@ -632,13 +640,13 @@ theorem mem_logI {q : ℚ} (hq1 : (1 / 2) ^ 20 ≤ q) (hq2 : q < 2 ^ 21) :
 
 /-! ### Sanity receipts: the kernel computes these enclosures. -/
 
-theorem expI_neg_one_hi : (expI (-1)).hi < 37 / 100 := by decide
+theorem expI_neg_one_hi : (expI (-1)).hi < 37 / 100 := by decide +kernel
 
-theorem expI_neg_one_lo : 36 / 100 < (expI (-1)).lo := by decide
+theorem expI_neg_one_lo : 36 / 100 < (expI (-1)).lo := by decide +kernel
 
-theorem logI_two_lo : 69 / 100 < (logI 2).lo := by decide
+theorem logI_two_lo : 69 / 100 < (logI 2).lo := by decide +kernel
 
-theorem logI_two_hi : (logI 2).hi < 70 / 100 := by decide
+theorem logI_two_hi : (logI 2).hi < 70 / 100 := by decide +kernel
 
 end GppIvl
 
