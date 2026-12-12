@@ -27,7 +27,7 @@ Gaussian is a fixed point of the Fourier transform itself
 of the trunk: invariant under the involution, normalized, positive, even.
 -/
 
-open Complex MeasureTheory
+open Complex MeasureTheory Real
 
 namespace GppGaussianCentre
 
