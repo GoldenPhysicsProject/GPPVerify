@@ -2883,3 +2883,4 @@ import GppVerify.Analysis.SelfDualFixedLocus
 import GppVerify.Analysis.GaussianSelfDualCentre
 import GppVerify.QuantumFieldTheory.CARFockVacuum
 import GppVerify.QuantumFieldTheory.ReflectionPositivity
+import GppVerify.QuantumFieldTheory.WickBridge
