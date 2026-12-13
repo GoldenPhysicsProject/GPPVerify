@@ -61,7 +61,7 @@ theorem reflection_form_nonneg {m : ℕ} (φ : Fin m → ℂ) (c : Fin m → ℂ
   have h := Complex.mul_conj' (∑ i, c i * φ i)
   rw [mul_comm, h]
   simp only [Complex.ofReal_re, pow_two]
-  exact mul_self_nonneg _
+  exact mul_self_nonneg (‖∑ i, c i * φ i‖)
 
 /-- **Reflection positivity for the free Euclidean field.** The kernel
 `K(s, t) = exp (-(s + t))` across the reflection plane gives a nonnegative
