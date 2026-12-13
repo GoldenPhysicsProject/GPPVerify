@@ -1,6 +1,6 @@
 # GPPVerify
 
-The Golden Physics Project's Lean 4 + Mathlib library: **1,660 modules, 13,017
+The Golden Physics Project's Lean 4 + Mathlib library: **1,661 modules, 13,021
 kernel-checked theorems, 0 sorries, 0 custom axioms.** Every merge to `main` is gated
 on the full `lake build`; the only axioms in the tree are Lean's three standard ones
 (propext, Classical.choice, Quot.sound).
@@ -61,7 +61,7 @@ specific, named step, and both are recorded here.
 
 ## What is here
 
-The library holds 1,660 Lean modules. Each major directory carries its own
+The library holds 1,661 Lean modules. Each major directory carries its own
 README with the map of that layer; this section is the index of them.
 
 - **The dictionary itself.** Shadow/functional-equation identification, dilation-unitarity
@@ -177,7 +177,7 @@ Blueprint: `pip install leanblueprint && cd blueprint && leanblueprint build`. T
 | `GppVerify/Analysis/` | 10 | Landau and Pringsheim theory for Dirichlet series |
 | `GppVerify/Cosmology/` | 4 | cosmological sectors |
 | `GppVerify/QuantumInformation/` | 4 | quantum information sectors |
-| `GppVerify/QuantumFieldTheory/` | 9 | QFT sectors |
+| `GppVerify/QuantumFieldTheory/` | 10 | QFT sectors |
 | `GppVerify/ThreadS/`, `ThreadHT/`, `ThreadWeilSemibound/` | 2 | self-contained research threads |
 | `GppVerify/Certificates/`, `StringTheory/`, `YangMills/` | 5 | single-file sectors |
 | `discovery/` | | exploratory notes that sit next to the Lean threads they feed |
