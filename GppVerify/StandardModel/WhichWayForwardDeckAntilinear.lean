@@ -41,6 +41,7 @@ theorem anti_sq_ne_neg_one (a : ℂ) :
   have hre := (anti_sq_nonneg a).1
   rw [h] at hre
   simp at hre
+  linarith
 
 end GppWWIFDeckAntilinear
 

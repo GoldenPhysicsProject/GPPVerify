@@ -43,7 +43,7 @@ theorem fiber_is_deck_pair (s t : ℂ) (h : s ^ 2 = t ^ 2) :
 invariant under deck forces s = 0. -/
 theorem no_invariant_section (s : ℂ) (h : deck s = s) : s = 0 := by
   simp [deck] at h
-  linear_combination h / 2
+  linear_combination -h / 2
 
 end GppWWIFDeterminantCover
 
