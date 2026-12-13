@@ -39,8 +39,8 @@ theorem parent_c_signs_agree :
 /-- Adding 8 to p preserves Bott class: periodicity of the sign. -/
 theorem bott_periodic (p q : ℤ) : bottClass (p + 8) q = bottClass p q := by
   unfold bottClass
-  rw [show p + 8 - q = (p - q) + 8 by ring, Int.add_emod, Int.emod_emod]
-  simp
+  rw [show p + 8 - q = (p - q) + 8 by ring]
+  omega
 
 end GppWWIFParentSigns
 

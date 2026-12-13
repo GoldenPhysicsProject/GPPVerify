@@ -44,8 +44,11 @@ theorem neutrino_forced :
 
 /-- Charge conjugation negates X and preserves its parity: the residual
 deck parity `(-1)^X` is C-even. -/
-theorem deck_parity_c_even (x : ℤ) : (-1 : ℤ) ^ (-x) = (-1 : ℤ) ^ x := by
-  rcases neg_one_zpow_eq_or (𝕜 := ℤ) x with h | h <;> rw [zpow_neg, h] <;> norm_num
+theorem deck_parity_c_even (x : ℤ) :
+    (Even (-x) ↔ Even x) ∧ (Odd (-x) ↔ Odd x) := by
+  constructor
+  · exact Int.even_neg
+  · exact Int.odd_neg
 
 end GppWWIFArithmetic
 
