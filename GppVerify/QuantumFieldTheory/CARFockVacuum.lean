@@ -165,9 +165,160 @@ theorem vacuum_unique {f : Finset (Fin n) → ℂ}
     rw [hfs]
     simp [vacuum, hs]
 
+
+/-- Erasing a smaller occupied mode flips the sign of a larger mode. -/
+theorem sign_erase_of_lt {i j : Fin n} (hij : i < j) {s : Finset (Fin n)}
+    (hi : i ∈ s) : sign (s.erase i) j = -sign s j := by
+  have hcard : ((s.erase i).filter (· < j)).card + 1 = (s.filter (· < j)).card := by
+    rw [Finset.filter_erase]
+    exact Finset.card_erase_add_one (Finset.mem_filter.mpr ⟨hi, hij⟩)
+  unfold sign
+  rw [← hcard, pow_succ]
+  ring
+
+/-- Erasing a larger mode does not change the sign of a smaller mode. -/
+theorem sign_erase_of_gt {i j : Fin n} (hij : i < j) (s : Finset (Fin n)) :
+    sign (s.erase j) i = sign s i := by
+  unfold sign
+  congr 2
+  rw [Finset.filter_erase]
+  exact Finset.erase_eq_of_notMem (by simp [not_lt.mpr hij.le])
+
+/-- **Off-diagonal CAR, creation:** distinct modes anticommute,
+`create i ∘ create j + create j ∘ create i = 0` for `i ≠ j`. -/
+theorem create_create_anticommute {i j : Fin n} (hij : i ≠ j)
+    (f : Finset (Fin n) → ℂ) (s : Finset (Fin n)) :
+    create i (create j f) s + create j (create i f) s = 0 := by
+  by_cases hi : i ∈ s
+  · by_cases hj : j ∈ s
+    · have hji : j ∈ s.erase i := Finset.mem_erase.mpr ⟨Ne.symm hij, hj⟩
+      have hij' : i ∈ s.erase j := Finset.mem_erase.mpr ⟨hij, hi⟩
+      simp only [create]
+      rw [if_pos hi, if_pos hji, if_pos hj, if_pos hij',
+        Finset.erase_right_comm]
+      rcases lt_or_gt_of_ne hij with h | h
+      · have h1 : sign ((s.erase i).erase j) i = sign (s.erase i) i :=
+          sign_erase_of_gt h (s.erase i)
+        have h2 : sign ((s.erase j).erase i) j = -sign (s.erase j) j :=
+          sign_erase_of_lt h hij'
+        rw [Finset.erase_right_comm] at h1
+        rw [h1, h2]
+        ring
+      · have h1 : sign ((s.erase j).erase i) j = sign (s.erase j) j :=
+          sign_erase_of_gt h (s.erase j)
+        have h2 : sign ((s.erase i).erase j) i = -sign (s.erase i) i :=
+          sign_erase_of_lt h hji
+        rw [Finset.erase_right_comm] at h2
+        rw [h1, h2]
+        ring
+    · simp only [create]
+      rw [if_pos hi, if_neg (fun h => hj (Finset.mem_of_mem_erase h)),
+        if_neg hj, mul_zero, add_zero]
+  · simp only [create]
+    rw [if_neg hi, zero_add]
+    by_cases hj : j ∈ s
+    · rw [if_pos hj, if_neg (fun h => hi (Finset.mem_of_mem_erase h)), mul_zero]
+    · rw [if_neg hj]
+
+/-- **Off-diagonal CAR, annihilation:** distinct modes anticommute,
+`annihilate i ∘ annihilate j + annihilate j ∘ annihilate i = 0` for `i ≠ j`. -/
+theorem annihilate_annihilate_anticommute {i j : Fin n} (hij : i ≠ j)
+    (f : Finset (Fin n) → ℂ) (s : Finset (Fin n)) :
+    annihilate i (annihilate j f) s + annihilate j (annihilate i f) s = 0 := by
+  by_cases hi : i ∈ s
+  · simp only [annihilate]
+    rw [if_pos hi, zero_add]
+    by_cases hj : j ∈ s
+    · rw [if_pos hj]
+    · rw [if_neg hj, if_pos (Finset.mem_insert.mpr (Or.inr hi)), mul_zero]
+  · by_cases hj : j ∈ s
+    · simp only [annihilate]
+      rw [if_pos hj, add_zero, if_neg hi,
+        if_pos (Finset.mem_insert.mpr (Or.inr hj)), mul_zero]
+    · have hji : j ∉ insert i s := by
+        simp [Finset.mem_insert, Ne.symm hij, hj]
+      have hij' : i ∉ insert j s := by
+        simp [Finset.mem_insert, hij, hi]
+      simp only [annihilate]
+      rw [if_neg hi, if_neg hji, if_neg hj, if_neg hij',
+        Finset.insert_comm i j s]
+      rcases lt_or_gt_of_ne hij with h | h
+      · have hsign : sign (insert i s) j = -sign s j := by
+          have := sign_erase_of_lt h (s := insert i s) (Finset.mem_insert_self i s)
+          rw [Finset.erase_insert hi] at this
+          have := congrArg Neg.neg this
+          simpa using this.symm
+        have hsign2 : sign (insert j s) i = sign s i := by
+          have := sign_erase_of_gt h (insert j s)
+          rw [Finset.erase_insert hj] at this
+          exact this.symm
+        rw [hsign, hsign2]
+        ring
+      · have hsign : sign (insert j s) i = -sign s i := by
+          have := sign_erase_of_lt h (s := insert j s) (Finset.mem_insert_self j s)
+          rw [Finset.erase_insert hj] at this
+          have := congrArg Neg.neg this
+          simpa using this.symm
+        have hsign2 : sign (insert i s) j = sign s j := by
+          have := sign_erase_of_gt h (insert i s)
+          rw [Finset.erase_insert hi] at this
+          exact this.symm
+        rw [hsign, hsign2]
+        ring
+
+/-- **Off-diagonal CAR, mixed:** `annihilate i ∘ create j + create j ∘
+annihilate i = 0` for `i ≠ j`. -/
+theorem annihilate_create_anticommute {i j : Fin n} (hij : i ≠ j)
+    (f : Finset (Fin n) → ℂ) (s : Finset (Fin n)) :
+    annihilate i (create j f) s + create j (annihilate i f) s = 0 := by
+  by_cases hi : i ∈ s
+  · by_cases hj : j ∈ s
+    · have hji : i ∈ s.erase j := Finset.mem_erase.mpr ⟨hij, hi⟩
+      simp only [annihilate, create]
+      rw [if_pos hi, if_pos hj, if_pos hji, mul_zero, add_zero]
+    · simp only [annihilate, create]
+      rw [if_pos hi, if_neg hj, add_zero]
+  · by_cases hj : j ∈ s
+    · have hji : j ∈ insert i s := Finset.mem_insert.mpr (Or.inr hj)
+      have hij' : i ∉ s.erase j := fun h => hi (Finset.mem_of_mem_erase h)
+      have herase : (insert i s).erase j = insert i (s.erase j) := by
+        ext x
+        by_cases hxj : x = j
+        · simp [hxj, Ne.symm hij]
+        · by_cases hxi : x = i
+          · simp [hxi, hxj, hij]
+          · simp [Finset.mem_erase, Finset.mem_insert, hxj, hxi]
+      simp only [annihilate, create]
+      rw [if_neg hi, if_pos hji, herase, if_pos hj, if_neg hij']
+      rcases lt_or_gt_of_ne hij with h | h
+      · have hsign : sign (insert i (s.erase j)) j = -sign (s.erase j) j := by
+          have := sign_erase_of_lt h (s := insert i (s.erase j))
+            (Finset.mem_insert_self i (s.erase j))
+          rw [Finset.erase_insert hij'] at this
+          have := congrArg Neg.neg this
+          simpa using this.symm
+        rw [hsign, sign_erase_of_gt h s]
+        ring
+      · have hsign : sign (insert i (s.erase j)) j = sign (s.erase j) j := by
+          have := sign_erase_of_gt h (insert i (s.erase j))
+          rw [Finset.erase_insert hij'] at this
+          exact this.symm
+        rw [hsign, sign_erase_of_lt h hj]
+        ring
+    · have hji : j ∉ insert i s := by
+        simp [Finset.mem_insert, Ne.symm hij, hj]
+      simp only [annihilate, create]
+      rw [if_neg hi, if_neg hji, mul_zero, if_neg hj, add_zero]
+
 end GppCARFock
 
 #print axioms GppCARFock.create_sq_zero
+#print axioms GppCARFock.annihilate_sq_zero
 #print axioms GppCARFock.car_diagonal
+#print axioms GppCARFock.numberOp_eq_create_annihilate
 #print axioms GppCARFock.numberOp_idempotent
+#print axioms GppCARFock.annihilate_vacuum
 #print axioms GppCARFock.vacuum_unique
+#print axioms GppCARFock.create_create_anticommute
+#print axioms GppCARFock.annihilate_annihilate_anticommute
+#print axioms GppCARFock.annihilate_create_anticommute
