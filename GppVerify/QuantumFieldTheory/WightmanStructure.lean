@@ -136,19 +136,21 @@ theorem field_anticommutator (i j : Fin n) (f : Finset (Fin n) → ℂ)
         (GppCARFock.annihilate a (GppCARFock.create b f) s +
         GppCARFock.annihilate a (GppCARFock.annihilate b f) s) := by
     intro a b
+    have hfield : GppVacuumTwoPoint.field b f =
+        fun t => GppCARFock.create b f t + GppCARFock.annihilate b f t := rfl
     simp only [GppVacuumTwoPoint.field]
-    rw [create_add, annihilate_add]
+    rw [hfield, create_add, annihilate_add]
     ring
   rw [expand i j, expand j i]
   by_cases hij : i = j
   · subst hij
     rw [if_pos rfl]
     have hcc : GppCARFock.create i (GppCARFock.create i f) s = 0 := by
-      have h := GppCARFock.create_sq_zero (n := n) i f
-      rw [← h]
+      have h := congrFun (GppCARFock.create_sq_zero (n := n) i f) s
+      simpa using h
     have haa : GppCARFock.annihilate i (GppCARFock.annihilate i f) s = 0 := by
-      have h := GppCARFock.annihilate_sq_zero (n := n) i f
-      rw [← h]
+      have h := congrFun (GppCARFock.annihilate_sq_zero (n := n) i f) s
+      simpa using h
     have hcar := GppCARFock.car_diagonal i f s
     linear_combination 2 * hcar + 2 * hcc + 2 * haa
   · rw [if_neg hij]
