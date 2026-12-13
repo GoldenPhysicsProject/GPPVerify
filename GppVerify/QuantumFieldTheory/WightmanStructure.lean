@@ -92,7 +92,8 @@ theorem one_particle_orthonormal (i j : Fin n) :
         simp [GppCARFock.create, GppCARFock.vacuum, hi, hne]
       · simp [GppCARFock.create, hi]
     · simp
-  · apply Finset.sum_eq_zero
+  · rw [if_neg hij]
+    apply Finset.sum_eq_zero
     intro s _
     by_cases hi : i ∈ s
     · by_cases hj : j ∈ s
