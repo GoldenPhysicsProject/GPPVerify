@@ -47,8 +47,8 @@ deck parity `(-1)^X` is C-even. -/
 theorem deck_parity_c_even (x : ℤ) :
     (Even (-x) ↔ Even x) ∧ (Odd (-x) ↔ Odd x) := by
   constructor
-  · exact Int.even_neg
-  · exact Int.odd_neg
+  · exact even_neg
+  · exact odd_neg
 
 end GppWWIFArithmetic
 
