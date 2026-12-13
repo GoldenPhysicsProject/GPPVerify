@@ -73,6 +73,7 @@ theorem vacuum_cyclic (s : Finset (Fin n)) :
   induction s using Finset.induction with
   | empty =>
     refine ⟨[], 1, one_ne_zero, ?_⟩
+    funext t
     simp [scaledBasis, GppCARFock.vacuum, eq_comm]
   | insert a s ha ih =>
     obtain ⟨ops, c, hc, hprod⟩ := ih
