@@ -1,6 +1,6 @@
 # GPPVerify
 
-The Golden Physics Project's Lean 4 + Mathlib library: **1,650 modules, 12,983
+The Golden Physics Project's Lean 4 + Mathlib library: **1,660 modules, 13,014
 kernel-checked theorems, 0 sorries, 0 custom axioms.** Every merge to `main` is gated
 on the full `lake build`; the only axioms in the tree are Lean's three standard ones
 (propext, Classical.choice, Quot.sound).
@@ -61,7 +61,7 @@ specific, named step, and both are recorded here.
 
 ## What is here
 
-The library holds 1,650 Lean modules. Each major directory carries its own
+The library holds 1,660 Lean modules. Each major directory carries its own
 README with the map of that layer; this section is the index of them.
 
 - **The dictionary itself.** Shadow/functional-equation identification, dilation-unitarity
@@ -167,7 +167,7 @@ Blueprint: `pip install leanblueprint && cd blueprint && leanblueprint build`. T
 |---|---|---|
 | `GppVerify/RiemannHypothesis/` | 958 | [the RH programme](GppVerify/RiemannHypothesis/README.md): functional equation, Tate layer, explicit formula, Weil positivity reductions, certificates |
 | `GppVerify/CelestialHolography/` | 340 | [the celestial side](GppVerify/CelestialHolography/README.md): shadow transform, principal series, Penrose and ambitwistor geometry |
-| `GppVerify/StandardModel/` | 135 | [the Standard Model sector](GppVerify/StandardModel/README.md): CPT and orientation, charge, Pati–Salam |
+| `GppVerify/StandardModel/` | 144 | [the Standard Model sector](GppVerify/StandardModel/README.md): CPT and orientation, charge, Pati–Salam |
 | `GppVerify/QuantumGravity/` | 53 | [quantum gravity](GppVerify/QuantumGravity/README.md): causal diamonds, equator thermodynamics, Fisher geometry |
 | `GppVerify/NoGo/` | 25 | no-go theorems: routes closed, with the failing step located |
 | `GppVerify/GeneralRelativity/` | 20 | causal diamonds and boundary charges in GR form |
@@ -177,7 +177,7 @@ Blueprint: `pip install leanblueprint && cd blueprint && leanblueprint build`. T
 | `GppVerify/Analysis/` | 10 | Landau and Pringsheim theory for Dirichlet series |
 | `GppVerify/Cosmology/` | 4 | cosmological sectors |
 | `GppVerify/QuantumInformation/` | 4 | quantum information sectors |
-| `GppVerify/QuantumFieldTheory/` | 8 | QFT sectors |
+| `GppVerify/QuantumFieldTheory/` | 9 | QFT sectors |
 | `GppVerify/ThreadS/`, `ThreadHT/`, `ThreadWeilSemibound/` | 2 | self-contained research threads |
 | `GppVerify/Certificates/`, `StringTheory/`, `YangMills/` | 5 | single-file sectors |
 | `discovery/` | | exploratory notes that sit next to the Lean threads they feed |
