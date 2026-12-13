@@ -140,7 +140,6 @@ theorem field_anticommutator (i j : Fin n) (f : Finset (Fin n) → ℂ)
         fun t => GppCARFock.create b f t + GppCARFock.annihilate b f t := rfl
     simp only [GppVacuumTwoPoint.field]
     rw [hfield, create_add, annihilate_add]
-    ring
   rw [expand i j, expand j i]
   by_cases hij : i = j
   · subst hij
