@@ -2894,3 +2894,8 @@ import GppVerify.StandardModel.WhichWayForwardArithmetic
 import GppVerify.StandardModel.WhichWayForwardFamilySigns
 import GppVerify.StandardModel.WhichWayForwardParentFamilies
 import GppVerify.StandardModel.WhichWayForwardParentSigns
+import GppVerify.StandardModel.WhichWayForwardDeckAntilinear
+import GppVerify.StandardModel.WhichWayForwardDeterminantCover
+import GppVerify.StandardModel.WhichWayForwardPauliStrings
+import GppVerify.StandardModel.WhichWayForwardSignatureScan
+import GppVerify.StandardModel.WhichWayForward
