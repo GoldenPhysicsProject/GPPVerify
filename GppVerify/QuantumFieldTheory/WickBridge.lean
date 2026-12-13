@@ -37,7 +37,7 @@ namespace GppWickBridge
 open Complex
 
 /-- The entire free kernel `F(z) = exp (-m z)`. -/
-def kernel (m : ℝ) (z : ℂ) : ℂ := Complex.exp (-(m : ℂ) * z)
+noncomputable def kernel (m : ℝ) (z : ℂ) : ℂ := Complex.exp (-(m : ℂ) * z)
 
 /-- **The Wick bridge.** One entire function: Euclidean kernel on the
 positive real axis, Lorentzian phase on the imaginary axis. -/
@@ -46,10 +46,8 @@ theorem wick_kernel (m τ t : ℝ) :
     kernel m (Complex.I * t) = Complex.exp (-(Complex.I * (m * t : ℝ))) := by
   constructor
   · unfold kernel
-    rw [← Complex.ofReal_exp]
-    congr 1
-    push_cast
-    ring
+    rw [show (-(m : ℂ) * (τ : ℂ)) = ((-m * τ : ℝ) : ℂ) by push_cast; ring,
+      Complex.ofReal_exp]
   · unfold kernel
     congr 1
     push_cast
@@ -68,7 +66,7 @@ theorem euclidean_contraction {m τ : ℝ} (hm : 0 < m) (hτ : 0 ≤ τ) :
 exactly one for all real mass and time. -/
 theorem lorentzian_unitary (m t : ℝ) : ‖kernel m (Complex.I * t)‖ = 1 := by
   rw [(wick_kernel m 0 t).2]
-  simp [Complex.norm_exp_ofReal_mul_I]
+  simp [Complex.norm_exp]
 
 /-- Euclidean semigroup law on nonnegative Euclidean time. -/
 theorem euclidean_semigroup (m τ₁ τ₂ : ℝ) :
@@ -93,9 +91,6 @@ theorem lorentzian_group (m t₁ t₂ : ℝ) :
   · unfold kernel
     rw [← Complex.exp_add]
     simp
-    push_cast
-    ring_nf
-    simp
 
 /-- The span-4 reflection form at unit mass is the Euclidean two-point
 function across the reflection plane; its Wick rotation is the Lorentzian
@@ -107,7 +102,9 @@ theorem wick_reflection_form (t : ℝ) :
   · rw [(wick_kernel 1 (2 * t) 0).1]
     congr 2
     ring
-  · exact lorentzian_unitary 1 (2 * t)
+  · have h := lorentzian_unitary 1 (2 * t)
+    push_cast at h ⊢
+    exact h
 
 end GppWickBridge
 
