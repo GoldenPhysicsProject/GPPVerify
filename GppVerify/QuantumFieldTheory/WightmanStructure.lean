@@ -106,9 +106,62 @@ theorem one_particle_orthonormal (i j : Fin n) :
       · simp [GppCARFock.create, hj]
     · simp [GppCARFock.create, hi]
 
+/-- Creation is additive in the state. -/
+theorem create_add (i : Fin n) (f g : Finset (Fin n) → ℂ)
+    (s : Finset (Fin n)) :
+    GppCARFock.create i (fun t => f t + g t) s =
+      GppCARFock.create i f s + GppCARFock.create i g s := by
+  simp only [GppCARFock.create]
+  split <;> simp [mul_add]
+
+/-- Annihilation is additive in the state. -/
+theorem annihilate_add (i : Fin n) (f g : Finset (Fin n) → ℂ)
+    (s : Finset (Fin n)) :
+    GppCARFock.annihilate i (fun t => f t + g t) s =
+      GppCARFock.annihilate i f s + GppCARFock.annihilate i g s := by
+  simp only [GppCARFock.annihilate]
+  split <;> simp [mul_add]
+
+/-- **Field anticommutator.** `{field i, field j} = 2 δᵢⱼ` pointwise,
+from the CAR diagonal and off-diagonal relations. -/
+theorem field_anticommutator (i j : Fin n) (f : Finset (Fin n) → ℂ)
+    (s : Finset (Fin n)) :
+    GppVacuumTwoPoint.field i (GppVacuumTwoPoint.field j f) s +
+      GppVacuumTwoPoint.field j (GppVacuumTwoPoint.field i f) s =
+      if i = j then 2 * f s else 0 := by
+  have expand : ∀ a b : Fin n,
+      GppVacuumTwoPoint.field a (GppVacuumTwoPoint.field b f) s =
+        GppCARFock.create a (GppCARFock.create b f) s +
+        GppCARFock.create a (GppCARFock.annihilate b f) s +
+        (GppCARFock.annihilate a (GppCARFock.create b f) s +
+        GppCARFock.annihilate a (GppCARFock.annihilate b f) s) := by
+    intro a b
+    simp only [GppVacuumTwoPoint.field]
+    rw [create_add, annihilate_add]
+    ring
+  rw [expand i j, expand j i]
+  by_cases hij : i = j
+  · subst hij
+    rw [if_pos rfl]
+    have hcc : GppCARFock.create i (GppCARFock.create i f) s = 0 := by
+      have h := GppCARFock.create_sq_zero (n := n) i f
+      rw [← h]
+    have haa : GppCARFock.annihilate i (GppCARFock.annihilate i f) s = 0 := by
+      have h := GppCARFock.annihilate_sq_zero (n := n) i f
+      rw [← h]
+    have hcar := GppCARFock.car_diagonal i f s
+    linear_combination 2 * hcar + 2 * hcc + 2 * haa
+  · rw [if_neg hij]
+    have hcc := GppCARFock.create_create_anticommute hij f s
+    have haa := GppCARFock.annihilate_annihilate_anticommute hij f s
+    have hac1 := GppCARFock.annihilate_create_anticommute hij f s
+    have hac2 := GppCARFock.annihilate_create_anticommute (Ne.symm hij) f s
+    linear_combination hcc + haa + hac1 + hac2
+
 end GppWightmanStructure
 
 #print axioms GppWightmanStructure.reflection_kernel_eq_dressed_expectation
 #print axioms GppWightmanStructure.reflection_form_formal_link
 #print axioms GppWightmanStructure.field_vacuum
 #print axioms GppWightmanStructure.one_particle_orthonormal
+#print axioms GppWightmanStructure.field_anticommutator
