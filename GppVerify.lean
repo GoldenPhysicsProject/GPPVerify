@@ -2886,4 +2886,6 @@ import GppVerify.StandardModel.WhichWayForwardNewCPT
 import GppVerify.RiemannHypothesis.FinitePlacePhaseTransport
 import GppVerify.RiemannHypothesis.LocalScalarCompression
 import GppVerify.QuantumFieldTheory.ReflectionPositivity
+import GppVerify.QuantumFieldTheory.WickBridge
+import GppVerify.QuantumFieldTheory.FreeFieldObject
 import GppVerify.RiemannHypothesis.FinitePlacePhaseLimit
