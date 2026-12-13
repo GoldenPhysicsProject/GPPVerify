@@ -10,18 +10,18 @@ import Mathlib.Tactic
 # Which Way Is Forward: family signs
 
 The per-family sign pattern of `X = 3(B-L)`: within one generation the
-quark families and lepton families carry opposite X signs in LH Weyl
-convention, every family is odd, and three identical generations preserve
-the anomaly cancellation of `WhichWayForwardArithmetic`.
+quark-family total and the lepton-family total each cancel separately,
+every family is odd, and three identical generations preserve the anomaly
+cancellation of `WhichWayForwardArithmetic`.
 -/
 
 namespace GppWWIFFamilySigns
 
 open GppWWIFArithmetic
 
-/-- Quark-family charges (Q, u^c, d^c) and lepton-family charges
-(L, e^c, N^c) have opposite total sign. -/
-theorem family_signs_opposite :
+/-- Each family total cancels separately: quark charges (Q, u^c, d^c)
+sum to zero and lepton charges (L, e^c, N^c) sum to zero. -/
+theorem family_totals_cancel :
     (6 : ℤ) * 1 + 3 * (-1) + 3 * (-1) = 0 ∧
     (2 : ℤ) * (-3) + 1 * 3 + 1 * 3 = 0 := by norm_num
 
@@ -38,6 +38,6 @@ theorem family_deck_parity :
 
 end GppWWIFFamilySigns
 
-#print axioms GppWWIFFamilySigns.family_signs_opposite
+#print axioms GppWWIFFamilySigns.family_totals_cancel
 #print axioms GppWWIFFamilySigns.three_generations_cancel
 #print axioms GppWWIFFamilySigns.family_deck_parity
