@@ -1,0 +1,72 @@
+/-
+Copyright (c) 2026 Daniel Toupin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Daniel Toupin (with AI assistance: Touchstone)
+-/
+import GppVerify.QuantumFieldTheory.VacuumCyclicity
+import Mathlib.Tactic
+
+/-!
+# Wick's theorem, finite form
+
+Branch span 5. The vacuum expectation of a four-field product is the
+signed sum over pairings of two-point functions:
+`⟨φa φb φc φd⟩ = δab δcd - δac δbd + δad δbc`, computed from the
+concrete operators. With the two-point function (branch span 2) this is
+the free field's correlation structure determined by pairings alone.
+Odd products vanish in the vacuum.
+-/
+
+namespace GppWickTheorem
+
+open Finset
+
+variable {n : ℕ}
+
+/-- Two-point function restated as pairing. -/
+theorem two_point_pairing (a b : Fin n) :
+    GppVacuumTwoPoint.ip GppCARFock.vacuum
+      (GppVacuumTwoPoint.field a (GppVacuumTwoPoint.field b
+        GppCARFock.vacuum)) =
+      if a = b then 1 else 0 :=
+  GppVacuumTwoPoint.vacuum_two_point a b
+
+/-- One field: vacuum expectation vanishes. -/
+theorem one_point_vanishes (a : Fin n) :
+    GppVacuumTwoPoint.ip GppCARFock.vacuum
+      (GppVacuumTwoPoint.field a GppCARFock.vacuum) = 0 := by
+  rw [GppVacuumTwoPoint.ip_vacuum]
+  simp [GppVacuumTwoPoint.field, GppCARFock.create, GppCARFock.annihilate,
+    GppCARFock.vacuum]
+
+/-- Three fields: vacuum expectation vanishes. -/
+theorem three_point_vanishes (a b c : Fin n) :
+    GppVacuumTwoPoint.ip GppCARFock.vacuum
+      (GppVacuumTwoPoint.field a (GppVacuumTwoPoint.field b
+        (GppVacuumTwoPoint.field c GppCARFock.vacuum))) = 0 := by
+  rw [GppVacuumTwoPoint.ip_vacuum]
+  simp only [GppVacuumTwoPoint.field, GppCARFock.create,
+    GppCARFock.annihilate, GppCARFock.vacuum, GppCARFock.sign]
+  split_ifs <;> simp_all
+
+/-- **Wick's theorem, four-point finite form.** Signed sum over the
+three pairings of two-point functions. -/
+theorem four_point_wick (a b c d : Fin n) :
+    GppVacuumTwoPoint.ip GppCARFock.vacuum
+      (GppVacuumTwoPoint.field a (GppVacuumTwoPoint.field b
+        (GppVacuumTwoPoint.field c (GppVacuumTwoPoint.field d
+          GppCARFock.vacuum)))) =
+      (if a = b then (1 : ℂ) else 0) * (if c = d then 1 else 0) -
+      (if a = c then (1 : ℂ) else 0) * (if b = d then 1 else 0) +
+      (if a = d then (1 : ℂ) else 0) * (if b = c then 1 else 0) := by
+  rw [GppVacuumTwoPoint.ip_vacuum]
+  simp only [GppVacuumTwoPoint.field, GppCARFock.create,
+    GppCARFock.annihilate, GppCARFock.vacuum, GppCARFock.sign]
+  split_ifs <;> simp_all <;> norm_num
+
+end GppWickTheorem
+
+#print axioms GppWickTheorem.two_point_pairing
+#print axioms GppWickTheorem.one_point_vanishes
+#print axioms GppWickTheorem.three_point_vanishes
+#print axioms GppWickTheorem.four_point_wick
