@@ -194,20 +194,19 @@ theorem create_create_anticommute {i j : Fin n} (hij : i ≠ j)
     · have hji : j ∈ s.erase i := Finset.mem_erase.mpr ⟨Ne.symm hij, hj⟩
       have hij' : i ∈ s.erase j := Finset.mem_erase.mpr ⟨hij, hi⟩
       simp only [create]
-      rw [if_pos hi, if_pos hji, if_pos hj, if_pos hij']
+      rw [if_pos hi, if_pos hji, if_pos hj, if_pos hij',
+        Finset.erase_right_comm]
       rcases lt_or_gt_of_ne hij with h | h
       · have h1 : sign ((s.erase i).erase j) i = sign (s.erase i) i :=
           sign_erase_of_gt h (s.erase i)
         have h2 : sign ((s.erase j).erase i) j = -sign (s.erase j) j :=
           sign_erase_of_lt h hij'
-        rw [Finset.erase_right_comm] at h1
         rw [h1, h2]
         ring
       · have h1 : sign ((s.erase j).erase i) j = sign (s.erase j) j :=
           sign_erase_of_gt h (s.erase j)
         have h2 : sign ((s.erase i).erase j) i = -sign (s.erase i) i :=
           sign_erase_of_lt h hji
-        rw [Finset.erase_right_comm] at h2
         rw [h1, h2]
         ring
     · simp only [create]
@@ -244,13 +243,25 @@ theorem annihilate_annihilate_anticommute {i j : Fin n} (hij : i ≠ j)
       rcases lt_or_gt_of_ne hij with h | h
       · have hsign : sign (insert i s) j = -sign s j := by
           have := sign_erase_of_lt h (s := insert i s) (Finset.mem_insert_self i s)
-          rwa [Finset.erase_insert hi] at this
-        rw [hsign, sign_erase_of_gt h (insert j s), Finset.erase_insert hj]
+          rw [Finset.erase_insert hi] at this
+          have := congrArg Neg.neg this
+          simpa using this
+        have hsign2 : sign (insert j s) i = sign s i := by
+          have := sign_erase_of_gt h (insert j s)
+          rw [Finset.erase_insert hj] at this
+          exact this.symm
+        rw [hsign, hsign2]
         ring
       · have hsign : sign (insert j s) i = -sign s i := by
           have := sign_erase_of_lt h (s := insert j s) (Finset.mem_insert_self j s)
-          rwa [Finset.erase_insert hj] at this
-        rw [hsign, sign_erase_of_gt h (insert i s), Finset.erase_insert hi]
+          rw [Finset.erase_insert hj] at this
+          have := congrArg Neg.neg this
+          simpa using this
+        have hsign2 : sign (insert i s) j = sign s j := by
+          have := sign_erase_of_gt h (insert i s)
+          rw [Finset.erase_insert hi] at this
+          exact this.symm
+        rw [hsign, hsign2]
         ring
 
 /-- **Off-diagonal CAR, mixed:** `annihilate i ∘ create j + create j ∘
@@ -281,12 +292,15 @@ theorem annihilate_create_anticommute {i j : Fin n} (hij : i ≠ j)
       · have hsign : sign (insert i (s.erase j)) j = -sign (s.erase j) j := by
           have := sign_erase_of_lt h (s := insert i (s.erase j))
             (Finset.mem_insert_self i (s.erase j))
-          rwa [Finset.erase_insert hij'] at this
+          rw [Finset.erase_insert hij'] at this
+          have := congrArg Neg.neg this
+          simpa using this
         rw [hsign, sign_erase_of_gt h s]
         ring
       · have hsign : sign (insert i (s.erase j)) j = sign (s.erase j) j := by
           have := sign_erase_of_gt h (insert i (s.erase j))
-          rwa [Finset.erase_insert hij'] at this
+          rw [Finset.erase_insert hij'] at this
+          exact this.symm
         rw [hsign, sign_erase_of_lt h hj]
         ring
     · have hji : j ∉ insert i s := by
