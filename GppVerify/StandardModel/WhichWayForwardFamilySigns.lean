@@ -34,7 +34,7 @@ theorem three_generations_cancel :
 
 /-- Every family's deck parity is -1: odd charge in every family. -/
 theorem family_deck_parity :
-    ∀ p ∈ generation, (-1 : ℤ) ^ p.2 = -1 := by decide
+    ∀ p ∈ generation, Odd p.2 := by decide
 
 end GppWWIFFamilySigns
 
