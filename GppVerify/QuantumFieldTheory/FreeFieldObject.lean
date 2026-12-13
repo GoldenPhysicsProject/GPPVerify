@@ -23,6 +23,11 @@ stating the free field's structure across the spans, exact hypotheses:
 * `free_field_object` — the three statements as one conjunction: vacuum,
   Euclidean reflection positivity, Lorentzian unitarity. This is the free
   field object the branches hang from.
+
+Scope: the connection here is at statement level — vacuum, two-point
+form, and phase are proved about the same free kernel and modes. The
+derivation of the two-point function from the Fock vacuum expectation
+is branch span 2, `VacuumTwoPoint.lean`.
 -/
 
 namespace GppFreeFieldObject
