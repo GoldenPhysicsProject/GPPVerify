@@ -2884,3 +2884,4 @@ import GppVerify.Analysis.GaussianSelfDualCentre
 import GppVerify.QuantumFieldTheory.CARFockVacuum
 import GppVerify.StandardModel.WhichWayForwardNewCPT
 import GppVerify.RiemannHypothesis.FinitePlacePhaseTransport
+import GppVerify.RiemannHypothesis.LocalScalarCompression
