@@ -196,11 +196,19 @@ theorem create_create_anticommute {i j : Fin n} (hij : i ≠ j)
       simp only [create]
       rw [if_pos hi, if_pos hji, if_pos hj, if_pos hij']
       rcases lt_or_gt_of_ne hij with h | h
-      · rw [Finset.erase_right_comm, sign_erase_of_gt h (s.erase i),
-          sign_erase_of_lt h hi]
+      · have h1 : sign ((s.erase i).erase j) i = sign (s.erase i) i :=
+          sign_erase_of_gt h (s.erase i)
+        have h2 : sign ((s.erase j).erase i) j = -sign (s.erase j) j :=
+          sign_erase_of_lt h hij'
+        rw [Finset.erase_right_comm] at h1
+        rw [h1, h2]
         ring
-      · rw [Finset.erase_right_comm, sign_erase_of_gt h (s.erase j),
-          sign_erase_of_lt h hj]
+      · have h1 : sign ((s.erase j).erase i) j = sign (s.erase j) j :=
+          sign_erase_of_gt h (s.erase j)
+        have h2 : sign ((s.erase i).erase j) i = -sign (s.erase i) i :=
+          sign_erase_of_lt h hji
+        rw [Finset.erase_right_comm] at h2
+        rw [h1, h2]
         ring
     · simp only [create]
       rw [if_pos hi, if_neg (fun h => hj (Finset.mem_of_mem_erase h)),
@@ -263,9 +271,9 @@ theorem annihilate_create_anticommute {i j : Fin n} (hij : i ≠ j)
       have herase : (insert i s).erase j = insert i (s.erase j) := by
         ext x
         by_cases hxj : x = j
-        · simp [hxj, hij]
+        · simp [hxj, Ne.symm hij]
         · by_cases hxi : x = i
-          · simp [hxi, hxj]
+          · simp [hxi, hxj, hij]
           · simp [Finset.mem_erase, Finset.mem_insert, hxj, hxi]
       simp only [annihilate, create]
       rw [if_neg hi, if_pos hji, herase, if_pos hj, if_neg hij']
