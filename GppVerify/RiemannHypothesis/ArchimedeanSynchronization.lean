@@ -161,14 +161,14 @@ theorem dense_logPositiveRationals :
       (𝓝 (Real.exp x)) := by
     convert halim using 1
     funext n
-    exact (hq n).symm
+    exact hq n
   set q' : ℕ → ℚ := fun n => if 0 < q n then q n else 1 with hq'
   have hq'pos : ∀ n, 0 < q' n := by
     intro n
     by_cases h : 0 < q n <;> simp [hq', h]
   have hev : ∀ᶠ n in atTop, q' n = q n := by
     have hpos : ∀ᶠ n in atTop, (0 : ℝ) < q n := by
-      have h := hq.eventually (gt_mem_nhds (Real.exp_pos x))
+      have h := hq.eventually (Ioi_mem_nhds (Real.exp_pos x))
       filter_upwards [h] with n hn
       exact_mod_cast hn
     filter_upwards [hpos] with n hn
@@ -375,7 +375,7 @@ theorem continuous_circle_hom_classification
     have h1 : HasDerivAt (fun h => f (x + h)) (deriv f x) 0 := by
       have hh : HasDerivAt (f ∘ (fun h : ℝ => x + id h))
           (deriv f (x + 0) * 1) 0 :=
-        HasDerivAt.comp (0 : ℝ) (hfdiff (x + 0)).hasDerivAt
+        HasDerivAt.comp (hfdiff (x + 0)).hasDerivAt
           ((hasDerivAt_id (0 : ℝ)).const_add x)
       simpa [Function.comp_def] using hh
     have h2 : HasDerivAt (fun h => f x * f h) (f x * c) 0 :=
@@ -410,8 +410,8 @@ theorem continuous_circle_hom_classification
     simp at hx
     have hfx : f x = (f x * Complex.exp (-c * (x : ℂ))) *
         Complex.exp (c * (x : ℂ)) := by
-      rw [mul_assoc, ← Complex.exp_add]
-      simp only [neg_add_cancel, Complex.exp_zero, mul_one]
+      have hsum : -c * (x : ℂ) + c * (x : ℂ) = 0 := by ring
+      rw [mul_assoc, ← Complex.exp_add, hsum, Complex.exp_zero, mul_one]
     rw [hx] at hfx
     simpa using hfx
   have hre : c.re = 0 := by
@@ -446,29 +446,29 @@ theorem phaseHom_uniformContinuous {ψ : logPositiveRationals → Circle}
   have hsub : ψ (x - y) * ψ y = ψ x := by
     rw [← hψ (x - y) y, sub_add_cancel]
   have hdist : dist (ψ x) (ψ y) = dist (ψ (x - y)) 1 := by
-    rw [Circle.dist_eq, Circle.dist_eq]
     have hcoe : ((ψ x : ℂ) - (ψ y : ℂ)) =
         (ψ y : ℂ) * ((ψ (x - y) : ℂ) - 1) := by
       have h1 : (ψ x : ℂ) = (ψ (x - y) : ℂ) * (ψ y : ℂ) := by
         rw [← Circle.coe_mul, hsub]
       rw [h1]
       ring
-    rw [hcoe, norm_mul, Circle.norm_coe, one_mul]
-    simp
-  rw [hdist]
+    calc dist (ψ x) (ψ y) = ‖(ψ x : ℂ) - (ψ y : ℂ)‖ := rfl
+      _ = ‖(ψ (x - y) : ℂ) - 1‖ := by
+          rw [hcoe, norm_mul, Circle.norm_coe, one_mul]
+      _ = dist (ψ (x - y)) 1 := by simp
+  rw [hdist, ← phaseHom_zero hψ]
   apply hδ
-  · have hxy' : dist x y < δ := hxy
-    rw [dist_eq_norm] at hxy' ⊢
-    have hnorm : ‖x - y‖ = ‖(x : ℝ) - (y : ℝ)‖ := by
-      simp [AddSubgroup.coe_sub]
-    rw [hnorm] at hxy'
-    have h0 : ‖(x - y : logPositiveRationals)‖ =
-        ‖((x - y : logPositiveRationals) : ℝ)‖ := by
-      simp
-    rw [← h0]
-    simp only [AddSubgroup.coe_sub]
-    exact hxy'
-  · rw [phaseHom_zero hψ]
+  have hxy' : dist x y < δ := hxy
+  rw [dist_eq_norm] at hxy' ⊢
+  have hnorm : ‖x - y‖ = ‖(x : ℝ) - (y : ℝ)‖ := by
+    simp [AddSubgroup.coe_sub]
+  rw [hnorm] at hxy'
+  have h0 : ‖(x - y : logPositiveRationals)‖ =
+      ‖((x - y : logPositiveRationals) : ℝ)‖ := by
+    simp
+  rw [← h0]
+  simp only [AddSubgroup.coe_sub]
+  exact hxy'
 
 /-- Extension under continuity at the identity: a phase homomorphism on
 the dense subgroup `H`, continuous at `0`, extends to a continuous
@@ -501,7 +501,7 @@ theorem exists_continuous_extension {ψ : logPositiveRationals → Circle}
           ψ (⟨a n, haH n⟩ + ⟨b n, hbH n⟩) := by
         rw [← hΦext]
       rw [h1, hψ, ← hΦext ⟨a n, haH n⟩, ← hΦext ⟨b n, hbH n⟩]
-      simp
+      simp only [AddSubgroup.coe_add]
     rw [heq]
     exact (hΦcont.continuousAt.tendsto.comp ha).mul
       (hΦcont.continuousAt.tendsto.comp hb)
