@@ -572,6 +572,49 @@ theorem synchronization {χ : ℚ → Circle}
     convert h1 using 2
     simp
 
+/-- Uniqueness of the synchronized parameter: equality of the phases
+on all positive rationals extends by density of `H` and continuity to
+every real scale variable, and the parameter is then unique. -/
+theorem synchronized_parameter_unique {t t' : ℝ}
+    (h : ∀ q : ℚ, 0 < q →
+      Circle.exp (t * Real.log q) = Circle.exp (t' * Real.log q)) :
+    (∀ x : ℝ, Circle.exp (t * x) = Circle.exp (t' * x)) ∧ t = t' := by
+  have hext : ∀ x : ℝ, Circle.exp (t * x) = Circle.exp (t' * x) := by
+    intro x
+    obtain ⟨a, haH, ha⟩ := mem_closure_iff_seq_limit.mp
+      (dense_logPositiveRationals x)
+    have heqseq : ∀ n, Circle.exp (t * a n) = Circle.exp (t' * a n) := by
+      intro n
+      obtain ⟨q, hq, hqx⟩ := haH n
+      rw [← hqx]
+      exact h q hq
+    have hlim1 : Tendsto (fun n => Circle.exp (t * a n)) atTop
+        (𝓝 (Circle.exp (t * x))) :=
+      ((Circle.exp.continuous.comp (continuous_const_mul t)).tendsto x).comp ha
+    have hlim2 : Tendsto (fun n => Circle.exp (t' * a n)) atTop
+        (𝓝 (Circle.exp (t' * x))) :=
+      ((Circle.exp.continuous.comp (continuous_const_mul t')).tendsto x).comp ha
+    exact tendsto_nhds_unique hlim1
+      (hlim2.congr fun n => (heqseq n).symm)
+  refine ⟨hext, ?_⟩
+  by_contra hne
+  have hd : t - t' ≠ 0 := sub_ne_zero.mpr hne
+  have hx := hext (Real.pi / (t - t'))
+  have harg : t * (Real.pi / (t - t')) =
+      t' * (Real.pi / (t - t')) + Real.pi := by
+    field_simp
+    ring
+  rw [harg, Circle.exp_add] at hx
+  have hpi : Circle.exp Real.pi = 1 :=
+    mul_left_cancel (by simpa using hx)
+  have hpi2 : Circle.exp Real.pi = -1 := by
+    apply Circle.ext
+    rw [Circle.coe_exp]
+    simp [Complex.exp_pi_mul_I]
+  rw [hpi2] at hpi
+  have hcoe := congrArg (fun z : Circle => (z : ℂ)) hpi
+  simp at hcoe
+
 /-- The off-orbit counterexample character `χ(q) = exp (π v₃(q))`. -/
 noncomputable def threeAdicCharacter (q : ℚ) : Circle :=
   Circle.exp (Real.pi * padicValRat 3 q)
@@ -633,6 +676,22 @@ theorem threeAdicCharacter_not_synchronized :
     nlinarith [hmul, hpi']
   obtain ⟨hm0, hn0⟩ := log_two_three_int_independent hkey
   omega
+
+/-- The counterexample is inversion-compatible: arithmetic composition
+and the involution hold, so those premises do not exclude it. -/
+theorem threeAdicCharacter_inv {q : ℚ} (hq : 0 < q) :
+    threeAdicCharacter q⁻¹ = (threeAdicCharacter q)⁻¹ := by
+  simp [threeAdicCharacter, padicValRat.inv, mul_neg, Circle.exp_neg]
+
+/-- The counterexample violates archimedean continuity at the identity
+itself: that hypothesis, and no weaker arithmetic or involution
+premise, is what excludes it. -/
+theorem threeAdicCharacter_not_archimedeanContinuous :
+    ¬ ArchimedeanContinuousAtIdentity threeAdicCharacter := by
+  intro hcont
+  obtain ⟨t, -, htp⟩ := synchronization
+    threeAdicCharacter_isRationalPhaseCharacter hcont
+  exact threeAdicCharacter_not_synchronized ⟨t, htp⟩
 
 /-- Boundedness of the circle-valued character is automatic and does
 not imply synchronization. -/
@@ -748,7 +807,10 @@ end GppArchimedeanSync
 #print axioms GppArchimedeanSync.continuous_circle_hom_classification
 #print axioms GppArchimedeanSync.exists_continuous_extension
 #print axioms GppArchimedeanSync.synchronization
+#print axioms GppArchimedeanSync.synchronized_parameter_unique
 #print axioms GppArchimedeanSync.threeAdicCharacter_not_synchronized
+#print axioms GppArchimedeanSync.threeAdicCharacter_inv
+#print axioms GppArchimedeanSync.threeAdicCharacter_not_archimedeanContinuous
 #print axioms GppArchimedeanSync.bounded_circle_character_not_synchronized
 #print axioms GppArchimedeanSync.threeAdicLift_unbounded_near_identity
 #print axioms GppArchimedeanSync.generalized_eigenfunction_not_L2
