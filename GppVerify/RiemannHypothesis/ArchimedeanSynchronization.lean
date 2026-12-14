@@ -154,7 +154,14 @@ theorem dense_logPositiveRationals :
     Dense (logPositiveRationals : Set ℝ) := by
   intro x
   rw [mem_closure_iff_seq_limit]
-  obtain ⟨q, hq⟩ := denseRange_ratCast.exists_seq_tendsto (Real.exp x)
+  obtain ⟨a, ha, halim⟩ := mem_closure_iff_seq_limit.mp
+    (Rat.denseRange_cast (Real.exp x))
+  choose q hq using fun n => ha n
+  have hq : Tendsto (fun n => ((q n : ℚ) : ℝ)) atTop
+      (𝓝 (Real.exp x)) := by
+    convert halim using 1
+    funext n
+    exact (hq n).symm
   set q' : ℕ → ℚ := fun n => if 0 < q n then q n else 1 with hq'
   have hq'pos : ∀ n, 0 < q' n := by
     intro n
@@ -212,10 +219,8 @@ theorem exists_phaseHom_of_rationalCharacter {χ : ℚ → Circle}
           Real.log_mul (by exact_mod_cast (hfpos x).ne')
             (by exact_mod_cast (hfpos y).ne')]
       have hreal := Real.log_injOn_pos
-        (show ((f (x + y) : ℚ) : ℝ) ∈ Set.Ioi 0 by
-          from by simp only [Set.mem_Ioi]; exact_mod_cast hfpos (x + y))
-        (show ((f x * f y : ℚ) : ℝ) ∈ Set.Ioi 0 by
-          from by simp only [Set.mem_Ioi]; exact_mod_cast mul_pos (hfpos x) (hfpos y))
+        (show ((f (x + y) : ℚ) : ℝ) ∈ Set.Ioi 0 from by simp only [Set.mem_Ioi]; exact_mod_cast hfpos (x + y))
+        (show ((f x * f y : ℚ) : ℝ) ∈ Set.Ioi 0 from by simp only [Set.mem_Ioi]; exact_mod_cast mul_pos (hfpos x) (hfpos y))
         hlogeq
       exact_mod_cast hreal
     show χ (f (x + y)) = χ (f x) * χ (f y)
@@ -368,8 +373,9 @@ theorem continuous_circle_hom_classification
   have hderiv : ∀ x : ℝ, deriv f x = f x * c := by
     intro x
     have h1 : HasDerivAt (fun h => f (x + h)) (deriv f x) 0 := by
-      have hh : HasDerivAt (f ∘ (fun h : ℝ => x + h)) (deriv f x * 1) 0 :=
-        HasDerivAt.comp (0 : ℝ) (hfdiff x).hasDerivAt
+      have hh : HasDerivAt (f ∘ (fun h : ℝ => x + id h))
+          (deriv f (x + 0) * 1) 0 :=
+        HasDerivAt.comp (0 : ℝ) (hfdiff (x + 0)).hasDerivAt
           ((hasDerivAt_id (0 : ℝ)).const_add x)
       simpa [Function.comp_def] using hh
     have h2 : HasDerivAt (fun h => f x * f h) (f x * c) 0 :=
@@ -405,7 +411,7 @@ theorem continuous_circle_hom_classification
     have hfx : f x = (f x * Complex.exp (-c * (x : ℂ))) *
         Complex.exp (c * (x : ℂ)) := by
       rw [mul_assoc, ← Complex.exp_add]
-      simp
+      simp only [neg_add_cancel, Complex.exp_zero, mul_one]
     rw [hx] at hfx
     simpa using hfx
   have hre : c.re = 0 := by
@@ -425,7 +431,7 @@ theorem continuous_circle_hom_classification
         have hc_eq : c = c.im * Complex.I := by
           apply Complex.ext <;> simp [hre]
         rw [hc_eq]
-        push_cast
+        simp
         ring
 
 /-- A phase homomorphism on `H` continuous at the identity is uniformly
@@ -433,11 +439,10 @@ continuous. -/
 theorem phaseHom_uniformContinuous {ψ : logPositiveRationals → Circle}
     (hψ : IsPhaseHom ψ) (hcont : ContinuousAt ψ 0) :
     UniformContinuous ψ := by
-  rw [← uniformContinuousOn_univ, Metric.uniformContinuousOn_iff]
-  intro ε hε
+  refine Metric.uniformContinuous_iff.mpr (fun ε hε => ?_)
   rw [Metric.continuousAt_iff] at hcont
   obtain ⟨δ, hδpos, hδ⟩ := hcont ε hε
-  refine ⟨δ, hδpos, fun x _ y _ hxy => ?_⟩
+  refine ⟨δ, hδpos, fun {x y} hxy => ?_⟩
   have hsub : ψ (x - y) * ψ y = ψ x := by
     rw [← hψ (x - y) y, sub_add_cancel]
   have hdist : dist (ψ x) (ψ y) = dist (ψ (x - y)) 1 := by
@@ -496,6 +501,7 @@ theorem exists_continuous_extension {ψ : logPositiveRationals → Circle}
           ψ (⟨a n, haH n⟩ + ⟨b n, hbH n⟩) := by
         rw [← hΦext]
       rw [h1, hψ, ← hΦext ⟨a n, haH n⟩, ← hΦext ⟨b n, hbH n⟩]
+      simp
     rw [heq]
     exact (hΦcont.continuousAt.tendsto.comp ha).mul
       (hΦcont.continuousAt.tendsto.comp hb)
@@ -685,8 +691,9 @@ theorem threeAdicLift_unbounded_near_identity :
           | zero => simp at h1
           | succ k => exact dvd_pow_self 3 (by omega)
         have : 3 ∣ 1 := by
-          have hd := Nat.dvd_sub' h1 h2
-          simpa using hd
+          obtain ⟨c, hc⟩ := h1
+          obtain ⟨d, hd⟩ := h2
+          exact ⟨c - d, by omega⟩
         norm_num at this
       rw [hden, sub_zero]
     rw [hval]
