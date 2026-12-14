@@ -10,6 +10,7 @@ import Mathlib.Topology.Algebra.Order.Archimedean
 import Mathlib.Topology.UniformSpace.UniformEmbedding
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Tactic
 
 /-!
@@ -373,11 +374,9 @@ theorem continuous_circle_hom_classification
   have hderiv : ∀ x : ℝ, deriv f x = f x * c := by
     intro x
     have h1 : HasDerivAt (fun h => f (x + h)) (deriv f x) 0 := by
-      have hh : HasDerivAt (f ∘ (fun h : ℝ => x + id h))
-          (deriv f (x + 0) * 1) 0 :=
-        HasDerivAt.comp (hfdiff (x + 0)).hasDerivAt
-          ((hasDerivAt_id (0 : ℝ)).const_add x)
-      simpa [Function.comp_def] using hh
+      have hh := HasDerivAt.comp_const_add x (0 : ℝ)
+        (hfdiff (x + 0)).hasDerivAt
+      simpa using hh
     have h2 : HasDerivAt (fun h => f x * f h) (f x * c) 0 :=
       HasDerivAt.const_mul (f x) (hfdiff 0).hasDerivAt
     have hfun : (fun h => f (x + h)) = (fun h => f x * f h) :=
@@ -411,7 +410,8 @@ theorem continuous_circle_hom_classification
     have hfx : f x = (f x * Complex.exp (-c * (x : ℂ))) *
         Complex.exp (c * (x : ℂ)) := by
       have hsum : -c * (x : ℂ) + c * (x : ℂ) = 0 := by ring
-      rw [mul_assoc, ← Complex.exp_add, hsum, Complex.exp_zero, mul_one]
+      rw [mul_assoc, ← Complex.exp_add (-c * (x : ℂ)) (c * (x : ℂ)), hsum,
+        Complex.exp_zero, mul_one]
     rw [hx] at hfx
     simpa using hfx
   have hre : c.re = 0 := by
@@ -452,10 +452,13 @@ theorem phaseHom_uniformContinuous {ψ : logPositiveRationals → Circle}
         rw [← Circle.coe_mul, hsub]
       rw [h1]
       ring
-    calc dist (ψ x) (ψ y) = ‖(ψ x : ℂ) - (ψ y : ℂ)‖ := rfl
+    calc dist (ψ x) (ψ y) = dist (ψ x : ℂ) (ψ y : ℂ) := rfl
+      _ = ‖(ψ x : ℂ) - (ψ y : ℂ)‖ := Complex.dist_eq _ _
       _ = ‖(ψ (x - y) : ℂ) - 1‖ := by
           rw [hcoe, norm_mul, Circle.norm_coe, one_mul]
-      _ = dist (ψ (x - y)) 1 := by simp
+      _ = dist (ψ (x - y)) (1 : Circle) := by
+          rw [← Complex.dist_eq]
+          rfl
   rw [hdist, ← phaseHom_zero hψ]
   apply hδ
   have hxy' : dist x y < δ := hxy
@@ -466,7 +469,7 @@ theorem phaseHom_uniformContinuous {ψ : logPositiveRationals → Circle}
   have h0 : ‖(x - y : logPositiveRationals)‖ =
       ‖((x - y : logPositiveRationals) : ℝ)‖ := by
     simp
-  rw [← h0]
+  rw [sub_zero, ← h0]
   simp only [AddSubgroup.coe_sub]
   exact hxy'
 
@@ -501,7 +504,6 @@ theorem exists_continuous_extension {ψ : logPositiveRationals → Circle}
           ψ (⟨a n, haH n⟩ + ⟨b n, hbH n⟩) := by
         rw [← hΦext]
       rw [h1, hψ, ← hΦext ⟨a n, haH n⟩, ← hΦext ⟨b n, hbH n⟩]
-      simp only [AddSubgroup.coe_add]
     rw [heq]
     exact (hΦcont.continuousAt.tendsto.comp ha).mul
       (hΦcont.continuousAt.tendsto.comp hb)
