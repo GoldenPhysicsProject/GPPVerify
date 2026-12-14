@@ -47,7 +47,7 @@ theorem three_point_vanishes (a b c : Fin n) :
   rw [GppVacuumTwoPoint.ip_vacuum]
   simp only [GppVacuumTwoPoint.field, GppCARFock.create,
     GppCARFock.annihilate, GppCARFock.vacuum, GppCARFock.sign]
-  split_ifs <;> simp_all [Finset.erase_eq_empty_iff, Finset.filter_singleton, Finset.card_insert_of_notMem] <;> (try split_ifs) <;> (try simp_all [Finset.mem_insert, Finset.mem_singleton]) <;> (try norm_num) <;> (try omega) <;> aesop
+  split_ifs <;> simp_all [Finset.erase_eq_empty_iff, Finset.filter_singleton, Finset.card_insert_of_notMem, Finset.ext_iff] <;> (try split_ifs) <;> (try simp_all [Finset.mem_insert, Finset.mem_singleton]) <;> (try norm_num) <;> (try omega) <;> aesop
 
 set_option maxHeartbeats 1600000 in
 /-- **Wick's theorem, four-point finite form.** Signed sum over the
@@ -63,7 +63,7 @@ theorem four_point_wick (a b c d : Fin n) :
   rw [GppVacuumTwoPoint.ip_vacuum]
   simp only [GppVacuumTwoPoint.field, GppCARFock.create,
     GppCARFock.annihilate, GppCARFock.vacuum, GppCARFock.sign]
-  split_ifs <;> simp_all [Finset.erase_eq_empty_iff, Finset.filter_singleton, Finset.card_insert_of_notMem] <;> (try split_ifs) <;> (try simp_all [Finset.mem_insert, Finset.mem_singleton]) <;> (try norm_num) <;> (try omega) <;> aesop
+  split_ifs <;> simp_all [Finset.erase_eq_empty_iff, Finset.filter_singleton, Finset.card_insert_of_notMem, Finset.ext_iff] <;> (try split_ifs) <;> (try simp_all [Finset.mem_insert, Finset.mem_singleton]) <;> (try norm_num) <;> (try omega) <;> aesop
 
 end GppWickTheorem
 
