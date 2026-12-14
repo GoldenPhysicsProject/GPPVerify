@@ -47,7 +47,7 @@ theorem three_point_vanishes (a b c : Fin n) :
   rw [GppVacuumTwoPoint.ip_vacuum]
   simp only [GppVacuumTwoPoint.field, GppCARFock.create,
     GppCARFock.annihilate, GppCARFock.vacuum, GppCARFock.sign]
-  split_ifs <;> simp_all [Finset.erase_eq_empty_iff]
+  split_ifs <;> simp_all [Finset.erase_eq_empty_iff] <;> aesop
 
 set_option maxHeartbeats 1600000 in
 /-- **Wick's theorem, four-point finite form.** Signed sum over the
@@ -63,7 +63,7 @@ theorem four_point_wick (a b c d : Fin n) :
   rw [GppVacuumTwoPoint.ip_vacuum]
   simp only [GppVacuumTwoPoint.field, GppCARFock.create,
     GppCARFock.annihilate, GppCARFock.vacuum, GppCARFock.sign]
-  split_ifs <;> simp_all [Finset.erase_eq_empty_iff] <;> norm_num
+  split_ifs <;> simp_all [Finset.erase_eq_empty_iff] <;> norm_num <;> aesop
 
 end GppWickTheorem
 
