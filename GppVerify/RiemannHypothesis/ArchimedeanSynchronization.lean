@@ -407,11 +407,17 @@ theorem continuous_circle_hom_classification
     have hx := hgconst x
     simp only [hg, hf0] at hx
     simp at hx
-    have hfx : f x = (f x * Complex.exp (-c * (x : ℂ))) *
+    have hexpprod : Complex.exp ((-c) * (x : ℂ)) *
+        Complex.exp (c * (x : ℂ)) = 1 := by
+      rw [← Complex.exp_add]
+      simp
+    have hfx : f x = (f x * Complex.exp ((-c) * (x : ℂ))) *
         Complex.exp (c * (x : ℂ)) := by
-      have hsum : -c * (x : ℂ) + c * (x : ℂ) = 0 := by ring
-      rw [mul_assoc, ← Complex.exp_add (-c * (x : ℂ)) (c * (x : ℂ)), hsum,
-        Complex.exp_zero, mul_one]
+      calc f x = f x * 1 := (mul_one _).symm
+        _ = f x * (Complex.exp ((-c) * (x : ℂ)) *
+            Complex.exp (c * (x : ℂ))) := by rw [hexpprod]
+        _ = (f x * Complex.exp ((-c) * (x : ℂ))) *
+            Complex.exp (c * (x : ℂ)) := (mul_assoc _ _ _).symm
     rw [hx] at hfx
     simpa using hfx
   have hre : c.re = 0 := by
@@ -469,7 +475,7 @@ theorem phaseHom_uniformContinuous {ψ : logPositiveRationals → Circle}
   have h0 : ‖(x - y : logPositiveRationals)‖ =
       ‖((x - y : logPositiveRationals) : ℝ)‖ := by
     simp
-  rw [sub_zero, ← h0]
+  rw [sub_zero, h0]
   simp only [AddSubgroup.coe_sub]
   exact hxy'
 
@@ -503,7 +509,8 @@ theorem exists_continuous_extension {ψ : logPositiveRationals → Circle}
       have h1 : Φ (a n + b n) =
           ψ (⟨a n, haH n⟩ + ⟨b n, hbH n⟩) := by
         rw [← hΦext]
-      rw [h1, hψ, ← hΦext ⟨a n, haH n⟩, ← hΦext ⟨b n, hbH n⟩]
+      rw [h1, hψ, ← hΦext ⟨a n, haH n⟩, ← hΦext ⟨b n, hbH n⟩,
+        AddSubgroup.coe_add]
     rw [heq]
     exact (hΦcont.continuousAt.tendsto.comp ha).mul
       (hΦcont.continuousAt.tendsto.comp hb)
