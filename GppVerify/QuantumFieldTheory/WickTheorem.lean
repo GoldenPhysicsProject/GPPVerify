@@ -14,7 +14,7 @@ signed sum over pairings of two-point functions:
 `⟨φa φb φc φd⟩ = δab δcd - δac δbd + δad δbc`, computed from the
 concrete operators. With the two-point function (branch span 2) this is
 the free field's correlation structure determined by pairings alone.
-Odd products vanish in the vacuum.
+The one- and three-point vacuum expectations vanish.
 -/
 
 namespace GppWickTheorem
@@ -50,11 +50,12 @@ theorem erase_pair {x y : Fin n} (h : x ≠ y) :
   ext t
   simp only [Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton]
   constructor
-  · rintro ⟨-, rfl | rfl⟩
-    · rfl
-    · exact (h rfl).elim
-  · rintro rfl
-    exact ⟨fun hh => h hh, Or.inl rfl⟩
+  · rintro ⟨hyt, htx | hty⟩
+    · exact htx
+    · exact absurd hty hyt
+  · intro htx
+    subst htx
+    exact ⟨h, Or.inl rfl⟩
 
 /-- Two-point function restated as pairing. -/
 theorem two_point_pairing (a b : Fin n) :
