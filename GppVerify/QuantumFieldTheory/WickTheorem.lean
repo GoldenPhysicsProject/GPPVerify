@@ -52,9 +52,9 @@ theorem erase_pair {x y : Fin n} (h : x ≠ y) :
   constructor
   · rintro ⟨-, rfl | rfl⟩
     · rfl
-    · exact absurd rfl h
+    · exact (h rfl).elim
   · rintro rfl
-    exact ⟨fun hh => h hh.symm, Or.inl rfl⟩
+    exact ⟨fun hh => h hh, Or.inl rfl⟩
 
 /-- Two-point function restated as pairing. -/
 theorem two_point_pairing (a b : Fin n) :
