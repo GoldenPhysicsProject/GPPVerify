@@ -606,7 +606,7 @@ theorem synchronized_parameter_unique {t t' : ℝ}
     ring
   rw [harg, Circle.exp_add] at hx
   have hpi : Circle.exp Real.pi = 1 :=
-    mul_left_cancel (by simpa using hx)
+    mul_left_cancel (a := Circle.exp (t' * (Real.pi / (t - t')))) (by simpa using hx)
   have hpi2 : Circle.exp Real.pi = -1 := by
     apply Circle.ext
     rw [Circle.coe_exp]
