@@ -152,30 +152,31 @@ theorem log_mem_logPositiveRationals {q : ℚ} (hq : 0 < q) :
 /-- `H` is dense in `ℝ`. -/
 theorem dense_logPositiveRationals :
     Dense (logPositiveRationals : Set ℝ) := by
-  have hx : Xor (Dense (logPositiveRationals : Set ℝ))
-      (∃ a : ℝ, logPositiveRationals = AddSubgroup.zmultiples a) :=
-    AddSubgroup.dense_xor_cyclic logPositiveRationals
-  rw [xor_iff_iff_not] at hx
-  by_cases hd : Dense (logPositiveRationals : Set ℝ)
-  · exact hd
-  · exfalso
-    obtain ⟨a, ha⟩ := Classical.byContradiction (fun hcon => hd (hx.mpr hcon))
-  have h2 : Real.log 2 ∈ logPositiveRationals :=
-    log_mem_logPositiveRationals (by norm_num)
-  have h3 : Real.log 3 ∈ logPositiveRationals :=
-    log_mem_logPositiveRationals (by norm_num)
-  rw [ha] at h2 h3
-  obtain ⟨m, hm⟩ := AddSubgroup.mem_zmultiples_iff.mp h2
-  obtain ⟨n, hn⟩ := AddSubgroup.mem_zmultiples_iff.mp h3
-  have hkey : (n : ℝ) * Real.log 2 = (m : ℝ) * Real.log 3 := by
-    rw [← hm, ← hn]
-    simp [zsmul_eq_mul]
-    ring
-  obtain ⟨hm0, -⟩ := log_two_three_int_independent hkey
-  rw [hm0] at hm
-  simp at hm
-  have hne : Real.log 2 ≠ 0 := ne_of_gt (Real.log_pos (by norm_num))
-  exact hne hm.symm
+  intro x
+  rw [mem_closure_iff_seq_limit]
+  obtain ⟨q, hq⟩ := denseRange_ratCast.exists_seq_tendsto (Real.exp x)
+  set q' : ℕ → ℚ := fun n => if 0 < q n then q n else 1 with hq'
+  have hq'pos : ∀ n, 0 < q' n := by
+    intro n
+    by_cases h : 0 < q n <;> simp [hq', h]
+  have hev : ∀ᶠ n in atTop, q' n = q n := by
+    have hpos : ∀ᶠ n in atTop, (0 : ℝ) < q n := by
+      have h := hq.eventually (gt_mem_nhds (Real.exp_pos x))
+      filter_upwards [h] with n hn
+      exact_mod_cast hn
+    filter_upwards [hpos] with n hn
+    simp [hq', show 0 < q n by exact_mod_cast hn]
+  have hlim : Tendsto (fun n => ((q' n : ℚ) : ℝ)) atTop
+      (𝓝 (Real.exp x)) := by
+    apply hq.congr'
+    filter_upwards [hev] with n hn
+    rw [hn]
+  refine ⟨fun n => Real.log (q' n), fun n =>
+    log_mem_logPositiveRationals (hq'pos n), ?_⟩
+  have hcont : ContinuousAt Real.log (Real.exp x) :=
+    Real.continuousAt_log (Real.exp_ne_zero x)
+  have h := hcont.tendsto.comp hlim
+  rwa [Real.log_exp] at h
 
 /-- A rational multiplicative phase character, on positive rationals. -/
 def IsRationalPhaseCharacter (χ : ℚ → Circle) : Prop :=
@@ -212,9 +213,9 @@ theorem exists_phaseHom_of_rationalCharacter {χ : ℚ → Circle}
             (by exact_mod_cast (hfpos y).ne')]
       have hreal := Real.log_injOn_pos
         (show ((f (x + y) : ℚ) : ℝ) ∈ Set.Ioi 0 by
-          by simp only [Set.mem_Ioi]; exact_mod_cast hfpos (x + y))
+          from by simp only [Set.mem_Ioi]; exact_mod_cast hfpos (x + y))
         (show ((f x * f y : ℚ) : ℝ) ∈ Set.Ioi 0 by
-          by simp only [Set.mem_Ioi]; exact_mod_cast mul_pos (hfpos x) (hfpos y))
+          from by simp only [Set.mem_Ioi]; exact_mod_cast mul_pos (hfpos x) (hfpos y))
         hlogeq
       exact_mod_cast hreal
     show χ (f (x + y)) = χ (f x) * χ (f y)
@@ -228,8 +229,8 @@ theorem exists_phaseHom_of_rationalCharacter {χ : ℚ → Circle}
         rw [hflog]
       have hreal := Real.log_injOn_pos
         (show ((f ⟨Real.log q, log_mem_logPositiveRationals hq⟩ : ℚ) : ℝ)
-            ∈ Set.Ioi 0 by simp only [Set.mem_Ioi]; exact_mod_cast hfpos _)
-        (show (q : ℝ) ∈ Set.Ioi 0 by simp only [Set.mem_Ioi]; exact_mod_cast hq)
+            ∈ Set.Ioi 0 from by simp only [Set.mem_Ioi]; exact_mod_cast hfpos _)
+        (show (q : ℝ) ∈ Set.Ioi 0 from by simp only [Set.mem_Ioi]; exact_mod_cast hq)
         hlogeq
       exact_mod_cast hreal
     show χ (f ⟨Real.log q, log_mem_logPositiveRationals hq⟩) = χ q
@@ -367,9 +368,10 @@ theorem continuous_circle_hom_classification
   have hderiv : ∀ x : ℝ, deriv f x = f x * c := by
     intro x
     have h1 : HasDerivAt (fun h => f (x + h)) (deriv f x) 0 := by
-      have hh := (hfdiff (x + id 0)).hasDerivAt.comp (0 : ℝ)
-        ((hasDerivAt_id (0 : ℝ)).const_add x)
-      simpa using hh
+      have hh : HasDerivAt (f ∘ (fun h : ℝ => x + h)) (deriv f x * 1) 0 :=
+        HasDerivAt.comp (0 : ℝ) (hfdiff x).hasDerivAt
+          ((hasDerivAt_id (0 : ℝ)).const_add x)
+      simpa [Function.comp_def] using hh
     have h2 : HasDerivAt (fun h => f x * f h) (f x * c) 0 :=
       HasDerivAt.const_mul (f x) (hfdiff 0).hasDerivAt
     have hfun : (fun h => f (x + h)) = (fun h => f x * f h) :=
@@ -386,12 +388,13 @@ theorem continuous_circle_hom_classification
       intro x
       have hexp : HasDerivAt (fun y : ℝ => Complex.exp (-c * y))
           (-c * Complex.exp (-c * x)) x := by
-        have hh := (Complex.hasDerivAt_exp (-c * x)).comp x
-          ((hasDerivAt_id x).const_mul (-c))
+        have hh := (((hasDerivAt_id x).ofReal_comp).const_mul (-c)).cexp
         simpa [mul_comm] using hh
       have hh := HasDerivAt.mul (hfdiff x).hasDerivAt hexp
-      rw [hg] at hh ⊢
-      rw [hh.deriv, hderiv x]
+      have hder : deriv g x =
+          deriv f x * Complex.exp (-c * (x : ℂ)) +
+            f x * (-c * Complex.exp (-c * (x : ℂ))) := hh.deriv
+      rw [hder, hderiv x]
       ring
     have hgconst : ∀ x : ℝ, g x = g 0 :=
       fun x => is_const_of_deriv_eq_zero hgdiff hgderiv x 0
@@ -401,7 +404,7 @@ theorem continuous_circle_hom_classification
     simp at hx
     have hfx : f x = (f x * Complex.exp (-c * (x : ℂ))) *
         Complex.exp (c * (x : ℂ)) := by
-      rw [← mul_assoc, ← Complex.exp_add]
+      rw [mul_assoc, ← Complex.exp_add]
       simp
     rw [hx] at hfx
     simpa using hfx
@@ -430,11 +433,11 @@ continuous. -/
 theorem phaseHom_uniformContinuous {ψ : logPositiveRationals → Circle}
     (hψ : IsPhaseHom ψ) (hcont : ContinuousAt ψ 0) :
     UniformContinuous ψ := by
-  rw [uniformContinuous_iff_dist]
+  rw [← uniformContinuousOn_univ, Metric.uniformContinuousOn_iff]
   intro ε hε
   rw [Metric.continuousAt_iff] at hcont
   obtain ⟨δ, hδpos, hδ⟩ := hcont ε hε
-  refine ⟨δ, hδpos, fun x y hxy => ?_⟩
+  refine ⟨δ, hδpos, fun x _ y _ hxy => ?_⟩
   have hsub : ψ (x - y) * ψ y = ψ x := by
     rw [← hψ (x - y) y, sub_add_cancel]
   have hdist : dist (ψ x) (ψ y) = dist (ψ (x - y)) 1 := by
@@ -492,10 +495,7 @@ theorem exists_continuous_extension {ψ : logPositiveRationals → Circle}
       have h1 : Φ (a n + b n) =
           ψ (⟨a n, haH n⟩ + ⟨b n, hbH n⟩) := by
         rw [← hΦext]
-      rw [h1, hψ]
-      congr 1
-      · exact (hΦext ⟨a n, haH n⟩).symm
-      · exact (hΦext ⟨b n, hbH n⟩).symm
+      rw [h1, hψ, ← hΦext ⟨a n, haH n⟩, ← hΦext ⟨b n, hbH n⟩]
     rw [heq]
     exact (hΦcont.continuousAt.tendsto.comp ha).mul
       (hΦcont.continuousAt.tendsto.comp hb)
