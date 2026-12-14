@@ -8,6 +8,8 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import Mathlib.Topology.Algebra.Order.Archimedean
 import Mathlib.Topology.UniformSpace.UniformEmbedding
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Tactic
 
 /-!
@@ -150,25 +152,24 @@ theorem log_mem_logPositiveRationals {q : ℚ} (hq : 0 < q) :
 /-- `H` is dense in `ℝ`. -/
 theorem dense_logPositiveRationals :
     Dense (logPositiveRationals : Set ℝ) := by
-  rcases AddSubgroup.dense_or_cyclic logPositiveRationals with hd | ⟨a, ha⟩
-  · exact hd
-  · exfalso
-    have h2 : Real.log 2 ∈ logPositiveRationals :=
-      log_mem_logPositiveRationals (by norm_num)
-    have h3 : Real.log 3 ∈ logPositiveRationals :=
-      log_mem_logPositiveRationals (by norm_num)
-    rw [ha] at h2 h3
-    obtain ⟨m, hm⟩ := AddSubgroup.mem_zmultiples_iff.mp h2
-    obtain ⟨n, hn⟩ := AddSubgroup.mem_zmultiples_iff.mp h3
-    have hkey : (n : ℝ) * Real.log 2 = (m : ℝ) * Real.log 3 := by
-      rw [← hm, ← hn]
-      simp [zsmul_eq_mul]
-      ring
-    obtain ⟨hm0, -⟩ := log_two_three_int_independent hkey
-    rw [hm0] at hm
-    simp at hm
-    have : Real.log 2 ≠ 0 := ne_of_gt (Real.log_pos (by norm_num))
-    exact this hm.symm
+  rw [AddSubgroup.dense_iff_ne_zmultiples]
+  intro a ha
+  have h2 : Real.log 2 ∈ logPositiveRationals :=
+    log_mem_logPositiveRationals (by norm_num)
+  have h3 : Real.log 3 ∈ logPositiveRationals :=
+    log_mem_logPositiveRationals (by norm_num)
+  rw [ha] at h2 h3
+  obtain ⟨m, hm⟩ := AddSubgroup.mem_zmultiples_iff.mp h2
+  obtain ⟨n, hn⟩ := AddSubgroup.mem_zmultiples_iff.mp h3
+  have hkey : (n : ℝ) * Real.log 2 = (m : ℝ) * Real.log 3 := by
+    rw [← hm, ← hn]
+    simp [zsmul_eq_mul]
+    ring
+  obtain ⟨hm0, -⟩ := log_two_three_int_independent hkey
+  rw [hm0] at hm
+  simp at hm
+  have hne : Real.log 2 ≠ 0 := ne_of_gt (Real.log_pos (by norm_num))
+  exact hne hm.symm
 
 /-- A rational multiplicative phase character, on positive rationals. -/
 def IsRationalPhaseCharacter (χ : ℚ → Circle) : Prop :=
@@ -182,7 +183,7 @@ theorem phaseHom_zero {ψ : logPositiveRationals → Circle}
     (hψ : IsPhaseHom ψ) : ψ 0 = 1 := by
   have h := hψ 0 0
   simp only [add_zero] at h
-  exact (mul_eq_left.mp h.symm).symm
+  exact mul_eq_left.mp h.symm
 
 /-- Correspondence, character to homomorphism on `H`. -/
 theorem exists_phaseHom_of_rationalCharacter {χ : ℚ → Circle}
@@ -196,26 +197,35 @@ theorem exists_phaseHom_of_rationalCharacter {χ : ℚ → Circle}
   refine ⟨fun x => χ (f x), ?_, ?_⟩
   · intro x y
     have hxy : f (x + y) = f x * f y := by
-      apply Real.log_injOn_pos (a := ((f (x + y) : ℚ) : ℝ))
-        (b := ((f x * f y : ℚ) : ℝ))
-      · exact_mod_cast hfpos (x + y)
-      · exact_mod_cast mul_pos (hfpos x) (hfpos y)
-      · rw [hflog (x + y)]
+      have hlogeq : Real.log ((f (x + y) : ℚ) : ℝ) =
+          Real.log ((f x * f y : ℚ) : ℝ) := by
+        rw [hflog (x + y)]
         simp only [AddSubgroup.coe_add]
         rw [← hflog x, ← hflog y, Rat.cast_mul,
           Real.log_mul (by exact_mod_cast (hfpos x).ne')
             (by exact_mod_cast (hfpos y).ne')]
+      have hreal := Real.log_injOn_pos
+        (show ((f (x + y) : ℚ) : ℝ) ∈ Set.Ioi 0 by
+          exact_mod_cast hfpos (x + y))
+        (show ((f x * f y : ℚ) : ℝ) ∈ Set.Ioi 0 by
+          exact_mod_cast mul_pos (hfpos x) (hfpos y))
+        hlogeq
+      exact_mod_cast hreal
     show χ (f (x + y)) = χ (f x) * χ (f y)
     rw [hxy]
     exact hχ _ _ (hfpos x) (hfpos y)
   · intro q hq
     have hfq : f ⟨Real.log q, log_mem_logPositiveRationals hq⟩ = q := by
-      apply Real.log_injOn_pos
-        (a := ((f ⟨Real.log q, log_mem_logPositiveRationals hq⟩ : ℚ) : ℝ))
-        (b := (q : ℝ))
-      · exact_mod_cast hfpos _
-      · exact_mod_cast hq
-      · rw [hflog]
+      have hlogeq : Real.log
+            ((f ⟨Real.log q, log_mem_logPositiveRationals hq⟩ : ℚ) : ℝ) =
+          Real.log (q : ℝ) := by
+        rw [hflog]
+      have hreal := Real.log_injOn_pos
+        (show ((f ⟨Real.log q, log_mem_logPositiveRationals hq⟩ : ℚ) : ℝ)
+            ∈ Set.Ioi 0 by exact_mod_cast hfpos _)
+        (show (q : ℝ) ∈ Set.Ioi 0 by exact_mod_cast hq)
+        hlogeq
+      exact_mod_cast hreal
     show χ (f ⟨Real.log q, log_mem_logPositiveRationals hq⟩) = χ q
     rw [hfq]
 
@@ -229,12 +239,12 @@ theorem exists_rationalCharacter_of_phaseHom
     ψ ⟨Real.log q, log_mem_logPositiveRationals hq⟩ else 1, ?_, ?_⟩
   · intro q r hq hr
     simp only [dif_pos hq, dif_pos hr, dif_pos (mul_pos hq hr)]
-    have hlog : (⟨Real.log (q * r),
+    have hlog : (⟨Real.log ((q * r : ℚ) : ℝ),
         log_mem_logPositiveRationals (mul_pos hq hr)⟩ :
         logPositiveRationals) =
         ⟨Real.log q, log_mem_logPositiveRationals hq⟩ +
           ⟨Real.log r, log_mem_logPositiveRationals hr⟩ := by
-      apply AddSubgroup.ext
+      apply Subtype.ext
       simp only [AddSubgroup.coe_add, Rat.cast_mul]
       rw [Real.log_mul (by exact_mod_cast hq.ne')
         (by exact_mod_cast hr.ne')]
@@ -251,7 +261,7 @@ theorem phaseHom_unique {ψ₁ ψ₂ : logPositiveRationals → Circle}
   funext x
   obtain ⟨q, hq, hqx⟩ := x.2
   have hx : x = ⟨Real.log q, log_mem_logPositiveRationals hq⟩ :=
-    AddSubgroup.ext hqx.symm
+    Subtype.ext hqx.symm
   rw [hx]
   exact h q hq
 
@@ -264,10 +274,10 @@ theorem continuous_circle_hom_classification
   have hφ0 : φ 0 = 1 := by
     have h := hadd 0 0
     simp only [add_zero] at h
-    exact (mul_eq_left.mp h.symm).symm
+    exact mul_eq_left.mp h.symm
   set f : ℝ → ℂ := fun x => (φ x : ℂ) with hf
   have hfcont : Continuous f :=
-    Circle.continuous_coe.comp hcont
+    continuous_subtype_val.comp hcont
   have hfadd : ∀ x y : ℝ, f (x + y) = f x * f y := by
     intro x y
     simp only [hf, hadd x y, Circle.coe_mul]
@@ -285,12 +295,12 @@ theorem continuous_circle_hom_classification
       have h3 : (∫ u in (0)..y, f (x + u)) = ∫ u in x..(x + y), f u := by
         rw [intervalIntegral.integral_comp_add_left]
         simp
-      rw [← h3, hΦ]
-      rw [← intervalIntegral.integral_mul_const]
+      rw [← h3]
+      simp only [hΦ]
+      rw [← intervalIntegral.integral_const_mul]
       apply intervalIntegral.integral_congr
       intro u _
       rw [hfadd x u]
-      ring
     rw [h1, h2]
   obtain ⟨δ, hδpos, hδ⟩ : ∃ δ : ℝ, 0 < δ ∧ Φ δ ≠ 0 := by
     have hnear : ∀ᶠ u in 𝓝 (0 : ℝ), ‖f u - 1‖ < 1 / 2 := by
@@ -324,9 +334,10 @@ theorem continuous_circle_hom_classification
         _ < δ / 2 := by
             rw [abs_of_pos (by linarith : (0 : ℝ) < δ / 2 - 0)]
             linarith
-    rw [hzero] at hbound
-    simp only [zero_sub, norm_neg, Complex.norm_real,
-      Real.norm_eq_abs, abs_of_pos (by linarith : (0 : ℝ) < δ / 2)] at hbound
+    rw [hzero, zero_sub, norm_neg] at hbound
+    have hnormδ : ‖((δ / 2 : ℝ) : ℂ)‖ = δ / 2 := by
+      simp [abs_of_pos (by linarith : (0 : ℝ) < δ / 2)]
+    rw [hnormδ] at hbound
     exact lt_irrefl _ hbound
   have hfeq : ∀ x : ℝ, f x = (Φ (x + δ) - Φ x) / Φ δ := by
     intro x
@@ -342,26 +353,26 @@ theorem continuous_circle_hom_classification
   have hfdiff : Differentiable ℝ f := by
     have : f = fun x => (Φ (x + δ) - Φ x) / Φ δ := funext hfeq
     rw [this]
-    exact ((hΦdiff.comp (differentiable_id.add_const δ)).sub
-      hΦdiff).div_const _
+    exact fun x => (((hΦdiff.comp
+      (differentiable_id.add_const δ)).sub hΦdiff) x).div_const _
   set c : ℂ := deriv f 0 with hc
   have hderiv : ∀ x : ℝ, deriv f x = f x * c := by
     intro x
     have h1 : HasDerivAt (fun h => f (x + h)) (deriv f x) 0 := by
-      have hh := (hfdiff (x + 0)).hasDerivAt.comp (0 : ℝ)
+      have hh := (hfdiff x).hasDerivAt.comp (0 : ℝ)
         ((hasDerivAt_id (0 : ℝ)).const_add x)
       simpa using hh
     have h2 : HasDerivAt (fun h => f x * f h) (f x * c) 0 :=
-      (hfdiff 0).hasDerivAt.const_mul (f x)
+      HasDerivAt.const_mul (f x) (hfdiff 0).hasDerivAt
     have hfun : (fun h => f (x + h)) = (fun h => f x * f h) :=
       funext fun h => hfadd x h
     rw [hfun] at h1
     exact h1.unique h2
   have hgexp : ∀ x : ℝ, f x = Complex.exp (c * x) := by
     set g : ℝ → ℂ := fun x => f x * Complex.exp (-c * x) with hg
-    have hgdiff : Differentiable ℝ g :=
-      hfdiff.mul (Complex.differentiable_exp.comp
-        (differentiable_const _ |>.mul differentiable_id))
+    have hgdiff : Differentiable ℝ g := fun x =>
+      (hfdiff x).mul ((Complex.differentiable_exp.comp
+        ((differentiable_const _).mul differentiable_id)) x)
     have hgderiv : ∀ x : ℝ, deriv g x = 0 := by
       intro x
       have hexp : HasDerivAt (fun y : ℝ => Complex.exp (-c * y))
@@ -369,7 +380,7 @@ theorem continuous_circle_hom_classification
         have hh := (Complex.hasDerivAt_exp (-c * x)).comp x
           ((hasDerivAt_id x).const_mul (-c))
         simpa [mul_comm] using hh
-      have hh := ((hfdiff x).hasDerivAt.mul hexp)
+      have hh := HasDerivAt.mul (hfdiff x).hasDerivAt hexp
       rw [hg] at hh ⊢
       rw [hh.deriv, hderiv x]
       ring
@@ -377,51 +388,42 @@ theorem continuous_circle_hom_classification
       fun x => is_const_of_deriv_eq_zero hgdiff hgderiv x 0
     intro x
     have hx := hgconst x
-    simp only [hg, hf0, mul_zero, Complex.exp_zero, mul_one] at hx
-    have : f x = Complex.exp (c * x) := by
-      rw [← hx, ← Complex.exp_add]
-      simp [add_comm]
-    exact this
+    simp only [hg, hf0] at hx
+    simp at hx
+    have hfx : f x = (f x * Complex.exp (-c * (x : ℂ))) *
+        Complex.exp (c * (x : ℂ)) := by
+      rw [← mul_assoc, ← Complex.exp_add]
+      simp
+    rw [hx] at hfx
+    simpa using hfx
   have hre : c.re = 0 := by
-    have h1 : ‖Complex.exp (c * 1)‖ = 1 := by
+    have h1 : ‖Complex.exp (c * ((1 : ℝ) : ℂ))‖ = 1 := by
       rw [← hgexp 1]; exact hfnorm 1
-    have h2 : ‖Complex.exp (c * (-1))‖ = 1 := by
-      rw [← hgexp (-1)]; exact hfnorm (-1)
-    rw [Complex.norm_exp] at h1 h2
-    simp only [mul_one, Complex.ofReal_one] at h1
-    have e1 : Real.exp c.re = 1 := by
-      have := h1
-      rwa [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
-        mul_one, mul_zero, sub_zero] at this
-    have e2 : Real.exp (-c.re) = 1 := by
-      have := h2
-      simp only [Complex.ofReal_neg, Complex.ofReal_one] at this
-      rwa [Complex.mul_re, Complex.neg_re, Complex.one_re,
-        Complex.neg_im, Complex.one_im, mul_one, mul_zero,
-        sub_zero] at this
-    have := Real.exp_eq_one_iff.mp e1
-    exact this
+    rw [Complex.norm_exp] at h1
+    simp at h1
+    exact (Real.exp_eq_one_iff c.re).mp h1
   refine ⟨c.im, fun x => ?_⟩
   apply Circle.ext
   show (φ x : ℂ) = (Circle.exp (c.im * x) : ℂ)
-  rw [Circle.coe_exp, ← hgexp x]
-  congr 1
-  have hc_eq : c = c.im * Complex.I := by
-    apply Complex.ext
-    · simp [hre]
-    · simp
-  rw [hc_eq]
-  push_cast
-  ring
-
-
+  rw [Circle.coe_exp]
+  calc (φ x : ℂ) = f x := rfl
+    _ = Complex.exp (c * (x : ℂ)) := hgexp x
+    _ = Complex.exp ((c.im * x : ℝ) * Complex.I) := by
+        congr 1
+        have hc_eq : c = c.im * Complex.I := by
+          apply Complex.ext
+          · simp [hre]
+          · simp
+        rw [hc_eq]
+        push_cast
+        ring
 
 /-- A phase homomorphism on `H` continuous at the identity is uniformly
 continuous. -/
 theorem phaseHom_uniformContinuous {ψ : logPositiveRationals → Circle}
     (hψ : IsPhaseHom ψ) (hcont : ContinuousAt ψ 0) :
     UniformContinuous ψ := by
-  rw [Metric.uniformContinuous_iff]
+  rw [Metric.uniformContinuous_iff_dist]
   intro ε hε
   rw [Metric.continuousAt_iff] at hcont
   obtain ⟨δ, hδpos, hδ⟩ := hcont ε hε
@@ -485,7 +487,10 @@ theorem exists_continuous_extension {ψ : logPositiveRationals → Circle}
         rw [← hΦext]
         congr 1
         simp
-      rw [h1, hψ, ← hΦext, ← hΦext]
+      rw [h1, hψ]
+      congr 1
+      · exact (hΦext ⟨a n, haH n⟩).symm
+      · exact (hΦext ⟨b n, hbH n⟩).symm
     rw [heq]
     exact (hΦcont.continuousAt.tendsto.comp ha).mul
       (hΦcont.continuousAt.tendsto.comp hb)
@@ -516,7 +521,7 @@ theorem synchronization {χ : ℚ → Circle}
     obtain ⟨q, hq, hqx⟩ := x.2
     have hxψ : ψ x = χ q := by
       have hxeq : x = ⟨Real.log q, log_mem_logPositiveRationals hq⟩ :=
-        AddSubgroup.ext hqx.symm
+        Subtype.ext hqx.symm
       rw [hxeq]
       exact hψχ q hq
     rw [hxψ, phaseHom_zero hψ]
@@ -524,7 +529,9 @@ theorem synchronization {χ : ℚ → Circle}
     have hxnorm : ‖(x : ℝ)‖ < δ' := by
       have := hx
       rwa [dist_eq_norm, sub_zero] at this
-    have h1 := hδ' hxnorm
+    have hdist0 : dist (x : ℝ) 0 < δ' := by
+      rwa [dist_eq_norm, sub_zero]
+    have h1 := hδ' hdist0
     rw [Real.exp_zero] at h1
     have hqx' : (x : ℝ) = Real.log q := hqx.symm
     rw [hqx', Real.exp_log (by exact_mod_cast hq)] at h1
@@ -556,12 +563,19 @@ theorem threeAdicCharacter_isRationalPhaseCharacter :
     Int.cast_add, mul_add, Circle.exp_add]
 
 theorem threeAdicCharacter_two : threeAdicCharacter 2 = 1 := by
-  have h : padicValRat 3 2 = 0 := by decide
+  have h : padicValRat 3 2 = 0 := by
+    have hnat : padicValRat 3 ((2 : ℕ) : ℚ) = 0 := by
+      rw [padicValRat.of_nat, padicValNat.eq_zero_of_not_dvd (by norm_num)]
+      simp
+    exact_mod_cast hnat
   simp [threeAdicCharacter, h]
 
 theorem threeAdicCharacter_three : threeAdicCharacter 3 = -1 := by
-  have h : padicValRat 3 3 = 1 := by decide
-  simp [threeAdicCharacter, h, Circle.exp_pi]
+  have h : padicValRat 3 3 = 1 := padicValRat.self (by norm_num)
+  simp only [threeAdicCharacter, h, Int.cast_one, mul_one]
+  apply Circle.ext
+  rw [Circle.coe_exp]
+  simp [Complex.exp_pi_mul_I]
 
 /-- The counterexample is not synchronized: continuity cannot be
 omitted. -/
@@ -571,12 +585,16 @@ theorem threeAdicCharacter_not_synchronized :
   rintro ⟨t, ht⟩
   have h2 := ht 2 (by norm_num)
   have h3 := ht 3 (by norm_num)
+  simp only [Nat.cast_ofNat] at h2 h3
   rw [threeAdicCharacter_two] at h2
   rw [threeAdicCharacter_three] at h3
   have h2' : Circle.exp (t * Real.log 2) = 1 := h2.symm
   obtain ⟨m, hm⟩ := Circle.exp_eq_one.mp h2'
   have h3' : Circle.exp (t * Real.log 3) = Circle.exp Real.pi := by
-    rw [← h3, Circle.exp_pi]
+    rw [← h3]
+    apply Circle.ext
+    rw [Circle.coe_exp]
+    simp [Complex.exp_pi_mul_I]
   obtain ⟨n, hn⟩ := Circle.exp_eq_exp.mp h3'
   have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
   have hkey : ((2 * n + 1 : ℤ) : ℝ) * Real.log 2 =
@@ -613,20 +631,20 @@ theorem threeAdicLift_unbounded_near_identity :
   intro M
   obtain ⟨k, hk⟩ := exists_nat_gt (max M 0 / Real.pi)
   refine ⟨(3 : ℚ) ^ k / ((3 : ℚ) ^ k + 1), by positivity, ?_, ?_⟩
-  · have hq1 : (0 : ℝ) < ((3 : ℚ) ^ k / ((3 : ℚ) ^ k + 1) : ℚ) := by
-      positivity
+  · have hqeq : (((3 : ℚ) ^ k / ((3 : ℚ) ^ k + 1) : ℚ) : ℝ) =
+        (3 : ℝ) ^ k / ((3 : ℝ) ^ k + 1) := by
+      push_cast
+      ring
+    have hq1 : (0 : ℝ) < ((3 : ℚ) ^ k / ((3 : ℚ) ^ k + 1) : ℚ) := by
+      rw [hqeq]; positivity
     have hq2 : (((3 : ℚ) ^ k / ((3 : ℚ) ^ k + 1) : ℚ) : ℝ) < 1 := by
-      rw [Rat.cast_div, Rat.cast_pow, Rat.cast_add, Rat.cast_one]
-      simp only [Rat.cast_ofNat]
+      rw [hqeq]
       apply (div_lt_one (by positivity)).mpr
       linarith [pow_pos (by norm_num : (0 : ℝ) < 3) k]
     have hq3 : (1 / 2 : ℝ) <
         (((3 : ℚ) ^ k / ((3 : ℚ) ^ k + 1) : ℚ) : ℝ) := by
-      rw [Rat.cast_div, Rat.cast_pow, Rat.cast_add, Rat.cast_one]
-      simp only [Rat.cast_ofNat]
-      rw [lt_div_iff₀ (by positivity)]
-      have h3k : (1 : ℝ) ≤ 3 ^ k :=
-        one_le_pow₀ (by norm_num)
+      rw [hqeq, lt_div_iff₀ (by positivity)]
+      have h3k : (1 : ℝ) ≤ 3 ^ k := one_le_pow₀ (by norm_num)
       linarith
     rw [abs_lt]
     constructor
@@ -646,14 +664,15 @@ theorem threeAdicLift_unbounded_near_identity :
   · have hval : padicValRat 3 ((3 : ℚ) ^ k / ((3 : ℚ) ^ k + 1)) = k := by
       rw [padicValRat.div (by positivity) (by positivity),
         padicValRat.pow]
-      have hself : padicValRat 3 (3 : ℚ) = 1 := by decide
+      have hself : padicValRat 3 (3 : ℚ) = 1 := padicValRat.self (by norm_num)
       rw [hself, mul_one]
       have hden : padicValRat 3 ((3 : ℚ) ^ k + 1) = 0 := by
         have hnat : ((3 : ℚ) ^ k + 1) = ((3 ^ k + 1 : ℕ) : ℚ) := by
           push_cast
           ring
-        rw [hnat, padicValRat.of_nat]
-        apply padicValNat.eq_zero_of_not_dvd
+        rw [hnat, padicValRat.of_nat,
+          padicValNat.eq_zero_of_not_dvd ?_]
+        · simp
         intro hdvd
         have h1 : 3 ∣ 3 ^ k + 1 := hdvd
         have h2 : 3 ∣ 3 ^ k := by
@@ -664,15 +683,16 @@ theorem threeAdicLift_unbounded_near_identity :
         norm_num at this
       rw [hden, sub_zero]
     rw [hval]
-    have hk' : M / Real.pi < k := by
-      have h := hk
-      rw [max_div] at h
-      · exact lt_of_le_of_lt (le_max_left _ _) h
-      · exact Real.pi_pos.le
+    have hk' : M / Real.pi < k :=
+      lt_of_le_of_lt (by
+        apply div_le_div_of_nonneg_right (le_max_left M 0)
+        · exact Real.pi_pos.le
+        · exact Real.pi_pos) hk
     rw [abs_of_nonneg (mul_nonneg Real.pi_pos.le (by positivity))]
     have hpi := Real.pi_pos
     rw [div_lt_iff₀ hpi] at hk'
-    linarith
+    rw [mul_comm]
+    exact hk'
 
 /-- Generalized eigenfunction of translation in the logarithmic scale
 variable: pointwise eigenfunction, not square-integrable, hence not an
@@ -693,7 +713,7 @@ theorem generalized_eigenfunction_not_L2 (t : ℝ) :
     rw [Complex.norm_exp]
     simp
   rw [hnorm]
-  simp [MeasureTheory.integrable_const_iff]
+  simp [MeasureTheory.integrable_const_iff, Real.volume_univ]
 
 end GppArchimedeanSync
 

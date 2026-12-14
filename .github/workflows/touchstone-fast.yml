@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: queue item 5, Flint's window-class crossing formalization
+      # Front: Archimedean synchronization
       MODULES: >-
-        GppVerify.RiemannHypothesis.WindowCrossing GppVerify.RiemannHypothesis.SimpsonQuadrature GppVerify.RiemannHypothesis.IntervalEnclosure GppVerify.RiemannHypothesis.BumpDerivativeBounds GppVerify.RiemannHypothesis.WindowCrossingMoments GppVerify.RiemannHypothesis.RhoBarEnclosure GppVerify.RiemannHypothesis.HatPoleEnclosure GppVerify.RiemannHypothesis.RhoBarDerivatives GppVerify.RiemannHypothesis.HatDerivatives GppVerify.RiemannHypothesis.WindowCrossingBounds
+        GppVerify.RiemannHypothesis.ArchimedeanSynchronization
 
     steps:
       - uses: actions/checkout@v4
