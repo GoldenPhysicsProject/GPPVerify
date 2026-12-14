@@ -407,16 +407,16 @@ theorem continuous_circle_hom_classification
     have hx := hgconst x
     simp only [hg, hf0] at hx
     simp at hx
-    have hexpprod : Complex.exp ((-c) * (x : ℂ)) *
+    have hexpprod : Complex.exp (-(c * (x : ℂ))) *
         Complex.exp (c * (x : ℂ)) = 1 := by
       rw [← Complex.exp_add]
       simp
-    have hfx : f x = (f x * Complex.exp ((-c) * (x : ℂ))) *
+    have hfx : f x = (f x * Complex.exp (-(c * (x : ℂ)))) *
         Complex.exp (c * (x : ℂ)) := by
       calc f x = f x * 1 := (mul_one _).symm
-        _ = f x * (Complex.exp ((-c) * (x : ℂ)) *
+        _ = f x * (Complex.exp (-(c * (x : ℂ))) *
             Complex.exp (c * (x : ℂ))) := by rw [hexpprod]
-        _ = (f x * Complex.exp ((-c) * (x : ℂ))) *
+        _ = (f x * Complex.exp (-(c * (x : ℂ)))) *
             Complex.exp (c * (x : ℂ)) := (mul_assoc _ _ _).symm
     rw [hx] at hfx
     simpa using hfx
@@ -509,8 +509,8 @@ theorem exists_continuous_extension {ψ : logPositiveRationals → Circle}
       have h1 : Φ (a n + b n) =
           ψ (⟨a n, haH n⟩ + ⟨b n, hbH n⟩) := by
         rw [← hΦext]
-      rw [h1, hψ, ← hΦext ⟨a n, haH n⟩, ← hΦext ⟨b n, hbH n⟩,
-        AddSubgroup.coe_add]
+      rw [h1, hψ, ← hΦext ⟨a n, haH n⟩, ← hΦext ⟨b n, hbH n⟩]
+      rfl
     rw [heq]
     exact (hΦcont.continuousAt.tendsto.comp ha).mul
       (hΦcont.continuousAt.tendsto.comp hb)
