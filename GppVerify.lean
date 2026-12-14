@@ -2902,3 +2902,4 @@ import GppVerify.StandardModel.WhichWayForwardSignatureScan
 import GppVerify.StandardModel.WhichWayForward
 import GppVerify.QuantumFieldTheory.VacuumCyclicity
 import GppVerify.QuantumFieldTheory.WickTheorem
+import GppVerify.CelestialHolography.DimensionHalvingShadowIntertwiner

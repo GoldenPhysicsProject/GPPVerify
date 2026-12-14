@@ -25,6 +25,7 @@ jobs:
         GppVerify.RiemannHypothesis.SuzukiKickCone
         GppVerify.RiemannHypothesis.BoxCurvature
         GppVerify.RiemannHypothesis.BoxArchimedean
+        GppVerify.CelestialHolography.DimensionHalvingShadowIntertwiner
 
     steps:
       - uses: actions/checkout@v4
