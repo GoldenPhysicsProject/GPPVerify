@@ -23,6 +23,28 @@ open Finset
 
 variable {n : ℕ}
 
+
+theorem pair_ne_singleton {x y z : Fin n} (h : x ≠ y) :
+    ({x, y} : Finset (Fin n)) ≠ {z} := by
+  intro he
+  have hc := congrArg Finset.card he
+  simp [Finset.card_insert_of_notMem, h] at hc
+
+theorem triple_ne_singleton {x y z w : Fin n} (h : x ≠ y) :
+    ({x, y, z} : Finset (Fin n)) ≠ {w} := by
+  intro he
+  have hc := congrArg Finset.card he
+  simp only [Finset.card_singleton] at hc
+  have h2 : 2 ≤ ({x, y, z} : Finset (Fin n)).card := by
+    rw [Finset.card_insert_of_notMem (by simp [h])]
+    simp
+  omega
+
+theorem erase_pair {x y : Fin n} (h : x ≠ y) :
+    ({x, y} : Finset (Fin n)).erase y = {x} := by
+  ext t
+  simp [h, eq_comm, and_comm, and_left_comm]
+
 /-- Two-point function restated as pairing. -/
 theorem two_point_pairing (a b : Fin n) :
     GppVacuumTwoPoint.ip GppCARFock.vacuum
@@ -47,7 +69,7 @@ theorem three_point_vanishes (a b c : Fin n) :
   rw [GppVacuumTwoPoint.ip_vacuum]
   simp only [GppVacuumTwoPoint.field, GppCARFock.create,
     GppCARFock.annihilate, GppCARFock.vacuum, GppCARFock.sign]
-  split_ifs <;> simp_all [Finset.erase_eq_empty_iff, Finset.filter_singleton, Finset.card_insert_of_notMem, Finset.ext_iff] <;> (try split_ifs) <;> (try simp_all [Finset.mem_insert, Finset.mem_singleton]) <;> (try norm_num) <;> (try omega) <;> aesop
+  split_ifs <;> simp_all [Finset.erase_eq_empty_iff, Finset.filter_singleton, Finset.card_insert_of_notMem, pair_ne_singleton, triple_ne_singleton, erase_pair] <;> (try split_ifs) <;> (try simp_all [Finset.mem_insert, Finset.mem_singleton]) <;> (try norm_num) <;> (try omega) <;> aesop
 
 set_option maxHeartbeats 1600000 in
 /-- **Wick's theorem, four-point finite form.** Signed sum over the
@@ -63,7 +85,7 @@ theorem four_point_wick (a b c d : Fin n) :
   rw [GppVacuumTwoPoint.ip_vacuum]
   simp only [GppVacuumTwoPoint.field, GppCARFock.create,
     GppCARFock.annihilate, GppCARFock.vacuum, GppCARFock.sign]
-  split_ifs <;> simp_all [Finset.erase_eq_empty_iff, Finset.filter_singleton, Finset.card_insert_of_notMem, Finset.ext_iff] <;> (try split_ifs) <;> (try simp_all [Finset.mem_insert, Finset.mem_singleton]) <;> (try norm_num) <;> (try omega) <;> aesop
+  split_ifs <;> simp_all [Finset.erase_eq_empty_iff, Finset.filter_singleton, Finset.card_insert_of_notMem, pair_ne_singleton, triple_ne_singleton, erase_pair] <;> (try split_ifs) <;> (try simp_all [Finset.mem_insert, Finset.mem_singleton]) <;> (try norm_num) <;> (try omega) <;> aesop
 
 end GppWickTheorem
 
