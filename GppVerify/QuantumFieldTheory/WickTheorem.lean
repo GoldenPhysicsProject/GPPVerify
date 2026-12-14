@@ -36,14 +36,25 @@ theorem triple_ne_singleton {x y z w : Fin n} (h : x ≠ y) :
   have hc := congrArg Finset.card he
   simp only [Finset.card_singleton] at hc
   have h2 : 2 ≤ ({x, y, z} : Finset (Fin n)).card := by
-    rw [Finset.card_insert_of_notMem (by simp [h])]
-    simp
+    have hsub : ({x, y} : Finset (Fin n)) ⊆ {x, y, z} := by
+      intro t ht
+      simp only [Finset.mem_insert, Finset.mem_singleton] at ht ⊢
+      tauto
+    have := Finset.card_le_card hsub
+    rwa [Finset.card_insert_of_notMem (by simp [h]),
+      Finset.card_singleton] at this
   omega
 
 theorem erase_pair {x y : Fin n} (h : x ≠ y) :
     ({x, y} : Finset (Fin n)).erase y = {x} := by
   ext t
-  simp [h, eq_comm, and_comm, and_left_comm]
+  simp only [Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton]
+  constructor
+  · rintro ⟨-, rfl | rfl⟩
+    · rfl
+    · exact absurd rfl h
+  · rintro rfl
+    exact ⟨fun hh => h hh.symm, Or.inl rfl⟩
 
 /-- Two-point function restated as pairing. -/
 theorem two_point_pairing (a b : Fin n) :
