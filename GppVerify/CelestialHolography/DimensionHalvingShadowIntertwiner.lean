@@ -87,12 +87,6 @@ theorem halveDimension_principal_axis_iff (Delta : ℂ) :
   simp [halveDimension]
   constructor <;> intro h <;> linarith
 
-/-- The arithmetic and celestial shadow fixed points correspond under doubling. -/
-theorem shadow_fixed_point_correspondence (s : ℂ) :
-    criticalReflection s = s ↔ celestialShadow (celestialWeight s) =
-      celestialWeight s := by
-  rw [← celestialWeight_intertwines_shadow]
-  constructor <;> intro h <;> simpa [h]
 
 end GppDimensionHalvingShadow
 
