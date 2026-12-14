@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Daniel Toupin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Daniel Toupin (with AI assistance: Astra (statements and proofs);
+Touchstone (repair))
+-/
 import GppVerify.CelestialHolography.PositiveRealPrincipalSeries
 import Mathlib.Tactic
 
@@ -24,7 +30,7 @@ namespace GppDimensionHalvingShadow
 open GppPositiveReal
 
 /-- Halve a two-dimensional scalar conformal dimension. -/
-def halveDimension (Delta : ℂ) : ℂ := Delta / 2
+noncomputable def halveDimension (Delta : ℂ) : ℂ := Delta / 2
 
 /-- The diagonal scalar primary with equal holomorphic and antiholomorphic weights. -/
 def diagonalScalarPrimary (s : ℂ) : ℂ × ℂ := (s, s)
@@ -74,7 +80,6 @@ theorem doubleDimension_intertwines_shadow (s : ℂ) :
 theorem halveDimension_after_celestialWeight (s : ℂ) :
     halveDimension (celestialWeight s) = s := by
   simp [halveDimension, celestialWeight]
-  ring
 
 /-- The arithmetic principal axis maps to the celestial principal axis. -/
 theorem arithmetic_principal_iff_celestial_principal (s : ℂ) :
@@ -90,6 +95,11 @@ theorem halveDimension_principal_axis_iff (Delta : ℂ) :
 
 end GppDimensionHalvingShadow
 
-#print axioms GppDimensionHalvingShadow.halveDimension_intertwines_shadow
+#print axioms GppDimensionHalvingShadow.diagonalScalarPrimary_dimension
+#print axioms GppDimensionHalvingShadow.diagonalScalarPrimary_spin
 #print axioms GppDimensionHalvingShadow.diagonalScalarPrimary_shadow
+#print axioms GppDimensionHalvingShadow.halveDimension_intertwines_shadow
+#print axioms GppDimensionHalvingShadow.doubleDimension_intertwines_shadow
+#print axioms GppDimensionHalvingShadow.halveDimension_after_celestialWeight
+#print axioms GppDimensionHalvingShadow.arithmetic_principal_iff_celestial_principal
 #print axioms GppDimensionHalvingShadow.halveDimension_principal_axis_iff
