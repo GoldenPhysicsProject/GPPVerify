@@ -510,7 +510,6 @@ theorem exists_continuous_extension {ψ : logPositiveRationals → Circle}
           ψ (⟨a n, haH n⟩ + ⟨b n, hbH n⟩) := by
         rw [← hΦext]
         congr 1
-        simp [AddSubgroup.coe_add]
       rw [h1, hψ, ← hΦext ⟨a n, haH n⟩, ← hΦext ⟨b n, hbH n⟩]
     rw [heq]
     exact (hΦcont.continuousAt.tendsto.comp ha).mul
