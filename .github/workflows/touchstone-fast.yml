@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: polarization gauge cocycle
+      # Front: Cesaro mean forcing
       MODULES: >-
-        GppVerify.CelestialHolography.PolarizationGaugeCocycle
+        GppVerify.RiemannHypothesis.CesaroMeanForcing
 
     steps:
       - uses: actions/checkout@v4
