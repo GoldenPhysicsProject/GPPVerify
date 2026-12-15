@@ -2914,3 +2914,4 @@ import GppVerify.RiemannHypothesis.PinCelestialPlancherel
 import GppVerify.RiemannHypothesis.OperatorDilationGenerator
 import GppVerify.RiemannHypothesis.RungZeroDomination
 import GppVerify.RiemannHypothesis.ECorrOperatorWeight
+import GppVerify.RiemannHypothesis.ConstantWeightObstruction
