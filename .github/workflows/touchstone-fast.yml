@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Archimedean synchronization
+      # Front: general Wick theorem
       MODULES: >-
-        GppVerify.RiemannHypothesis.ArchimedeanSynchronization
+        GppVerify.QuantumFieldTheory.GeneralWick
 
     steps:
       - uses: actions/checkout@v4
