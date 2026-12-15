@@ -93,8 +93,11 @@ theorem mobius_mul_zeta_apply (N : ℕ) (a b : Idx N) :
   rw [Finset.sum_coe_sort (Finset.Icc 1 N)
     (fun k => mobiusEntry a.1 k * zetaEntry k b.1)]
   by_cases hab : a.1 ∣ b.1
-  · obtain ⟨e, rfl⟩ := hab
-    have he : 0 < e := Nat.pos_of_mul_pos_left hb1
+  · obtain ⟨e, he⟩ := hab
+    rw [he] at hb1 hbN
+    rw [he]
+    have hepos : 0 < e := Nat.pos_of_mul_pos_left hb1
+    have hapos : 0 < a.1 * e := hb1
     rw [← Finset.sum_subset (s₁ := (a.1 * e).divisors.filter (a.1 ∣ ·))
       (s₂ := Finset.Icc 1 N)]
     · trans ∑ k ∈ (a.1 * e).divisors.filter (a.1 ∣ ·),
@@ -114,7 +117,7 @@ theorem mobius_mul_zeta_apply (N : ℕ) (a b : Idx N) :
           obtain ⟨c, rfl⟩ := hka
           rw [Nat.mul_div_cancel_left _ ha1]
           exact Nat.mem_divisors.2
-            ⟨(Nat.mul_dvd_mul_iff_left ha1).1 hkb, he.ne'⟩
+            ⟨(Nat.mul_dvd_mul_iff_left ha1).1 hkb, hepos.ne'⟩
         · intro d hd
           obtain ⟨hde, -⟩ := Nat.mem_divisors.1 hd
           exact Finset.mem_filter.2
@@ -128,7 +131,7 @@ theorem mobius_mul_zeta_apply (N : ℕ) (a b : Idx N) :
         · intro k hk
           obtain ⟨-, hka⟩ := Finset.mem_filter.1 hk
           rw [Nat.mul_div_cancel' hka]
-      rw [hre, GppSmith.sum_moebius_divisors e he]
+      rw [hre, GppSmith.sum_moebius_divisors e hepos]
       by_cases he1 : e = 1
       · subst he1
         simp
