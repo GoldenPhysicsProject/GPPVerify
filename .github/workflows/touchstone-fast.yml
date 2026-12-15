@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: polarization selector no-go
+      # Front: quartet detector
       MODULES: >-
-        GppVerify.CelestialHolography.PolarizationSelectorNoGo
+        GppVerify.RiemannHypothesis.QuartetDetector
 
     steps:
       - uses: actions/checkout@v4
