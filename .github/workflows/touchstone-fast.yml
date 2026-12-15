@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: general Wick theorem
+      # Front: independence theorem, geometric premises discharged
       MODULES: >-
-        GppVerify.QuantumFieldTheory.GeneralWick
+        GppVerify.RiemannHypothesis.IndependenceTheorem
 
     steps:
       - uses: actions/checkout@v4
