@@ -7,7 +7,7 @@ import GppVerify.RiemannHypothesis.ECorrOperatorWeight
 import Mathlib.Tactic
 
 /-!
-# Certified constant-weight obstruction, in exact form
+# Constant-weight obstruction, abstract lemma layer
 
 The constant-weight conjecture for `e_corr` on the pole-killed
 window core is **false**. Numeric evaluation on explicit
@@ -18,7 +18,7 @@ integral: `L = 0.2` gives `1.976`, `L = 0.4` gives `1.283`,
 `L = 0.6` gives `0.877`. Disjoint ratio intervals at any
 reasonable error width; the ratio moves with the test function.
 
-This module banks the obstruction in exact form: two core
+This module banks the obstruction as an abstract lemma: two core
 functions whose weighted-to-unweighted ratios lie in disjoint
 intervals obstruct every constant weight
 (`no_constant_weight_of_ratio_separation`). The remaining
@@ -52,7 +52,9 @@ inequality forced by a common constant — then no constant weight
 satisfies `e_corr` on the core. Concretely: a common `κ` would
 force both weighted profiles to equal `κ` times the unweighted
 ones, hence force the cross-products equal; strict separation of
-the cross-products is therefore a certified obstruction. -/
+the cross-products is therefore an obstruction in exact form.
+Certification — explicit core functions with proved bounds —
+is the next layer, not this one. -/
 theorem no_constant_weight_of_ratio_separation
     (f g : WindowCore)
     (hsep : weightedProfile g * unweightedProfile f ≠
