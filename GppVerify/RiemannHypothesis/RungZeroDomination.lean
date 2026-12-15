@@ -27,7 +27,7 @@ statement is pinned in exact form so the investigation has a
 definite target, with the proved prime-free window as its base.
 -/
 
-open GppArithmeticReflection
+open GppArithmeticReflection GppArchimedeanFloor
 
 namespace GppRungZeroDomination
 
