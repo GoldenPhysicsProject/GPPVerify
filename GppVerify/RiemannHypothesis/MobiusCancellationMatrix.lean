@@ -128,9 +128,8 @@ theorem mobius_mul_zeta_apply (N : ℕ) (a b : Idx N) :
           exact Nat.mul_div_cancel' hka
         · intro d _
           exact Nat.mul_div_cancel_left _ ha1
-        · intro k hk
-          obtain ⟨-, hka⟩ := Finset.mem_filter.1 hk
-          rw [Nat.mul_div_cancel' hka]
+        · intro k _
+          rfl
       rw [hre, GppSmith.sum_moebius_divisors e hepos]
       by_cases he1 : e = 1
       · subst he1
@@ -138,8 +137,7 @@ theorem mobius_mul_zeta_apply (N : ℕ) (a b : Idx N) :
       · have hba : ¬ (a.1 * e = a.1) := by
           intro h
           apply he1
-          have := Nat.mul_right_cancel ha1 (by simpa using h.symm)
-          simpa using this
+          exact Nat.mul_left_cancel ha1 (h.trans (mul_one a.1).symm)
         simp [he1, hba]
     · intro k hk
       obtain ⟨hkd, -⟩ := Finset.mem_filter.1 hk
