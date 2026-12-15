@@ -47,7 +47,9 @@ noncomputable def wignerGaussian (r : ℝ) : ℝ :=
 negative at the origin. -/
 theorem wignerFockOne_neg : wignerFockOne 0 < 0 := by
   unfold wignerFockOne
-  simp [Real.pi_pos]
+  simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero,
+    zero_sub, neg_zero, Real.exp_zero, mul_one]
+  exact div_neg_of_neg_of_pos (by norm_num) Real.pi_pos
 
 /-- The Gaussian Wigner function is nonnegative everywhere. -/
 theorem wignerGaussian_nonneg (r : ℝ) : 0 ≤ wignerGaussian r := by
@@ -73,7 +75,6 @@ theorem lag_one (t : ℝ) : lag 1 t = -t := by
 theorem lag_two (t : ℝ) : lag 2 t = -t + t ^ 2 / 2 := by
   unfold lag
   norm_num [Finset.sum_range_succ]
-  ring
 
 /-- Hardy leakage of a one-state model at Hardy weight `θ`. -/
 def hardyLeakage (θ : ℝ) : ℝ := 1 - θ
