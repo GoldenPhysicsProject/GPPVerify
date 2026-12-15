@@ -613,7 +613,7 @@ theorem synchronized_parameter_unique {t t' : ℝ}
     simp [Complex.exp_pi_mul_I]
   rw [hpi2] at hpi
   have hcoe := congrArg (fun z : Circle => (z : ℂ)) hpi
-  simp at hcoe
+  norm_num at hcoe
 
 /-- The off-orbit counterexample character `χ(q) = exp (π v₃(q))`. -/
 noncomputable def threeAdicCharacter (q : ℚ) : Circle :=
