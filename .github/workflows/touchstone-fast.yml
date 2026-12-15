@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: polarization selector no-go
+      # Front: polarization gauge cocycle
       MODULES: >-
-        GppVerify.CelestialHolography.PolarizationSelectorNoGo
+        GppVerify.CelestialHolography.PolarizationGaugeCocycle
 
     steps:
       - uses: actions/checkout@v4
