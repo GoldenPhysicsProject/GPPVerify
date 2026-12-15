@@ -1,0 +1,56 @@
+name: Sync repo description counts
+
+# The GitHub repository description is metadata, not a file in the tree, so
+# scripts/sync_published_counts.py cannot rewrite it. It went stale at
+# 1,570 modules / 12,029 theorems while README.md (which the script does
+# rewrite and the Build workflow gates) moved on. This workflow closes that
+# gap: on every push to main it reads the gated counts out of README.md and
+# PATCHes them into the repository description.
+#
+# Updating repository metadata needs an admin-scoped token; the default
+# GITHUB_TOKEN cannot do it. One-time setup: add an Actions secret named
+# GPP_REPO_ADMIN_TOKEN holding a fine-grained PAT scoped to this repository
+# only, with Administration: read and write. Until that secret exists this
+# job warns and exits green rather than reddening every push to main.
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync-description:
+    name: sync description counts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PATCH repository description from README counts
+        env:
+          ADMIN_TOKEN: ${{ secrets.GPP_REPO_ADMIN_TOKEN }}
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, re, sys, urllib.request
+          text = open("README.md").read()
+          m = re.search(r"([\d,]+) modules, ([\d,]+)\s+kernel-checked theorems", text)
+          if not m:
+              sys.exit("counts not found in README.md")
+          desc = ("Lean 4 + Mathlib formalization of the Golden Physics Project: "
+                  "shadow holography and the d = 1 celestial theory in which s = \u0394. "
+                  f"{m.group(1)} modules, {m.group(2)} kernel-checked theorems, "
+                  "0 sorries, 0 custom axioms.")
+          token = os.environ.get("ADMIN_TOKEN", "")
+          if not token:
+              print(f"::warning::GPP_REPO_ADMIN_TOKEN secret not set; description not updated. Would set: {desc}")
+              sys.exit(0)
+          req = urllib.request.Request(
+              "https://api.github.com/repos/${{ github.repository }}",
+              data=json.dumps({"description": desc}).encode(), method="PATCH",
+              headers={"Authorization": "token " + token,
+                       "Accept": "application/vnd.github+json",
+                       "Content-Type": "application/json"})
+          with urllib.request.urlopen(req) as r:
+              print("description now:", json.load(r)["description"])
+          PYEOF
