@@ -143,7 +143,7 @@ theorem pairingSum_four (a b c d : Fin n) :
   rw [pairingSum_cons]
   simp [Fin.sum_univ_three, pairingSum_cons, pairingSum_nil,
     freeCovariance]
-  ring
+  split_ifs <;> norm_num
 
 /-- The four-field vacuum expectation is the pairing sum: the general
 pairing sum agrees with the concrete finite Wick theorem. -/
