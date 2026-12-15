@@ -288,7 +288,7 @@ theorem displacedPhase_continuous_iff (s : ℝ) :
       have : (2 * m2 : ℝ) = 3 * m3 := by exact_mod_cast hrel
       push_cast
       linarith
-    linear_combination 12 * Real.pi * hrel'
+    linear_combination 4 * Real.pi * hrel'
   · rintro ⟨k, hk⟩
     intro ε hε
     obtain ⟨δ, hδ, hδε⟩ := displacedPhase_zero_continuous ε hε
