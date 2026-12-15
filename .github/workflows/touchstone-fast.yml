@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: constant-weight obstruction
+      # Front: Hudson Laguerre Hardy finite
       MODULES: >-
-        GppVerify.RiemannHypothesis.ConstantWeightObstruction
+        GppVerify.NoGo.HudsonLaguerreHardyFinite
 
     steps:
       - uses: actions/checkout@v4
