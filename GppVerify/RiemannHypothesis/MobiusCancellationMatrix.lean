@@ -57,7 +57,9 @@ theorem zeta_mul_mobius_apply (N : ℕ) (a b : Idx N) :
     (zetaMatrix N * mobiusMatrix N) a b = if b.1 = a.1 then 1 else 0 := by
   obtain ⟨ha1, haN⟩ := Finset.mem_Icc.1 a.2
   obtain ⟨hb1, hbN⟩ := Finset.mem_Icc.1 b.2
-  rw [Matrix.mul_apply, Finset.sum_coe_sort]
+  rw [Matrix.mul_apply]
+  simp only [zetaMatrix, mobiusMatrix]
+  rw [Finset.sum_coe_sort]
   rw [← Finset.sum_subset (s₁ := b.1.divisors.filter (a.1 ∣ ·))
     (s₂ := Finset.Icc 1 N)]
   · trans ∑ k ∈ b.1.divisors.filter (a.1 ∣ ·), ((μ (b.1 / k) : ℤ) : ℚ)
@@ -85,7 +87,9 @@ theorem mobius_mul_zeta_apply (N : ℕ) (a b : Idx N) :
     (mobiusMatrix N * zetaMatrix N) a b = if b.1 = a.1 then 1 else 0 := by
   obtain ⟨ha1, haN⟩ := Finset.mem_Icc.1 a.2
   obtain ⟨hb1, hbN⟩ := Finset.mem_Icc.1 b.2
-  rw [Matrix.mul_apply, Finset.sum_coe_sort]
+  rw [Matrix.mul_apply]
+  simp only [zetaMatrix, mobiusMatrix]
+  rw [Finset.sum_coe_sort]
   by_cases hab : a.1 ∣ b.1
   · obtain ⟨e, rfl⟩ := hab
     have he : 0 < e := Nat.pos_of_mul_pos_left hb1
