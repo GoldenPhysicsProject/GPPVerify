@@ -53,7 +53,7 @@ theorem dilationGenerator_domain_dense
   U.dense_domain
 
 /-- The trivial dilation group on `ℂ`. -/
-def trivialGroup : StronglyContinuousUnitaryGroup ℂ where
+noncomputable def trivialGroup : StronglyContinuousUnitaryGroup ℂ where
   toFun _ := LinearIsometry.id
   map_zero' _ := rfl
   map_add' _ _ _ := rfl
