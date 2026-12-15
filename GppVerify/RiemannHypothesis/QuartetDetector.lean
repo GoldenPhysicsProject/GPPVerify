@@ -75,7 +75,7 @@ theorem twoState_determinant (A B u v T s : ℝ) :
     (4 * (X * Real.cos (B * s) + Y * Real.sin (B * s)) *
       (X * Real.cos (B * s) - Y * Real.sin (B * s))) * hexp +
     (-4 * X ^ 2) * hexp2 +
-    (-4 * Real.exp (-A * (4 * T + 2 * s)) * X ^ 2) * hpyth +
+    (8 * Real.exp (-A * (4 * T + 2 * s)) * X ^ 2) * hpyth +
     (-4 * Real.exp (-A * (4 * T + 2 * s)) * Real.sin (B * s) ^ 2) * hXY
 
 /-- **Detection:** off-line (`sin(Bs) ≠ 0`) with `c ≠ 0`, the
