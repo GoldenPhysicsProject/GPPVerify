@@ -54,7 +54,7 @@ theorem dilationGenerator_domain_dense
 
 /-- The trivial dilation group on `ℂ`. -/
 def trivialGroup : StronglyContinuousUnitaryGroup ℂ where
-  toFun _ := LinearIsometryEquiv.refl ℂ ℂ
+  toFun _ := LinearIsometry.id
   map_zero' _ := rfl
   map_add' _ _ _ := rfl
   continuous' _ := continuous_const
@@ -69,6 +69,7 @@ theorem selfAdjoint_not_reflectionPositive :
   intro h
   have h1 := h 1
   simp at h1
+  norm_num at h1
 
 end GppOperatorD
 
