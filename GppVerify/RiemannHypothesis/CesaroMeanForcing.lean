@@ -5,6 +5,7 @@ Authors: Daniel Toupin (with AI assistance from Touchstone)
 -/
 import GppVerify.RiemannHypothesis.CesaroPrincipalSeriesSelector
 import Mathlib.Tactic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # Cesàro mean forcing: no invariant mean houses the off-line shadow pair
@@ -53,7 +54,7 @@ theorem invariantMean_cosh_forces_zero
       (2 * Real.cosh a) • c := by
     apply Subtype.ext
     funext t
-    simp only [shift, hc, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [hc, Pi.smul_apply, smul_eq_mul, AddMemClass.mk_add_mk, SetLike.val_add, Pi.add_apply]
     have h1 : Real.cosh (a * (t + 1)) + Real.cosh (a * (t + -1)) =
         2 * Real.cosh a * Real.cosh (a * t) := by
       rw [show a * (t + 1) = a * t + a by ring,
@@ -63,7 +64,13 @@ theorem invariantMean_cosh_forces_zero
     linarith [h1]
   have happ := congrArg ω hid
   rw [map_add, hinv c 1, hinv c (-1), map_smul, smul_eq_mul] at happ
-  have hcosh1 : 1 < Real.cosh a := Real.one_lt_cosh.2 ha
+  have hcosh1 : 1 < Real.cosh a := by
+      have h1 := Real.one_le_cosh a
+      have h2 : Real.cosh a ≠ 1 := by
+        intro hh
+        apply ha
+        exact Real.cosh_eq_one_iff.1 hh
+      exact lt_of_le_of_ne h1 (Ne.symm h2)
   have hval : ω c = 0 := by nlinarith [happ, hcosh1]
   have hge : (1 : ℝ) ≤ ω c := by
     have hsub : (0 : ℝ) ≤ ω (c - ⟨1, hone⟩) := by
@@ -115,24 +122,24 @@ theorem sesqForm_eigenvector_null_of_norm_ne_one
     (U : V →ₗ[ℂ] V)
     (hU : ∀ u v, B (U u) (U v) = B u v)
     (hBsmul : ∀ (c : ℂ) (u v : V), B (c • u) (c • v) = (‖c‖ ^ 2 : ℝ) * B u v)
-    {ψ : V} {λ : ℂ} (hψ : U ψ = λ • ψ) (hλ : ‖λ‖ ≠ 1) :
+    {ψ : V} {lam : ℂ} (hψ : U ψ = lam • ψ) (hlam : ‖lam‖ ≠ 1) :
     B ψ ψ = 0 := by
   obtain ⟨r, hr, hBr⟩ := hBdiag ψ
   have h := hU ψ ψ
   rw [hψ, hBsmul] at h
   rw [hBr] at h
-  have hreal : (‖λ‖ ^ 2 : ℝ) * (r : ℂ) = (r : ℂ) := h.symm
+  have hreal : (‖lam‖ ^ 2 : ℝ) * (r : ℂ) = (r : ℂ) := h.symm
   have hr0 : r = 0 := by
-    have h2 : (‖λ‖ ^ 2 : ℝ) * r = r := by exact_mod_cast hreal
-    have hne : ‖λ‖ ^ 2 ≠ 1 := by
+    have h2 : (‖lam‖ ^ 2 : ℝ) * r = r := by exact_mod_cast hreal
+    have hne : ‖lam‖ ^ 2 ≠ 1 := by
       intro hh
-      apply hλ
-      have : ‖λ‖ = 1 ∨ ‖λ‖ = -1 := by
+      apply hlam
+      have : ‖lam‖ = 1 ∨ ‖lam‖ = -1 := by
         have := sq_eq_one_iff.1 hh
         simpa using this
       rcases this with h1 | h1
       · exact h1
-      · have := norm_nonneg λ
+      · have := norm_nonneg lam
         linarith
     nlinarith [h2, hne]
   rw [hBr, hr0]
