@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr operator weight
+      # Front: constant-weight obstruction
       MODULES: >-
-        GppVerify.RiemannHypothesis.ECorrOperatorWeight
+        GppVerify.RiemannHypothesis.ConstantWeightObstruction
 
     steps:
       - uses: actions/checkout@v4
