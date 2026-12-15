@@ -153,7 +153,6 @@ theorem transposedAssignment_ne_mellin :
   rw [transposedAssignment_two] at h2
   have hlt : Real.log 2 < Real.log 3 :=
     Real.log_lt_log (by norm_num) (by norm_num)
-  simp only [] at h2
   linarith
 
 /-- Displaced-clock regression test: `φ₁` violates order compatibility
