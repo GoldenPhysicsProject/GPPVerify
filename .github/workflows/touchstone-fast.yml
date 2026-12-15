@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: polarization gauge cocycle
+      # Front: Mellin spectral parameter
       MODULES: >-
-        GppVerify.CelestialHolography.PolarizationGaugeCocycle
+        GppVerify.Analysis.MellinSpectralParameter
 
     steps:
       - uses: actions/checkout@v4
