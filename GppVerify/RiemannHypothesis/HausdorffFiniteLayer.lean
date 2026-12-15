@@ -61,20 +61,24 @@ theorem hausdorffMoment_iteratedDiff_nonneg {a : ℕ → ℝ}
       rw [iterDiff, ih n, ih (n + 1), ← integral_sub]
       · refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
         ring
-      · exact IntegrableOn.of_bound (by measurability)
-          (μ (Set.Icc 0 1)).toReal
-          ((ae_restrict_mem measurableSet_Icc).mono fun x hx => by
-            rw [Real.norm_eq_abs, abs_of_nonneg
-              (mul_nonneg (pow_nonneg hx.1 n) (pow_nonneg (sub_nonneg.mpr hx.2) k))]
-            exact mul_le_of_le_one_right (pow_nonneg (sub_nonneg.mpr hx.2) k)
-              (pow_le_one₀ hx.1 hx.2))
-      · exact IntegrableOn.of_bound (by measurability)
-          (μ (Set.Icc 0 1)).toReal
-          ((ae_restrict_mem measurableSet_Icc).mono fun x hx => by
-            rw [Real.norm_eq_abs, abs_of_nonneg
-              (mul_nonneg (pow_nonneg hx.1 (n + 1)) (pow_nonneg (sub_nonneg.mpr hx.2) k))]
-            exact mul_le_of_le_one_right (pow_nonneg (sub_nonneg.mpr hx.2) k)
-              (pow_le_one₀ hx.1 hx.2))
+      · refine Integrable.mono' (integrableOn_const (s := Set.Icc (0:ℝ) 1) (c := (1:ℝ)))
+          ?_ ?_
+        · exact ((continuous_pow n).mul (continuous_const.sub continuous_id |>.pow k)).aestronglyMeasurable
+        · refine (ae_restrict_mem measurableSet_Icc).mono fun x hx => ?_
+          rw [Real.norm_eq_abs, abs_of_nonneg
+            (mul_nonneg (pow_nonneg hx.1 n) (pow_nonneg (sub_nonneg.mpr hx.2) k))]
+          exact mul_le_one₀ (pow_le_one₀ hx.1 hx.2)
+            (pow_nonneg (sub_nonneg.mpr hx.2) k)
+            (pow_le_one₀ (sub_nonneg.mpr hx.2) (by linarith [hx.1]))
+      · refine Integrable.mono' (integrableOn_const (s := Set.Icc (0:ℝ) 1) (c := (1:ℝ)))
+          ?_ ?_
+        · exact ((continuous_pow (n+1)).mul (continuous_const.sub continuous_id |>.pow k)).aestronglyMeasurable
+        · refine (ae_restrict_mem measurableSet_Icc).mono fun x hx => ?_
+          rw [Real.norm_eq_abs, abs_of_nonneg
+            (mul_nonneg (pow_nonneg hx.1 (n+1)) (pow_nonneg (sub_nonneg.mpr hx.2) k))]
+          exact mul_le_one₀ (pow_le_one₀ hx.1 hx.2)
+            (pow_nonneg (sub_nonneg.mpr hx.2) k)
+            (pow_le_one₀ (sub_nonneg.mpr hx.2) (by linarith [hx.1]))
   rw [key k n]
   apply integral_nonneg_of_ae
   refine (ae_restrict_mem measurableSet_Icc).mono fun x hx => ?_
