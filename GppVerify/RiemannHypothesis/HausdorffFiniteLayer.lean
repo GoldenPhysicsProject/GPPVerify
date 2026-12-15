@@ -18,11 +18,13 @@ with sign, `(-Δ)ᵏ a n ≥ 0`, because
 
 The finite layer at order `K` — the conditions `(-Δ)ᵏ a n ≥ 0`
 for `k ≤ K` — is necessary at every `K` and sufficient at no
-finite `K`. Cheapest falsifier, at `K = 1`: the sequence
-`1, 9/10, 0, 0, …` satisfies every order-`≤ 1` condition and
-violates order 2 at `n = 0` (`finiteLayer_one_not_sufficient`),
-so no finite truncation of the Hausdorff conditions characterizes
-moment sequences. The full characterization is the
+finite `K` (`finiteLayer_not_sufficient`, every `K`). The
+counterexample family is `K, 1, 0, 0, …`: its iterated
+differences at `0` are `K - k`, nonnegative for `k ≤ K` and
+`-1` at `k = K + 1`. At `K = 1` the sequence `1, 9/10, 0, 0, …`
+is the same phenomenon in miniature
+(`finiteLayer_one_not_sufficient`). No finite truncation of the
+Hausdorff conditions characterizes moment sequences. The full characterization is the
 Hausdorff–Bernstein–Widder theorem, not in Mathlib and not
 claimed here; this module is the finite layer and its exact
 limit, building on the completely-monotone direction in
@@ -113,7 +115,62 @@ theorem finiteLayer_one_not_sufficient :
   have := counterexample_order_two_fails
   linarith
 
+/-- The general-`K` counterexample family: `K, 1, 0, 0, …`. -/
+noncomputable def counterexampleFamily (K : ℕ) : ℕ → ℝ
+  | 0 => K
+  | 1 => 1
+  | _ + 2 => 0
+
+theorem iterDiff_counterexampleFamily_ge_two (K k m : ℕ) :
+    iterDiff k (counterexampleFamily K) (m + 2) = 0 := by
+  induction k with
+  | zero => simp [iterDiff, counterexampleFamily]
+  | succ k ih =>
+    rw [iterDiff, ih]
+    have h := ih (m := m + 1)
+    simp only [Nat.add_assoc] at h
+    rw [show m + 2 + 1 = (m + 1) + 2 by ring, h, sub_zero]
+
+theorem iterDiff_counterexampleFamily_one (K k : ℕ) :
+    iterDiff k (counterexampleFamily K) 1 = 1 := by
+  induction k with
+  | zero => simp [iterDiff, counterexampleFamily]
+  | succ k ih =>
+    rw [iterDiff, ih, iterDiff_counterexampleFamily_ge_two K k 0, sub_zero]
+
+theorem iterDiff_counterexampleFamily_zero (K k : ℕ) :
+    iterDiff k (counterexampleFamily K) 0 = (K : ℝ) - k := by
+  induction k with
+  | zero => simp [iterDiff, counterexampleFamily]
+  | succ k ih =>
+    rw [iterDiff, ih, iterDiff_counterexampleFamily_one]
+    push_cast
+    ring
+
+/-- **No finite layer suffices, every `K`:** for each finite `K`
+the sequence `K, 1, 0, 0, …` passes every Hausdorff condition of
+order `≤ K` and is not a Hausdorff moment sequence, failing
+order `K + 1` at `n = 0` by exactly `-1`. -/
+theorem finiteLayer_not_sufficient (K : ℕ) :
+    ∃ a : ℕ → ℝ, (∀ k ≤ K, ∀ n : ℕ, 0 ≤ iterDiff k a n) ∧
+      ¬ IsHausdorffMoment a := by
+  refine ⟨counterexampleFamily K, ?_, ?_⟩
+  · intro k hk n
+    match n with
+    | 0 =>
+      rw [iterDiff_counterexampleFamily_zero]
+      have : (k : ℝ) ≤ K := by exact_mod_cast hk
+      linarith
+    | 1 => rw [iterDiff_counterexampleFamily_one]; norm_num
+    | m + 2 => rw [iterDiff_counterexampleFamily_ge_two]
+  · intro h
+    have hnonneg := hausdorffMoment_iteratedDiff_nonneg h (K + 1) 0
+    rw [iterDiff_counterexampleFamily_zero] at hnonneg
+    push_cast at hnonneg
+    linarith
+
 end GppHausdorffFinite
 
 #print axioms GppHausdorffFinite.hausdorffMoment_iteratedDiff_nonneg
 #print axioms GppHausdorffFinite.finiteLayer_one_not_sufficient
+#print axioms GppHausdorffFinite.finiteLayer_not_sufficient
