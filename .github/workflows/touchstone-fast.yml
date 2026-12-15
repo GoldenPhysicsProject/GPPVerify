@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: operator D dilation generator
+      # Front: rung-zero domination
       MODULES: >-
-        GppVerify.RiemannHypothesis.OperatorDilationGenerator
+        GppVerify.RiemannHypothesis.RungZeroDomination
 
     steps:
       - uses: actions/checkout@v4
