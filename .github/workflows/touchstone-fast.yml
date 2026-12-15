@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: pin celestial window core
+      # Front: pin celestial Plancherel
       MODULES: >-
-        GppVerify.RiemannHypothesis.PinCelestialWindowCore
+        GppVerify.RiemannHypothesis.PinCelestialPlancherel
 
     steps:
       - uses: actions/checkout@v4
