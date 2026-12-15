@@ -81,7 +81,7 @@ theorem no_constant_weight_of_ratio_separation
     have hsub : (∫ r : ℝ, (rhoBar r - κ) * ‖hline x.1 r‖ ^ 2) =
         weightedProfile x - κ * unweightedProfile x := by
       unfold weightedProfile unweightedProfile
-      rw [← integral_sub (hint x).1 (hint x).2, ← integral_const_mul]
+      rw [← integral_const_mul, ← integral_sub (hint x).1 (hint x).2]
       refine integral_congr_ae (Filter.Eventually.of_forall fun r => ?_)
       ring
     rw [hsub] at h0
