@@ -679,7 +679,7 @@ theorem threeAdicCharacter_not_synchronized :
 
 /-- The counterexample is inversion-compatible: arithmetic composition
 and the involution hold, so those premises do not exclude it. -/
-theorem threeAdicCharacter_inv {q : ℚ} (hq : 0 < q) :
+theorem threeAdicCharacter_inv {q : ℚ} :
     threeAdicCharacter q⁻¹ = (threeAdicCharacter q)⁻¹ := by
   simp [threeAdicCharacter, padicValRat.inv, mul_neg, Circle.exp_neg]
 
@@ -699,7 +699,7 @@ theorem bounded_circle_character_not_synchronized :
     (∀ q : ℚ, ‖(threeAdicCharacter q : ℂ)‖ = 1) ∧
       ¬ ∃ t : ℝ, ∀ p : ℕ, p.Prime →
         threeAdicCharacter p = Circle.exp (t * Real.log p) :=
-  ⟨fun q => Circle.norm_coe _, threeAdicCharacter_not_synchronized⟩
+  ⟨fun _q => Circle.norm_coe _, threeAdicCharacter_not_synchronized⟩
 
 /-- The real lift of the counterexample is unbounded near the identity:
 a different condition from boundedness of the circle-valued character,
