@@ -21,9 +21,9 @@ assignments `φ_s` and `φ_0` remain distinct for `s ≠ 0`.
 The exponential character forgets displacements in `12πℤ`; the
 assignment retains them. Continuity selects the synchronized
 character, not a unique underlying assignment. Deriving continuity
-from two-sheet dynamics remains open; no hypothesis of the
-classification or the independence theorem is altered here, and no
-representation-level or operator-level independence is claimed.
+from two-sheet dynamics is the separate B2 derivation; the hypotheses
+of the classification and the independence theorem stand as stated,
+at assignment and character level.
 -/
 
 namespace GppBridge
