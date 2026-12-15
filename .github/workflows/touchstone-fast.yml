@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: constant-weight obstruction
+      # Front: Mobius cancellation matrix
       MODULES: >-
-        GppVerify.RiemannHypothesis.ConstantWeightObstruction
+        GppVerify.RiemannHypothesis.MobiusCancellationMatrix
 
     steps:
       - uses: actions/checkout@v4
