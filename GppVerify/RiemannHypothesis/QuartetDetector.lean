@@ -73,8 +73,18 @@ theorem twoState_determinant (A B u v T s : ℝ) :
   have hpyth2 : Real.cos (B * (2 * T + s)) ^ 2 +
       Real.sin (B * (2 * T + s)) ^ 2 = 1 :=
     Real.cos_sq_add_sin_sq _
-  nlinarith [hexp, hexp2, hpyth, hpyth2,
-    Real.exp_pos (-A * (4 * T + 2 * s))]
+  have hexp3 : Real.exp (-A * (2 * T)) * Real.exp (-A * (2 * T + 2 * s)) =
+      (Real.exp (-A * (2 * T + s))) ^ 2 := by rw [hexp, hexp2]
+  linear_combination
+    (4 * (u * Real.cos (B * (2 * T + s)) - v * Real.sin (B * (2 * T + s))) *
+      (u * Real.cos (B * (2 * T + s)) - v * Real.sin (B * (2 * T + s))) -
+      4 * (u ^ 2 + v ^ 2) * Real.sin (B * s) ^ 2) * hexp3 +
+    (-4 * Real.exp (-A * (4 * T + 2 * s)) *
+      (u * Real.cos (B * (2 * T + s)) - v * Real.sin (B * (2 * T + s))) ^ 2 +
+      4 * Real.exp (-A * (4 * T + 2 * s)) * (u ^ 2 + v ^ 2) *
+        Real.sin (B * s) ^ 2) * hpyth +
+    (4 * Real.exp (-A * (4 * T + 2 * s)) * (u ^ 2 + v ^ 2) *
+      Real.cos (B * s) ^ 2) * hpyth2
 
 /-- **Detection:** off-line (`sin(Bs) ≠ 0`) with `c ≠ 0`, the
 determinant is strictly negative at every `T`. -/
