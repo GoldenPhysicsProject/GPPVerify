@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: bridge theorem
+      # Front: pin celestial window core
       MODULES: >-
-        GppVerify.RiemannHypothesis.BridgeTheorem
+        GppVerify.RiemannHypothesis.PinCelestialWindowCore
 
     steps:
       - uses: actions/checkout@v4
