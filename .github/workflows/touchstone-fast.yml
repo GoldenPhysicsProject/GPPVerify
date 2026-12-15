@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: rung-zero domination
+      # Front: e_corr operator weight
       MODULES: >-
-        GppVerify.RiemannHypothesis.RungZeroDomination
+        GppVerify.RiemannHypothesis.ECorrOperatorWeight
 
     steps:
       - uses: actions/checkout@v4
