@@ -123,11 +123,11 @@ noncomputable def counterexampleFamily (K : ℕ) : ℕ → ℝ
 
 theorem iterDiff_counterexampleFamily_ge_two (K k m : ℕ) :
     iterDiff k (counterexampleFamily K) (m + 2) = 0 := by
-  induction k with
+  induction k generalizing m with
   | zero => simp [iterDiff, counterexampleFamily]
   | succ k ih =>
     rw [iterDiff, ih]
-    have h := ih (m := m + 1)
+    have h := ih (m + 1)
     simp only [Nat.add_assoc] at h
     rw [show m + 2 + 1 = (m + 1) + 2 by ring, h, sub_zero]
 
