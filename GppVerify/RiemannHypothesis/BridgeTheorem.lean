@@ -47,7 +47,7 @@ theorem log_prime_int_independent {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
     simp only [Int.cast_zero, zero_mul] at h
     have : (m : ℝ) = 0 := by
       by_contra hm
-      exact absurd h (mul_ne_zero hm hlogq.ne')
+      exact absurd h (Ne.symm (mul_ne_zero hm hlogq.ne'))
     exact_mod_cast this
   by_cases hm : m = 0
   · refine ⟨?_, hm⟩
@@ -55,14 +55,18 @@ theorem log_prime_int_independent {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
     simp only [Int.cast_zero, zero_mul] at h
     have : (n : ℝ) = 0 := by
       by_contra hn'
-      exact absurd h (mul_ne_zero hn' hlogp.ne')
+      exact absurd h (Ne.symm (mul_ne_zero hn' hlogp.ne'))
     exact_mod_cast this
   exfalso
   have hpow : (p : ℝ) ^ n = (q : ℝ) ^ m := by
     have e1 : Real.exp ((n : ℝ) * Real.log p) = (p : ℝ) ^ n := by
-      rw [Real.exp_int_mul, Real.exp_log (by exact_mod_cast hp.pos)]
+      rw [show (n : ℝ) * Real.log p = Real.log p * n by ring,
+        ← Real.rpow_def_of_pos (by exact_mod_cast hp.pos),
+        Real.rpow_intCast]
     have e2 : Real.exp ((m : ℝ) * Real.log q) = (q : ℝ) ^ m := by
-      rw [Real.exp_int_mul, Real.exp_log (by exact_mod_cast hq.pos)]
+      rw [show (m : ℝ) * Real.log q = Real.log q * m by ring,
+        ← Real.rpow_def_of_pos (by exact_mod_cast hq.pos),
+        Real.rpow_intCast]
     rw [← e1, ← e2, h]
   have hsign : (0 < n ∧ 0 < m) ∨ (n < 0 ∧ m < 0) := by
     by_cases hnpos : 0 < n
@@ -94,10 +98,10 @@ theorem log_prime_int_independent {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
     have hqb : (q ^ b).factorization p = 0 := by
       rw [Nat.factorization_pow, Nat.Prime.factorization hq]
       simp [Finsupp.single_apply, hpq]
-    rw [hpa, hqb] at hfact
     have ha : a = 0 := by
-      have := Finsupp.ext_iff.mp hfact p
-      simpa using this
+      have happ := Finsupp.ext_iff.mp hfact p
+      rw [hpa, hqb] at happ
+      exact happ
     refine ⟨ha, ?_⟩
     rw [ha] at hab
     simp only [pow_zero] at hab
@@ -187,14 +191,14 @@ theorem displacement_prime_ne_two_three {p : ℕ} (hp : p.Prime)
     have hnat : padicValRat 2 ((p : ℕ) : ℚ) = 0 := by
       rw [padicValRat.of_nat,
         padicValNat.eq_zero_of_not_dvd (fun hdvd =>
-          h2 ((Nat.prime_dvd_prime_iff_eq (by norm_num) hp).mp hdvd))]
+          h2 ((Nat.prime_dvd_prime_iff_eq (by norm_num) hp).mp hdvd).symm)]
       simp
     exact_mod_cast hnat
   have hv3 : padicValRat 3 (p : ℚ) = 0 := by
     have hnat : padicValRat 3 ((p : ℕ) : ℚ) = 0 := by
       rw [padicValRat.of_nat,
         padicValNat.eq_zero_of_not_dvd (fun hdvd =>
-          h3 ((Nat.prime_dvd_prime_iff_eq (by norm_num) hp).mp hdvd))]
+          h3 ((Nat.prime_dvd_prime_iff_eq (by norm_num) hp).mp hdvd).symm)]
       simp
     exact_mod_cast hnat
   simp [displacement, hv2, hv3]
@@ -273,9 +277,9 @@ theorem displacedPhase_continuous_iff (s : ℝ) :
       have : (4 * Real.pi * m2 : ℝ) = 6 * Real.pi * m3 := by
         rw [← hs2, hs3]
       have h2 : (2 * m2 : ℝ) = 3 * m3 := by
-        have := mul_right_cancel₀ hpi (a := (2 * m2 : ℝ))
-          (b := (3 * m3 : ℝ)) (by push_cast; linarith [this])
-        exact this
+        exact mul_right_cancel₀ hpi (a := (2 * (m2 : ℝ)))
+          (b := Real.pi) (c := (3 * (m3 : ℝ)))
+          (by push_cast; linarith [this])
       exact_mod_cast h2
     refine ⟨m2 - m3, ?_⟩
     rw [hs2]
