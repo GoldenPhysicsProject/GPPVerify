@@ -79,6 +79,7 @@ theorem quarterTurn_fixed_eq_zero {x : SkyPlane}
   have h1 : x 0 = x 1 := by
     have := congrFun h 1
     simpa [quarterTurn] using this
+  have hx1 : x 1 = 0 := by linarith
   funext i
   fin_cases i <;> simp_all
 
