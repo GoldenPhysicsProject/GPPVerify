@@ -48,7 +48,8 @@ signed difference of a Hausdorff moment sequence is nonnegative. -/
 theorem hausdorffMoment_iteratedDiff_nonneg {a : ℕ → ℝ}
     (ha : IsHausdorffMoment a) (k n : ℕ) :
     0 ≤ iterDiff k a n := by
-  obtain ⟨μ, _hfin, _hμ, hrep⟩ := ha
+  obtain ⟨μ, hfin, _hμ, hrep⟩ := ha
+  haveI := hfin
   have key : ∀ k n : ℕ,
       iterDiff k a n = ∫ x in Set.Icc (0 : ℝ) 1, x ^ n * (1 - x) ^ k ∂μ := by
     intro k
@@ -61,7 +62,7 @@ theorem hausdorffMoment_iteratedDiff_nonneg {a : ℕ → ℝ}
       rw [iterDiff, ih n, ih (n + 1), ← integral_sub]
       · refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
         ring
-      · refine Integrable.mono' (integrableOn_const (s := Set.Icc (0:ℝ) 1) (c := (1:ℝ)))
+      · refine Integrable.mono' (integrableOn_const (s := Set.Icc (0:ℝ) 1) (C := (1:ℝ)))
           ?_ ?_
         · exact ((continuous_pow n).mul (continuous_const.sub continuous_id |>.pow k)).aestronglyMeasurable
         · refine (ae_restrict_mem measurableSet_Icc).mono fun x hx => ?_
@@ -70,7 +71,7 @@ theorem hausdorffMoment_iteratedDiff_nonneg {a : ℕ → ℝ}
           exact mul_le_one₀ (pow_le_one₀ hx.1 hx.2)
             (pow_nonneg (sub_nonneg.mpr hx.2) k)
             (pow_le_one₀ (sub_nonneg.mpr hx.2) (by linarith [hx.1]))
-      · refine Integrable.mono' (integrableOn_const (s := Set.Icc (0:ℝ) 1) (c := (1:ℝ)))
+      · refine Integrable.mono' (integrableOn_const (s := Set.Icc (0:ℝ) 1) (C := (1:ℝ)))
           ?_ ?_
         · exact ((continuous_pow (n+1)).mul (continuous_const.sub continuous_id |>.pow k)).aestronglyMeasurable
         · refine (ae_restrict_mem measurableSet_Icc).mono fun x hx => ?_
