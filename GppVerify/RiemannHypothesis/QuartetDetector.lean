@@ -34,6 +34,18 @@ in real form. -/
 noncomputable def twoStateKernel (A B u v t : ℝ) : ℝ :=
   2 * Real.exp (-A * t) * (u * Real.cos (B * t) - v * Real.sin (B * t))
 
+/-- Abstract determinant algebra in rotated coordinates. -/
+theorem determinant_algebra (X Y c sn e1 e2 em E w : ℝ)
+    (hexp : e1 * e2 = E) (hexp2 : em ^ 2 = E)
+    (hpyth : c ^ 2 + sn ^ 2 = 1) (hXY : X ^ 2 + Y ^ 2 = w) :
+    (2 * e1 * (X * c + Y * sn)) * (2 * e2 * (X * c - Y * sn)) -
+        (2 * em * X) ^ 2 = -4 * w * E * sn ^ 2 := by
+  linear_combination
+    (4 * (X * c + Y * sn) * (X * c - Y * sn)) * hexp +
+    (-4 * X ^ 2) * hexp2 +
+    (8 * E * X ^ 2) * hpyth +
+    (-4 * E * sn ^ 2) * hXY
+
 /-- **Exact determinant identity** for the two-state kernel. -/
 theorem twoState_determinant (A B u v T s : ℝ) :
     twoStateKernel A B u v (2 * T) * twoStateKernel A B u v (2 * T + 2 * s) -
@@ -69,16 +81,14 @@ theorem twoState_determinant (A B u v T s : ℝ) :
       Real.exp (-A * (4 * T + 2 * s)) := by
     rw [sq, ← Real.exp_add]; congr 1; ring
   rw [hleft, hright, hmid, hφ]
-  generalize hXgen : X = X
-  generalize hYgen : Y = Y
   have hpyth : Real.cos (B * s) ^ 2 + Real.sin (B * s) ^ 2 = 1 :=
     Real.cos_sq_add_sin_sq _
-  linear_combination
-    (4 * (X * Real.cos (B * s) + Y * Real.sin (B * s)) *
-      (X * Real.cos (B * s) - Y * Real.sin (B * s))) * hexp +
-    (-4 * X ^ 2) * hexp2 +
-    (8 * Real.exp (-A * (4 * T + 2 * s)) * X ^ 2) * hpyth +
-    (-4 * Real.exp (-A * (4 * T + 2 * s)) * Real.sin (B * s) ^ 2) * hXY
+  have h := determinant_algebra X Y (Real.cos (B * s)) (Real.sin (B * s))
+    (Real.exp (-A * (2 * T))) (Real.exp (-A * (2 * T + 2 * s)))
+    (Real.exp (-A * (2 * T + s))) (Real.exp (-A * (4 * T + 2 * s)))
+    (u ^ 2 + v ^ 2) hexp hexp2 hpyth hXY
+  rw [h]
+  ring
 
 /-- **Detection:** off-line (`sin(Bs) ≠ 0`) with `c ≠ 0`, the
 determinant is strictly negative at every `T`. -/
