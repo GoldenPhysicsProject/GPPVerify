@@ -9,8 +9,9 @@ import Mathlib.Tactic
 /-!
 # `e_corr` in operator-weight form: `w = ρ̄`
 
-The constant-weight form of `e_corr` on the pole-killed window core
-is dead. Numeric evaluation on explicit pole-killed window
+The constant-weight conjecture for `e_corr` on the pole-killed
+window core is **false**, explicitly marked so and preserved as
+the regression record, not silently replaced. Numeric evaluation on explicit pole-killed window
 functions (even bump basis with first harmonic adjusted to kill
 both exponential moments), ratio of the `ρ̄`-weighted integral to
 the unweighted integral: `L = 0.2` gives `1.976`, `L = 0.4` gives
@@ -33,8 +34,9 @@ against that weight. On the core:
   the ratios above are why that case cannot serve.
 -/
 
-open Complex MeasureTheory GppPinCelestial GppWindowCancellation
-  GppArithmeticReflection GppArchimedeanId GppXiZeroCounting
+open Complex MeasureTheory Set GppMeyerSpectralWeil GppPacketPairing
+  GppWindowCancellation GppWeilCriterion GppXiZeroCounting
+  GppArithmeticReflection GppArchimedeanId GppPinCelestial
 
 namespace GppECorrOperatorWeight
 
