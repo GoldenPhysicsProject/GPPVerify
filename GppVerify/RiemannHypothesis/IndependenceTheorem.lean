@@ -66,7 +66,8 @@ theorem displacedAssignment_premises (s : ℝ) :
   constructor
   · intro q r hq hr
     simp only [displacedAssignment, Rat.cast_mul,
-      Real.log_mul (by exact_mod_cast hq.ne') (by exact_mod_cast hr.ne'),
+      Real.log_mul (show (q : ℝ) ≠ 0 by exact_mod_cast hq.ne')
+        (show (r : ℝ) ≠ 0 by exact_mod_cast hr.ne'),
       displacement_mul hq.ne' hr.ne']
     ring
   · intro q hq
@@ -126,7 +127,8 @@ theorem transposedAssignment_premises :
   constructor
   · intro q r hq hr
     simp only [transposedAssignment, Rat.cast_mul,
-      Real.log_mul (by exact_mod_cast hq.ne') (by exact_mod_cast hr.ne'),
+      Real.log_mul (show (q : ℝ) ≠ 0 by exact_mod_cast hq.ne')
+        (show (r : ℝ) ≠ 0 by exact_mod_cast hr.ne'),
       padicValRat.mul hq.ne' hr.ne', Int.cast_add]
     ring
   · intro q hq
@@ -143,10 +145,9 @@ theorem transposedAssignment_two :
       simp
     exact_mod_cast hnat
   simp [transposedAssignment, h2, h3]
-  ring
 
 theorem transposedAssignment_ne_mellin :
-    transposedAssignment ≠ fun q => Real.log q := by
+    transposedAssignment ≠ fun q : ℚ => Real.log (q : ℝ) := by
   intro h
   have h2 := congrFun h 2
   rw [transposedAssignment_two] at h2
@@ -168,25 +169,27 @@ theorem displacedAssignment_one_order_violation :
   refine ⟨hq1, ?_⟩
   have hv2 : padicValRat 2 ((3 : ℚ) ^ 53 / (2 : ℚ) ^ 84) = -84 := by
     rw [padicValRat.div (by positivity) (by positivity),
-      padicValRat.pow, padicValRat.pow,
-      padicValRat.self (by norm_num : 1 < 2)]
+      padicValRat.pow, padicValRat.pow]
     have h3 : padicValRat 2 (3 : ℚ) = 0 := by
       have hnat : padicValRat 2 ((3 : ℕ) : ℚ) = 0 := by
         rw [padicValRat.of_nat, padicValNat.eq_zero_of_not_dvd (by norm_num)]
         simp
       exact_mod_cast hnat
-    rw [h3]
+    have hself : padicValRat 2 (2 : ℚ) = 1 :=
+      padicValRat.self (by norm_num)
+    rw [h3, hself]
     norm_num
   have hv3 : padicValRat 3 ((3 : ℚ) ^ 53 / (2 : ℚ) ^ 84) = 53 := by
     rw [padicValRat.div (by positivity) (by positivity),
-      padicValRat.pow, padicValRat.pow,
-      padicValRat.self (by norm_num : 1 < 3)]
+      padicValRat.pow, padicValRat.pow]
     have h2 : padicValRat 3 (2 : ℚ) = 0 := by
       have hnat : padicValRat 3 ((2 : ℕ) : ℚ) = 0 := by
         rw [padicValRat.of_nat, padicValNat.eq_zero_of_not_dvd (by norm_num)]
         simp
       exact_mod_cast hnat
-    rw [h2]
+    have hself : padicValRat 3 (3 : ℚ) = 1 :=
+      padicValRat.self (by norm_num)
+    rw [h2, hself]
     norm_num
   have hdisp : displacement ((3 : ℚ) ^ 53 / (2 : ℚ) ^ 84) = -73 / 3 := by
     simp [displacement, hv2, hv3]
