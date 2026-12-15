@@ -4,16 +4,21 @@ Authors: Daniel Toupin (with AI assistance: Touchstone)
 -/
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
+import GppVerify.RiemannHypothesis.StructuralPhaseNonuniqueness
 import Mathlib.Tactic
 
 /-!
 # Independence theorem: displaced arithmetic assignments
 
-The established assignment-level premises are composition
+The established premises are composition
 `φ(qr) = φ(q) + φ(r)` for positive rationals and inversion
 antisymmetry `φ(q⁻¹) = -φ(q)`, the assignment form of parity
-covariance. The geometric sector is fixed throughout; the arithmetic
-assignment varies. The displaced family
+covariance, together with the Theorem A geometric premises on the
+doubled sewing operator: Hermiticity, indefiniteness, sheet-swap
+compatibility, and spectrum in characteristic-polynomial form. Every
+displaced model below discharges the complete premise set, geometric
+and assignment-level together, with the sewing operator conjugated by
+the displaced phases at the prime labels `2` and `3`. The displaced family
 `φ_s(q) = log q + s * (v₂(q)/2 + v₃(q)/3)` satisfies both premises for
 every real `s`, and distinct parameters give distinct assignments.
 Hence the premises do not uniquely derive the Mellin assignment
@@ -210,6 +215,67 @@ theorem displacedAssignment_one_order_violation :
   simp only [displacedAssignment, hdisp]
   linarith
 
+/-- Displaced phases at the two prime labels of the finite geometric
+sector: the assignment values at `2` and `3`. -/
+noncomputable def displacedPhases (s : ℝ) : Fin 2 → ℝ :=
+  ![displacedAssignment s 2, displacedAssignment s 3]
+
+/-- The complete premise set, geometric and assignment-level together:
+composition and inversion antisymmetry for the assignment, and for the
+displaced sewing operator Hermiticity, indefiniteness, sheet-swap
+compatibility, and spectrum equal to the undisplaced sewing operator
+in characteristic-polynomial form. -/
+def CompletePremises (s : ℝ) (A : Matrix (Fin 2) (Fin 2) ℂ) : Prop :=
+  AssignmentPremises (displacedAssignment s) ∧
+    (GppStructuralPhase.sewingTheta (displacedPhases s) A).IsHermitian ∧
+    (∃ u v : Fin 2 ⊕ Fin 2 → ℂ,
+      0 < (GppStructuralPhase.quadForm
+        (GppStructuralPhase.sewingTheta (displacedPhases s) A) u).re ∧
+        (GppStructuralPhase.quadForm
+          (GppStructuralPhase.sewingTheta (displacedPhases s) A) v).re < 0) ∧
+    GppStructuralPhase.sheetSwap *
+        GppStructuralPhase.sewingTheta (displacedPhases s) A *
+        GppStructuralPhase.sheetSwap =
+      GppStructuralPhase.sewingTheta (displacedPhases s) A ∧
+    (GppStructuralPhase.sewingTheta (displacedPhases s) A).charpoly =
+      (GppStructuralPhase.sewing A).charpoly
+
+/-- Exact preservation of the complete premise set: every displaced
+model, for every real parameter `s` and every nonzero Hermitian
+sewing block `A`, satisfies the geometric premises and the assignment
+premises together. Nothing is carried by framing; each premise is
+discharged by the Theorem A structural results. -/
+theorem displacedModel_completePremises (s : ℝ)
+    {A : Matrix (Fin 2) (Fin 2) ℂ} (hA : A.IsHermitian) (hA0 : A ≠ 0) :
+    CompletePremises s A :=
+  ⟨displacedAssignment_premises s,
+    GppStructuralPhase.sewingTheta_isHermitian hA _,
+    GppStructuralPhase.sewingTheta_indefinite hA hA0 _,
+    GppStructuralPhase.swap_sewingTheta_swap _ A,
+    GppStructuralPhase.charpoly_sewingTheta _ A⟩
+
+/-- Non-derivability against the complete premise set: models
+satisfying every geometric and assignment premise together still do
+not uniquely give the Mellin assignment. The displaced model at
+`s = 1` is the counterexample, with the concrete nonzero Hermitian
+block `!![0, 1; 1, 0]`. -/
+theorem completePremises_do_not_uniquely_derive_mellin :
+    ¬ ∀ s : ℝ, CompletePremises s !![0, 1; 1, 0] →
+      ∀ q : ℚ, 0 < q → displacedAssignment s q = Real.log q := by
+  intro h
+  have hA : (!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) ℂ).IsHermitian := by
+    rw [Matrix.IsHermitian, Matrix.conjTranspose]
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [Matrix.transpose]
+  have hA0 : (!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) ℂ) ≠ 0 := by
+    intro hzero
+    have := congrFun (congrFun hzero 0) 1
+    simp at this
+  have h1 := h 1 (displacedModel_completePremises 1 hA hA0) 2
+    (by norm_num)
+  rw [displacedAssignment_two] at h1
+  norm_num at h1
+
 end GppIndependence
 
 #print axioms GppIndependence.displacedAssignment_premises
@@ -218,3 +284,5 @@ end GppIndependence
 #print axioms GppIndependence.transposedAssignment_premises
 #print axioms GppIndependence.transposedAssignment_ne_mellin
 #print axioms GppIndependence.displacedAssignment_one_order_violation
+#print axioms GppIndependence.displacedModel_completePremises
+#print axioms GppIndependence.completePremises_do_not_uniquely_derive_mellin
