@@ -40,51 +40,43 @@ theorem twoState_determinant (A B u v T s : ℝ) :
         twoStateKernel A B u v (2 * T + s) ^ 2 =
       -4 * (u ^ 2 + v ^ 2) * Real.exp (-A * (4 * T + 2 * s)) *
         Real.sin (B * s) ^ 2 := by
-  unfold twoStateKernel
+  set θ := B * (2 * T + s) with hθ
+  set φ := B * s with hφ
+  set X := u * Real.cos θ - v * Real.sin θ with hX
+  set Y := u * Real.sin θ + v * Real.cos θ with hY
+  have hXY : X ^ 2 + Y ^ 2 = u ^ 2 + v ^ 2 := by
+    rw [hX, hY]
+    have h := Real.cos_sq_add_sin_sq θ
+    nlinarith [h]
+  have hmid : twoStateKernel A B u v (2 * T + s) =
+      2 * Real.exp (-A * (2 * T + s)) * X := rfl
+  have hleft : twoStateKernel A B u v (2 * T) =
+      2 * Real.exp (-A * (2 * T)) * (X * Real.cos φ + Y * Real.sin φ) := by
+    unfold twoStateKernel
+    have h1 : B * (2 * T) = θ - φ := by rw [hθ, hφ]; ring
+    rw [h1, Real.cos_sub, Real.sin_sub, hX, hY]
+    ring
+  have hright : twoStateKernel A B u v (2 * T + 2 * s) =
+      2 * Real.exp (-A * (2 * T + 2 * s)) * (X * Real.cos φ - Y * Real.sin φ) := by
+    unfold twoStateKernel
+    have h1 : B * (2 * T + 2 * s) = θ + φ := by rw [hθ, hφ]; ring
+    rw [h1, Real.cos_add, Real.sin_add, hX, hY]
+    ring
   have hexp : Real.exp (-A * (2 * T)) * Real.exp (-A * (2 * T + 2 * s)) =
       Real.exp (-A * (4 * T + 2 * s)) := by
     rw [← Real.exp_add]; congr 1; ring
   have hexp2 : (Real.exp (-A * (2 * T + s))) ^ 2 =
       Real.exp (-A * (4 * T + 2 * s)) := by
     rw [sq, ← Real.exp_add]; congr 1; ring
-  have hcos : Real.cos (B * (2 * T + 2 * s)) =
-      Real.cos (B * (2 * T + s)) * Real.cos (B * s) -
-        Real.sin (B * (2 * T + s)) * Real.sin (B * s) := by
-    have : B * (2 * T + 2 * s) = B * (2 * T + s) + B * s := by ring
-    rw [this, Real.cos_add]
-  have hsin : Real.sin (B * (2 * T + 2 * s)) =
-      Real.sin (B * (2 * T + s)) * Real.cos (B * s) +
-        Real.cos (B * (2 * T + s)) * Real.sin (B * s) := by
-    have : B * (2 * T + 2 * s) = B * (2 * T + s) + B * s := by ring
-    rw [this, Real.sin_add]
-  have hcos0 : Real.cos (B * (2 * T)) =
-      Real.cos (B * (2 * T + s)) * Real.cos (B * s) +
-        Real.sin (B * (2 * T + s)) * Real.sin (B * s) := by
-    have : B * (2 * T) = B * (2 * T + s) - B * s := by ring
-    rw [this, Real.cos_sub]
-  have hsin0 : Real.sin (B * (2 * T)) =
-      Real.sin (B * (2 * T + s)) * Real.cos (B * s) -
-        Real.cos (B * (2 * T + s)) * Real.sin (B * s) := by
-    have : B * (2 * T) = B * (2 * T + s) - B * s := by ring
-    rw [this, Real.sin_sub]
-  rw [hcos, hsin, hcos0, hsin0]
+  rw [hleft, hright, hmid, hφ]
   have hpyth : Real.cos (B * s) ^ 2 + Real.sin (B * s) ^ 2 = 1 :=
     Real.cos_sq_add_sin_sq _
-  have hpyth2 : Real.cos (B * (2 * T + s)) ^ 2 +
-      Real.sin (B * (2 * T + s)) ^ 2 = 1 :=
-    Real.cos_sq_add_sin_sq _
-  have hexp3 : Real.exp (-A * (2 * T)) * Real.exp (-A * (2 * T + 2 * s)) =
-      (Real.exp (-A * (2 * T + s))) ^ 2 := by rw [hexp, hexp2]
   linear_combination
-    (4 * (u * Real.cos (B * (2 * T + s)) - v * Real.sin (B * (2 * T + s))) *
-      (u * Real.cos (B * (2 * T + s)) - v * Real.sin (B * (2 * T + s))) -
-      4 * (u ^ 2 + v ^ 2) * Real.sin (B * s) ^ 2) * hexp3 +
-    (-4 * Real.exp (-A * (4 * T + 2 * s)) *
-      (u * Real.cos (B * (2 * T + s)) - v * Real.sin (B * (2 * T + s))) ^ 2 +
-      4 * Real.exp (-A * (4 * T + 2 * s)) * (u ^ 2 + v ^ 2) *
-        Real.sin (B * s) ^ 2) * hpyth +
-    (4 * Real.exp (-A * (4 * T + 2 * s)) * (u ^ 2 + v ^ 2) *
-      Real.cos (B * s) ^ 2) * hpyth2
+    (4 * (X * Real.cos (B * s) + Y * Real.sin (B * s)) *
+      (X * Real.cos (B * s) - Y * Real.sin (B * s))) * hexp +
+    (-4 * X ^ 2) * hexp2 +
+    (-4 * Real.exp (-A * (4 * T + 2 * s)) * X ^ 2) * hpyth +
+    (-4 * Real.exp (-A * (4 * T + 2 * s)) * Real.sin (B * s) ^ 2) * hXY
 
 /-- **Detection:** off-line (`sin(Bs) ≠ 0`) with `c ≠ 0`, the
 determinant is strictly negative at every `T`. -/
