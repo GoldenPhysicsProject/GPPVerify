@@ -109,7 +109,7 @@ theorem mobius_mul_zeta_apply (N : ℕ) (a b : Idx N) :
       have hre : ∑ k ∈ (a.1 * e).divisors.filter (a.1 ∣ ·),
             ((μ (k / a.1) : ℤ) : ℚ)
           = ∑ d ∈ e.divisors, ((μ d : ℤ) : ℚ) := by
-        refine Finset.sum_bij' (fun k => k / a.1) (fun d => a.1 * d)
+        refine Finset.sum_nbij' (fun k => k / a.1) (fun d => a.1 * d)
           ?_ ?_ ?_ ?_ ?_
         · intro k hk
           obtain ⟨hkd, hka⟩ := Finset.mem_filter.1 hk
