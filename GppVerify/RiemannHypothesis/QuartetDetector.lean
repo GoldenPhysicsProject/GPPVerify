@@ -43,7 +43,7 @@ theorem determinant_algebra (X Y c sn e1 e2 em E w : ℝ)
   linear_combination
     (4 * (X * c + Y * sn) * (X * c - Y * sn)) * hexp +
     (-4 * X ^ 2) * hexp2 +
-    (8 * E * X ^ 2) * hpyth +
+    (-4 * E * X ^ 2) * hpyth +
     (-4 * E * sn ^ 2) * hXY
 
 /-- **Exact determinant identity** for the two-state kernel. -/
@@ -88,7 +88,6 @@ theorem twoState_determinant (A B u v T s : ℝ) :
     (Real.exp (-A * (2 * T + s))) (Real.exp (-A * (4 * T + 2 * s)))
     (u ^ 2 + v ^ 2) hexp hexp2 hpyth hXY
   rw [h]
-  ring
 
 /-- **Detection:** off-line (`sin(Bs) ≠ 0`) with `c ≠ 0`, the
 determinant is strictly negative at every `T`. -/
