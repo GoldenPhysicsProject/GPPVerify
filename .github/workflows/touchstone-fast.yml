@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: pin celestial Plancherel
+      # Front: operator D dilation generator
       MODULES: >-
-        GppVerify.RiemannHypothesis.PinCelestialPlancherel
+        GppVerify.RiemannHypothesis.OperatorDilationGenerator
 
     steps:
       - uses: actions/checkout@v4
