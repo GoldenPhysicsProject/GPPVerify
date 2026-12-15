@@ -55,7 +55,7 @@ theorem log_prime_int_independent {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
     simp only [Int.cast_zero, zero_mul] at h
     have : (n : ℝ) = 0 := by
       by_contra hn'
-      exact absurd h (Ne.symm (mul_ne_zero hn' hlogp.ne'))
+      exact absurd h (mul_ne_zero hn' hlogp.ne')
     exact_mod_cast this
   exfalso
   have hpow : (p : ℝ) ^ n = (q : ℝ) ^ m := by
@@ -288,8 +288,7 @@ theorem displacedPhase_continuous_iff (s : ℝ) :
       have : (2 * m2 : ℝ) = 3 * m3 := by exact_mod_cast hrel
       push_cast
       linarith
-    rw [hrel']
-    ring
+    linear_combination 12 * Real.pi * hrel'
   · rintro ⟨k, hk⟩
     intro ε hε
     obtain ⟨δ, hδ, hδε⟩ := displacedPhase_zero_continuous ε hε
