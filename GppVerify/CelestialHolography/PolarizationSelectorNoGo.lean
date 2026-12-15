@@ -18,16 +18,18 @@ yet they have no common nonzero fixed vector. A canonical
 selector would output a nonzero vector fixed by every symmetry of
 the structure; none exists (`no_canonical_polarization_selector`).
 
-Type mismatch behind the no-go: a sky plane is Lagrangian for the
-ambient form (`skyForm_self`), while a slice carries a
-nondegenerate symplectic form (`skyForm_nondegenerate`); no
-structure-preserving identification selects a polarization vector
-inside the plane.
+Type mismatch behind the no-go: on this finite model `skyForm`
+is symplectic — alternating (`skyForm_self`) and nondegenerate
+(`skyForm_nondegenerate`). The Lagrangian object in the geometric
+picture is the sky plane inside the ambient space, not this
+two-dimensional model; no structure-preserving identification
+selects a polarization vector inside the plane.
 
-What is canonical is projective: rays are preserved as rays under
-rescaling gauge (`ray_scaling`), and the intertwiner is canonical
-projectively with `e`-transition the identity on ray coordinates.
-That gauge-cocycle layer is next in the sequence
+What survives the no-go is projective in form: rays are preserved
+as rays under rescaling gauge (`ray_scaling`). Whether the
+intertwiner is canonical projectively, with `e`-transition the
+identity on ray coordinates, is the gauge-cocycle layer next in
+the sequence
 (`PolarizationGaugeCocycle`, `RankTwoProjectiveSystem`,
 Contact/Sky instantiations, `SkyContactIntertwiner` unique up to
 sign, LeBrun external named).
@@ -62,8 +64,7 @@ theorem quarterTurn_preserves_skyForm (x y : SkyPlane) :
 /-- The boost preserves the sky form. -/
 theorem boost_preserves_skyForm (t : ℝ) (x y : SkyPlane) :
     skyForm (boost t x) (boost t y) = skyForm x y := by
-  simp only [skyForm, boost, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons]
+  simp only [skyForm, boost, Matrix.cons_val_zero, Matrix.cons_val_one]
   have h : Real.exp t * Real.exp (-t) = 1 := by
     rw [← Real.exp_add]; simp
   have h2 : Real.exp (-t) * Real.exp t = 1 := by
@@ -91,13 +92,14 @@ theorem no_canonical_polarization_selector :
   rintro ⟨e, hne, hfix⟩
   exact hne (quarterTurn_fixed_eq_zero hfix)
 
-/-- Sky plane is Lagrangian: the form vanishes on the diagonal. -/
+/-- Alternating property of the symplectic form: it vanishes on
+the diagonal. -/
 theorem skyForm_self (x : SkyPlane) : skyForm x x = 0 := by
   simp [skyForm]; ring
 
 /-- Slice form is nondegenerate: a vector pairing to zero with
-everything is zero. Lagrangian sky plane versus symplectic slice
-is the type mismatch behind the no-go. -/
+everything is zero. Together with the alternating property this
+makes `skyForm` symplectic on the finite model. -/
 theorem skyForm_nondegenerate {x : SkyPlane}
     (h : ∀ y : SkyPlane, skyForm x y = 0) : x = 0 := by
   have h0 := h ![0, 1]
