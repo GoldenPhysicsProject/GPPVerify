@@ -69,6 +69,8 @@ theorem twoState_determinant (A B u v T s : ℝ) :
       Real.exp (-A * (4 * T + 2 * s)) := by
     rw [sq, ← Real.exp_add]; congr 1; ring
   rw [hleft, hright, hmid, hφ]
+  generalize hXgen : X = X
+  generalize hYgen : Y = Y
   have hpyth : Real.cos (B * s) ^ 2 + Real.sin (B * s) ^ 2 = 1 :=
     Real.cos_sq_add_sin_sq _
   linear_combination
