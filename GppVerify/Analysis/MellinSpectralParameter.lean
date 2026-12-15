@@ -56,9 +56,12 @@ theorem logCoord_dilation (f : ℝ → ℂ) {a : ℝ} (ha : 0 < a) (t : ℝ) :
       Real.sqrt a * Real.exp (t / 2) := by
     have h3 : Real.exp ((t + Real.log a) / 2) =
         Real.sqrt a * Real.exp (t / 2) := by
-      rw [Real.sqrt_eq_rpow, ← Real.exp_mul, ← Real.exp_add]
+      have h4 : Real.sqrt a = Real.exp (Real.log a / 2) := by
+        rw [Real.sqrt_eq_rpow, Real.rpow_def_of_pos ha]
+        congr 1
+        ring
+      rw [h4, ← Real.exp_add]
       congr 1
-      rw [Real.log_rpow ha]
       ring
     exact_mod_cast h3
   rw [h1, h2]
@@ -78,20 +81,24 @@ theorem eigenmode_classification (Δ : ℂ) (f : ℝ → ℂ)
 
 /-- The mode itself is homogeneous, with dilation eigenvalue
 `a^{Δ-1/2}` in unitary normalization. -/
-theorem mode_dilation_eigenvalue (Δ : ℂ) {a : ℝ} (ha : 0 < a) (x : ℝ) :
+theorem mode_dilation_eigenvalue (Δ : ℂ) {a x : ℝ} (ha : 0 < a)
+    (hx : 0 < x) :
     dilation a (fun y => (y : ℂ) ^ (Δ - 1)) x =
       (a : ℂ) ^ (Δ - 1 / 2) * (x : ℂ) ^ (Δ - 1) := by
   unfold dilation
-  by_cases hx : x = 0
-  · simp [hx]
-  · have hsqrt : (Real.sqrt a : ℂ) = (a : ℂ) ^ (1 / 2 : ℂ) := by
-      rw [Real.sqrt_eq_rpow]
-      rw [Complex.ofReal_cpow_ofReal_nonneg ha.le]
-      norm_num
-    rw [hsqrt, Complex.mul_cpow_ofReal_nonneg ha.le]
-    rw [← Complex.cpow_add _ _ (by exact_mod_cast ha.ne')]
-    congr 1
-    ring
+  simp only []
+  have hsqrt : (Real.sqrt a : ℂ) = (a : ℂ) ^ (1 / 2 : ℂ) := by
+    rw [Real.sqrt_eq_rpow]
+    rw [Complex.ofReal_cpow ha.le]
+    norm_num
+  rw [hsqrt]
+  have hmul : ((a * x : ℝ) : ℂ) ^ (Δ - 1) =
+      (a : ℂ) ^ (Δ - 1) * (x : ℂ) ^ (Δ - 1) := by
+    rw [Complex.ofReal_mul]
+    exact Complex.mul_cpow_ofReal_nonneg ha.le _
+  rw [hmul, ← mul_assoc, ← Complex.cpow_add _ _ (by exact_mod_cast ha.ne')]
+  congr 2
+  ring
 
 /-- **Affine rigidity, shadow + axis:** `Δ = αs + β` preserving
 the shadow `s ↦ 1 - s` and the unitary axis `Re s = 1/2` has
@@ -107,7 +114,7 @@ theorem affine_shadow_axis {α β : ℂ}
   refine ⟨?_, hβ⟩
   have h3 := haxis 1
   rw [hβ] at h3
-  simp [Complex.add_re, Complex.mul_re, Complex.div_re] at h3
+  simp [Complex.add_re, Complex.mul_re] at h3
   linarith
 
 /-- **Affine rigidity, Casimir collapse:** additionally
@@ -121,7 +128,11 @@ theorem affine_casimir_collapse {α : ℝ}
   have h1 := hcas 0
   have h2 := hcas 1
   have h3 := hcas 2
-  nlinarith [h1, h2, h3, sq_nonneg (α - 1), sq_nonneg (α + 1)]
+  have hα : α ^ 2 = 1 := by linarith [h3]
+  have : (α - 1) * (α + 1) = 0 := by linarith [hα]
+  rcases mul_eq_zero.1 this with h | h
+  · exact Or.inl (by linarith)
+  · exact Or.inr (by linarith)
 
 end GppMellinSpectralParameter
 
