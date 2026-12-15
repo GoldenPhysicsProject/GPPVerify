@@ -53,7 +53,7 @@ theorem psiCorr_dilate (f : ℝ → ℝ) (a r : ℝ) :
 /-- The modulus of `Ψ_corr` is dilation invariant. -/
 theorem norm_psiCorr_dilate (f : ℝ → ℝ) (a r : ℝ) :
     ‖psiCorr (dilate a f) r‖ = ‖psiCorr f r‖ := by
-  rw [psiCorr_dilate, norm_mul]
+  rw [psiCorr_dilate, norm_mul, Complex.norm_exp]
   simp
 
 /-- **Plancherel**: the celestial form at constant weight `κ` is `κ`
@@ -64,7 +64,6 @@ theorem celestialForm_eq_vacuumNorm (κ : ℝ) (f : WindowCore) :
   rw [integral_const_mul, GppArchimedeanFrequencySplit.integral_sq f.2.1]
   have hpi : (2 * Real.pi : ℝ) ≠ 0 := by positivity
   field_simp
-  ring
 
 /-- The arithmetic form in `Ψ_corr` density:
 `(1/2π) ∫ ρ̄(r) |Ψ_corr f r|² dr`. -/
