@@ -43,7 +43,7 @@ theorem determinant_algebra (X Y c sn e1 e2 em E w : ℝ)
   linear_combination
     (4 * (X * c + Y * sn) * (X * c - Y * sn)) * hexp +
     (-4 * X ^ 2) * hexp2 +
-    (-4 * E * X ^ 2) * hpyth +
+    (4 * E * X ^ 2) * hpyth +
     (-4 * E * sn ^ 2) * hXY
 
 /-- **Exact determinant identity** for the two-state kernel. -/
