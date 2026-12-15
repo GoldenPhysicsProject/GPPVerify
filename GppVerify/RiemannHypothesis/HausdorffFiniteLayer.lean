@@ -87,7 +87,7 @@ theorem hausdorffMoment_iteratedDiff_nonneg {a : ℕ → ℝ}
 
 /-- The order-1 finite layer does not suffice: `1, 9/10, 0, 0, …`
 passes every condition of order `≤ 1` and fails order 2. -/
-def counterexampleSeq : ℕ → ℝ
+noncomputable def counterexampleSeq : ℕ → ℝ
   | 0 => 1
   | 1 => 9 / 10
   | _ + 2 => 0
