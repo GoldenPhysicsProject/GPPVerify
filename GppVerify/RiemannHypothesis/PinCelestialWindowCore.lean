@@ -36,6 +36,7 @@ archimedean parts against the constant celestial weight.
 
 open Complex MeasureTheory Set GppMeyerSpectralWeil GppPacketPairing
   GppWindowCancellation GppWeilCriterion GppXiZeroCounting
+  GppArithmeticReflection GppArchimedeanId
 
 namespace GppPinCelestial
 
