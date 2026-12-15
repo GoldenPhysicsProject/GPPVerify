@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: constant-weight obstruction
+      # Front: polarization selector no-go
       MODULES: >-
-        GppVerify.RiemannHypothesis.ConstantWeightObstruction
+        GppVerify.CelestialHolography.PolarizationSelectorNoGo
 
     steps:
       - uses: actions/checkout@v4
