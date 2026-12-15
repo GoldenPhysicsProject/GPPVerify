@@ -41,7 +41,7 @@ def pairingSum (C : ι → ι → ℂ) : List ι → ℂ
 termination_by l => l.length
 decreasing_by
   simp only [List.length_cons]
-  have hi := i.isLt
+  have _hi := i.isLt
   have hlen : (l.eraseIdx i).length ≤ l.length :=
     List.length_eraseIdx_le _ _
   omega
@@ -68,14 +68,14 @@ theorem pairingSum_odd (C : ι → ι → ℂ) :
           List.length_eraseIdx_of_lt i.isLt
         rw [List.length_cons] at h
         obtain ⟨k, hk⟩ := h
-        have hi := i.isLt
+        have _hi := i.isLt
         refine ⟨k - 1, ?_⟩
         omega
       rw [pairingSum_odd C (l.eraseIdx i) hodd, mul_zero]
 termination_by l => l.length
 decreasing_by
   simp only [List.length_cons]
-  have hi := i.isLt
+  have _hi := i.isLt
   have hlen : (l.eraseIdx i).length ≤ l.length :=
     List.length_eraseIdx_le _ _
   omega
@@ -99,7 +99,7 @@ theorem wick_theorem (C : ι → ι → ℂ) (M : List ι → ℂ)
 termination_by l => l.length
 decreasing_by
   simp only [List.length_cons]
-  have hi := i.isLt
+  have _hi := i.isLt
   have hlen : (l.eraseIdx i).length ≤ l.length :=
     List.length_eraseIdx_le _ _
   omega
@@ -121,7 +121,7 @@ theorem even_moment_pairing_sum (C : ι → ι → ℂ) (M : List ι → ℂ)
     (h0 : M [] = 1)
     (hrec : ∀ (a : ι) (l : List ι), M (a :: l) = ∑ i : Fin l.length,
       (-1 : ℂ) ^ (i : ℕ) * C a (l.get i) * M (l.eraseIdx i))
-    (k : ℕ) (l : List ι) (hl : l.length = 2 * k) :
+    (k : ℕ) (l : List ι) (_hl : l.length = 2 * k) :
     M l = pairingSum C l :=
   wick_theorem C M h0 hrec l
 
