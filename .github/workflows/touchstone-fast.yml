@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: independence theorem, geometric premises discharged
+      # Front: bridge theorem
       MODULES: >-
-        GppVerify.RiemannHypothesis.IndependenceTheorem
+        GppVerify.RiemannHypothesis.BridgeTheorem
 
     steps:
       - uses: actions/checkout@v4
