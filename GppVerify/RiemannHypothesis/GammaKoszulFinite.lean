@@ -56,8 +56,8 @@ def dGamma (γ : ι → ℚ) (f : Cochain ι) : Cochain ι :=
 def hGamma (γ : ι → ℚ) (i₀ : ι) (f : Cochain ι) : Cochain ι :=
   fun T => if i₀ ∈ T then 0 else (γ i₀)⁻¹ * f (insert i₀ T)
 
-/-- Unit weights recover the Möbius–Koszul differential. -/
 omit [Fintype ι] in
+/-- Unit weights recover the Möbius–Koszul differential. -/
 theorem dGamma_one (f : Cochain ι) : dGamma (fun _ => 1) f = d f := by
   funext T
   simp [dGamma, d]
@@ -131,9 +131,9 @@ theorem dGamma_dGamma_eq_zero (γ : ι → ℚ) (f : Cochain ι)
       ring
   linarith
 
+omit [Fintype ι] in
 /-- **Contracting homotopy** at a least channel with nonzero
 weight: `dγ (hγ f) + hγ (dγ f) = f` pointwise. -/
-omit [Fintype ι] in
 theorem homotopyGamma {γ : ι → ℚ} {i₀ : ι} (hmin : ∀ i, i₀ ≤ i)
     (hγ : γ i₀ ≠ 0) (f : Cochain ι) (T : Finset ι) :
     dGamma γ (hGamma γ i₀ f) T + hGamma γ i₀ (dGamma γ f) T = f T := by
@@ -190,6 +190,7 @@ theorem homotopyGamma {γ : ι → ℚ} {i₀ : ι} (hmin : ∀ i, i₀ ≤ i)
     field_simp
     ring
 
+omit [Fintype ι] in
 /-- **Exactness from a nonzero least-channel weight:** every
 closed cochain is exact. -/
 theorem exact_of_least_weight_ne_zero {γ : ι → ℚ} {i₀ : ι}
@@ -203,9 +204,9 @@ theorem exact_of_least_weight_ne_zero {γ : ι → ℚ} {i₀ : ι}
   rw [hzero, add_zero] at h
   exact h.symm
 
+omit [Fintype ι] in
 /-- **Falsifier:** all weights zero kills the differential, and
 the constant cochain is closed but not exact. -/
-omit [Fintype ι] in
 theorem zero_weight_not_exact (γ : ι → ℚ) (hγ : ∀ i, γ i = 0) :
     (∀ T, dGamma γ (fun _ => 1) T = 0) ∧
       ¬ ∃ g, ∀ T, (1 : ℚ) = dGamma γ g T := by
@@ -216,9 +217,9 @@ theorem zero_weight_not_exact (γ : ι → ℚ) (hγ : ∀ i, γ i = 0) :
     have h0 := hg ∅
     simp [dGamma] at h0
 
+omit [Fintype ι] in
 /-- **Weighted Euler characteristic of the cube:**
 `Σ_{S ⊆ T} (-1)^|S| ∏_{i ∈ S} γ i = ∏_{i ∈ T} (1 - γ i)`. -/
-omit [Fintype ι] in
 theorem alternating_weighted_sum (γ : ι → ℚ) (T : Finset ι) :
     ∑ S ∈ T.powerset, (-1 : ℚ) ^ S.card * ∏ i ∈ S, γ i =
       ∏ i ∈ T, (1 - γ i) := by
