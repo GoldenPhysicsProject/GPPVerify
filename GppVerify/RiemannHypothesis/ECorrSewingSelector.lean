@@ -112,9 +112,10 @@ theorem exists_even_representative (w : ℝ → ℝ)
     rw [← integral_sub]
     · refine integral_congr_ae (Filter.Eventually.of_forall fun r => ?_)
       simp only []
+      unfold evenPart
       rw [rhoBar_even r]
       ring
-    · exact hint f |>.congr (Filter.Eventually.of_forall fun r => by ring)
+    · exact (hint f).congr (Filter.Eventually.of_forall fun r => by simp only []; ring)
     · refine ((hint f).sub (hintE f)).congr
         (Filter.Eventually.of_forall fun r => ?_)
       simp only [Pi.sub_apply]
