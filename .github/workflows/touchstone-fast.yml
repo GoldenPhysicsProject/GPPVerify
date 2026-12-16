@@ -21,7 +21,7 @@ jobs:
     env:
       # Front: polarization gauge cocycle
       MODULES: >-
-        GppVerify.CelestialHolography.ContactSkyInstantiations
+        GppVerify.CelestialHolography.SkyContactIntertwiner
 
     steps:
       - uses: actions/checkout@v4
