@@ -21,7 +21,7 @@ jobs:
     env:
       # Front: polarization gauge cocycle
       MODULES: >-
-        GppVerify.RiemannHypothesis.ECorrTwoPacketSelector
+        GppVerify.RiemannHypothesis.ECorrConcretePackets
 
     steps:
       - uses: actions/checkout@v4
