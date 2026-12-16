@@ -76,7 +76,7 @@ def contactSystem : RankTwoProjectiveSystem SkyPlane where
   form_quarterTurn_ne_zero := by
     intro x hx
     have h := skySystem.form_quarterTurn_ne_zero x hx
-    simp [contactForm, h]
+    exact neg_ne_zero.mpr h
 
 /-- Quarter-turn moves the sky point of every gauge choice. -/
 theorem sky_quarterTurn_point_ne (e : GaugeChoice (V := SkyPlane))
