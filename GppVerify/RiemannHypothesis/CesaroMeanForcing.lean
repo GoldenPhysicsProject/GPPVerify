@@ -61,7 +61,8 @@ theorem invariantMean_cosh_forces_zero
         show a * (t + -1) = a * t - a by ring,
         Real.cosh_add, Real.cosh_sub]
       ring
-    linarith [h1]
+    show Real.cosh (a * (t + 1)) + Real.cosh (a * (t + -1)) = 2 * Real.cosh a * Real.cosh (a * t)
+    exact h1
   have happ := congrArg ω hid
   rw [map_add, hinv c 1, hinv c (-1), map_smul, smul_eq_mul] at happ
   have hcosh1 : 1 < Real.cosh a := by
@@ -71,23 +72,23 @@ theorem invariantMean_cosh_forces_zero
         apply ha
         have hexp : Real.exp a + Real.exp (-a) = 2 := by
           have := congrArg (fun x => 2 * x) hh
-          simpa [Real.cosh] using this
+          rw [Real.cosh] at hh; linarith [hh]
         have hpos1 : 0 < Real.exp a := Real.exp_pos a
         have hsq : (Real.exp a - 1) ^ 2 = 0 := by
           have hprod : Real.exp a * Real.exp (-a) = 1 := by
             rw [← Real.exp_add]; simp
           nlinarith [hexp, hprod, hpos1]
         have : Real.exp a = 1 := by
-          have := pow_eq_zero_iff (two_ne_zero).1 hsq
+          have := pow_eq_zero_iff (show (2:ℕ) ≠ 0 by norm_num) |>.1 hsq
           linarith [sub_eq_zero.1 this]
-        exact Real.exp_eq_one_iff.1 this
+        exact (Real.exp_eq_one_iff a).1 this
       exact lt_of_le_of_ne h1 (Ne.symm h2)
   have hval : ω c = 0 := by nlinarith [happ, hcosh1]
   have hge : (1 : ℝ) ≤ ω c := by
     have hsub : (0 : ℝ) ≤ ω (c - ⟨1, hone⟩) := by
       apply hpos
       intro t
-      simp only [hc, Pi.sub_apply, Pi.one_apply]
+      show 0 ≤ Real.cosh (a * t) - 1
       have := Real.one_le_cosh (a * t)
       linarith
     rw [map_sub, hnorm] at hsub
