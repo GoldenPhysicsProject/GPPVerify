@@ -61,8 +61,7 @@ theorem J_fixed_eq_zero {v : Ambient} (h : J v = v) : v = 0 := by
   rw [J_J, h] at h2
   have h3 : (2 : ℂ) • v = 0 := by
     rw [two_smul]
-    rw [h2]
-    simp
+    exact eq_neg_iff_add_eq_zero.1 h2.symm
   exact (smul_eq_zero.1 h3).resolve_left (by norm_num)
 
 /-- `J` is antiunitary. -/
@@ -79,7 +78,7 @@ theorem inner_self_J (v : Ambient) :
   simp only [inner_neg_right] at h
   have hsymm : @inner ℂ Ambient _ (J v) v =
       (starRingEnd ℂ) (@inner ℂ Ambient _ v (J v)) :=
-    (inner_conj_symm v (J v)).symm
+    inner_conj_symm (J v) v
   rw [hsymm] at h
   have h2 : (2 : ℂ) * (starRingEnd ℂ) (@inner ℂ Ambient _ v (J v)) = 0 := by
     linear_combination -h
@@ -103,9 +102,10 @@ theorem linearIndependent_pair_J {v : Ambient} (hv : v ≠ 0) :
     have h := congrArg (@inner ℂ Ambient _ (J v)) hab
     have hJJ : @inner ℂ Ambient _ (J v) (J v) ≠ 0 := by
       rw [inner_J_J]
-      simp [hvv]
+      simp only [ne_eq, map_eq_zero]
+      exact hvv
     have hJv : @inner ℂ Ambient _ (J v) v = 0 := by
-      rw [inner_conj_symm, inner_self_J]
+      rw [inner_conj_symm (J v) v, inner_self_J]
       simp
     simp only [inner_add_right, inner_smul_right, hJv,
       mul_zero, zero_add, inner_zero_right] at h
