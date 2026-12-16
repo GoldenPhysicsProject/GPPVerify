@@ -2927,4 +2927,5 @@ import GppVerify.RiemannHypothesis.ECorrCertifiedObstruction
 import GppVerify.RiemannHypothesis.ECorrWeightUniqueness
 import GppVerify.CelestialHolography.HP1Embedding
 import GppVerify.RiemannHypothesis.ECorrSewingSelector
+import GppVerify.RiemannHypothesis.ECorrSewingGrowth
 import GppVerify.RiemannHypothesis.MobiusKoszulOccupation
