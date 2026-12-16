@@ -47,10 +47,12 @@ theorem integral_atomicHeat_eq_atomicLaplace {α : Type*}
     unfold atomicHeat
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun a _ => ?_
-    rw [← Real.exp_add]
+    have : Real.exp (-(s * t)) * (weight a * Real.exp (-(rate a) * t)) =
+        weight a * (Real.exp (-(s * t)) * Real.exp (-(rate a) * t)) := by ring
+    rw [this, ← Real.exp_add]
     ring_nf
   simp only [hpt]
-  rw [integral_finset_sum_measure]
+  rw [integral_finset_sum]
   · refine Finset.sum_congr rfl fun a ha => ?_
     rw [integral_const_mul, resolvent_laplace (hs a ha)]
     ring
@@ -89,7 +91,7 @@ theorem atomicLaplace_antitoneOn {α : Type*} (atoms : Finset α)
   intro s hs t ht hst
   unfold atomicLaplace
   refine Finset.sum_le_sum fun a ha => ?_
-  have h1 : (0:ℝ) < s + rate a := by linarith [hs, hr a ha]
+  have h1 : (0:ℝ) < s + rate a := by have hs' : 0 < s := hs; linarith [hr a ha]
   have h2 : s + rate a ≤ t + rate a := by linarith
   exact div_le_div_of_nonneg_left (hw a ha) h1 h2
 
@@ -97,7 +99,7 @@ theorem atomicLaplace_antitoneOn {α : Type*} (atoms : Finset α)
 give the zero transform with nonzero weights. -/
 theorem signed_cancellation :
     atomicLaplace (Finset.univ : Finset (Fin 2))
-        (fun a => if a = 0 then 1 else -1) (fun _ => 1) = fun _ => 0 ∧
+        (fun a => if a = 0 then (1:ℝ) else -1) (fun _ => 1) = fun _ => 0 ∧
       (fun a : Fin 2 => if a = 0 then (1:ℝ) else -1) 0 ≠ 0 := by
   constructor
   · funext s
