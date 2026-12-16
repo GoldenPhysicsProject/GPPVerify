@@ -153,7 +153,7 @@ theorem d_d_eq_zero (f : Cochain ι) (T : Finset ι) :
     rw [← Finset.sum_filter]
     refine Finset.sum_congr ?_ fun j _ => rfl
     ext j
-    simp [Finset.mem_erase, and_comm]
+    simp [Finset.mem_erase, eq_comm, and_comm]
   rw [hpair]
   -- The swap involution negates every term.
   have hneg : (∑ p ∈ (T ×ˢ T).filter (fun p => p.1 ≠ p.2),
@@ -190,7 +190,7 @@ theorem d_d_eq_zero (f : Cochain ι) (T : Finset ι) :
             sign p.2 ((T.erase p.1).erase p.2) =
           -(sign p.2 (T.erase p.2) *
             sign p.1 ((T.erase p.1).erase p.2)) := by
-        rw [← herase]
+        rw [herase] at hsign
         exact hsign
       rw [this]
       ring
@@ -228,12 +228,20 @@ theorem homotopy {i₀ : ι} (hmin : ∀ i, i₀ ≤ i)
       have hi0 : i ≠ i₀ := fun hh => hT (hh ▸ hiT)
       have hlt : i₀ < i := lt_of_le_of_ne (hmin i) (Ne.symm hi0)
       have herase : (insert i₀ T).erase i = insert i₀ (T.erase i) := by
-        rw [Finset.erase_insert_eq_erase hi0]
-        exact (Finset.insert_erase (Finset.mem_erase.2 ⟨hi0, hiT⟩)).symm ▸ rfl
+        ext x
+        simp only [Finset.mem_erase, Finset.mem_insert]
+        constructor
+        · rintro ⟨hxi, rfl | hxT⟩
+          · exact Or.inl rfl
+          · exact Or.inr ⟨hxi, hxT⟩
+        · rintro (rfl | ⟨hxi, hxT⟩)
+          · exact ⟨hi0.symm, Or.inl rfl⟩
+          · exact ⟨hxi, Or.inr hxT⟩
       have hi0erase : i₀ ∉ T.erase i :=
         fun hh => hT (Finset.mem_erase.1 hh).2
-      rw [herase, sign_insert_of_lt hi0erase hlt]
-      simp [h, hi0erase]
+      rw [herase, sign_insert_of_lt hi0erase hlt,
+        show h i₀ f (T.erase i) = f (insert i₀ (T.erase i)) from by
+          simp [h, hi0erase]]
       ring
     rw [hcancel]
     abel
