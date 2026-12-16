@@ -74,7 +74,7 @@ theorem concretePacket_add (f : WindowCore) (a : ℝ) {w u : ℝ → ℝ}
 concrete packet, under integrability. The kernel is even. -/
 theorem concretePacket_odd_invisible (f : WindowCore) (a : ℝ)
     {u : ℝ → ℝ} (hu : ∀ r, u (-r) = -u r)
-    (hint : Integrable (fun r : ℝ =>
+    (_hint : Integrable (fun r : ℝ =>
       u r * ‖hline f.1 r‖ ^ 2 * Real.cos (a * r))) :
     concretePacket f a u = 0 := by
   unfold concretePacket
