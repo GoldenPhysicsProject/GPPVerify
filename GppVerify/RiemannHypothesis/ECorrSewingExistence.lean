@@ -43,8 +43,8 @@ theorem primeSide_first_window {h : ℝ → ℝ} {L : ℝ}
     (hf : HasSupportIn h L) (hL : L < Real.log 3) :
     primeSide h = primeTerm h := by
   have htrunc := primeSide_eq_truncation hf (N := 2) (by
-    have : ((2 + 1 : ℕ) : ℝ) = 3 := by norm_num
-    rwa [this] at hL ⊢)
+    norm_num at hL ⊢
+    exact hL)
   rw [htrunc]
   norm_num [Finset.sum_range_succ, primeTerm,
     ArithmeticFunction.vonMangoldt_apply_one,
