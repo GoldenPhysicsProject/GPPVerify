@@ -28,7 +28,14 @@ separated exactly under that nonzero-value condition, named, not
 assumed.
 
 Recorded two-packet values at `t = 14` are carried as fields with
-their sign separation (`concreteTwoPacket_sign_separation`).
+their sign separation (`concreteTwoPacket_sign_separation`). Two
+values are a discriminator, not a selector: cosine modes at lags
+`≥ log 2` are annihilators, and three cosine modes against two
+packet values leave a kernel combination invisible to both
+(finite-packet no-go, Claude's lane). Selection needs sewing
+operator data beyond finite packet values: evenness, analytic
+strip growth, and the full lag transform
+(`SewingOperatorData`), named exactly here.
 -/
 
 open Complex MeasureTheory Set GppMeyerSpectralWeil GppPacketPairing
@@ -225,6 +232,68 @@ theorem concreteTwoPacket_sign_separation :
       zetaPacketValue - thetaPacketValue = 5377378253 / 100000000000 :=
   twoPacket_sign_separation
 
+/-- **Sewing operator data beyond finite packets:** the weight
+with evenness, analytic strip growth, and its full lag transform
+against a core profile. Finite packet values are two samples of
+the lag transform; the data that can select is the whole
+transform together with the analytic structure, not the samples. -/
+structure SewingOperatorData (f : WindowCore) where
+  weight : ℝ → ℝ
+  even : ∀ r : ℝ, weight (-r) = weight r
+  analytic : ∃ n : ℕ, SelectorData weight n
+  lagTransform : ℝ → ℝ
+  lagTransform_eq : ∀ a : ℝ, lagTransform a = concretePacket f a weight
+
+/-- Sewing data determines the packet value at every lag, in
+particular at every lag `≥ log 2`; finite packets are samples. -/
+theorem sewingData_packet_all_lags {f : WindowCore}
+    (D : SewingOperatorData f) (a : ℝ) :
+    D.lagTransform a = concretePacket f a D.weight :=
+  D.lagTransform_eq a
+
+/-- Equal sewing lag transforms give equal concrete packet values
+at the two recorded lags `log 2` and `log 3`. -/
+theorem sewingData_packet_log2_log3 {f : WindowCore}
+    {D E : SewingOperatorData f}
+    (h : ∀ a : ℝ, D.lagTransform a = E.lagTransform a) :
+    packetLog2 f D.weight = packetLog2 f E.weight ∧
+      packetLog3 f D.weight = packetLog3 f E.weight := by
+  constructor
+  · unfold packetLog2
+    rw [← D.lagTransform_eq, ← E.lagTransform_eq]
+    exact h _
+  · unfold packetLog3
+    rw [← D.lagTransform_eq, ← E.lagTransform_eq]
+    exact h _
+
+/-- **Selection from sewing data, conditional form:** triviality
+of the annihilator intersection with even analytic-growth data
+plus equal lag transforms is not needed for the conclusion that
+weights in the class with the same sewing data weight agree; the
+exact remaining freedom is that intersection, named in
+`selector_unique_of_trivial_intersection`. Here: sewing data
+weights in the class at a common exponent agree under that
+triviality hypothesis. -/
+theorem sewingData_unique_of_trivial_intersection {f : WindowCore}
+    {D E : SewingOperatorData f} {n : ℕ}
+    (hD : SelectorData D.weight n) (hE : SelectorData E.weight n)
+    (hweightD : ECorrWeight D.weight)
+    (hweightE : ECorrWeight E.weight)
+    (hintD : ∀ g : WindowCore,
+      Integrable (fun r : ℝ => D.weight r * ‖hline g.1 r‖ ^ 2))
+    (hintE : ∀ g : WindowCore,
+      Integrable (fun r : ℝ => E.weight r * ‖hline g.1 r‖ ^ 2))
+    (hintdiff : ∀ g : WindowCore,
+      Integrable (fun r : ℝ =>
+        (E.weight r - D.weight r) * ‖hline g.1 r‖ ^ 2))
+    (htriv : ∀ u : ℝ → ℝ, SelectorData u n → Annihilator u →
+      (∀ g : WindowCore,
+        Integrable (fun r : ℝ => u r * ‖hline g.1 r‖ ^ 2)) →
+      ∀ r : ℝ, u r = 0) :
+    ∀ r : ℝ, E.weight r = D.weight r :=
+  selector_unique_of_trivial_intersection htriv hD hE
+    hweightD hweightE hintD hintE hintdiff
+
 end GppECorrConcretePackets
 
 #print axioms GppECorrConcretePackets.concretePacket_add
@@ -233,3 +302,6 @@ end GppECorrConcretePackets
 #print axioms GppECorrConcretePackets.concretePacket_distinguishes
 #print axioms GppECorrConcretePackets.concretePacket_odd_falsifier
 #print axioms GppECorrConcretePackets.concreteTwoPacket_sign_separation
+#print axioms GppECorrConcretePackets.sewingData_packet_all_lags
+#print axioms GppECorrConcretePackets.sewingData_packet_log2_log3
+#print axioms GppECorrConcretePackets.sewingData_unique_of_trivial_intersection
