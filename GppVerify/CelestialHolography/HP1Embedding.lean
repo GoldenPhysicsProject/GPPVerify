@@ -26,7 +26,7 @@ open GppGrassmannianGr24 Module
 
 /-- The quaternionic structure on `C^4`, left multiplication by `j`
 in each quaternionic coordinate pair. -/
-def J (v : Ambient) : Ambient :=
+noncomputable def J (v : Ambient) : Ambient :=
   (EuclideanSpace.equiv (Fin 4) ℂ).symm
     ![-(starRingEnd ℂ) (v 1), (starRingEnd ℂ) (v 0),
       -(starRingEnd ℂ) (v 3), (starRingEnd ℂ) (v 2)]
@@ -40,7 +40,7 @@ theorem J_apply (v : Ambient) :
 theorem J_add (v w : Ambient) : J (v + w) = J v + J w := by
   apply PiLp.ext
   intro i
-  fin_cases i <;> simp [J, PiLp.add_apply]
+  fin_cases i <;> simp [J, PiLp.add_apply] <;> abel
 
 /-- `J` is antilinear. -/
 theorem J_smul (c : ℂ) (v : Ambient) : J (c • v) = (starRingEnd ℂ) c • J v := by
@@ -59,7 +59,11 @@ from a real structure. -/
 theorem J_fixed_eq_zero {v : Ambient} (h : J v = v) : v = 0 := by
   have h2 := congrArg J h
   rw [J_J, h] at h2
-  exact eq_zero_of_neg_eq h2.symm
+  have h3 : (2 : ℂ) • v = 0 := by
+    rw [two_smul]
+    rw [h2]
+    simp
+  exact (smul_eq_zero.1 h3).resolve_left (by norm_num)
 
 /-- `J` is antiunitary. -/
 theorem inner_J_J (v w : Ambient) :
@@ -67,55 +71,64 @@ theorem inner_J_J (v w : Ambient) :
   simp [PiLp.inner_apply, Fin.sum_univ_four, J]
   ring
 
+/-- `v` is orthogonal to `J v`. -/
+theorem inner_self_J (v : Ambient) :
+    @inner ℂ Ambient _ v (J v) = 0 := by
+  have h := inner_J_J v (J v)
+  rw [J_J] at h
+  simp only [inner_neg_right] at h
+  have hsymm : @inner ℂ Ambient _ (J v) v =
+      (starRingEnd ℂ) (@inner ℂ Ambient _ v (J v)) :=
+    (inner_conj_symm v (J v)).symm
+  rw [hsymm] at h
+  have h2 : (2 : ℂ) * (starRingEnd ℂ) (@inner ℂ Ambient _ v (J v)) = 0 := by
+    linear_combination -h
+  have h0 : (starRingEnd ℂ) (@inner ℂ Ambient _ v (J v)) = 0 :=
+    (mul_eq_zero.1 h2).resolve_left (by norm_num)
+  simpa using congrArg (starRingEnd ℂ) h0
+
 /-- For nonzero `v`, `v` and `J v` are linearly independent. -/
 theorem linearIndependent_pair_J {v : Ambient} (hv : v ≠ 0) :
     LinearIndependent ℂ ![v, J v] := by
-  rw [linearIndependent_pair_iff]
-  intro c hc
-  have h2 := congrArg J hc
-  rw [J_J, J_smul] at h2
-  have hnorm : ((starRingEnd ℂ) c * c) • v = v := by
-    have : (starRingEnd ℂ) c • (c • v) = v := by
-      rw [← h2]
-      simp
-    rwa [smul_smul] at this
-  have hcc : (starRingEnd ℂ) c * c = 1 := by
-    by_contra hne
-    have : ((starRingEnd ℂ) c * c - 1) • v = 0 := by
-      rw [sub_smul, hnorm, sub_self]
-    rcases smul_eq_zero.1 this with h | h
-    · exact hne (sub_eq_zero.1 h)
-    · exact hv h
-  have hc0 : c ≠ 0 := by
-    intro h0
-    rw [h0] at hcc
-    simp at hcc
-  have hself : @inner ℂ Ambient _ v (J v) = 0 := by
-    have h := inner_J_J v (J v)
-    rw [J_J] at h
-    simp only [inner_neg_right] at h
-    have hconj : (starRingEnd ℂ) (@inner ℂ Ambient _ v (J v)) =
-        -@inner ℂ Ambient _ (J v) v := h.symm
-    have hsymm : @inner ℂ Ambient _ (J v) v =
-        (starRingEnd ℂ) (@inner ℂ Ambient _ v (J v)) :=
-      (inner_conj_symm v (J v)).symm
-    rw [hsymm] at hconj
-    have : (2 : ℂ) * (starRingEnd ℂ) (@inner ℂ Ambient _ v (J v)) = 0 := by
-      linear_combination hconj
-    have h0 : (starRingEnd ℂ) (@inner ℂ Ambient _ v (J v)) = 0 := by
-      exact (mul_eq_zero.1 this).resolve_left (by norm_num)
-    simpa using congrArg (starRingEnd ℂ) h0
-  rw [hc] at hself
-  simp only [inner_smul_right] at hself
+  rw [LinearIndependent.pair_iff]
+  intro a b hab
   have hvv : @inner ℂ Ambient _ v v ≠ 0 := by
     simp [inner_self_eq_zero, hv]
-  exact hc0 ((mul_eq_zero.1 hself).resolve_right hvv)
+  have ha : a = 0 := by
+    have h := congrArg (@inner ℂ Ambient _ v) hab
+    simp only [inner_add_right, inner_smul_right, inner_self_J,
+      mul_zero, add_zero, inner_zero_right] at h
+    exact (mul_eq_zero.1 h).resolve_right hvv
+  have hb : b = 0 := by
+    have h := congrArg (@inner ℂ Ambient _ (J v)) hab
+    have hJJ : @inner ℂ Ambient _ (J v) (J v) ≠ 0 := by
+      rw [inner_J_J]
+      simp [hvv]
+    have hJv : @inner ℂ Ambient _ (J v) v = 0 := by
+      rw [inner_conj_symm, inner_self_J]
+      simp
+    simp only [inner_add_right, inner_smul_right, hJv,
+      mul_zero, zero_add, inner_zero_right] at h
+    exact (mul_eq_zero.1 h).resolve_right hJJ
+  exact ⟨ha, hb⟩
+
+/-- The quaternionic span has finrank two. -/
+theorem finrank_quatSpan {v : Ambient} (hv : v ≠ 0) :
+    finrank ℂ (Submodule.span ℂ {v, J v}) = 2 := by
+  have hset : ({v, J v} : Set Ambient) = Set.range ![v, J v] := by
+    ext x
+    constructor
+    · rintro (rfl | rfl)
+      · exact ⟨0, by simp⟩
+      · exact ⟨1, by simp⟩
+    · rintro ⟨i, rfl⟩
+      fin_cases i <;> simp
+  rw [hset, finrank_span_eq_card (linearIndependent_pair_J hv)]
+  simp
 
 /-- The quaternionic span of a nonzero vector is a point of `Gr24`. -/
 noncomputable def quatSpan {v : Ambient} (hv : v ≠ 0) : Gr24 :=
-  ⟨Submodule.span ℂ {v, J v}, by
-    rw [finrank_span_set_eq_card (linearIndependent_pair_J hv)]
-    simp⟩
+  ⟨Submodule.span ℂ {v, J v}, finrank_quatSpan hv⟩
 
 /-- The `J`-invariant locus in `Gr(2,4)`. -/
 def Locus : Type :=
@@ -132,7 +145,6 @@ noncomputable def quatSpanLocus {v : Ambient} (hv : v ≠ 0) : Locus :=
   ⟨quatSpan hv, by
     intro w hw
     rw [quatSpan] at hw ⊢
-    simp only [] at hw ⊢
     rw [Submodule.mem_span_pair] at hw ⊢
     obtain ⟨a, b, rfl⟩ := hw
     refine ⟨-(starRingEnd ℂ) b, (starRingEnd ℂ) a, ?_⟩
@@ -144,14 +156,13 @@ noncomputable def quatSpanLocus {v : Ambient} (hv : v ≠ 0) : Locus :=
 nonzero vectors. -/
 theorem Locus.eq_quatSpan (K : Locus) {v : Ambient} (hvK : v ∈ K.1.1)
     (hv : v ≠ 0) : K.1.1 = Submodule.span ℂ {v, J v} := by
-  apply Submodule.eq_of_le_of_finrank_eq _ _
+  apply (Submodule.eq_of_le_of_finrank_eq _ _).symm
   · intro w hw
     rw [Submodule.mem_span_pair] at hw
     obtain ⟨a, b, rfl⟩ := hw
     exact K.1.1.add_mem (K.1.1.smul_mem a hvK)
       (K.1.1.smul_mem b (K.2 v hvK))
-  · rw [K.1.2, finrank_span_set_eq_card (linearIndependent_pair_J hv)]
-    simp
+  · rw [finrank_quatSpan hv, K.1.2]
 
 /-- **The shadow restricts to the locus:** the orthogonal complement
 of a `J`-invariant plane is `J`-invariant. -/
@@ -168,8 +179,8 @@ noncomputable def Locus.shadow (K : Locus) : Locus :=
     have h := inner_J_J u (J v)
     rw [J_J] at h
     simp only [inner_neg_right] at h
-    rw [← h0] at h
-    simpa using congrArg (starRingEnd ℂ) h.symm⟩
+    rw [h0] at h
+    simpa using (congrArg (starRingEnd ℂ) h).symm⟩
 
 /-- Shadow on the locus is an involution. -/
 theorem Locus.shadow_involutive (K : Locus) : K.shadow.shadow = K := by
@@ -177,7 +188,7 @@ theorem Locus.shadow_involutive (K : Locus) : K.shadow.shadow = K := by
   exact GppGrassmannianGr24.shadow_involutive K.1
 
 /-- Affine chart vector for a quaternionic coordinate pair. -/
-def chartVec (α β : ℂ) : Ambient :=
+noncomputable def chartVec (α β : ℂ) : Ambient :=
   (EuclideanSpace.equiv (Fin 4) ℂ).symm ![1, 0, α, β]
 
 theorem chartVec_ne_zero (α β : ℂ) : chartVec α β ≠ 0 := by
