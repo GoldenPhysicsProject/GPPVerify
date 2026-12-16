@@ -46,10 +46,9 @@ theorem profile_even (g : ℝ → ℝ) (r : ℝ) :
   simp
 
 /-- An odd perturbation integrates to zero against every core
-profile, under integrability. -/
+profile. -/
 theorem odd_weight_invisible (u : ℝ → ℝ) (hu : ∀ r, u (-r) = -u r)
-    (f : WindowCore)
-    (hint : Integrable (fun r : ℝ => u r * ‖hline f.1 r‖ ^ 2)) :
+    (f : WindowCore) :
     ∫ r : ℝ, u r * ‖hline f.1 r‖ ^ 2 = 0 := by
   have h := integral_neg_eq_self (fun r : ℝ => u r * ‖hline f.1 r‖ ^ 2) (μ := volume)
   have hfun : (fun r : ℝ => u (-r) * ‖hline f.1 (-r)‖ ^ 2) =
@@ -117,7 +116,7 @@ theorem exists_ecorrWeight_not_ae_rhoBar :
       have hodd : ∀ r : ℝ, (-r) / (1 + (-r) ^ 2) = -(r / (1 + r ^ 2)) := by
         intro r
         ring_nf
-      have h := odd_weight_invisible (fun r => r / (1 + r ^ 2)) hodd f hint
+      have h := odd_weight_invisible (fun r => r / (1 + r ^ 2)) hodd f
       refine (integral_congr_ae (Filter.Eventually.of_forall fun r => ?_)).trans h
       ring
     · intro f
