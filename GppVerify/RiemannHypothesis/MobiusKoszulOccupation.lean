@@ -105,7 +105,7 @@ theorem sign_antisymm {i j : ι} {T : Finset ι}
   have hTj : T.erase j = insert i A := by
     rw [← hA']
     exact (Finset.insert_erase (Finset.mem_erase.2 ⟨hij, hi⟩)).symm
-  rw [hTi, hTj, ← hA']
+  rw [hTi, hTj, Finset.erase_insert hiA]
   rcases lt_or_gt_of_ne hij with h | h
   · rw [sign_insert_of_not_lt hjA (not_lt.2 h.le),
       sign_insert_of_lt hiA h]
@@ -153,7 +153,7 @@ theorem d_d_eq_zero (f : Cochain ι) (T : Finset ι) :
     rw [← Finset.sum_filter]
     refine Finset.sum_congr ?_ fun j _ => rfl
     ext j
-    simp [Finset.mem_erase, and_comm]
+    simp [Finset.mem_erase, eq_comm]
   rw [hpair]
   -- The swap involution negates every term.
   have hneg : (∑ p ∈ (T ×ˢ T).filter (fun p => p.1 ≠ p.2),
@@ -162,7 +162,7 @@ theorem d_d_eq_zero (f : Cochain ι) (T : Finset ι) :
       -∑ p ∈ (T ×ˢ T).filter (fun p => p.1 ≠ p.2),
         sign p.1 (T.erase p.1) * sign p.2 ((T.erase p.1).erase p.2) *
           f ((T.erase p.1).erase p.2) := by
-    rw [Finset.sum_neg_distrib]
+    rw [← Finset.sum_neg_distrib]
     refine Finset.sum_bij (fun p _ => (p.2, p.1)) ?_ ?_ ?_ ?_
     · intro p hp
       obtain ⟨hpT, hpne⟩ := Finset.mem_filter.1 hp
@@ -219,14 +219,11 @@ theorem homotopy {i₀ : ι} (hmin : ∀ i, i₀ ≤ i)
     rw [hh]
     unfold d
     rw [Finset.sum_insert hT]
-    have hsign0 : sign i₀ ((insert i₀ T).erase i₀) = 1 := by
-      rw [Finset.erase_insert hT]
-      exact sign_min hmin T
-    rw [Finset.erase_insert hT, hsign0, one_mul]
+    rw [sign_min hmin T, one_mul]
     have hcancel : (∑ i ∈ T, sign i (T.erase i) * h i₀ f (T.erase i)) =
         -∑ i ∈ T, sign i ((insert i₀ T).erase i) *
           f ((insert i₀ T).erase i) := by
-      rw [Finset.sum_neg_distrib]
+      rw [← Finset.sum_neg_distrib]
       refine Finset.sum_congr rfl fun i hiT => ?_
       have hi0 : i ≠ i₀ := fun hh => hT (hh ▸ hiT)
       have hlt : i₀ < i := lt_of_le_of_ne (hmin i) (Ne.symm hi0)
@@ -246,10 +243,9 @@ closed cochain is exact. In particular exact away from the
 middle degree, and at the middle degree as well. -/
 theorem exact_of_nonempty [Nonempty ι] (f : Cochain ι)
     (hf : ∀ T, d f T = 0) : ∃ g, ∀ T, f T = d g T := by
-  obtain ⟨i₀⟩ := ‹Nonempty ι›
   -- A least channel exists in a finite nonempty linear order.
-  obtain ⟨i₀, -, hmin⟩ := Finset.exists_min_image Finset.univ id
-    (Finset.univ_nonempty)
+  obtain ⟨i₀, -, hmin⟩ := Finset.exists_min_image (Finset.univ : Finset ι) id
+    Finset.univ_nonempty
   refine ⟨h i₀ f, fun T => ?_⟩
   have := homotopy (ι := ι) (fun i => hmin i (Finset.mem_univ i)) f T
   rw [hf] at this
@@ -257,6 +253,7 @@ theorem exact_of_nonempty [Nonempty ι] (f : Cochain ι)
 
 /-- **Cutoff-`1` falsifier decided:** with no channels, the
 constant cochain is closed and not exact. -/
+omit [Fintype ι] in
 theorem empty_not_exact [IsEmpty ι] :
     (∀ T : Finset ι, d (fun _ => 1) T = 0) ∧
       ¬ ∃ g : Cochain ι, ∀ T, (fun _ => (1 : ℚ)) T = d g T := by
@@ -283,7 +280,7 @@ theorem alternating_sum_powerset (T : Finset ι) :
     · have hsum : ∑ S ∈ T.powerset.image (insert a), mobiusSign S =
           -∑ S ∈ T.powerset, mobiusSign S := by
         rw [Finset.sum_image]
-        · rw [Finset.sum_neg_distrib]
+        · rw [← Finset.sum_neg_distrib]
           refine Finset.sum_congr rfl fun S hS => ?_
           have haS : a ∉ S :=
             fun hh => ha ((Finset.mem_powerset.1 hS) hh)
@@ -305,14 +302,14 @@ theorem alternating_sum_powerset (T : Finset ι) :
       exact ha ((Finset.mem_powerset.1 hS) (Finset.mem_insert_self a S'))
 
 /-- Occupied channels of a cutoff-`1` occupation. -/
-def occSupport (m : GppPrimeOccupationHodge.Occupation (fun _ => 1)) :
+def occSupport (m : GppPrimeOccupationHodge.Occupation (ι := ι) (fun _ => 1)) :
     Finset ι :=
   Finset.univ.filter (fun i => (m i).val = 1)
 
 /-- Poincaré shadow at cutoff `1` is complement of the occupied
 set. -/
 theorem shadow_support
-    (m : GppPrimeOccupationHodge.Occupation (fun _ => 1)) :
+    (m : GppPrimeOccupationHodge.Occupation (ι := ι) (fun _ => 1)) :
     occSupport (GppPrimeOccupationHodge.shadow (fun _ => 1) m) =
       Finset.univ \ occSupport m := by
   ext i
@@ -327,7 +324,7 @@ theorem shadow_support
 /-- Shadow degrees add to the channel count: degree `k` pairs
 with degree `|ι| - k` across the middle. -/
 theorem card_add_shadow
-    (m : GppPrimeOccupationHodge.Occupation (fun _ => 1)) :
+    (m : GppPrimeOccupationHodge.Occupation (ι := ι) (fun _ => 1)) :
     (occSupport m).card +
       (occSupport (GppPrimeOccupationHodge.shadow (fun _ => 1) m)).card =
       Fintype.card ι := by
