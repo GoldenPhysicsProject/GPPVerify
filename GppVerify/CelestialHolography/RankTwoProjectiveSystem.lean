@@ -72,7 +72,9 @@ def GaugeTransition (c : ℝ) (e e' : V) : Prop :=
 Rescaling a gauge choice does not move its point. -/
 theorem point_eq_of_gaugeTransition {c : ℝ} {e e' : GaugeChoice (V := V)}
     (h : GaugeTransition c e.1 e'.1) : point e' = point e := by
-  obtain ⟨hc, rfl⟩ := h
+  obtain ⟨hc, he'⟩ := h
+  unfold point Ray
+  rw [he']
   ext x
   constructor
   · rintro ⟨d, hd, rfl⟩
@@ -106,7 +108,7 @@ theorem triple_cocycle {e₁ e₂ e₃ : V} (he₁ : e₁ ≠ 0)
   apply transition_scalar_unique he₁
   rw [smul_smul] at h₁₃
   rw [mul_comm] at h₁₃
-  exact h₁₃.symm
+  exact h₁₃
 
 /-- **Falsifier: the quarter-turn moves the projective point.**
 For every gauge choice, the point of its quarter-turn differs from
