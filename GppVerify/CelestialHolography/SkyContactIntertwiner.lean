@@ -62,7 +62,7 @@ theorem no_commuting_form_flip (T : SkyPlane → SkyPlane)
   simp only [contactForm] at h1
   rw [skyForm_quarterTurn] at h1
   have hsky : skyForm ![1, 0] ![0, 1] = 1 := by simp [skyForm]
-  rw [hsky] at h1
+  rw [hJ, hsky] at h1
   nlinarith [sq_nonneg ((T ![1, 0]) 0), sq_nonneg ((T ![1, 0]) 1)]
 
 /-- The reflection intertwiner `![x₀, -x₁]`. -/
@@ -71,7 +71,7 @@ def reflectionIntertwiner : SkyContactIntertwiner where
   map_add' := by
     intro x y
     funext i
-    fin_cases i <;> simp [Pi.add_apply]
+    fin_cases i <;> simp [Pi.add_apply] <;> ring
   map_smul' := by
     intro c x
     funext i
@@ -99,7 +99,6 @@ def swapIntertwiner : SkyContactIntertwiner where
   form_flip := by
     intro x y
     simp [contactForm, skyForm]
-    ring
   anticommute := by
     intro x
     funext i
@@ -145,9 +144,8 @@ theorem normalized_unique_up_to_sign (T : SkyContactIntertwiner)
   have hcirc := intertwiner_circle T
   rw [hnorm] at hcirc
   simp at hcirc
-  have ha : (T.toFun ![1, 0]) 0 = 1 ∨ (T.toFun ![1, 0]) 0 = -1 := by
-    have h : (T.toFun ![1, 0]) 0 ^ 2 = 1 := hcirc
-    exact sq_eq_one_iff.1 h
+  have ha : (T.toFun ![1, 0]) 0 = 1 ∨ (T.toFun ![1, 0]) 0 = -1 :=
+    hcirc
   have hJ : quarterTurn ![1, 0] = ![0, 1] := by
     funext i
     fin_cases i <;> simp [quarterTurn]
