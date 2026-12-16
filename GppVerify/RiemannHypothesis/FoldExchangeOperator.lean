@@ -52,7 +52,7 @@ theorem exchangePair_fixed_iff (p : ℝ × ℝ) :
     ext <;> simp [exchangePair, h]
 
 /-- Parity residue: zero exactly on the fixed locus. -/
-def parityResidue (p : ℝ × ℝ) : ℝ := (p.1 - p.2) / 2
+noncomputable def parityResidue (p : ℝ × ℝ) : ℝ := (p.1 - p.2) / 2
 
 theorem parityResidue_eq_zero_iff (p : ℝ × ℝ) :
     parityResidue p = 0 ↔ p.1 = p.2 := by
