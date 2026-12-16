@@ -51,7 +51,7 @@ theorem odd_weight_invisible (u : ℝ → ℝ) (hu : ∀ r, u (-r) = -u r)
     (f : WindowCore)
     (hint : Integrable (fun r : ℝ => u r * ‖hline f.1 r‖ ^ 2)) :
     ∫ r : ℝ, u r * ‖hline f.1 r‖ ^ 2 = 0 := by
-  have h := integral_neg_eq_self (fun r : ℝ => u r * ‖hline f.1 r‖ ^ 2)
+  have h := integral_neg_eq_self (fun r : ℝ => u r * ‖hline f.1 r‖ ^ 2) (μ := volume)
   have hfun : (fun r : ℝ => u (-r) * ‖hline f.1 (-r)‖ ^ 2) =
       fun r : ℝ => -(u r * ‖hline f.1 r‖ ^ 2) := by
     funext r
