@@ -124,25 +124,22 @@ theorem concretePacket_cos_pos (f : WindowCore) (a : ℝ)
     positivity
   have hint : Integrable (fun r : ℝ =>
       Real.cos (a * r) * ‖hline f.1 r‖ ^ 2 * Real.cos (a * r)) := by
-    refine Integrable.bdd_mul (c := 1)
-      (GppArchimedeanFrequencySplit.integrable_sq f.2.1) ?_ ?_
-    · exact ((Real.continuous_cos.comp
-        (continuous_const.mul continuous_id)).mul
-        (Real.continuous_cos.comp
-          (continuous_const.mul continuous_id))).aestronglyMeasurable.congr
-        (Filter.Eventually.of_forall fun r => by ring)
-    · refine Filter.Eventually.of_forall fun r => ?_
-      rw [Real.norm_eq_abs]
-      have h1 : |Real.cos (a * r) * Real.cos (a * r)| ≤ 1 := by
-        calc |Real.cos (a * r) * Real.cos (a * r)|
-            = |Real.cos (a * r)| * |Real.cos (a * r)| := abs_mul _ _
-          _ ≤ 1 * 1 := by
-              apply mul_le_mul (Real.abs_cos_le_one _)
-                (Real.abs_cos_le_one _) (abs_nonneg _) (by norm_num)
+    have hbase : Integrable (fun r : ℝ =>
+        (Real.cos (a * r) * Real.cos (a * r)) * ‖hline f.1 r‖ ^ 2) := by
+      refine Integrable.bdd_mul (c := 1)
+        (GppArchimedeanFrequencySplit.integrable_sq f.2.1) ?_ ?_
+      · exact ((Real.continuous_cos.comp
+          (continuous_const.mul continuous_id)).mul
+          (Real.continuous_cos.comp
+            (continuous_const.mul continuous_id))).aestronglyMeasurable
+      · refine Filter.Eventually.of_forall fun r => ?_
+        rw [Real.norm_eq_abs, abs_mul]
+        calc |Real.cos (a * r)| * |Real.cos (a * r)|
+            ≤ 1 * 1 := mul_le_mul (Real.abs_cos_le_one _)
+              (Real.abs_cos_le_one _) (abs_nonneg _) (by norm_num)
           _ = 1 := one_mul 1
-      refine h1.trans_eq ?_
-      ring_nf
-      rw [abs_mul]
+    refine hbase.congr (Filter.Eventually.of_forall fun r => ?_)
+    ring
   rw [integral_pos_iff_support_of_nonneg_ae
     (Filter.Eventually.of_forall hnonneg) hint]
   have hopen : IsOpen {r : ℝ | 0 <
@@ -162,7 +159,7 @@ value:** an annihilator perturbation with nonzero concrete packet
 value at lag `a ≥ log 2` changes that packet value while
 `ECorrWeight` is preserved. -/
 theorem concretePacket_distinguishes (f : WindowCore) {a : ℝ}
-    (ha : Real.log 2 ≤ a)
+    (_ha : Real.log 2 ≤ a)
     {w u : ℝ → ℝ} (hweight : ECorrWeight w) (hann : Annihilator u)
     (hintw : ∀ g : WindowCore,
       Integrable (fun r : ℝ => w r * ‖hline g.1 r‖ ^ 2))
