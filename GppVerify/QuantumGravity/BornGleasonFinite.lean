@@ -71,7 +71,7 @@ theorem invariant_weight_uniform {G : Type*} [Group G] [Fintype G]
   have hconst : ∀ h : G, w h = w g := by
     intro h
     have := hinv (h * g⁻¹) g
-    rwa [mul_inv_cancel_right] at this
+    simpa [mul_assoc] using this
   have hcard : (Fintype.card G : ℝ) ≠ 0 := by
     exact_mod_cast Fintype.card_ne_zero
   have : (Fintype.card G : ℝ) * w g = 1 := by
