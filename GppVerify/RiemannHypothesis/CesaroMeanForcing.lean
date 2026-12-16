@@ -54,7 +54,7 @@ theorem invariantMean_cosh_forces_zero
       (2 * Real.cosh a) • c := by
     apply Subtype.ext
     funext t
-    simp only [hc, Pi.smul_apply, smul_eq_mul, AddMemClass.mk_add_mk, SetLike.val_add, Pi.add_apply]
+    show shift 1 (c : ℝ → ℝ) t + shift (-1) (c : ℝ → ℝ) t = (2 * Real.cosh a) * (c : ℝ → ℝ) t
     have h1 : Real.cosh (a * (t + 1)) + Real.cosh (a * (t + -1)) =
         2 * Real.cosh a * Real.cosh (a * t) := by
       rw [show a * (t + 1) = a * t + a by ring,
@@ -69,7 +69,18 @@ theorem invariantMean_cosh_forces_zero
       have h2 : Real.cosh a ≠ 1 := by
         intro hh
         apply ha
-        exact Real.cosh_eq_one_iff.1 hh
+        have hexp : Real.exp a + Real.exp (-a) = 2 := by
+          have := congrArg (fun x => 2 * x) hh
+          simpa [Real.cosh] using this
+        have hpos1 : 0 < Real.exp a := Real.exp_pos a
+        have hsq : (Real.exp a - 1) ^ 2 = 0 := by
+          have hprod : Real.exp a * Real.exp (-a) = 1 := by
+            rw [← Real.exp_add]; simp
+          nlinarith [hexp, hprod, hpos1]
+        have : Real.exp a = 1 := by
+          have := pow_eq_zero_iff (two_ne_zero).1 hsq
+          linarith [sub_eq_zero.1 this]
+        exact Real.exp_eq_one_iff.1 this
       exact lt_of_le_of_ne h1 (Ne.symm h2)
   have hval : ω c = 0 := by nlinarith [happ, hcosh1]
   have hge : (1 : ℝ) ≤ ω c := by
@@ -128,7 +139,7 @@ theorem sesqForm_eigenvector_null_of_norm_ne_one
   have h := hU ψ ψ
   rw [hψ, hBsmul] at h
   rw [hBr] at h
-  have hreal : (‖lam‖ ^ 2 : ℝ) * (r : ℂ) = (r : ℂ) := h.symm
+  have hreal : (‖lam‖ ^ 2 : ℝ) * (r : ℂ) = (r : ℂ) := h
   have hr0 : r = 0 := by
     have h2 : (‖lam‖ ^ 2 : ℝ) * r = r := by exact_mod_cast hreal
     have hne : ‖lam‖ ^ 2 ≠ 1 := by
@@ -141,7 +152,10 @@ theorem sesqForm_eigenvector_null_of_norm_ne_one
       · exact h1
       · have := norm_nonneg lam
         linarith
-    nlinarith [h2, hne]
+    have : (‖lam‖ ^ 2 - 1) * r = 0 := by linarith [h2]
+    rcases mul_eq_zero.1 this with hh | hh
+    · exfalso; apply hne; linarith [hh]
+    · exact hh
   rw [hBr, hr0]
   simp
 
