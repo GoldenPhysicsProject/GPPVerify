@@ -62,7 +62,7 @@ theorem commutator_apply (N p : ℕ) (hp : p.Prime) (a b : Idx N) :
   simp only [Matrix.sub_apply, logDiag, primeShift, Matrix.diagonal_mul,
     Matrix.mul_diagonal]
   by_cases h : a.1 = p * b.1
-  · rw [if_pos h, if_pos h, if_pos h]
+  · rw [if_pos h]
     have hp0 : (p : ℝ) ≠ 0 := by exact_mod_cast hp.pos.ne'
     have hb0 : (b.1 : ℝ) ≠ 0 := by exact_mod_cast hb1.ne'
     have hlog : Real.log a.1 = Real.log p + Real.log b.1 := by
@@ -71,7 +71,7 @@ theorem commutator_apply (N p : ℕ) (hp : p.Prime) (a b : Idx N) :
       rw [Real.log_mul hp0 hb0]
     rw [hlog]
     ring
-  · rw [if_neg h, if_neg h, if_neg h]
+  · rw [if_neg h]
     ring
 
 /-- **The commutator is exact:** `[D, T_p] = (log p) • T_p` at every
@@ -93,6 +93,7 @@ theorem trace_commutator_eq_zero (N p : ℕ) (hp : p.Prime) :
       primeShift N p * logDiag N) = 0 := by
   rw [Matrix.trace]
   refine Finset.sum_eq_zero fun a _ => ?_
+  show (logDiag N * primeShift N p - primeShift N p * logDiag N) a a = 0
   rw [commutator_apply N p hp a a]
   obtain ⟨ha1, -⟩ := Finset.mem_Icc.1 a.2
   have hne : a.1 ≠ p * a.1 := by
@@ -154,7 +155,9 @@ theorem weighted_trace_eq (N p : ℕ) (hp : p.Prime) :
       · rw [h1] at hbN
         exact absurd hbN hpa
       · rw [if_neg h1, zero_mul]
-  rw [Finset.sum_congr rfl (fun a _ => hterm a)]
+  have hdiag : ∀ a : Idx N, ((primeShift N p)ᵀ * primeShift N p).diag a =
+      if p * a.1 ≤ N then 1 else 0 := fun a => hterm a
+  rw [Finset.sum_congr rfl (fun a _ => hdiag a)]
   rw [Finset.sum_coe_sort (Finset.Icc 1 N)
     (fun b => if p * b ≤ N then (1 : ℝ) else 0)]
   rw [← Finset.sum_filter]
