@@ -21,7 +21,7 @@ jobs:
     env:
       # Front: polarization gauge cocycle
       MODULES: >-
-        GppVerify.RiemannHypothesis.FoldExchangeOperator
+        GppVerify.RiemannHypothesis.SewingDiscontinuity
 
     steps:
       - uses: actions/checkout@v4
