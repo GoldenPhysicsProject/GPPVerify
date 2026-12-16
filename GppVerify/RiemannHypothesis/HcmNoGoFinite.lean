@@ -93,7 +93,7 @@ theorem normalized_finiteLayer_not_sufficient (K : ℕ) :
           (K : ℝ) * (2 / (2 * K + 1)) :=
         mul_le_mul_of_nonneg_right hk' (by positivity)
       refine hle.trans ?_
-      rw [mul_div_assoc, div_le_iff₀ hpos]
+      rw [← mul_div_assoc, div_le_iff₀ hpos]
       push_cast
       nlinarith
     | 1 =>
@@ -117,7 +117,7 @@ theorem normalized_finiteLayer_not_sufficient (K : ℕ) :
       apply div_neg_of_neg_of_pos (by norm_num) hpos
     linarith
   · intro h
-    exact (by
+    have hnotcm : ¬ IsCompletelyMonotoneSeq (normalizedCounterexample K) := by
       intro hcm
       have hnonneg := hcm (K + 1) 0
       rw [iterDiff_normalized_zero] at hnonneg
@@ -130,7 +130,8 @@ theorem normalized_finiteLayer_not_sufficient (K : ℕ) :
       rw [heq] at hnonneg
       have hneg : (-1 : ℝ) / (2 * K + 1) < 0 :=
         div_neg_of_neg_of_pos (by norm_num) hpos
-      linarith) (isCompletelyMonotoneSeq_of_hausdorffMoment h)
+      linarith
+    exact hnotcm (isCompletelyMonotoneSeq_of_hausdorffMoment h)
 
 end GppHcmNoGoFinite
 
