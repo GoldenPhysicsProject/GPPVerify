@@ -62,16 +62,16 @@ theorem commutator_apply (N p : ℕ) (hp : p.Prime) (a b : Idx N) :
   simp only [Matrix.sub_apply, logDiag, primeShift, Matrix.diagonal_mul,
     Matrix.mul_diagonal]
   by_cases h : a.1 = p * b.1
-  · rw [if_pos h]
+  · rw [if_pos h, if_pos h]
     have hp0 : (p : ℝ) ≠ 0 := by exact_mod_cast hp.pos.ne'
-    have hb0 : (b.1 : ℝ) ≠ 0 := by exact_mod_cast hb1.ne'
+    have hb0 : (b.1 : ℝ) ≠ 0 := by exact_mod_cast (by omega : b.1 ≠ 0)
     have hlog : Real.log a.1 = Real.log p + Real.log b.1 := by
       rw [h]
       push_cast
       rw [Real.log_mul hp0 hb0]
     rw [hlog]
     ring
-  · rw [if_neg h]
+  · rw [if_neg h, if_neg h]
     ring
 
 /-- **The commutator is exact:** `[D, T_p] = (log p) • T_p` at every
