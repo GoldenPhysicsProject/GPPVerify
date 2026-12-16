@@ -35,7 +35,6 @@ def jump (f : ℝ → ℝ) (r : ℝ) : ℝ := f r - f (-r)
 theorem exch_jump (f : ℝ → ℝ) : exch (jump f) = fun r => -jump f r := by
   funext r
   simp [exch, jump]
-  ring
 
 /-- Jump zero exactly for exchange-fixed (even) weights. -/
 theorem jump_eq_zero_iff (f : ℝ → ℝ) :
