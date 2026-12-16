@@ -93,8 +93,8 @@ theorem windowCore_autocorr_eq_zero (f : WindowCore) {x : ℝ}
       have hyx : f.1 (y - x) = 0 := by
         apply hsupp
         have h1 : |x| ≤ |y| + |y - x| := by
-          have := abs_add_le y (-(y - x))
-          simpa using this
+          have h := abs_add_le y (-(y - x))
+          rwa [show y + -(y - x) = x by ring, abs_neg] at h
         linarith
       simp [hyx]
   simpa using hzero
