@@ -57,8 +57,10 @@ theorem integral_atomicHeat_eq_atomicLaplace {α : Type*}
     rw [integral_const_mul, resolvent_laplace (hs a ha)]
     ring
   · intro a ha
-    exact (by simpa only [neg_mul, IntegrableOn] using
-      exp_neg_integrableOn_Ioi 0 (hs a ha)).const_mul _
+    have hInt : IntegrableOn
+        (fun t : ℝ => Real.exp (-((s + rate a) * t))) (Ioi 0) := by
+      simpa only [neg_mul] using exp_neg_integrableOn_Ioi 0 (hs a ha)
+    exact hInt.const_mul (weight a)
 
 /-- Archimedean shift form: rates `γ_a ^ 2` at `s = 1 + u` give the
 finite partial-fraction sum `Σ w_a / (u + 1 + γ_a ^ 2)`. -/
@@ -99,7 +101,7 @@ theorem atomicLaplace_antitoneOn {α : Type*} (atoms : Finset α)
 give the zero transform with nonzero weights. -/
 theorem signed_cancellation :
     atomicLaplace (Finset.univ : Finset (Fin 2))
-        (fun a => if a = 0 then (1:ℝ) else -1) (fun _ => 1) = fun _ => 0 ∧
+        (fun a => if a = 0 then (1:ℝ) else -1) (fun _ => 1) = fun _ => (0:ℝ) ∧
       (fun a : Fin 2 => if a = 0 then (1:ℝ) else -1) 0 ≠ 0 := by
   constructor
   · funext s
