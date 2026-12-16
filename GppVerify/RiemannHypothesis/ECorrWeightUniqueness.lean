@@ -35,9 +35,11 @@ theorem profile_even (g : ℝ → ℝ) (r : ℝ) :
   unfold hline
   have h := GppBTSigmaSpectralTransform.spectralTransform_conj g
     ((1 / 2 : ℂ) + r * Complex.I)
-  have hconj : conj ((1 / 2 : ℂ) + r * Complex.I) =
+  have hconj : (starRingEnd ℂ) ((1 / 2 : ℂ) + r * Complex.I) =
       (1 / 2 : ℂ) + (-r : ℝ) * Complex.I := by
-    simp [map_add, Complex.conj_ofReal]
+    simp only [map_add, map_mul, Complex.conj_ofReal, Complex.conj_I,
+      map_div₀, map_one, map_ofNat]
+    push_cast
     ring
   rw [hconj] at h
   rw [← h]
@@ -49,7 +51,7 @@ theorem odd_weight_invisible (u : ℝ → ℝ) (hu : ∀ r, u (-r) = -u r)
     (f : WindowCore)
     (hint : Integrable (fun r : ℝ => u r * ‖hline f.1 r‖ ^ 2)) :
     ∫ r : ℝ, u r * ‖hline f.1 r‖ ^ 2 = 0 := by
-  have h := integral_comp_neg (fun r : ℝ => u r * ‖hline f.1 r‖ ^ 2)
+  have h := MeasureTheory.integral_comp_neg (fun r : ℝ => u r * ‖hline f.1 r‖ ^ 2)
   have hfun : (fun r : ℝ => u (-r) * ‖hline f.1 (-r)‖ ^ 2) =
       fun r : ℝ => -(u r * ‖hline f.1 r‖ ^ 2) := by
     funext r
@@ -99,7 +101,7 @@ theorem exists_ecorrWeight_not_ae_rhoBar :
     · intro f
       have hint : Integrable
           (fun r : ℝ => (r / (1 + r ^ 2)) * ‖hline f.1 r‖ ^ 2) := by
-        refine Integrable.bdd_mul
+        refine Integrable.bdd_mul (c := 1)
           (GppArchimedeanFrequencySplit.integrable_sq f.2.1)
           ?_ ?_
         · exact (by fun_prop : AEStronglyMeasurable
@@ -116,7 +118,8 @@ theorem exists_ecorrWeight_not_ae_rhoBar :
         intro r
         ring_nf
       have h := odd_weight_invisible (fun r => r / (1 + r ^ 2)) hodd f hint
-      refine h.congr (Filter.Eventually.of_forall fun r => ?_)
+      refine h.trans ?_
+      refine integral_congr_ae (Filter.Eventually.of_forall fun r => ?_)
       ring
     · intro f
       have h1 : Integrable (fun r : ℝ => rhoBar r * ‖hline f.1 r‖ ^ 2) := by
@@ -125,7 +128,7 @@ theorem exists_ecorrWeight_not_ae_rhoBar :
         ring
       have h2 : Integrable
           (fun r : ℝ => (r / (1 + r ^ 2)) * ‖hline f.1 r‖ ^ 2) := by
-        refine Integrable.bdd_mul
+        refine Integrable.bdd_mul (c := 1)
           (GppArchimedeanFrequencySplit.integrable_sq f.2.1)
           ?_ ?_
         · exact (by fun_prop : AEStronglyMeasurable
@@ -138,6 +141,7 @@ theorem exists_ecorrWeight_not_ae_rhoBar :
             nlinarith [sq_nonneg (|r| - 1), sq_abs r, abs_nonneg r]
           linarith
       refine (h1.add h2).congr (Filter.Eventually.of_forall fun r => ?_)
+      simp only [Pi.add_apply]
       ring
   · intro hae
     have hpos : ∀ r ∈ Set.Ioo (0:ℝ) 1, (0:ℝ) < r / (1 + r ^ 2) := by
@@ -155,8 +159,8 @@ theorem exists_ecorrWeight_not_ae_rhoBar :
         {r | ¬ (rhoBar r + r / (1 + r ^ 2) = rhoBar r)} := by
       intro r hr
       exact hne r hr
-    have hnull := hae
-    rw [MeasureTheory.ae_iff] at hnull
+    have hnull : volume {r | ¬ ((fun r => rhoBar r + r / (1 + r ^ 2)) r
+        = rhoBar r)} = 0 := hae
     exact hmeas (measure_mono_null hsub hnull)
 
 end GppECorrWeightUniqueness
