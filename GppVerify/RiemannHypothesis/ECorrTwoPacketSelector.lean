@@ -208,7 +208,6 @@ theorem selector_unique_of_trivial_remainingFreedom
     hintw hintw').1 hpacket
   intro r
   have h := htriv (fun r => w' r - w r) hRem r
-  simp only [] at h
   linarith
 
 /-- The zero selector: packet functionals identically zero, at lag
