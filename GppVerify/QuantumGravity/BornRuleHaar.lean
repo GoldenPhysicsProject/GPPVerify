@@ -64,33 +64,8 @@ lemma haar_circle_uniform :
 -- as `GppIdeleQ.exists_haar_probability` / `GppIdeleQ.haarK1` (RiemannHypothesis/IdeleQ.lean),
 -- after Fujisaki's lemma `GppIdeleQ.compactSpace_A1_quotient`.
 
-/-- The Born rule probability P(A|ψ) = ‖P_A ψ‖² / ‖ψ‖² arises from
-    the Haar measure on the unitary group U(H) ⊂ L²(K¹).
-    Gap: requires unitary group Haar measure + quantum logic. -/
-theorem open_born_from_haar : True := trivial
-
-/-- Uniqueness: the Born rule is the unique probability measure on projective
-    Hilbert space invariant under U(H).
-    Gap: Gleason's theorem re-verified absent in Mathlib 4.33.1 (2026-09-01).
-    Grep trap: `grep Gleason` returns 3 files, all his *topology* result on projective /
-    extremally disconnected spaces. Different theorem, same surname. -/
-theorem open_gleason_uniqueness : True := trivial
-
--- ============================================================
--- §3  Main lemma (lem:born-rule-haar)
--- ============================================================
-
-/-- **lem:born-rule-haar** (On the Nature of Nature v5.2, cited 11×).
-
-    The Born rule probability measure arises canonically from Haar measure:
-    P(A|ψ) = ‖P_A ψ‖² / ‖ψ‖² is the unique U(H)-invariant probability measure
-    on the projective Hilbert space P(L²(K¹)).
-
-    Proved clean: Haar normalization, Born probability bounds.
-    Infrastructure gap: Gleason's theorem, projective Hilbert space structure. -/
-theorem open_born_rule_from_haar :
-    -- For any state ψ ∈ L²(K¹) and projection P_A, P(A|ψ) = ‖P_A ψ‖² / ‖ψ‖²
-    True := trivial
+-- Stubs retired 2026-12-16: see `BornGleasonFinite` for the precise
+-- statements, the qubit falsifier, and finite Haar uniqueness.
 
 end GppBorn
 
@@ -98,4 +73,3 @@ end GppBorn
 #check @GppBorn.haar_probability
 #check @GppBorn.born_normalization
 #check @GppBorn.haar_circle_uniform
-#check @GppBorn.open_born_rule_from_haar
