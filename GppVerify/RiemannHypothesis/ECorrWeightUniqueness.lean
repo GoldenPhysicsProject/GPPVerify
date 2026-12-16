@@ -98,6 +98,8 @@ theorem exists_ecorrWeight_not_ae_rhoBar :
   refine ⟨fun r => rhoBar r + r / (1 + r ^ 2), ?_, ?_⟩
   · rw [ecorrWeight_iff_annihilator]
     · intro f
+      have hodd : ∀ r : ℝ, (-r) / (1 + (-r) ^ 2) = -(r / (1 + r ^ 2)) := by
+        intro r
         ring_nf
       have h := odd_weight_invisible (fun r => r / (1 + r ^ 2)) hodd f
       refine (integral_congr_ae (Filter.Eventually.of_forall fun r => ?_)).trans h
