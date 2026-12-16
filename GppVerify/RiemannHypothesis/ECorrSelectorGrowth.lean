@@ -75,8 +75,10 @@ theorem selectorData_add {w u : ℝ → ℝ} {n : ℕ}
     SelectorData (fun r => w r + u r) n := by
   obtain ⟨hw_even, W, hW, hWg⟩ := hw
   obtain ⟨hu_even, U, hU, hUg⟩ := hu
-  refine ⟨fun r => by rw [hw_even r, hu_even r], fun z => W z + U z,
-    fun r => by rw [hW r, hU r]; rfl, analyticGrowth_add hWg hUg⟩
+  refine ⟨fun r => by show w (-r) + u (-r) = w r + u r; rw [hw_even r, hu_even r],
+    fun z => W z + U z,
+    fun r => by show W r + U r = ((w r + u r : ℝ) : ℂ); rw [hW r, hU r]; push_cast; ring,
+    analyticGrowth_add hWg hUg⟩
 
 /-- `ECorrWeight` is stable under adding an annihilator
 perturbation, under integrability of both weights. -/
@@ -188,9 +190,10 @@ theorem selector_unique_of_trivial_intersection {n : ℕ}
     obtain ⟨hw'_even, W', hW', hW'g⟩ := hw'
     obtain ⟨C, hC, hbound⟩ := hWg.strip_bound
     obtain ⟨D, hD, hbound'⟩ := hW'g.strip_bound
-    refine ⟨fun r => by rw [hw'_even r, hw_even r],
-      fun z => W' z - W z, fun r => by rw [hW' r, hW r]; rfl,
-      hW'g.entire.sub hWg.entire, C + D, add_nonneg hD hC, fun z hz => ?_⟩
+    refine ⟨fun r => by show w' (-r) - w (-r) = w' r - w r; rw [hw'_even r, hw_even r],
+      fun z => W' z - W z,
+      fun r => by show W' r - W r = ((w' r - w r : ℝ) : ℂ); rw [hW' r, hW r]; push_cast; ring,
+      hW'g.entire.sub hWg.entire, C + D, add_nonneg hC hD, fun z hz => ?_⟩
     calc ‖W' z - W z‖ ≤ ‖W' z‖ + ‖W z‖ := norm_sub_le _ _
       _ ≤ D * (1 + |z.re|) ^ n + C * (1 + |z.re|) ^ n :=
           add_le_add (hbound' z hz) (hbound z hz)
@@ -250,11 +253,11 @@ theorem paleyWiener_gives_second_selector
   linarith
 
 /-- Recorded two-packet discriminator value for zeta at `t = 14`. -/
-def zetaPacketValue : ℝ := 3460616245 / 100000000000
+noncomputable def zetaPacketValue : ℝ := 3460616245 / 100000000000
 
 /-- Recorded two-packet discriminator value for `F_{1/4}` at
 `t = 14`. -/
-def thetaPacketValue : ℝ := -1916762008 / 100000000000
+noncomputable def thetaPacketValue : ℝ := -1916762008 / 100000000000
 
 /-- **Two-packet sign separation, exact:** the zeta value is
 positive, the `F_{1/4}` value is negative, and the gap is
@@ -271,7 +274,7 @@ theorem twoPacket_sign_stable {a b : ℝ}
     (ha : |a - zetaPacketValue| < 1916762008 / 100000000000)
     (hb : |b - thetaPacketValue| < 1916762008 / 100000000000) :
     0 < a ∧ b < 0 := by
-  unfold zetaPacketValue thetaPacketValue at ha hb
+  simp only [zetaPacketValue, thetaPacketValue] at ha hb
   rw [abs_lt] at ha hb
   constructor <;> linarith
 
