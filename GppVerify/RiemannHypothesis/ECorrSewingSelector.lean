@@ -36,13 +36,13 @@ namespace GppECorrSewingSelector
 `|r|`. -/
 theorem rhoBar_even (r : ℝ) : rhoBar (-r) = rhoBar r := by
   unfold rhoBar
-  have hzq : zq (-r) = (starRingEnd ℂ) (zq r) := by
+  have hzq : GppArchimedeanFrequencySplit.zq (-r) = (starRingEnd ℂ) (GppArchimedeanFrequencySplit.zq r) := by
     unfold GppArchimedeanFrequencySplit.zq
     simp only [map_add, map_mul, Complex.conj_ofReal, Complex.conj_I,
       map_div₀, map_one, map_ofNat]
     push_cast
     ring
-  have hnp : ∀ m : ℕ, zq r ≠ -m := by
+  have hnp : ∀ m : ℕ, GppArchimedeanFrequencySplit.zq r ≠ -(m : ℂ) := by
     intro m hm
     have hre := congrArg Complex.re hm
     simp [GppArchimedeanFrequencySplit.zq] at hre
@@ -60,7 +60,7 @@ theorem odd_counterexample_not_even :
   norm_num at h1
 
 /-- Symmetrization: the even part of a weight. -/
-def evenPart (w : ℝ → ℝ) (r : ℝ) : ℝ := (w r + w (-r)) / 2
+noncomputable def evenPart (w : ℝ → ℝ) (r : ℝ) : ℝ := (w r + w (-r)) / 2
 
 theorem evenPart_even (w : ℝ → ℝ) (r : ℝ) :
     evenPart w (-r) = evenPart w r := by
@@ -109,16 +109,16 @@ theorem exists_even_representative (w : ℝ → ℝ)
           ‖hline f.1 r‖ ^ 2 := by
     rw [← integral_sub]
     · refine integral_congr_ae (Filter.Eventually.of_forall fun r => ?_)
-      unfold evenPart
+      show ((w r + w (-r)) / 2 - rhoBar r) * ‖hline f.1 r‖ ^ 2 = _
       rw [rhoBar_even r]
       ring
     · exact hint f |>.congr (Filter.Eventually.of_forall fun r => by ring)
-    · refine Integrable.sub ?_ ?_
-      · exact hint f |>.congr (Filter.Eventually.of_forall fun r => by ring)
-      · exact hintE f |>.congr (Filter.Eventually.of_forall fun r => by
-          unfold evenPart
-          rw [rhoBar_even r]
-          ring)
+    · refine ((hint f).sub (hintE f)).congr
+        (Filter.Eventually.of_forall fun r => ?_)
+      show (w r - evenPart w r) * ‖hline f.1 r‖ ^ 2 = _
+      unfold evenPart
+      rw [rhoBar_even r]
+      ring
   rw [hsplit, hf, hzero, sub_zero]
 
 end GppECorrSewingSelector
