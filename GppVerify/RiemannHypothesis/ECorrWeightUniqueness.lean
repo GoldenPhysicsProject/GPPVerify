@@ -98,23 +98,6 @@ theorem exists_ecorrWeight_not_ae_rhoBar :
   refine ⟨fun r => rhoBar r + r / (1 + r ^ 2), ?_, ?_⟩
   · rw [ecorrWeight_iff_annihilator]
     · intro f
-      have hint : Integrable
-          (fun r : ℝ => (r / (1 + r ^ 2)) * ‖hline f.1 r‖ ^ 2) := by
-        refine Integrable.bdd_mul (c := 1)
-          (GppArchimedeanFrequencySplit.integrable_sq f.2.1)
-          ?_ ?_
-        · exact ((continuous_id.div₀ (by fun_prop)
-            (fun r => by positivity : ∀ r : ℝ, (1:ℝ) + r ^ 2 ≠ 0)).aestronglyMeasurable)
-        · refine Filter.Eventually.of_forall fun r => ?_
-          rw [Real.norm_eq_abs, abs_div]
-          have h1 : (0:ℝ) < 1 + r ^ 2 := by positivity
-          rw [abs_of_pos h1]
-          rw [div_le_iff₀ h1]
-          have h2 : |r| ≤ 1 + r ^ 2 := by
-            nlinarith [sq_nonneg (|r| - 1), sq_abs r, abs_nonneg r]
-          linarith
-      have hodd : ∀ r : ℝ, (-r) / (1 + (-r) ^ 2) = -(r / (1 + r ^ 2)) := by
-        intro r
         ring_nf
       have h := odd_weight_invisible (fun r => r / (1 + r ^ 2)) hodd f
       refine (integral_congr_ae (Filter.Eventually.of_forall fun r => ?_)).trans h
