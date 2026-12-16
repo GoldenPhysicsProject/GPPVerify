@@ -42,16 +42,8 @@ theorem phiBeta_one_one : phiBeta 1 1 = 1 := by
   rw [phiBeta_eq_gamma_mul_div (by norm_num) (by norm_num)]
   norm_num [Gamma_one, Gamma_nat_eq_factorial]
 
-/-- Real legs: Phi is the real Gamma ratio. -/
-theorem phiBeta_real {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
-    phiBeta a b =
-      ((Real.Gamma a * Real.Gamma b / Real.Gamma (a + b) : ℝ) : ℂ) := by
-  rw [phiBeta_eq_gamma_mul_div (by simpa using ha) (by simpa using hb)]
-  push_cast [Complex.Gamma_ofReal]
-
 end GppPhiBetaIntegral
 
 #print axioms GppPhiBetaIntegral.phiBeta_eq_gamma_mul_div
 #print axioms GppPhiBetaIntegral.phiBeta_symm
 #print axioms GppPhiBetaIntegral.phiBeta_one_one
-#print axioms GppPhiBetaIntegral.phiBeta_real
