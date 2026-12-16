@@ -28,7 +28,7 @@ def packetEnergy (a : ι → κ → ℝ) (c : ι → ℝ) : ℝ :=
 
 theorem packetEnergy_nonneg (a : ι → κ → ℝ) (c : ι → ℝ) :
     0 ≤ packetEnergy a c :=
-  sum_nonneg fun k _ => sq_nonneg _
+  sum_nonneg fun _k _ => sq_nonneg _
 
 /-- Raw finite Gaussian energy cannot be the negative recorded
 value: signed data is necessary. -/
