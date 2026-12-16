@@ -46,7 +46,8 @@ theorem rhoBar_even (r : ℝ) : rhoBar (-r) = rhoBar r := by
     intro m hm
     have hre := congrArg Complex.re hm
     simp [GppArchimedeanFrequencySplit.zq] at hre
-    positivity
+    have hm0 : (0:ℝ) ≤ m := by exact_mod_cast Nat.zero_le m
+    linarith
   rw [hzq, GppDigammaQuarterSech.digamma_conj hnp, Complex.conj_re]
 
 /-- The odd counterexample weight is not even: evenness excludes
@@ -65,6 +66,7 @@ noncomputable def evenPart (w : ℝ → ℝ) (r : ℝ) : ℝ := (w r + w (-r)) /
 theorem evenPart_even (w : ℝ → ℝ) (r : ℝ) :
     evenPart w (-r) = evenPart w r := by
   unfold evenPart
+  rw [neg_neg]
   ring
 
 /-- The even part of `rhoBar` is `rhoBar`. -/
@@ -109,13 +111,13 @@ theorem exists_even_representative (w : ℝ → ℝ)
           ‖hline f.1 r‖ ^ 2 := by
     rw [← integral_sub]
     · refine integral_congr_ae (Filter.Eventually.of_forall fun r => ?_)
-      show ((w r + w (-r)) / 2 - rhoBar r) * ‖hline f.1 r‖ ^ 2 = _
+      simp only []
       rw [rhoBar_even r]
       ring
     · exact hint f |>.congr (Filter.Eventually.of_forall fun r => by ring)
     · refine ((hint f).sub (hintE f)).congr
         (Filter.Eventually.of_forall fun r => ?_)
-      show (w r - evenPart w r) * ‖hline f.1 r‖ ^ 2 = _
+      simp only [Pi.sub_apply]
       unfold evenPart
       rw [rhoBar_even r]
       ring
