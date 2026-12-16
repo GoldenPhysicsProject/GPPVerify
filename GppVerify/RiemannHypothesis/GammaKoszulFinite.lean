@@ -163,7 +163,7 @@ theorem homotopyGamma {γ : ι → ℚ} {i₀ : ι} (hmin : ∀ i, i₀ ≤ i)
           hGamma γ i₀ f (T.erase i)) =
         -(γ i₀)⁻¹ * ∑ i ∈ T, sign i ((insert i₀ T).erase i) * γ i *
           f ((insert i₀ T).erase i) := by
-      rw [Finset.mul_sum, ← Finset.sum_neg_distrib]
+      rw [Finset.mul_sum]
       refine Finset.sum_congr rfl fun i hiT => ?_
       have hi0 : i ≠ i₀ := fun hh => hT (hh ▸ hiT)
       have hlt : i₀ < i := lt_of_le_of_ne (hmin i) (Ne.symm hi0)
@@ -246,9 +246,7 @@ theorem alternating_weighted_sum (γ : ι → ℚ) (T : Finset ι) :
     · rw [Finset.disjoint_left]
       intro S hS hS'
       obtain ⟨S', hS'pow, rfl⟩ := Finset.mem_image.1 hS'
-      have haS' : a ∉ S' :=
-        fun hh => ha (Finset.mem_powerset.1 hS'pow hh)
-      exact haS' (Finset.mem_powerset.1 hS (Finset.mem_insert_self a S'))
+      exact ha (Finset.mem_powerset.1 hS (Finset.mem_insert_self a S'))
 
 end GppGammaKoszul
 
