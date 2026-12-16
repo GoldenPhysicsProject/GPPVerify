@@ -71,8 +71,8 @@ theorem invariantMean_cosh_forces_zero
         intro hh
         apply ha
         have hexp : Real.exp a + Real.exp (-a) = 2 := by
-          have := congrArg (fun x => 2 * x) hh
-          rw [Real.cosh] at hh; linarith [hh]
+          rw [Real.cosh_eq] at hh
+          linarith [hh]
         have hpos1 : 0 < Real.exp a := Real.exp_pos a
         have hsq : (Real.exp a - 1) ^ 2 = 0 := by
           have hprod : Real.exp a * Real.exp (-a) = 1 := by
