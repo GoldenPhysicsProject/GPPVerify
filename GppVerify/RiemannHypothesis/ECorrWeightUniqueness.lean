@@ -51,7 +51,7 @@ theorem odd_weight_invisible (u : ℝ → ℝ) (hu : ∀ r, u (-r) = -u r)
     (f : WindowCore)
     (hint : Integrable (fun r : ℝ => u r * ‖hline f.1 r‖ ^ 2)) :
     ∫ r : ℝ, u r * ‖hline f.1 r‖ ^ 2 = 0 := by
-  have h := MeasureTheory.integral_comp_neg (fun r : ℝ => u r * ‖hline f.1 r‖ ^ 2)
+  have h := integral_neg_eq_self (fun r : ℝ => u r * ‖hline f.1 r‖ ^ 2)
   have hfun : (fun r : ℝ => u (-r) * ‖hline f.1 (-r)‖ ^ 2) =
       fun r : ℝ => -(u r * ‖hline f.1 r‖ ^ 2) := by
     funext r
@@ -104,8 +104,8 @@ theorem exists_ecorrWeight_not_ae_rhoBar :
         refine Integrable.bdd_mul (c := 1)
           (GppArchimedeanFrequencySplit.integrable_sq f.2.1)
           ?_ ?_
-        · exact (by fun_prop : AEStronglyMeasurable
-            (fun r : ℝ => r / (1 + r ^ 2)) volume)
+        · exact ((continuous_id.div₀ (by fun_prop)
+            (fun r => by positivity : ∀ r : ℝ, (1:ℝ) + r ^ 2 ≠ 0)).aestronglyMeasurable)
         · refine Filter.Eventually.of_forall fun r => ?_
           rw [Real.norm_eq_abs, abs_div]
           have h1 : (0:ℝ) < 1 + r ^ 2 := by positivity
@@ -118,8 +118,7 @@ theorem exists_ecorrWeight_not_ae_rhoBar :
         intro r
         ring_nf
       have h := odd_weight_invisible (fun r => r / (1 + r ^ 2)) hodd f hint
-      refine h.trans ?_
-      refine integral_congr_ae (Filter.Eventually.of_forall fun r => ?_)
+      refine (integral_congr_ae (Filter.Eventually.of_forall fun r => ?_)).trans h
       ring
     · intro f
       have h1 : Integrable (fun r : ℝ => rhoBar r * ‖hline f.1 r‖ ^ 2) := by
@@ -131,8 +130,8 @@ theorem exists_ecorrWeight_not_ae_rhoBar :
         refine Integrable.bdd_mul (c := 1)
           (GppArchimedeanFrequencySplit.integrable_sq f.2.1)
           ?_ ?_
-        · exact (by fun_prop : AEStronglyMeasurable
-            (fun r : ℝ => r / (1 + r ^ 2)) volume)
+        · exact ((continuous_id.div₀ (by fun_prop)
+            (fun r => by positivity : ∀ r : ℝ, (1:ℝ) + r ^ 2 ≠ 0)).aestronglyMeasurable)
         · refine Filter.Eventually.of_forall fun r => ?_
           rw [Real.norm_eq_abs, abs_div]
           have hpos : (0:ℝ) < 1 + r ^ 2 := by positivity
