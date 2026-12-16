@@ -101,7 +101,7 @@ theorem atomicLaplace_antitoneOn {α : Type*} (atoms : Finset α)
 give the zero transform with nonzero weights. -/
 theorem signed_cancellation :
     atomicLaplace (Finset.univ : Finset (Fin 2))
-        (fun a => if a = 0 then (1:ℝ) else -1) (fun _ => 1) = fun _ => (0:ℝ) ∧
+        (fun a => if a = 0 then (1:ℝ) else -1) (fun _ => 1) = (fun _ => (0:ℝ)) ∧
       (fun a : Fin 2 => if a = 0 then (1:ℝ) else -1) 0 ≠ 0 := by
   constructor
   · funext s
