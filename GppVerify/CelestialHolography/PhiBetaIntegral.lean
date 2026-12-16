@@ -47,7 +47,8 @@ theorem phiBeta_real {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     phiBeta a b =
       ((Real.Gamma a * Real.Gamma b / Real.Gamma (a + b) : ℝ) : ℂ) := by
   rw [phiBeta_eq_gamma_mul_div (by simpa using ha) (by simpa using hb)]
-  simp [Complex.ofReal_mul, Complex.ofReal_div, Complex.ofReal_add, Complex.Gamma_ofReal]
+  rw [← Complex.ofReal_add]
+  simp [Complex.ofReal_mul, Complex.ofReal_div, Complex.Gamma_ofReal]
 
 end GppPhiBetaIntegral
 
