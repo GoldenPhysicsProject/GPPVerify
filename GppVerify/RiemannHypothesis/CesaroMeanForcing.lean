@@ -20,7 +20,8 @@ then the value is `1` (`invariantMean_cosh_forces_zero`,
 `invariantMean_cosh_value`).
 
 With `a = 2σ - 1` (`invariantMean_mode_forces_critical`): a
-positive normalized dilation-invariant mean housing the
+positive normalized translation-invariant mean on the log line
+housing the
 shadow-symmetrized mode density exists only at `σ = 1/2`. Paired
 with `GppCesaroPrincipalSeriesSelector.eventually_bounded_iff_critical`:
 Cesàro diverges off the line, and no invariant mean exists there
@@ -28,8 +29,7 @@ either; on the line the value is forced to `1`.
 
 Sesquilinear form version: an eigenvector of an isometric
 operator with eigenvalue norm `≠ 1` is null
-(`sesqForm_eigenvector_null_of_norm_ne_one`), and a Jordan base
-mode is null even on the line (`sesqForm_jordan_base_null`).
+(`sesqForm_eigenvector_null_of_norm_ne_one`).
 -/
 
 namespace GppCesaroMeanForcing
