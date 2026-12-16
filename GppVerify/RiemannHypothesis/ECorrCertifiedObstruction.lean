@@ -53,9 +53,8 @@ theorem no_ecorrWindow : ¬ ∃ κ : ℝ, ECorrWindow κ := by
   refine GppEcorrNoConstant.no_constant_celestial_weight κ
     (L := Real.log 2 / 2) (by linarith) ?_
   intro f hf hsupp h1 h0
-  have hfcore : WindowCore :=
+  have hid := (eCorrWindow_iff_integral_identity κ).1 hκ
     ⟨f, hf, ⟨h1, h0⟩, Real.log 2 / 2, by linarith, hsupp⟩
-  have hid := (eCorrWindow_iff_integral_identity κ).1 hκ hfcore
   have hpi : (1 / (2 * Real.pi) : ℝ) ≠ 0 := by positivity
   have h0int : (∫ r : ℝ, (rhoBar r - κ) * ‖hline f r‖ ^ 2) = 0 :=
     (mul_eq_zero.1 hid).resolve_left hpi
