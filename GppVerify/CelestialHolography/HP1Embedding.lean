@@ -78,7 +78,7 @@ theorem inner_self_J (v : Ambient) :
   simp only [inner_neg_right] at h
   have hsymm : @inner ℂ Ambient _ (J v) v =
       (starRingEnd ℂ) (@inner ℂ Ambient _ v (J v)) :=
-    inner_conj_symm (J v) v
+    (inner_conj_symm (J v) v).symm
   rw [hsymm] at h
   have h2 : (2 : ℂ) * (starRingEnd ℂ) (@inner ℂ Ambient _ v (J v)) = 0 := by
     linear_combination -h
@@ -105,7 +105,7 @@ theorem linearIndependent_pair_J {v : Ambient} (hv : v ≠ 0) :
       simp only [ne_eq, map_eq_zero]
       exact hvv
     have hJv : @inner ℂ Ambient _ (J v) v = 0 := by
-      rw [inner_conj_symm (J v) v, inner_self_J]
+      rw [(inner_conj_symm (J v) v).symm, inner_self_J]
       simp
     simp only [inner_add_right, inner_smul_right, hJv,
       mul_zero, zero_add, inner_zero_right] at h
