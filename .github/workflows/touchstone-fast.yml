@@ -21,7 +21,7 @@ jobs:
     env:
       # Front: polarization gauge cocycle
       MODULES: >-
-        GppVerify.RiemannHypothesis.ArchimedeanLaplaceFinite
+        GppVerify.CelestialHolography.PhiBetaIntegral
 
     steps:
       - uses: actions/checkout@v4
