@@ -13,7 +13,7 @@ Cheapest falsifier first. Evenness plus an entire extension plus
 polynomial growth in the strip `|Im z| ≤ 1/2` does not by itself
 exclude an annihilator perturbation: a Paley–Wiener perturbation
 whose inverse Fourier transform is an even bump supported outside
-`[-log 2, log 2]` is even, entire, rapidly decaying on the real
+`[-2 log 2, 2 log 2]` is even, entire, rapidly decaying on the real
 line and polynomially bounded in every bounded strip, while core
 autocorrelations are supported inside the window. That existence
 statement is named here as the open proposition
@@ -28,8 +28,8 @@ What is proved here, with hypotheses explicit:
   entire extension, strip polynomial growth at a fixed exponent)
   and `ECorrWeight` are stable under adding an annihilator
   perturbation carrying the same selector data. The remaining
-  freedom is exactly that intersection; uniqueness is equivalent
-  to its triviality (`selector_unique_of_trivial_intersection`).
+  freedom is that intersection; triviality of the intersection
+  implies uniqueness (`selector_unique_of_trivial_intersection`).
 * `twoPacket_sign_separation`: the recorded two-packet values at
   `t = 14`, `+0.03460616245` for zeta and `-0.01916762008` for
   `F_{1/4}`, are exactly sign-separated, with stability margin
@@ -139,9 +139,7 @@ theorem selectorData_add_annihilator {w u : ℝ → ℝ} {n : ℕ}
 /-- **Remaining freedom, exactly:** selector uniqueness at exponent
 `n` (any two selector weights in the class agree, under
 integrability) holds if the annihilator intersection with selector
-data at exponent `n` is trivial in the difference. The converse
-direction is the stability theorem above applied to a nonzero
-perturbation. -/
+data at exponent `n` is trivial in the difference. -/
 theorem selector_unique_of_trivial_intersection {n : ℕ}
     (htriv : ∀ u : ℝ → ℝ, SelectorData u n → Annihilator u →
       (∀ f : WindowCore,
@@ -280,6 +278,8 @@ theorem twoPacket_sign_stable {a b : ℝ}
 
 end GppECorrSelectorGrowth
 
+#print axioms GppECorrSelectorGrowth.analyticGrowth_mono
+#print axioms GppECorrSelectorGrowth.selectorData_mono
 #print axioms GppECorrSelectorGrowth.analyticGrowth_add
 #print axioms GppECorrSelectorGrowth.selectorData_add
 #print axioms GppECorrSelectorGrowth.ecorrWeight_add_annihilator
