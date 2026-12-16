@@ -55,14 +55,16 @@ variable {ι : Type*} [LinearOrder ι] [Fintype ι]
 def sign (i : ι) (S : Finset ι) : ℚ :=
   (-1) ^ (S.filter (· < i)).card
 
+omit [Fintype ι] in
 /-- Inserting a channel not below `i` does not change the sign. -/
 theorem sign_insert_of_not_lt {i j : ι} {S : Finset ι}
-    (hj : j ∉ S) (h : ¬ j < i) :
+    (h : ¬ j < i) :
     sign i (insert j S) = sign i S := by
   unfold sign
   rw [Finset.filter_insert]
   simp [h]
 
+omit [Fintype ι] in
 /-- Inserting a channel below `i` flips the sign. -/
 theorem sign_insert_of_lt {i j : ι} {S : Finset ι}
     (hj : j ∉ S) (h : j < i) :
@@ -75,6 +77,7 @@ theorem sign_insert_of_lt {i j : ι} {S : Finset ι}
     ring
   · exact fun hjS => hj (Finset.mem_filter.1 hjS).1
 
+omit [Fintype ι] in
 /-- The sign at a least channel is `1`. -/
 theorem sign_min {i₀ : ι} (hmin : ∀ i, i₀ ≤ i) (S : Finset ι) :
     sign i₀ S = 1 := by
@@ -107,11 +110,11 @@ theorem sign_antisymm {i j : ι} {T : Finset ι}
     exact (Finset.insert_erase (Finset.mem_erase.2 ⟨hij, hi⟩)).symm
   rw [hTi, hTj, Finset.erase_insert hiA]
   rcases lt_or_gt_of_ne hij with h | h
-  · rw [sign_insert_of_not_lt hjA (not_lt.2 h.le),
+  · rw [sign_insert_of_not_lt (not_lt.2 h.le),
       sign_insert_of_lt hiA h]
     ring
   · rw [sign_insert_of_lt hjA h,
-      sign_insert_of_not_lt hiA (not_lt.2 h.le)]
+      sign_insert_of_not_lt (not_lt.2 h.le)]
     ring
 
 /-- A cochain on the occupation cube. -/
