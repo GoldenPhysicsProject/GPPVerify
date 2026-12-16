@@ -87,12 +87,16 @@ fixed vector of `J`; it lives in the exchange data. -/
 theorem quarterTurnPair_fixed_iff (p : ℝ × ℝ) :
     quarterTurnPair p = p ↔ p = 0 := by
   rcases p with ⟨a, b⟩
-  simp only [quarterTurnPair, Prod.mk.injEq, Prod.fst_zero, Prod.snd_zero]
   constructor
-  · rintro ⟨h1, h2⟩
-    constructor <;> linarith
-  · rintro ⟨h1, h2⟩
-    constructor <;> simp [h1, h2]
+  · intro h
+    simp only [quarterTurnPair, Prod.mk.injEq] at h
+    obtain ⟨h1, h2⟩ := h
+    apply Prod.ext <;> simp <;> linarith
+  · intro h
+    have hab : a = 0 ∧ b = 0 := by
+      have h' := Prod.ext_iff.mp h
+      simpa using h'
+    simp [quarterTurnPair, hab.1, hab.2]
 
 /-- `J` has no real eigenvalue: `i` is bookkeeping for the exchange,
 not a real scalar. -/
@@ -141,7 +145,6 @@ theorem foldExchange_mode (v a b : ℝ) :
     foldExchange (mode v a b) = mode v a (-b) := by
   funext r
   simp [foldExchange, mode, mul_neg, Real.cos_neg, Real.sin_neg]
-  ring
 
 /-- Exchange and quarter-turn anticommute on the mode plane. -/
 theorem foldExchange_jMode (v a b : ℝ) :
@@ -269,7 +272,7 @@ theorem ecorrWeight_rhoBar_add_mode (a b : ℝ) :
         calc |a * Real.cos r + b * Real.sin r|
             ≤ |a * Real.cos r| + |b * Real.sin r| := abs_add_le _ _
           _ ≤ |a| + |b| := by
-              gcongr
+              apply add_le_add
               · rw [abs_mul]
                 exact mul_le_of_le_one_right (abs_nonneg a)
                   (Real.abs_cos_le_one _)
