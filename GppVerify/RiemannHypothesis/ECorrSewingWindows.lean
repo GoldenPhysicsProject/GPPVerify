@@ -83,20 +83,21 @@ theorem windowCore_autocorr_eq_zero (f : WindowCore) {x : ℝ}
     (hx : Real.log 2 ≤ |x|) : autocorr f.1 x = 0 := by
   obtain ⟨-, -, L, hL, hsupp⟩ := f.2
   unfold autocorr
-  rw [← integral_zero (α := ℝ) (μ := volume)]
-  refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
-  by_cases hy : f.1 y = 0
-  · simp [hy]
-  · have hyL : |y| ≤ L / 2 := by
-      by_contra h
-      exact hy (hsupp y (lt_of_not_ge h))
-    have hyx : f.1 (y - x) = 0 := by
-      apply hsupp
-      have h1 : |x| ≤ |y| + |y - x| := by
-        have := abs_add y (-(y - x))
-        simpa using this
-      linarith
-    simp [hyx]
+  have hzero : (∫ y : ℝ, f.1 y * f.1 (y - x)) = ∫ _y : ℝ, (0 : ℝ) := by
+    refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
+    by_cases hy : f.1 y = 0
+    · simp [hy]
+    · have hyL : |y| ≤ L / 2 := by
+        by_contra h
+        exact hy (hsupp y (lt_of_not_ge h))
+      have hyx : f.1 (y - x) = 0 := by
+        apply hsupp
+        have h1 : |x| ≤ |y| + |y - x| := by
+          have := abs_add y (-(y - x))
+          simpa using this
+        linarith
+      simp [hyx]
+  simpa using hzero
 
 /-- Prime lags specifically: `log p ≥ log 2` for `p ≥ 2`, so every
 prime lag is invisible to the window core. Annihilators hide at
@@ -152,8 +153,8 @@ theorem enlarged_annihilator_eq_zero (D : PoleKillData)
       ∫ r : ℝ, v r * ‖hline g r‖ ^ 2 = 0 := by
     intro g hg
     have h := hu ⟨D.op g, D.op_test g hg, D.op_poleKilled g hg⟩
-    refine h.symm.trans ?_
-    refine integral_congr_ae (Filter.Eventually.of_forall fun r => ?_)
+    refine (integral_congr_ae
+      (Filter.Eventually.of_forall fun r => ?_)).trans h
     rw [D.op_profile g r]
     simp [hv]
     ring
