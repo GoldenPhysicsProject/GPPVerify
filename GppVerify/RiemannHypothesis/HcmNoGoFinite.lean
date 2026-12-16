@@ -88,7 +88,13 @@ theorem normalized_finiteLayer_not_sufficient (K : ℕ) :
     | 0 =>
       rw [iterDiff_normalized_zero]
       have hk' : (k : ℝ) ≤ K := by exact_mod_cast hk
-      rw [sub_nonneg, div_le_iff₀ hpos]
+      rw [sub_nonneg]
+      have hle : (k : ℝ) * (2 / (2 * K + 1)) ≤
+          (K : ℝ) * (2 / (2 * K + 1)) :=
+        mul_le_mul_of_nonneg_right hk' (by positivity)
+      refine hle.trans ?_
+      rw [mul_div_assoc, div_le_iff₀ hpos]
+      push_cast
       nlinarith
     | 1 =>
       rw [iterDiff_normalized_one]
@@ -105,6 +111,7 @@ theorem normalized_finiteLayer_not_sufficient (K : ℕ) :
       field_simp
       push_cast
       ring
+    push_cast at hnonneg
     rw [this] at hnonneg
     have : (-1 : ℝ) / (2 * K + 1) < 0 := by
       apply div_neg_of_neg_of_pos (by norm_num) hpos
@@ -119,6 +126,7 @@ theorem normalized_finiteLayer_not_sufficient (K : ℕ) :
         field_simp
         push_cast
         ring
+      push_cast at hnonneg
       rw [heq] at hnonneg
       have hneg : (-1 : ℝ) / (2 * K + 1) < 0 :=
         div_neg_of_neg_of_pos (by norm_num) hpos
