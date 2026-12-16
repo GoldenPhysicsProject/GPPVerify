@@ -153,7 +153,7 @@ theorem d_d_eq_zero (f : Cochain ι) (T : Finset ι) :
     rw [← Finset.sum_filter]
     refine Finset.sum_congr ?_ fun j _ => rfl
     ext j
-    simp [Finset.mem_erase, eq_comm]
+    simp [Finset.mem_erase, and_comm]
   rw [hpair]
   -- The swap involution negates every term.
   have hneg : (∑ p ∈ (T ×ˢ T).filter (fun p => p.1 ≠ p.2),
@@ -169,6 +169,16 @@ theorem d_d_eq_zero (f : Cochain ι) (T : Finset ι) :
       obtain ⟨hp1, hp2⟩ := Finset.mem_product.1 hpT
       exact Finset.mem_filter.2
         ⟨Finset.mem_product.2 ⟨hp2, hp1⟩, fun hh => hpne hh.symm⟩
+    · intro p hp q hq heq
+      simp only [Prod.mk.injEq] at heq
+      exact Prod.ext heq.2 heq.1
+    · intro p hp
+      obtain ⟨hpT, hpne⟩ := Finset.mem_filter.1 hp
+      obtain ⟨hp1, hp2⟩ := Finset.mem_product.1 hpT
+      exact ⟨(p.2, p.1),
+        Finset.mem_filter.2
+          ⟨Finset.mem_product.2 ⟨hp2, hp1⟩, fun hh => hpne hh.symm⟩,
+        Prod.ext rfl rfl⟩
     · intro p hp
       obtain ⟨hpT, hpne⟩ := Finset.mem_filter.1 hp
       obtain ⟨hp1, hp2⟩ := Finset.mem_product.1 hpT
@@ -184,16 +194,6 @@ theorem d_d_eq_zero (f : Cochain ι) (T : Finset ι) :
         exact hsign
       rw [this]
       ring
-    · intro p hp q hq heq
-      simp only [Prod.mk.injEq] at heq
-      exact Prod.ext heq.2 heq.1
-    · intro p hp
-      obtain ⟨hpT, hpne⟩ := Finset.mem_filter.1 hp
-      obtain ⟨hp1, hp2⟩ := Finset.mem_product.1 hpT
-      exact ⟨(p.2, p.1),
-        Finset.mem_filter.2
-          ⟨Finset.mem_product.2 ⟨hp2, hp1⟩, fun hh => hpne hh.symm⟩,
-        Prod.ext rfl rfl⟩
   linarith
 
 /-- **Contracting homotopy** at a least channel:
@@ -219,7 +219,7 @@ theorem homotopy {i₀ : ι} (hmin : ∀ i, i₀ ≤ i)
     rw [hh]
     unfold d
     rw [Finset.sum_insert hT]
-    rw [sign_min hmin T, one_mul]
+    rw [Finset.erase_insert hT, sign_min hmin T, one_mul]
     have hcancel : (∑ i ∈ T, sign i (T.erase i) * h i₀ f (T.erase i)) =
         -∑ i ∈ T, sign i ((insert i₀ T).erase i) *
           f ((insert i₀ T).erase i) := by
@@ -247,13 +247,15 @@ theorem exact_of_nonempty [Nonempty ι] (f : Cochain ι)
   obtain ⟨i₀, -, hmin⟩ := Finset.exists_min_image (Finset.univ : Finset ι) id
     Finset.univ_nonempty
   refine ⟨h i₀ f, fun T => ?_⟩
-  have := homotopy (ι := ι) (fun i => hmin i (Finset.mem_univ i)) f T
-  rw [hf] at this
-  simpa [h] using this.symm
+  have hmin' : ∀ i, i₀ ≤ i := fun i => hmin i (Finset.mem_univ i)
+  have hhom := homotopy (ι := ι) hmin' f T
+  have hh : h i₀ (d f) T = 0 := by simp [h, hf]
+  rw [hh, add_zero] at hhom
+  exact hhom.symm
 
+omit [Fintype ι] in
 /-- **Cutoff-`1` falsifier decided:** with no channels, the
 constant cochain is closed and not exact. -/
-omit [Fintype ι] in
 theorem empty_not_exact [IsEmpty ι] :
     (∀ T : Finset ι, d (fun _ => 1) T = 0) ∧
       ¬ ∃ g : Cochain ι, ∀ T, (fun _ => (1 : ℚ)) T = d g T := by
@@ -269,6 +271,7 @@ theorem empty_not_exact [IsEmpty ι] :
 /-- Möbius sign of an occupation: `(-1)` to the degree. -/
 def mobiusSign (T : Finset ι) : ℚ := (-1) ^ T.card
 
+omit [Fintype ι] in
 /-- **Möbius cancellation on the Boolean lattice:**
 `Σ_{S ⊆ T} (-1) ^ S.card = [T = ∅]`. -/
 theorem alternating_sum_powerset (T : Finset ι) :
@@ -328,9 +331,10 @@ theorem card_add_shadow
     (occSupport m).card +
       (occSupport (GppPrimeOccupationHodge.shadow (fun _ => 1) m)).card =
       Fintype.card ι := by
-  rw [shadow_support, Finset.card_sdiff (Finset.subset_univ _),
-    Finset.card_univ]
-  omega
+  rw [shadow_support]
+  have hcompl : (Finset.univ \ occSupport m) = (occSupport m)ᶜ := rfl
+  rw [hcompl]
+  exact Finset.card_add_card_compl (occSupport m)
 
 end GppMobiusKoszul
 
