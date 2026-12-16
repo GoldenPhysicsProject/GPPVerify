@@ -95,7 +95,7 @@ theorem mode_dilation_eigenvalue (Δ : ℂ) {a x : ℝ} (ha : 0 < a)
   have hmul : ((a * x : ℝ) : ℂ) ^ (Δ - 1) =
       (a : ℂ) ^ (Δ - 1) * (x : ℂ) ^ (Δ - 1) := by
     rw [Complex.ofReal_mul]
-    exact Complex.mul_cpow_ofReal_nonneg ha.le _
+    exact Complex.mul_cpow_ofReal_nonneg ha.le x (Δ - 1)
   rw [hmul, ← mul_assoc, ← Complex.cpow_add _ _ (by exact_mod_cast ha.ne')]
   congr 2
   ring
