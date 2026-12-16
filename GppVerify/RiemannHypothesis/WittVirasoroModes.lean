@@ -295,6 +295,141 @@ theorem shadow_fixed_iff (Δ : ℂ) :
     rw [h]
     norm_num
 
+
+/-! ## Feigin–Fuks layer: charged fermions, background charge `τ`
+
+Claude's layer: the representation is labelled by
+`κ = 1/2 + iτ` (a charge/shift parameter), not by a primary weight
+`Δ`. The deformed generators
+`D_n = L_n + iτnJ_n - (τ²/2)δ_{n0}K` satisfy Virasoro with
+`c = 1 + 12τ²`. Sign note: the formula as relayed,
+`L_n = L_n^0 + iτnJ_n + (τ²/2)δ`, is in the standard convention
+`[l_m, l_n] = (m - n)l_{m+n}`; in this tree's convention
+`[L_m, L_n] = (n - m)L_{m+n}` (`L = -l`) the `δ` term flips sign and
+`c` is unchanged. The bracket below is explicit and bilinear on
+`(L-modes, J-modes, central)`, with current algebra
+`[J_m, J_n] = mδ_{m+n,0}K`, `[L_m, J_n] = nJ_{m+n}`, and undeformed
+`c₀ = 1` Sugawara sector; the deformed bracket is derived, not
+assumed. -/
+
+/-- Extended algebra element: `(L-mode coefficients, J-mode
+coefficients, central coefficient)`. -/
+abbrev Ext := (ℤ →₀ ℂ) × (ℤ →₀ ℂ) × ℂ
+
+/-- Bilinear bracket on the extended algebra. -/
+def extBracket (x y : Ext) : Ext :=
+  (x.1.sum fun m a => y.1.sum fun n b =>
+      (a * b * ((n - m : ℤ) : ℂ)) • Finsupp.single (m + n) 1,
+    (x.1.sum fun m a => y.2.1.sum fun n b =>
+        (a * b * (n : ℂ)) • Finsupp.single (m + n) 1) +
+      (x.2.1.sum fun m a => y.1.sum fun n b =>
+        (a * b * (-(m : ℂ))) • Finsupp.single (m + n) 1),
+    (x.1.sum fun m a => y.1.sum fun n b =>
+        if m + n = 0 then a * b * (central 1 m : ℂ) else 0) +
+      (x.2.1.sum fun m a => y.2.1.sum fun n b =>
+        if m + n = 0 then a * b * (m : ℂ) else 0))
+
+/-- Undeformed Virasoro generator in the extended algebra. -/
+def extL (n : ℤ) : Ext := (Finsupp.single n 1, 0, 0)
+
+/-- Current generator `J_n` (charged-fermion bosonization current). -/
+def extJ (n : ℤ) : Ext := (0, Finsupp.single n 1, 0)
+
+/-- Central generator in the extended algebra. -/
+def extK : Ext := (0, 0, 1)
+
+/-- Feigin–Fuks deformed generator at background charge `τ`:
+`D_n = L_n + iτnJ_n - (τ²/2)δ_{n0}K`. -/
+def deformedGen (τ : ℝ) (n : ℤ) : Ext :=
+  (Finsupp.single n 1,
+    (Complex.I * (τ : ℂ) * (n : ℂ)) • Finsupp.single n 1,
+    if n = 0 then -((τ : ℂ) ^ 2 / 2) else 0)
+
+/-- **Feigin–Fuks bracket.** The deformed generators satisfy Virasoro
+with central charge `c = 1 + 12τ²`:
+`[D_m, D_n] = (n - m)D_{m+n} + δ_{m+n,0} · central (1 + 12τ²) m · K`.
+For real `τ` this is the unitary range `c ≥ 1`. -/
+theorem deformedGen_bracket (τ : ℝ) (m n : ℤ) :
+    extBracket (deformedGen τ m) (deformedGen τ n) =
+      ((n - m : ℤ) : ℂ) • deformedGen τ (m + n) +
+        (if m + n = 0 then (central (1 + 12 * τ ^ 2) m : ℂ) else 0) •
+          extK := by
+  unfold extBracket deformedGen extK
+  simp only [Finsupp.sum_single_index, Finsupp.smul_sum, Finsupp.sum_smul_index]
+  apply Prod.ext
+  · ext k
+    simp only [Prod.fst_add, Prod.fst_smul, Finsupp.add_apply,
+      Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul]
+    split_ifs with h1 h2 h2 <;> simp_all <;> push_cast <;> ring
+  apply Prod.ext
+  · ext k
+    simp only [Prod.fst_add, Prod.snd_add, Prod.fst_smul, Prod.snd_smul,
+      Finsupp.add_apply, Finsupp.smul_apply, Finsupp.single_apply,
+      smul_eq_mul, Pi.zero_apply]
+    split_ifs with h1 h2 h2 <;> simp_all <;> push_cast <;> ring
+  · simp only [Prod.snd_add, Prod.snd_smul, smul_eq_mul]
+    by_cases h : m + n = 0
+    · have hn : n = -m := by omega
+      subst hn
+      simp only [add_neg_cancel, if_true, ↓reduceIte]
+      by_cases hm : m = 0
+      · subst hm
+        simp [central]
+      · have hmn : m + -m = 0 := by ring
+        simp only [hmn, if_true, hm, ↓reduceIte, neg_eq_zero]
+        simp only [central]
+        push_cast
+        ring
+    · have h1 : ¬ (m + n = 0) := h
+      simp only [h1, if_false, add_zero, mul_zero]
+      by_cases hm : m + n = 0
+      · exact absurd hm h
+      · simp [hm]
+
+/-- The `κ` label of the charged-fermion representation:
+`κ = 1/2 + iτ`. This is a charge/shift parameter, not a primary
+weight `Δ`. -/
+def kappa (τ : ℝ) : ℂ := 1 / 2 + Complex.I * (τ : ℂ)
+
+/-- `κ` lies on the critical line for real `τ`. -/
+theorem kappa_re (τ : ℝ) : (kappa τ).re = 1 / 2 := by
+  simp [kappa]
+
+/-- Shadow of `κ` is its conjugate: `1 - κ = κ̄`, i.e. `τ ↦ -τ`
+across the fold. -/
+theorem kappa_shadow (τ : ℝ) :
+    shadowWeight (kappa τ) = starRingEnd ℂ (kappa τ) := by
+  simp [kappa, shadowWeight]
+  ring
+
+/-- Central charge as a function of `κ`:
+`c = 1 - 12(κ - 1/2)²`, which on the critical line is `1 + 12τ²`. -/
+theorem centralCharge_kappa (τ : ℝ) :
+    (1 + 12 * τ ^ 2 : ℝ) =
+      (1 - 12 * (kappa τ - 1 / 2) ^ 2).re := by
+  simp [kappa]
+  ring
+
+/-- Unitary range: real `τ` gives `c = 1 + 12τ² ≥ 1`, with equality
+only at `τ = 0` (the undeformed `c = 1` charged fermion). -/
+theorem centralCharge_ge_one (τ : ℝ) : 1 ≤ 1 + 12 * τ ^ 2 := by
+  nlinarith [sq_nonneg τ]
+
+theorem centralCharge_eq_one_iff (τ : ℝ) :
+    1 + 12 * τ ^ 2 = 1 ↔ τ = 0 := by
+  constructor
+  · intro h
+    nlinarith [sq_nonneg τ, h]
+  · intro h
+    simp [h]
+
+/-- `κ` determines `τ`: the label is faithful. -/
+theorem kappa_injective : Function.Injective kappa := by
+  intro a b h
+  have him := congrArg Complex.im h
+  simp [kappa] at him
+  exact him
+
 end GppWittVirasoro
 
 end
@@ -306,3 +441,6 @@ end
 #print axioms GppWittVirasoro.central_cocycle_jacobi
 #print axioms GppWittVirasoro.stress_mode_L0
 #print axioms GppWittVirasoro.shadow_L0_sum
+#print axioms GppWittVirasoro.deformedGen_bracket
+#print axioms GppWittVirasoro.kappa_shadow
+#print axioms GppWittVirasoro.centralCharge_kappa
