@@ -63,6 +63,7 @@ theorem gamma_eq_residueFactor_mul (n : ℕ) (t : ℂ)
       ring
     rw [show (-((n + 1 : ℕ) : ℂ) - t) = -(n : ℂ) - 1 - t by
       push_cast; ring, hRF]
+    push_cast
     ring
 
 theorem gamma_ratio_eq_residueFactor (n : ℕ) (t : ℂ)
@@ -94,12 +95,12 @@ theorem veneziano_eq_betaIntegral (s t : ℂ)
   rw [hbeta]
   simp only [veneziano]
   congr 2
-  ring
 
 /-- Symmetry in the two channels, exact. -/
 theorem veneziano_symm (s t : ℂ) :
     veneziano s t = veneziano t s := by
-  simp [veneziano, mul_comm, add_comm]
+  rw [veneziano, veneziano, mul_comm (Gamma (-s)) (Gamma (-t)),
+    add_comm s t]
 
 end GppVeneziano
 

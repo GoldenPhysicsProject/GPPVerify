@@ -93,8 +93,8 @@ theorem piecewiseInvolution_not_affine :
   have h0 := h 0
   have h1 := h 1
   have hm1 := h (-1)
-  have e0 : piecewiseInvolution 0 = 0 := if_pos le_rfl
-  have e1 : piecewiseInvolution 1 = -1 / 2 := if_pos zero_le_one
+  have e0 : piecewiseInvolution 0 = 0 := by simp [piecewiseInvolution]
+  have e1 : piecewiseInvolution 1 = -1 / 2 := by simp [piecewiseInvolution]
   have em1 : piecewiseInvolution (-1) = 2 := by
     rw [piecewiseInvolution, if_neg (by norm_num)]
     norm_num
