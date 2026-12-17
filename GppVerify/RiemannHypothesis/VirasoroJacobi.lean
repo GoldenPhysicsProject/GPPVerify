@@ -114,7 +114,7 @@ theorem virBracket_jacobi_gen (c : ℝ) (m n p : ℤ) :
     · ext k
       simp [gen, centralGen, Finsupp.single_apply] <;> split_ifs <;>
         push_cast <;> ring
-    · simp only [Prod.snd_add, Prod.snd_smul, gen, centralGen,
+    · simp only [Prod.snd_add, Prod.snd_smul, Prod.smul_snd, gen, centralGen,
         smul_eq_mul, mul_zero, mul_one, add_zero, zero_add]
       linear_combination hcentral
   · have h1 : m + n + p ≠ 0 := by omega
