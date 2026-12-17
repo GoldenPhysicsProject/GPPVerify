@@ -1,6 +1,6 @@
 # Retired speculative stubs
 
-Removed from the Lean tree 2026-12-16 (proposal branch, Daniel approval before merge). Each was a `theorem open_... : True := trivial` stub with no proof dependents (only comments or `#check` lines referenced any of them). They are recorded here so the claims are not lost; restoring one is a one-line stub plus its docstring from git history.
+Removed from the Lean tree 2026-12-16. Each was a `theorem open_... : True := trivial` stub with no proof dependents (only comments or `#check` lines referenced any of them). They are recorded here so the claims are not lost; restoring one is a one-line stub plus its docstring from git history.
 
 - `open_T_image_baryons` — was in `GppVerify/StandardModel/MajoranaCondition.lean`
 - `open_anomaly_cancellation_forces_three_generations` — was in `GppVerify/StandardModel/ThreeGenerations.lean`
