@@ -2943,3 +2943,4 @@ import GppVerify.StringTheory.KerrCFTZeroSpin
 import GppVerify.StringTheory.CayleyDickson
 import GppVerify.StringTheory.HurwitzHypothesis
 import GppVerify.StringTheory.OctonionBridge
+import GppVerify.StringTheory.CelestialGaussianFalsifier
