@@ -306,7 +306,7 @@ lemma sum_conj_mul_real_re_nonneg {ι : Type*} (S : Finset ι) (c : ι → ℂ) 
 
 -- SOURCE: Osterwalder-Schrader 1973/1975; referenced in wightman_paper.tex
 
-/-- Stub `open_universal_positivity_construction` retired 2026-12-17: undefined
+-- Stub `open_universal_positivity_construction` retired 2026-12-17: undefined
 -- construction; the universal principle is refuted in-tree
 -- (`GppNoGo.HaarSquareNotReflection`).
 
