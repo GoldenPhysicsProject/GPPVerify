@@ -99,8 +99,9 @@ theorem veneziano_eq_betaIntegral (s t : ℂ)
 /-- Symmetry in the two channels, exact. -/
 theorem veneziano_symm (s t : ℂ) :
     veneziano s t = veneziano t s := by
-  rw [veneziano, veneziano, mul_comm (Gamma (-s)) (Gamma (-t)),
-    add_comm s t]
+  rw [veneziano, veneziano, mul_comm (Gamma (-s)) (Gamma (-t))]
+  congr 2
+  ring
 
 end GppVeneziano
 
