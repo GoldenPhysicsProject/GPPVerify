@@ -111,15 +111,20 @@ theorem virBracket_jacobi_gen (c : ℝ) (m n p : ℤ) :
     have hwitt := witt_jacobi_coeff m n p
     have hcentral := central_cocycle_jacobi c h1
     apply Prod.ext
-    · simp [gen, centralGen, ← add_smul, hwitt]
-    · simp [gen, centralGen]
+    · ext k
+      simp [gen, centralGen, Finsupp.single_apply] <;> split_ifs <;>
+        push_cast <;> ring
+    · simp only [Prod.snd_add, Prod.snd_smul, gen, centralGen,
+        smul_eq_mul, mul_zero, mul_one, add_zero, zero_add]
       linear_combination hcentral
   · have h1 : m + n + p ≠ 0 := by omega
     have h2 : n + p + m ≠ 0 := by omega
     simp only [h, ↓reduceIte]
     have hwitt := witt_jacobi_coeff m n p
     apply Prod.ext
-    · simp [gen, centralGen, ← add_smul, hwitt]
+    · ext k
+      simp [gen, centralGen, Finsupp.single_apply] <;> split_ifs <;>
+        push_cast <;> ring
     · simp [gen, centralGen]
 
 /-- Antisymmetry on generators. -/
