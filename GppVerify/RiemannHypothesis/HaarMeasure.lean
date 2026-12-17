@@ -143,22 +143,6 @@ theorem adelic_haar_self_dual
 -- §3  Peter-Weyl decomposition on K¹
 -- ============================================================
 
-/-- On a compact group K¹, the Hilbert space L²(K¹, d×a) decomposes into a
-    direct sum of finite-dimensional irreducible unitary representations.
-    In particular, every self-adjoint left-invariant operator on L²(K¹) has
-    *discrete* spectrum.
-
-    OPEN: requires K¹ to be an actual compact group (see
-    `open_adelic_quotient_compact_factor`). Once that is a real statement, this
-    follows from Peter–Weyl (re-verified absent in Mathlib 4.33.1, 2026-09-01: zero hits).
-
-    On the Nature of Nature v5.2: Theorem thm:peter-weyl-compact, L16592.
-    Reference: Hewitt-Ross, Abstract Harmonic Analysis, Vol. I, §27. -/
-theorem open_peter_weyl_adelic_discrete_spectrum :
-    ∀ (_ : True), True := by
-  intro _
-  -- OPEN: replace with Peter-Weyl for K¹ once the compact group structure is formal
-  trivial
 
 -- ============================================================
 -- §4  L² norm constraint
@@ -180,7 +164,6 @@ theorem open_peter_weyl_adelic_discrete_spectrum :
 theorem open_l2_constraint_forces_critical_line :
     ∀ (_ : True), True := by
   intro _
-  -- OPEN: depends on open_adelic_quotient_compact_factor + open_peter_weyl_adelic_discrete_spectrum
   -- + Weil-pairing positivity (see WeilPositivityCriterion.lean; the former
   --   arithmetic_admissibility axiom is retired)
   trivial
@@ -191,5 +174,4 @@ end GppHaar
 -- Summary checks
 -- ============================================================
 #check @GppHaar.adelic_haar_self_dual
-#check @GppHaar.open_peter_weyl_adelic_discrete_spectrum
 #check @GppHaar.open_l2_constraint_forces_critical_line

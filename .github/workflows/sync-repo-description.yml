@@ -38,7 +38,8 @@ jobs:
           if not m:
               sys.exit("counts not found in README.md")
           desc = ("Lean 4 + Mathlib formalization of the Golden Physics Project: "
-                  "shadow holography and the d = 1 celestial theory in which s = \u0394. "
+                  "shadow holography, Which Way Is Forward, and the holographic layers. "
+                  "s = \u0394, the critical line as fixed locus of \u0394 \u21a6 d\u2212\u0394. "
                   f"{m.group(1)} modules, {m.group(2)} kernel-checked theorems, "
                   "0 sorries, 0 custom axioms.")
           token = os.environ.get("ADMIN_TOKEN", "")

@@ -67,46 +67,11 @@ namespace GppDM
 -- referenced it. Deleting is the honest option — there is no weaker true statement here to
 -- retreat to, because there is no statement at all.
 
-/-- **Open**: relic abundance from Boltzmann suppression,
-    `Ω ~ exp(-m/T_freeze) × T_freeze/M_Pl`.
-
-    Parked as an honest stub on 2026-09-02, replacing
-
-        lemma boltzmann_relic_form (m T_freeze M_Pl : ℝ)
-            (hm : m > 0) (hT : T_freeze > 0) (hM : M_Pl > 0) :
-            ∃ Omega : ℝ, Omega > 0 := ⟨1, one_pos⟩
-
-    which asserted that **some positive real number exists**. The three positivity
-    hypotheses were unused (compiler warning), `m`, `T_freeze` and `M_Pl` appear nowhere in
-    the conclusion, and the witness is the literal `1`. No relic abundance, no Boltzmann
-    equation, and no shadow breaking is involved anywhere in it.
-
-    This is the same failure the file's own header records for
-    `open_shadow_breaking_gives_abundance` ("reflexivity wearing the name of an abundance
-    theorem") — caught a second time here, in existential rather than reflexive clothing,
-    which is why `scripts/check_vacuity.py` now gates on the shape rather than on the
-    specific phrasing.
-
-    Gap: same as `open_shadow_breaking_gives_abundance` — Boltzmann-equation analysis plus
-    shadow-symmetry-breaking theory, neither in Mathlib, and no definition of `Ω` in this
-    tree to state the form against. -/
-theorem open_boltzmann_relic_form : True := trivial
 
 -- ============================================================
 -- §3  Infrastructure axioms
 -- ============================================================
 
-/-- **Open**: the shadow symmetry breaking rate matches the observed Ω_{DM} h².
-
-    Parked honestly as a `True` stub. The previous form of this declaration stated
-    `c_2D = 0 → omega_DM = omega_DM` and was proved by `fun _ => rfl` — i.e. it was
-    reflexivity wearing the name of an abundance theorem, asserting nothing whatsoever
-    about dark matter. Rather than leave a vacuous statement under a substantive name, it
-    is recorded here as what it actually is: an open result.
-
-    Gap: requires Boltzmann-equation analysis plus shadow-symmetry-breaking theory,
-    neither of which exists in Mathlib. -/
-theorem open_shadow_breaking_gives_abundance : True := trivial
 
 /-- Unitarity of the shadow operator implies positive abundance.
 

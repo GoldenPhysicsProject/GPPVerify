@@ -64,10 +64,6 @@ lemma haar_circle_uniform :
 -- as `GppIdeleQ.exists_haar_probability` / `GppIdeleQ.haarK1` (RiemannHypothesis/IdeleQ.lean),
 -- after Fujisaki's lemma `GppIdeleQ.compactSpace_A1_quotient`.
 
-/-- The Born rule probability P(A|ψ) = ‖P_A ψ‖² / ‖ψ‖² arises from
-    the Haar measure on the unitary group U(H) ⊂ L²(K¹).
-    Gap: requires unitary group Haar measure + quantum logic. -/
-theorem open_born_from_haar : True := trivial
 
 /-- Uniqueness: the Born rule is the unique probability measure on projective
     Hilbert space invariant under U(H).

@@ -38,7 +38,7 @@ import GppVerify.RiemannHypothesis.MomentumGeneratorNoPointSpectrum
 
 -- ── Standard Model ───────────────────────────────────────────
 -- Three generations from Cayley-Dickson tower (cor:three-generations-anomaly)
--- NOTE: open_anomaly_cancellation_forces_three_generations carries
+-- NOTE: open_three_generations_from_c0_and_link6 carries
 --       "depends on thm:link6 — open problem" and is an open_ stub; it was renamed
 --       2026-09-01, having previously been stated as `(3 : ℕ) = 3 := rfl`. Its
 --       duplicate registration open_three_generations was retired 2026-11-29.
@@ -2928,9 +2928,11 @@ import GppVerify.RiemannHypothesis.ECorrWeightUniqueness
 import GppVerify.CelestialHolography.HP1Embedding
 import GppVerify.RiemannHypothesis.ECorrSewingSelector
 import GppVerify.RiemannHypothesis.ECorrSewingGrowth
+import GppVerify.RiemannHypothesis.ECorrEnlargedWindow
 import GppVerify.RiemannHypothesis.ECorrEvenAnnihilator
 import GppVerify.RiemannHypothesis.ECorrFinitePacketNoGo
 import GppVerify.RiemannHypothesis.ECorrPaleyWienerFalsifier
+import GppVerify.RiemannHypothesis.ECorrAnalyticPacketNoGo
 import GppVerify.RiemannHypothesis.MobiusKoszulOccupation
 import GppVerify.RiemannHypothesis.ECorrSelectorGrowth
 import GppVerify.RiemannHypothesis.ECorrTwoPacketSelector

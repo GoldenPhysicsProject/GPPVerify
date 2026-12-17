@@ -73,15 +73,6 @@ theorem sedenion_dim_outside_nda_set :
 
 theorem sedenion_not_nda : (8 : ℕ) * 2 = 16 ∧ 16 ≠ 8 := by decide
 
-/-- Under Δ = 2s, the 3 doublings correspond to the 3 roots of
-    the minimal polynomial of the shadow fixed point s = 1/2.
-
-    Gap: the claim is a *correspondence* between two counts, and the second one — the
-    minimal polynomial of the shadow fixed point, and its root count — is not defined
-    anywhere in this tree. The doubling count alone is real and is proved as
-    `GppHolographicChain.three_constants_count`. Until 2026-09-01 this was
-    `(3 : ℕ) = 3 := rfl`, which establishes neither side nor the correspondence. -/
-theorem open_three_roots_match_three_doublings : True := trivial
 
 -- ============================================================
 -- §2  Hurwitz classification — statement only, no axiom (revised 2026-08-30)
@@ -142,12 +133,6 @@ abbrev HurwitzDimensionHypothesis : Prop :=
     2026-11-29 as a duplicate registration: the claim is registered once, as
     `open_anomaly_cancellation_forces_three_generations` immediately below. -/
 
-/-- Anomaly cancellation with SM gauge group forces n_gen = 3.
-    THIS THEOREM DEPENDS ON thm:link6 — OPEN PROBLEM. -/
-theorem open_anomaly_cancellation_forces_three_generations :
-    ∀ (_ : True), True := by
-  -- depends on thm:link6 — open problem
-  intro; trivial
 
 -- ============================================================
 -- §4  Conditional interface (ported from GPPVerify2, 2026-09-27)
@@ -202,4 +187,3 @@ end GppSM
 #check @GppSM.nda_doubling_set_card
 #check @GppSM.sedenion_dim_outside_nda_set
 #check @GppSM.HurwitzDimensionHypothesis
-#check @GppSM.open_anomaly_cancellation_forces_three_generations
