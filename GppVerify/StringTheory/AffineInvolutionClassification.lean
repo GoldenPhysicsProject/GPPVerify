@@ -46,7 +46,7 @@ noncomputable def dual (c t : ℝ) : ℝ := c / t
 
 theorem dual_involutive {c t : ℝ} (hc : c ≠ 0) (_ht : t ≠ 0) :
     dual c (dual c t) = t := by
-  simp [dual, hc, ht]
+  simp [dual, hc]
 
 /-- Fixed point of `t ↦ c / t` at `t = √c` for `c > 0`. -/
 theorem dual_fixed_sqrt {c : ℝ} (hc : 0 < c) :
