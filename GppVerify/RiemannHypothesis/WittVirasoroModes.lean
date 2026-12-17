@@ -84,8 +84,6 @@ theorem wittOp_basis (Δ : ℂ) (n k : ℤ) :
   · subst hj
     have e1 : n + k - n = k := by ring
     simp [wittOp, basis, Pi.single_apply, e1]
-    push_cast
-    ring
   · have hjk : j - n ≠ k := by
       intro h
       apply hj
@@ -175,7 +173,6 @@ theorem bracketGen_two_neg_two (c : ℝ) :
   apply Prod.ext
   · ext k
     simp [Finsupp.single_apply]
-    split_ifs <;> simp_all
   · simp
 
 /-- **Truncation falsifier.** For `N ≥ 2` the bracket `[L_N, L_{N-1}]`
@@ -354,37 +351,54 @@ theorem deformedGen_bracket (τ : ℝ) (m n : ℤ) :
       ((n - m : ℤ) : ℂ) • deformedGen τ (m + n) +
         (if m + n = 0 then (central (1 + 12 * τ ^ 2) m : ℂ) else 0) •
           extK := by
-  unfold extBracket deformedGen extK
-  simp only [Finsupp.sum_single_index, Finsupp.smul_sum, Finsupp.sum_smul_index]
-  apply Prod.ext
-  · ext k
-    simp only [Prod.fst_add, Prod.fst_smul, Finsupp.add_apply,
-      Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul]
-    split_ifs with h1 h2 h2 <;> simp_all <;> push_cast <;> ring
-  apply Prod.ext
-  · ext k
-    simp only [Prod.fst_add, Prod.snd_add, Prod.fst_smul, Prod.snd_smul,
-      Finsupp.add_apply, Finsupp.smul_apply, Finsupp.single_apply,
-      smul_eq_mul, Pi.zero_apply]
-    split_ifs with h1 h2 h2 <;> simp_all <;> push_cast <;> ring
-  · simp only [Prod.snd_add, Prod.snd_smul, smul_eq_mul]
-    by_cases h : m + n = 0
-    · have hn : n = -m := by omega
-      subst hn
-      simp only [add_neg_cancel, if_true, ↓reduceIte]
+  by_cases h : m + n = 0
+  · have hn : n = -m := by omega
+    subst hn
+    unfold extBracket deformedGen extK
+    simp only [Finsupp.sum_single_index, add_neg_cancel, ↓reduceIte]
+    apply Prod.ext
+    · ext k
+      simp only [Prod.fst_add, Prod.fst_smul, Finsupp.add_apply,
+        Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul]
+      split_ifs <;> simp_all <;> push_cast <;> ring
+    apply Prod.ext
+    · ext k
+      simp only [Prod.fst_add, Prod.snd_add, Prod.fst_smul, Prod.snd_smul,
+        Finsupp.add_apply, Finsupp.sub_apply, Finsupp.smul_apply,
+        Finsupp.single_apply, smul_eq_mul, Pi.zero_apply]
+      split_ifs <;> simp_all <;> push_cast <;> ring
+    · simp only [Prod.snd_add, Prod.snd_smul, smul_eq_mul, add_neg_cancel,
+        ↓reduceIte, neg_eq_zero]
       by_cases hm : m = 0
       · subst hm
         simp [central]
-      · have hmn : m + -m = 0 := by ring
-        simp only [hmn, if_true, hm, ↓reduceIte, neg_eq_zero]
-        simp only [central]
+      · simp only [hm, ↓reduceIte, central]
         push_cast
         ring
-    · have h1 : ¬ (m + n = 0) := h
-      simp only [h1, if_false, add_zero, mul_zero]
-      by_cases hm : m + n = 0
-      · exact absurd hm h
-      · simp [hm]
+  · unfold extBracket deformedGen extK
+    simp only [Finsupp.sum_single_index, h, ↓reduceIte, add_zero,
+      zero_smul]
+    apply Prod.ext
+    · ext k
+      simp only [Prod.fst_add, Prod.fst_smul, Finsupp.add_apply,
+        Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul,
+        Pi.zero_apply, add_zero]
+      split_ifs <;> simp_all <;> push_cast <;> ring
+    apply Prod.ext
+    · ext k
+      simp only [Prod.fst_add, Prod.snd_add, Prod.fst_smul, Prod.snd_smul,
+        Finsupp.add_apply, Finsupp.sub_apply, Finsupp.smul_apply,
+        Finsupp.single_apply, smul_eq_mul, Pi.zero_apply, add_zero]
+      split_ifs <;> simp_all <;> push_cast <;> ring
+    · simp only [Prod.snd_add, Prod.snd_smul, smul_eq_mul, h, ↓reduceIte,
+        add_zero, mul_zero]
+      by_cases hm : m = 0
+      · subst hm
+        simp [h]
+      · by_cases hn : n = 0
+        · subst hn
+          simp [h]
+        · simp [hm, hn, h]
 
 /-- The `κ` label of the charged-fermion representation:
 `κ = 1/2 + iτ`. This is a charge/shift parameter, not a primary
@@ -399,15 +413,17 @@ theorem kappa_re (τ : ℝ) : (kappa τ).re = 1 / 2 := by
 across the fold. -/
 theorem kappa_shadow (τ : ℝ) :
     shadowWeight (kappa τ) = starRingEnd ℂ (kappa τ) := by
-  simp [kappa, shadowWeight]
-  ring
+  apply Complex.ext <;> simp [kappa, shadowWeight]
 
 /-- Central charge as a function of `κ`:
 `c = 1 - 12(κ - 1/2)²`, which on the critical line is `1 + 12τ²`. -/
 theorem centralCharge_kappa (τ : ℝ) :
     (1 + 12 * τ ^ 2 : ℝ) =
       (1 - 12 * (kappa τ - 1 / 2) ^ 2).re := by
-  simp [kappa]
+  have hκ : kappa τ - 1 / 2 = Complex.I * (τ : ℂ) := by
+    simp [kappa]
+  rw [hκ]
+  simp [pow_two, Complex.mul_re, Complex.mul_im]
   ring
 
 /-- Unitary range: real `τ` gives `c = 1 + 12τ² ≥ 1`, with equality
