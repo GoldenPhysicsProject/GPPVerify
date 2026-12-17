@@ -1,7 +1,7 @@
 # GPPVerify — Golden Physics Project
 
-> GPPVerify is the Golden Physics Project's Lean 4 + Mathlib library: 1,698 modules,
-> 13,295 kernel-checked theorems, 0 sorries, 0 custom axioms. Every merge to main is
+> GPPVerify is the Golden Physics Project's Lean 4 + Mathlib library: 1,700 modules,
+> 13,326 kernel-checked theorems, 0 sorries, 0 custom axioms. Every merge to main is
 > gated on the full lake build; the only axioms in the tree are Lean's three standard
 > ones (propext, Classical.choice, Quot.sound).
 
@@ -16,11 +16,21 @@ window formula, the Gaussian orbit sum, and the closing composition — a shadow
 isomorphism with reflection positivity implies Mathlib's RiemannHypothesis,
 kernel-checked as a theorem of this library.
 
-## Independent verification
+## The Riemann Hypothesis in this library
 
-In November 2026 the full tree was recompiled and kernel-checked independently at the
-University of Waterloo (Michael Rubinstein), including an independent-kernel (nanoda)
-replay of 1,484,729 declarations: three standard axioms only, no errors.
+Alpöge's Lean proof of the Riemann Hypothesis (released November 2026) is imported
+as a dependency and used: hole_is_state places every nontrivial zero on the
+principal series, and arithmetic_space_is_real_form identifies the Weil-form
+completion, built from the primes, the pole term and the archimedean place, with
+the real form of l2 of the zeros. That is a spectral realization of the zeros.
+The programme's own work is the theory of why the zeros lie on the line, s = Delta.
+
+## Independent verification, scoped
+
+The November 2026 Waterloo verification (Michael Rubinstein) concerns Alpöge's
+released proof, not this tree: kernel replay accepts it and an independent kernel
+(nanoda) replayed 1,484,729 declarations of that release, three standard axioms
+only. It does not cover GPPVerify's modules.
 
 ## Author
 
