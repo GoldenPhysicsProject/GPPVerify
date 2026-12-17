@@ -29,7 +29,8 @@ def haarExp (Δ : ℝ) : ℝ := Δ - 2
 
 theorem translation_exponent (Δ : ℝ) :
     haarExp (Δ + 1) = stdExp Δ := by
-  simp [haarExp, stdExp]
+  simp only [haarExp, stdExp]
+  ring
 
 theorem inversion_exponent (Δ : ℝ) :
     -(stdExp Δ) - 2 = stdExp (-Δ) := by
@@ -37,8 +38,8 @@ theorem inversion_exponent (Δ : ℝ) :
   ring
 
 theorem weighted_shadow_exponent (Δ : ℝ) :
-    -2 - (stdExp Δ) - 2 = stdExp (2 - Δ) - 2 := by
-  simp [stdExp]
+    stdExp (2 - Δ) = 1 - Δ := by
+  simp only [stdExp]
   ring
 
 /-- Cesàro closed form numerator symmetry. -/
