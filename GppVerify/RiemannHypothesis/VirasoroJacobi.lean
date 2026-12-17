@@ -27,7 +27,7 @@ or celestial dimensions are separate constructions, stated where
 they are built.
 -/
 
-open GppWittVirasoro
+open GppWittVirasoro GppWInfinityCentralSewing
 
 noncomputable section
 
@@ -146,7 +146,7 @@ theorem virBracket_stdGen (c : ℝ) (m n : ℤ) :
   have hneg : ∀ x y : Vir, virBracket c (-x) (-y) = virBracket c x y := by
     intro x y
     unfold virBracket
-    simp [Finsupp.sum_neg_index, Finsupp.neg_sum]
+    simp [Finsupp.sum_neg_index]
   rw [hneg, virBracket_gen_gen]
   unfold bracketGen gen centralGen
   apply Prod.ext
