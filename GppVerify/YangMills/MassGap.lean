@@ -158,18 +158,7 @@ theorem mass_gap_ratio_strict_anti (N : ℕ) (hN : 1 ≤ N) {k1 k2 : ℕ} (hk : 
   have hklt : (k1 : ℚ) < (k2 : ℚ) := by exact_mod_cast hk
   nlinarith
 
-/-- Kac-Moody commutation relation: the central term of `[J^a_m, J^b_n]` carries the
-    level `k`, as `k·m·δ^{ab}·δ_{m+n,0}`.
 
-    Gap: the currents `J^a_m` are not constructed here and there is no bracket to compute,
-    so the relation cannot be stated, let alone proved — the same WZW/2D-CFT operator
-    formalism gap recorded for `open_sugawara_construction` below. Until 2026-09-01 this
-    was `k * m * δ_ab * δ_mn = k * m * δ_ab * δ_mn := rfl`: four unconstrained integers,
-    the same product on both sides, named after the commutator it does not mention. -/
-theorem open_kac_moody_level_appears_in_commutator : True := trivial
-
-/-- Sugawara energy-momentum tensor construction: T = :JJ:/(k+h^∨) -/
-theorem open_sugawara_construction : True := trivial
 -- SOURCE: YM_PAPER35.tex, thm:sugawara-conformal-dim
 -- LIBRARY GAP (known mathematics, absent from Mathlib): WZW model / 2D CFT operator formalism not in Mathlib.
 
@@ -246,16 +235,12 @@ theorem glueball_ratio_scalar_excited (Λ : ℚ) (hΛ : Λ ≠ 0) :
 
 /-! ## Mass gap existence (axioms - full QFT not in Mathlib) -/
 
-/-- Haar measure orthogonality forces confinement (color singlet projection) -/
-theorem open_haar_confinement : True := trivial
 -- SOURCE: YM_PAPER35.tex, thm:haar-confinement-main
 -- PROOF: Haar measure on G projects onto gauge-invariant (color-singlet) states.
 -- Peter-Weyl decomposition makes this explicit: only trivial rep contributes.
 -- LIBRARY GAP: Peter-Weyl theorem + measure theory on compact Lie groups. Known
 -- mathematics; a formalization target.
 
-/-- Peter-Weyl discreteness forces discrete spectrum -/
-theorem open_peter_weyl_discrete_spectrum : True := trivial
 -- SOURCE: YM_PAPER35.tex, section on spectrum
 -- PROOF: Peter-Weyl decomposes L²(G) into finite-dim irreps.
 -- Discreteness of irrep dimensions forces discrete spectrum of H.
@@ -267,24 +252,18 @@ theorem open_peter_weyl_discrete_spectrum : True := trivial
 -- statement — L²(G) = ⊕ V_π ⊗ V_π*, each irrep with multiplicity dim V_π — is absent, and
 -- it is the general statement this stub needs. Known mathematics; a formalization target.
 
-/-- Reflection positivity for celestial Yang-Mills -/
-theorem open_reflection_positivity_celestial : True := trivial
 -- SOURCE: YM_PAPER35.tex, thm:reflection-positivity-main
 -- PROOF: Shadow-reflection bridge + Kac-Peterson unitarity.
 -- LIBRARY GAP for the formalism (OS axioms / reflection positivity), but note the stated
 -- PROOF route runs through Kac-Peterson unitarity at positive integer level -- see the
 -- module header on why that level claim is unverified source input.
 
-/-- Kac-Peterson unitarity for WZW model -/
-theorem open_kac_peterson_unitarity : True := trivial
 -- SOURCE: YM_PAPER35.tex, thm:kac-peterson
 -- LIBRARY GAP: WZW model / affine Kac-Moody representation theory. Kac-Peterson unitarity
 -- at positive integer level is an established theorem, so this one genuinely is absent
 -- library rather than absent mathematics. What is NOT established is that the celestial
 -- Yang-Mills level is such an integer -- see the module header.
 
-/-- Wightman axioms satisfied by celestial construction -/
-theorem open_wightman_axioms_satisfied : True := trivial
 -- SOURCE: YM_PAPER35.tex, thm:os-complete, thm:wightman-verification
 -- LIBRARY GAP for stating the axioms; OPEN PROBLEM for verifying them of a 4D Yang-Mills
 -- theory, which is the Millennium problem itself. Do not read this as one task.
@@ -308,8 +287,6 @@ theorem open_yang_mills_existence : True := trivial
 
 /-! ## Celestial/shadow connection -/
 
-/-- Shadow-reflection correspondence for loop amplitudes -/
-theorem open_shadow_reflection_correspondence : True := trivial
 -- SOURCE: YM_PAPER35.tex, thm:shadow-reflection
 -- This is the bridge between the QG and RH papers:
 -- the shadow transform in celestial CFT = the functional equation reflection.
