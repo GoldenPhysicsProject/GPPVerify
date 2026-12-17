@@ -330,21 +330,11 @@ theorem open_K_trace_class : True := by
   -- Follows from compactness + Haar measure normalization.
   trivial
 
-/-- Plancherel atom weight = 1 at each ordinate.
-    (Fourier-Plancherel for (R+,x); 1D ODE eigenspace) -/
-theorem open_plancherel_atom_one (_ : Real) : True := by
-  -- Placeholder: The Plancherel measure on the principal series gives atom weight 1
-  -- at each imaginary ordinate (corresponding to the 1-dimensional eigenspace of the
-  -- infinitesimal generator). This is the key to multiplicity = 1 on the critical line.
-  trivial
+-- Stub `open_plancherel_atom_one` retired 2026-12-17: typed carrier is
+-- `AtomWeightOne` above, with `rh_iff_atomWeightOne` proved.
 
-/-- Meyer spectral-Weil identity (Duke Math J 127, 2005).
-    Hilbert atom weight at gamma = distributional zero count of zeta at gamma. -/
-theorem open_meyer_spectral_weil (_ : Real) (_ : Nat) : True := by
-  -- Placeholder: Equates the spectral side (Plancherel/Hilbert) with the
-  -- distributional/Weil explicit formula side. Once both sides are formalized,
-  -- this forces multiplicity contradiction off the line.
-  trivial
+-- Stub `open_meyer_spectral_weil` retired 2026-12-17: typed carrier is
+-- `GppMeyerSpectralWeil.MeyerSpectralWeil` with `MeyerTarget` / `rh_of_meyer`.
 
 /- RETIRED (2026-07-17): the `arithmetic_admissibility` axiom and its alias
    `riemann_hypothesis` formerly lived here. The axiom's statement was RH

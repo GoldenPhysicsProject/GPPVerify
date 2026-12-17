@@ -76,17 +76,9 @@ theorem open_gleason_uniqueness : True := trivial
 -- §3  Main lemma (lem:born-rule-haar)
 -- ============================================================
 
-/-- **lem:born-rule-haar** (On the Nature of Nature v5.2, cited 11×).
-
-    The Born rule probability measure arises canonically from Haar measure:
-    P(A|ψ) = ‖P_A ψ‖² / ‖ψ‖² is the unique U(H)-invariant probability measure
-    on the projective Hilbert space P(L²(K¹)).
-
-    Proved clean: Haar normalization, Born probability bounds.
-    Infrastructure gap: Gleason's theorem, projective Hilbert space structure. -/
-theorem open_born_rule_from_haar :
-    -- For any state ψ ∈ L²(K¹) and projection P_A, P(A|ψ) = ‖P_A ψ‖² / ‖ψ‖²
-    True := trivial
+-- Stub `open_born_rule_from_haar` retired 2026-12-17: duplicate and misstated
+-- (Haar measure alone does not force the Born rule); the named machinery gap
+-- is `open_gleason_uniqueness` above.
 
 end GppBorn
 
@@ -94,4 +86,4 @@ end GppBorn
 #check @GppBorn.haar_probability
 #check @GppBorn.born_normalization
 #check @GppBorn.haar_circle_uniform
-#check @GppBorn.open_born_rule_from_haar
+#check @GppBorn.open_gleason_uniqueness

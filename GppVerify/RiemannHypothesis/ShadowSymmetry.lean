@@ -196,18 +196,9 @@ theorem critical_lines_coincide (s : ℂ) :
 -- §7  Three generations — thm:link6 dependent
 -- ============================================================
 
-/-- The c = 0 condition (five independent proofs, On the Nature of Nature v5.2 Ch.6) together with
-    Link 6 (c₂D = c₄D^Weyl, On the Nature of Nature v5.2 thm:link6) gives c_4D = 0, which by
-    Boyle-Turok (2021) forces exactly 3 fermion generations.
-
-    THIS THEOREM DEPENDS ON thm:link6 — OPEN PROBLEM.
-    Do not close this sorry without a proof of Link 6. -/
-theorem open_three_generations_from_c0_and_link6 :
-    -- Stub: the actual typed theorem is GppLink6.three_generations_from_c0 in Link6.lean.
-    -- Link6.lean proves: c_2D = 0 → n_gen = 3 via Boyle-Turok 2021.
-    -- Cannot import Link6 here (circular: ShadowSymmetry → ThreeGenerations → Link6).
-    ∀ (_ : True), True :=
-  fun _ => trivial
+-- Stub `open_three_generations_from_c0_and_link6` retired 2026-12-17: the
+-- typed theorem is `GppLink6.three_generations_from_c0` (Link6.lean),
+-- conditional on the Link 6 hypotheses in its statement.
 
 end GppShadow
 
@@ -222,4 +213,3 @@ end GppShadow
 #check @GppShadow.shadow_equals_time_reversal
 #check @GppShadow.delta_2s_shadow_is_functional_equation
 #check @GppShadow.critical_lines_coincide
-#check @GppShadow.open_three_generations_from_c0_and_link6

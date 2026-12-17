@@ -63,13 +63,11 @@ namespace GppLink6
 -- §2  Four established physics axioms
 -- ============================================================
 
-/-- Weinberg (1965): tree-level TT OPE central charge vanishes.
-    (Soft graviton theorem in 4D → zero tree-level contribution to 2D c.) -/
-theorem open_weinberg_soft_tree : True := trivial
+-- Stub `open_weinberg_soft_tree` retired 2026-12-17: soft-theorem inputs are
+-- carried explicitly as hypotheses in `Link6Hypothesis` below.
 
-/-- Cachazo-Strominger (2014): subleading soft graviton theorem defines T(z).
-    Ensures the celestial stress tensor is well-defined from gravity amplitudes. -/
-theorem open_cachazo_strominger : True := trivial
+-- Stub `open_cachazo_strominger` retired 2026-12-17: soft-theorem inputs are
+-- carried explicitly as hypotheses in `Link6Hypothesis` below.
 
 /-- Capper-Duff (1974) / 't Hooft-Veltman (1974): graviton self-energy is
     Π(Q) = c_{4D} × Q⁴ × (Weyl structure) / (16π²).
@@ -130,7 +128,7 @@ abbrev BoyleTurokHypothesis (c_4D_weyl : ℝ) (n_gen : ℕ) : Prop :=
     (the 2021 anomaly analysis). Given those, the implication `c_{2D} = 0 → n_gen = 3` is
     a genuine kernel-checked deduction depending on no custom axiom.
 
-    Corresponds to `open_three_generations_from_c0_and_link6` in `ShadowSymmetry.lean`, which
+    The duplicate stub registration in `ShadowSymmetry.lean` was retired 2026-12-17; this typed theorem is canonical, which
     cannot import this file (circular: ShadowSymmetry → ThreeGenerations → Link6). -/
 theorem three_generations_from_c0 {c_2D c_4D_weyl kappa_0 : ℝ} {n_gen : ℕ}
     (kappa_0_pos : 0 < kappa_0)

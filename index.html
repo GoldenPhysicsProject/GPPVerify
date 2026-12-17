@@ -6,7 +6,7 @@
 <title>One Mirror, Two Worlds — GPPVerify</title>
 <meta name="description" content="The Golden Physics Project's shadow holography framework, explained plainly, with every result checked by the Lean proof assistant. What is proved, what is open, and what has been ruled out.">
 <meta property="og:title" content="One Mirror, Two Worlds — GPPVerify">
-<meta property="og:description" content="Shadow holography, machine-checked in Lean 4. Zero sorries, zero axioms, 77 open stubs — all labelled.">
+<meta property="og:description" content="Shadow holography, machine-checked in Lean 4. Zero sorries, zero axioms, 52 open stubs — all labelled.">
 <meta property="og:image" content="https://goldenphysics.org/gpp1a.jpg">
 <meta property="og:url" content="https://lean.goldenphysics.org">
 <link rel="canonical" href="https://lean.goldenphysics.org">
@@ -360,7 +360,7 @@ footer a{color:var(--muted)}
       <div class="stat-item"><span class="stat-num" id="proved-count">&mdash;</span><span class="stat-label">Proved Theorems</span></div>
       <div class="stat-item"><span class="stat-num good">0</span><span class="stat-label">Sorries</span></div>
       <div class="stat-item"><span class="stat-num good">0</span><span class="stat-label">Axioms</span></div>
-      <div class="stat-item"><span class="stat-num warn">77</span><span class="stat-label">Open Stubs</span></div>
+      <div class="stat-item"><span class="stat-num warn">52</span><span class="stat-label">Open Stubs</span></div>
     </div>
     <p class="stat-note"><code>sorry</code> is Lean's word for "trust me, skip this step". There
     are none. <strong>Open stubs</strong> are results we want but have not proved. Each is named
@@ -417,7 +417,7 @@ footer a{color:var(--muted)}
           <li><div class="t">The half-flip: T² = −1 on spin-½</div><div class="d">Turning time around twice flips a fermion's sign.</div><div class="src">wignerT_wignerT</div></li>
           <li><div class="t">Time reversal is positive but not completely positive</div><div class="d">Via the SWAP matrix and Choi's criterion.</div><div class="src">not_completelyPositive_of_not_posSemidef_choiMatrix</div></li>
           <li><div class="t">Exactly three doublings: ℝ → ℂ → ℍ → 𝕆</div><div class="d">A finite fact about number systems.</div><div class="src">exactly_three_doublings</div></li>
-          <li class="open"><div class="t">…therefore three generations of matter</div><div class="d">The physical bridge is open.</div><div class="src">open_three_generations_from_c0_and_link6</div></li>
+          <li class="open"><div class="t">…therefore three generations of matter</div><div class="d">The physical bridge is open.</div><div class="src">three_generations_from_c0 (conditional on Link 6 hypotheses)</div></li>
         </ol>
         <h3 style="margin-top:26px">Shortcuts shown not to work</h3>
         <ol class="chain">
@@ -528,7 +528,7 @@ footer a{color:var(--muted)}
           <div class="status-badge badge-open">Open</div>
           <div class="thm-title">The adelic route to the line</div>
           <div class="thm-desc">That a square-integrability condition on the idèle class group forces zeros onto the line. It needs Tate's thesis, Fujisaki's lemma and Peter–Weyl theory, none of which are in Mathlib yet. It is one of several routes explored, not the thesis of the project.</div>
-          <div class="thm-name">open_l2_constraint_implies_rh</div>
+          <div class="thm-name">open_l2_constraint</div>
           <div class="thm-meta">File: RiemannHypothesis/L2Constraint.lean</div>
           <a class="thm-link" href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/RiemannHypothesis/L2Constraint.lean">View source &#8599;</a>
         </div>
@@ -592,13 +592,13 @@ footer a{color:var(--muted)}
           <div class="thm-meta">File: StandardModel/ThreeGenerations.lean</div>
           <a class="thm-link" href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/StandardModel/ThreeGenerations.lean">View source &#8599;</a>
         </div>
-        <div class="thm-card open">
-          <div class="status-badge badge-open">Open</div>
+        <div class="thm-card proved">
+          <div class="status-badge badge-proved">&#10003; Proved · conditional</div>
           <div class="thm-title">…and so three generations of matter?</div>
-          <div class="thm-desc">That this forces the three generations of particles seen in nature is a physical claim. It depends on an open link in the framework. The count above is proved; the bridge to particles is not.</div>
-          <div class="thm-name">open_three_generations_from_c0_and_link6</div>
-          <div class="thm-meta">File: StandardModel/ThreeGenerations.lean</div>
-          <a class="thm-link" href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/StandardModel/ThreeGenerations.lean">View source &#8599;</a>
+          <div class="thm-desc">The implication is proved conditional on the explicit Link 6 and Boyle–Turok hypotheses; those physical inputs are not proved here. The count above is proved; the unconditional bridge to particles is not.</div>
+          <div class="thm-name">three_generations_from_c0</div>
+          <div class="thm-meta">File: CelestialHolography/Link6.lean</div>
+          <a class="thm-link" href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/CelestialHolography/Link6.lean">View source &#8599;</a>
         </div>
         <div class="thm-card proved">
           <div class="status-badge badge-proved">&#10003; Proved</div>

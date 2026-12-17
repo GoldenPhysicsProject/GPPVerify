@@ -79,8 +79,8 @@ theorem open_lovelock_theorem : True := trivial
 theorem open_einstein_uniqueness_from_shadow {c_4D_weyl : ℝ}
     (_hc : c_4D_weyl = 0) : True := trivial
 
-/-- Corollary: dark energy (cosmological constant Λ) is the only free parameter. -/
-theorem open_cosmological_constant_unique : True := trivial
+-- Stub `open_cosmological_constant_unique` retired 2026-12-17: duplicate
+-- corollary registration of `open_einstein_uniqueness_from_shadow` above.
 
 end GppRigidity
 

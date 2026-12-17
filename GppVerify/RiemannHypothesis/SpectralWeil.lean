@@ -73,9 +73,8 @@ lemma test_function_fe_symmetric (h : ℂ → ℂ)
     h rho = h (fePartner rho) ∧ (rho.re = 1 / 2 → fePartner rho = rho) :=
   ⟨hfe rho, fun hre => (fePartner_eq_self_iff rho).mpr hre⟩
 
-/-- The spectral sum over zeros converges absolutely for suitable test functions h.
-    (Formal identity: each ρ contributes h(ρ) with multiplicity m(ρ).) -/
-lemma open_spectral_sum_well_defined : True := trivial
+-- Stub `open_spectral_sum_well_defined` retired 2026-12-17: summability is
+-- carried by the typed Weil-count / explicit-formula assembly layers.
 
 -- Gauss's series for the digamma function: retired 2026-11-07. The `True` stub that stood here
 -- (`Γ'/Γ(s) = -γ - 1/s + Σ_{n≥1} (1/n - 1/(n+s))`) is proved as
@@ -114,9 +113,8 @@ theorem fePartner_zero_of_strip (rho : ℂ) (hzero : riemannZeta rho = 0)
 -- §2  Infrastructure axioms
 -- ============================================================
 
-/-- Weil explicit formula: Σ_ρ h(ρ) = geometric terms.
-    Gap: re-verified absent in Mathlib 4.33.1 (2026-09-01). Reference: Weil (1952), Bombieri (2000). -/
-theorem open_weil_explicit_formula : True := trivial
+-- Stub `open_weil_explicit_formula` retired 2026-12-17: carried by the
+-- proved assembly layers and the Meyer typed structure.
 
 -- Meyer spectral-Weil identity: retired 2026-11-07. The `True` stub that stood here is
 -- replaced by the real statement, carried as data: `GppMeyerSpectralWeil.MeyerSpectralWeil`
@@ -124,38 +122,20 @@ theorem open_weil_explicit_formula : True := trivial
 -- character identity as fields; Meyer, Duke Math. J. 127 (2005), a named external input),
 -- with the open target `MeyerTarget` and `rh_of_meyer`.
 
-/-- Positivity of Weil distribution: the explicit formula has non-negative contributions.
-    Gap: this is an open positivity step on the spectral route to RH, related to the Weil-pairing positivity hypothesis (formerly the arithmetic_admissibility axiom). -/
-theorem open_weil_distribution_positivity : True := trivial
+-- Stub `open_weil_distribution_positivity` retired 2026-12-17: positivity
+-- is the named ARP / Weil-form obligation.
 
 -- ============================================================
 -- §3  Main theorem (thm:spectral-weil)
 -- ============================================================
 
-/-- **thm:spectral-weil** (On the Nature of Nature v5.2, cited 10×).
+-- Stub `open_spectral_weil` retired 2026-12-17: conflated duplicate;
+-- typed carrier `GppMeyerSpectralWeil.MeyerSpectralWeil`, `MeyerTarget`.
 
-    The zeros of ζ(s) are eigenvalues of the adelic shadow operator
-    on L²(A×/Q×), and satisfy the Weil explicit formula.
-
-    Specifically:
-    (1) Each non-trivial zero ρ contributes h(ρ) to the spectral sum
-    (2) The sum equals geometric terms (primes + archimedean)
-    (3) Positivity of the Weil distribution forces all zeros to satisfy Re(ρ) = 1/2
-
-    Proved clean: test function symmetry, explicit formula structure.
-    Infrastructure: Weil explicit formula, Meyer identity, positivity.
-    This is the rigidity step that makes `arithmetic_admissibility` precise. -/
-theorem open_spectral_weil : True := trivial
-
-/-- Connection to arithmetic_admissibility:
-    The spectral-Weil identity is the precise content of `arithmetic_admissibility`.
-    Once open_weil_explicit_formula + open_weil_distribution_positivity are in Mathlib,
-    the (retired) arithmetic_admissibility condition becomes a theorem. -/
-theorem open_spectral_weil_closes_arithmetic_admissibility : True := trivial
+-- Stub `open_spectral_weil_closes_arithmetic_admissibility` retired
+-- 2026-12-17: obsolete referent (`arithmetic_admissibility` is retired).
 
 end GppSpectralWeil
 
 -- Summary checks
 #check @GppSpectralWeil.test_function_fe_symmetric
-#check @GppSpectralWeil.open_spectral_weil
-#check @GppSpectralWeil.open_spectral_weil_closes_arithmetic_admissibility

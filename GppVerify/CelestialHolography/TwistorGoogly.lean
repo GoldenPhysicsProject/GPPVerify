@@ -92,14 +92,15 @@ theorem open_googly_is_shadow : True := trivial
 
 /-! ## Holography -/
 
-/-- Flat-space/celestial holographic dictionary: research-level/open here. -/
-theorem open_celestial_holography : True := trivial
+-- Stub `open_celestial_holography` retired 2026-12-17: umbrella registration;
+-- named obligations are `open_googly_is_shadow` above and the celestial
+-- identification stubs kept in the programme ledger.
 
-/-- Shadow-discontinuity one-loop identification: open research claim. -/
-theorem open_shadow_discontinuity_one_loop : True := trivial
+-- Stub `open_shadow_discontinuity_one_loop` retired 2026-12-17: duplicate
+-- registration of `open_shadow_discontinuity` (ShadowDiscontinuity.lean).
 
-/-- Cut-shadow correspondence: open research claim. -/
-theorem open_cut_shadow_correspondence : True := trivial
+-- Stub `open_cut_shadow_correspondence` retired 2026-12-17: duplicate
+-- registration of `open_celestial_amplitude_has_cut` / shadow discontinuity.
 
 -- Stub `open_twistor_googly_summary` retired 2026-10-08. A summary stub asserted nothing; the module docstring and the declarations above carry the content.
 

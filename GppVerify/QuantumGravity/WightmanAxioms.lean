@@ -113,19 +113,14 @@ theorem open_wightman_w5 : True := trivial
 -/
 theorem open_wightman_w6 : True := trivial
 
-/-- All six Wightman axioms hold for the Gr(2,4) construction -/
-theorem open_wightman_all_six : True := trivial
+-- Stub `open_wightman_all_six` retired 2026-12-17: duplicate registration
+-- of W1-W6 above.
 
 /-! ## Connection to Riemann Hypothesis -/
 
-/-- The same Haar self-duality forcing W1-W6 also forces RH.
-    SOURCE: wightman_paper.tex, rem:fe
-    The self-duality μ_Gr(Λ) = μ_Gr(Λ^⊥) is simultaneously:
-    - the shadow symmetry Δ ↔ 2-Δ (for W-axioms)
-    - the functional equation ξ(s) = ξ(1-s) (for RH)
-    The framework states both are consequences of Haar self-duality on Gr(2,4).
-    Functional-equation symmetry alone is not RH. -/
-theorem open_haar_selfduality_unifies_rh_and_wightman : True := trivial
+-- Stub `open_haar_selfduality_unifies_rh_and_wightman` retired 2026-12-17:
+-- speculative unification; functional-equation symmetry alone is not RH,
+-- and W1-W6 carry their own named obligations above.
 
 /-- OS reconstruction: Wightman ← Osterwalder-Schrader axioms -/
 theorem open_os_reconstruction : True := trivial
@@ -136,8 +131,8 @@ theorem open_os_reconstruction : True := trivial
     **"Derivable from" is doing a great deal of work here** (noted 2026-09-02). The
     implication *is* Jost's theorem — a major result of axiomatic QFT resting on analytic
     continuation of Wightman functions to the extended tube and the Bargmann–Hall–Wightman
-    theorem — not a corollary anyone reads off W1–W6. And `open_wightman_all_six` is itself a
-    stub, so the antecedent is unavailable too.
+    theorem — not a corollary anyone reads off W1–W6. And W1–W6 are themselves
+    stubs, so the antecedent is unavailable too.
 
     LIBRARY GAP (both halves are known mathematics): Wightman axioms, the extended tube, BHW,
     and Jost's theorem, none in Mathlib. Recorded so that nobody schedules this as "one line
