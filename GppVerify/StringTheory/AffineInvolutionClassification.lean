@@ -44,7 +44,7 @@ theorem affine_involutive_iff (a b : ℝ) :
 /-- Log-scale involution `t ↦ c / t` on positive reals. -/
 noncomputable def dual (c t : ℝ) : ℝ := c / t
 
-theorem dual_involutive {c t : ℝ} (hc : c ≠ 0) (ht : t ≠ 0) :
+theorem dual_involutive {c t : ℝ} (hc : c ≠ 0) (_ht : t ≠ 0) :
     dual c (dual c t) = t := by
   simp [dual, hc, ht]
 
