@@ -82,7 +82,7 @@ theorem extAdjoint_deformedGen (τ : ℝ) (n : ℤ) :
     ring
   · by_cases hn : n = 0
     · subst hn
-      apply Complex.ext <;> simp [Complex.div_re, Complex.div_im] <;> norm_num
+      apply Complex.ext <;> simp [Complex.div_re, Complex.div_im] <;> ring
     · have hn' : -n ≠ 0 := by simpa using hn
       simp [hn, hn']
 
@@ -166,9 +166,7 @@ theorem annihilate_create_sub_create_annihilate
       ext j
       by_cases hj : j = k
       · subst hj
-        simp only [lower, raise, Finsupp.sub_apply, Finsupp.add_apply,
-          Finsupp.single_eq_same]
-        omega
+        simp [lower, raise]
       · simp [lower, raise, Finsupp.single_apply, hj]
     rw [hocc, hraise_lower]
     congr 1
@@ -182,8 +180,7 @@ theorem annihilate_create_sub_create_annihilate
       ext j
       by_cases hj : j = k
       · subst hj
-        simp only [raise, lower, Finsupp.add_apply, Finsupp.sub_apply,
-          Finsupp.single_eq_same]
+        simp [raise, lower]
         omega
       · simp [raise, lower, Finsupp.single_apply, hj]
     rw [hraise_lower']
