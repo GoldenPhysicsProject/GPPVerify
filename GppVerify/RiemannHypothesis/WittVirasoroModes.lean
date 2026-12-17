@@ -385,7 +385,10 @@ theorem deformedGen_bracket (τ : ℝ) (m n : ℤ) :
     · by_cases hm : m = 0
       · subst hm
         simp [central]
-      · simp [hm, central, Complex.I_sq] <;> push_cast <;> ring
+      · simp [hm, central]
+        rw [Complex.I_sq]
+        push_cast
+        ring
   · apply Prod.ext
     · ext k
       simp [h, Finsupp.single_apply] <;> (try split_ifs) <;> simp_all <;>
