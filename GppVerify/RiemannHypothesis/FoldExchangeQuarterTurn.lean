@@ -39,10 +39,11 @@ either one alone.
 
 Scope: the mode plane at frequency `v ≥ log 2` (the annihilator range of
 `cos_mul_annihilator`) and the exact algebra of `P`, `J`, `Disc` on it.
-No claim that the celestial sewing operator is this `J`; the statement
-is that any selector built from exchange invariance alone is dead, and
-the phase-extraction pair is the minimal exchange-plus-cut datum that
-is not.
+The statement proved is that any selector built from exchange
+invariance alone is dead on the `cos` witness, and the
+phase-extraction pair is the minimal exchange-plus-cut datum that
+pins the phase on this plane. Identifying this `J` with the
+celestial sewing operator is the next construction step.
 -/
 
 open Complex MeasureTheory Set GppMeyerSpectralWeil GppPacketPairing
