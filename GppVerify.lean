@@ -2940,7 +2940,4 @@ import GppVerify.CelestialHolography.RankTwoProjectiveSystem
 import GppVerify.RiemannHypothesis.ArchimedeanLaplaceFinite
 import GppVerify.RiemannHypothesis.ECorrConcretePackets
 import GppVerify.StringTheory.CayleyDickson
-<<<<<<< HEAD
 import GppVerify.StringTheory.HurwitzHypothesis
-=======
->>>>>>> origin/main
