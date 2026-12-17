@@ -33,9 +33,7 @@ theorem affine_involutive_iff (a b : ℝ) :
     have h1 := h 1
     simp at h0 h1
     have ha : a ^ 2 = 1 := by linarith
-    have : a = 1 ∨ a = -1 := by
-      have := sq_eq_one_iff.mp (by simpa using ha)
-      exact this
+    have : a = 1 ∨ a = -1 := sq_eq_one_iff.mp ha
     rcases this with rfl | rfl
     · left
       constructor <;> linarith
@@ -53,7 +51,7 @@ theorem dual_involutive {c t : ℝ} (hc : c ≠ 0) (ht : t ≠ 0) :
 /-- Fixed point of `t ↦ c / t` at `t = √c` for `c > 0`. -/
 theorem dual_fixed_sqrt {c : ℝ} (hc : 0 < c) :
     dual c (Real.sqrt c) = Real.sqrt c := by
-  rw [dual, eq_div_iff (Real.sqrt_pos.mpr hc).ne']
+  rw [dual, div_eq_iff (Real.sqrt_pos.mpr hc).ne']
   exact (Real.mul_self_sqrt hc.le).symm
 
 /-- Two members distinguished by constants: shadow `c = 1` and
@@ -74,21 +72,19 @@ noncomputable def piecewiseInvolution (x : ℝ) : ℝ :=
 theorem piecewiseInvolution_involutive (x : ℝ) :
     piecewiseInvolution (piecewiseInvolution x) = x := by
   by_cases hx : 0 ≤ x
-  · have h1 : piecewiseInvolution x = -x / 2 := by
-      simp [piecewiseInvolution, hx]
+  · have h1 : piecewiseInvolution x = -x / 2 := if_pos hx
     rw [h1]
     by_cases hx0 : x = 0
     · simp [piecewiseInvolution, hx0]
     · have h2 : ¬ (0 : ℝ) ≤ -x / 2 := by
-        have : 0 < x := lt_of_le_of_ne hx (Ne.symm hx0)
+        have hpos : 0 < x := lt_of_le_of_ne hx (Ne.symm hx0)
         linarith
-      simp [piecewiseInvolution, h2]
+      rw [piecewiseInvolution, if_neg h2]
       ring
-  · have h1 : piecewiseInvolution x = -2 * x := by
-      simp [piecewiseInvolution, hx]
+  · have h1 : piecewiseInvolution x = -2 * x := if_neg hx
     rw [h1]
     have h2 : (0 : ℝ) ≤ -2 * x := by linarith [lt_of_not_ge hx]
-    simp [piecewiseInvolution, h2]
+    rw [piecewiseInvolution, if_pos h2]
     ring
 
 theorem piecewiseInvolution_not_affine :
@@ -97,7 +93,14 @@ theorem piecewiseInvolution_not_affine :
   have h0 := h 0
   have h1 := h 1
   have hm1 := h (-1)
-  simp [piecewiseInvolution] at h0 h1 hm1
+  have e0 : piecewiseInvolution 0 = 0 := if_pos le_rfl
+  have e1 : piecewiseInvolution 1 = -1 / 2 := if_pos zero_le_one
+  have em1 : piecewiseInvolution (-1) = 2 := by
+    rw [piecewiseInvolution, if_neg (by norm_num)]
+    norm_num
+  rw [e0] at h0
+  rw [e1] at h1
+  rw [em1] at hm1
   linarith
 
 end GppAffineInvolution
