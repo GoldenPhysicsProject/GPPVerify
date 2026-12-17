@@ -53,8 +53,8 @@ theorem primeTwo_coefficient_forced {L a : ℝ}
         ∫ r : ℝ, Real.cos (Real.log 2 * r) * ‖hline f.1 r‖ ^ 2 := by
     rw [← MeasureTheory.integral_const_mul]
     refine integral_congr_ae (Filter.Eventually.of_forall fun r => ?_)
-    unfold targetTwo GppRungOneReductionTwo.primeTwoCos
-    rw [mul_comm r (Real.log 2)]
+    simp only [targetTwo, GppRungOneReductionTwo.primeTwoCos,
+      mul_comm r (Real.log 2)]
     ring
   rw [hfac] at h
   exact (mul_eq_zero.1 h).resolve_left (sub_ne_zero.2 (Ne.symm hne))
