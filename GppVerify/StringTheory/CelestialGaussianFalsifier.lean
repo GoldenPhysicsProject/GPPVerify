@@ -42,9 +42,15 @@ separately, fixes each `(Δᵢ - 1)²`, so `G` is invariant.
   both `C` and `C · G` carry the same residue and `G` differs from `1` at the evaluation point, the
   residue there is `0`; `soft_residue_zero_excludes_gaussian` instantiates it at `k = 0`,
   `(Δ₂, Δ₃) = (2, 1)`.
-* `UniquenessUnder`, `CelestialUniquenessConjecture`: uniqueness is stated as a named proposition
-  under the added soft-limit hypothesis. It is a conjecture statement and no theorem here proves it;
-  the OPE-residue clause is the second candidate hypothesis and is routed with C3.
+* `not_uniquenessUnder_softLimits_zero`: soft limits in the first variable with zero
+  normalisation exclude nothing. The constant `1` and `G` both satisfy the basic hypotheses and
+  both carry residue `0` at every `Δ₁ = 1 - k`, since `(a - (1 - k)) · F a → 0` for every
+  continuous `F`.
+
+A uniqueness statement with discriminating power needs nonzero soft normalisations in every
+variable together with OPE residue matching; v5's celestial bootstrap conjecture additionally
+carries conformal covariance, the principal-series spectrum and crossing. That statement is routed
+with C3 and is not defined in this file.
 -/
 
 open Complex Filter Topology
@@ -274,10 +280,34 @@ theorem soft_residue_zero_excludes_gaussian (C : ℂ → ℂ → ℂ → ℂ) (N
   rw [Complex.norm_exp, norm_one] at h2
   simp at h2
 
-/-- The celestial uniqueness statement with the soft-limit clause added, for weights `κ` and
-prescribed normalisations `N`. A conjecture statement: nothing in this file proves it. -/
-def CelestialUniquenessConjecture (κ₁ κ₂ κ₃ : ℂ → ℂ → ℂ → ℂ) (N : ℕ → ℂ → ℂ → ℂ) : Prop :=
-  UniquenessUnder κ₁ κ₂ κ₃ (fun C => SoftLimits C N)
+/-- `(a - a₀) · F a → 0` as `a → a₀`, for continuous `F`. -/
+theorem tendsto_sub_mul_zero (F : ℂ → ℂ) (hF : Continuous F) (a₀ : ℂ) :
+    Tendsto (fun a => (a - a₀) * F a) (𝓝[≠] a₀) (𝓝 0) := by
+  have hc : Continuous fun a => (a - a₀) * F a := (continuous_id.sub continuous_const).mul hF
+  have h : Tendsto (fun a => (a - a₀) * F a) (𝓝 a₀) (𝓝 ((a₀ - a₀) * F a₀)) := hc.tendsto a₀
+  rw [sub_self, zero_mul] at h
+  exact h.mono_left nhdsWithin_le_nhds
+
+/-- A continuous coefficient carries soft residue `0` at every `Δ₁ = 1 - k`. -/
+theorem softLimits_zero_of_continuous (C : ℂ → ℂ → ℂ → ℂ) (hC : ∀ b c, Continuous fun a => C a b c) :
+    SoftLimits C (fun _ _ _ => 0) := fun _ b c =>
+  tendsto_sub_mul_zero (fun a => C a b c) (hC b c) _
+
+/-- Soft limits in the first variable with zero normalisation exclude nothing: the constant `1` and
+`G` both satisfy the basic hypotheses and both carry soft residue `0` at every `Δ₁ = 1 - k`. -/
+theorem not_uniquenessUnder_softLimits_zero :
+    ¬ UniquenessUnder one₃ one₃ one₃ (fun C => SoftLimits C (fun _ _ _ => 0)) := by
+  intro h
+  obtain ⟨C₁, C₂, h1, h2, hne⟩ := not_unique_under_basic_hypotheses
+  have hC₁ : SoftLimits (fun _ _ _ => (1 : ℂ)) (fun _ _ _ => 0) :=
+    softLimits_zero_of_continuous _ fun _ _ => continuous_const
+  have hC₂ : SoftLimits (fun a b c => (1 : ℂ) * G a b c) (fun _ _ _ => 0) :=
+    softLimits_zero_of_continuous _ fun b c => continuous_const.mul (G_differentiable₁ b c).continuous
+  exact absurd (h _ _ const_one_hypotheses G_hypotheses hC₁ hC₂) (by
+    intro heq
+    have := congrFun (congrFun (congrFun heq 2) 1) 1
+    simp only [one_mul] at this
+    exact G_ne_one this.symm)
 
 #print axioms G_differentiable
 #print axioms G_shadow₁
@@ -291,5 +321,8 @@ def CelestialUniquenessConjecture (κ₁ κ₂ κ₃ : ℂ → ℂ → ℂ → �
 #print axioms not_uniquenessUnder_basic
 #print axioms soft_residue_excludes_gaussian
 #print axioms soft_residue_zero_excludes_gaussian
+#print axioms tendsto_sub_mul_zero
+#print axioms softLimits_zero_of_continuous
+#print axioms not_uniquenessUnder_softLimits_zero
 
 end GppCelestialGaussian
