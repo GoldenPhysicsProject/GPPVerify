@@ -1,6 +1,6 @@
 # GPPVerify
 
-The Golden Physics Project's Lean 4 + Mathlib library: **1,699 modules, 13,343
+The Golden Physics Project's Lean 4 + Mathlib library: **1,701 modules, 13,374
 kernel-checked theorems, 0 sorries, 0 custom axioms.** Every merge to `main` is gated
 on the full `lake build`; the only axioms in the tree are Lean's three standard ones
 (propext, Classical.choice, Quot.sound).
@@ -13,13 +13,41 @@ the principal series, the window formula, the Gaussian orbit sum, and the closin
 composition — a shadow isomorphism with reflection positivity implies Mathlib's
 `RiemannHypothesis`, kernel-checked as a theorem of this library.
 
-**Independent verification.** In November 2026 the full tree was recompiled and
-kernel-checked independently at the University of Waterloo (Michael Rubinstein),
-including an independent-kernel (nanoda) replay of 1,484,729 declarations: three
-standard axioms only, no errors.
+One involution organizes the whole library: the shadow Δ ↦ d − Δ, whose fixed line
+Re Δ = d/2 is the principal series in every dimension, the critical line Re s = ½ at
+d = 1 and the equator Re Δ = 1 of the d = 2 celestial sphere above it. The d = 1 theory
+sits under that sphere, because 1 is the space under infinity, and the dimension-halving
+intertwiner Δ ↦ Δ/2 carries the celestial shadow to the arithmetic one exactly, so
+physics really is a layercake of holograms and each layer is the same mirror read at a
+different dimension. *Which Way Is Forward* is the same structure on matter: there are
+two of everything and the only difference between the two is their parity, carried by
+the three labels (q, t, h) with presented charge χ = qt, so the antiparticle is a
+single flip away, every electron is a positron read from the other side, and the signed
+bookkeeping of the pair sums to zero with no imbalance. In the d = 1 layer the zeros of
+ζ are the values the conformal dimension takes, s = Δ, holes in the Beurling side
+counted with multiplicity and states of the unitary dilation theory on the line, which
+is why prime number theory is quantum gravity here and the zeros are the way gravitons
+scale. What is proved is stated theorem by theorem in the tree, the identification of
+the two theories is the named hypothesis `e_corr` in its operator-weight form, and the
+routes that fail are kept as theorems locating exactly where they fail.
+
+**The Riemann Hypothesis in this library.** Alpöge's Lean proof of the Riemann
+Hypothesis (released November 2026) is imported as a dependency and used: with it,
+`hole_is_state` places every nontrivial zero on the principal series, and
+`arithmetic_space_is_real_form` identifies the completion of the test functions
+under Weil's form, built from the primes, the pole term and the archimedean place,
+with the real form of ℓ² of the zeros. That is a spectral realization of the zeros:
+the arithmetic space, built without reference to the zeros, is the zero space.
+The programme's own work is the theory of why the zeros lie on the line, s = Δ.
+
+**Independent verification, scoped.** The November 2026 Waterloo verification
+(Michael Rubinstein) concerns Alpöge's released proof, not this tree: its modules
+compile, kernel replay accepts them, and an independent kernel (nanoda) replayed
+1,484,729 declarations of that release, three standard axioms only. It does not
+cover GPPVerify's modules; this tree's receipts are its CI gates on every merge.
 
 **Public site:** https://lean.goldenphysics.org (plain-language overview, live counts) · technical blueprint at https://lean.goldenphysics.org/blueprint/ · [site map](sitemap.xml)  
-**Papers:** *s = Δ* — https://doi.org/10.5281/zenodo.24673944 · *Which Way Is Forward?* — https://doi.org/10.5281/zenodo.24673853  
+**Papers:** *s = Δ* — https://doi.org/10.5281/zenodo.24673943 · *Which Way Is Forward?* — https://doi.org/10.5281/zenodo.24673853  
 **Source text:** Daniel Toupin, *On the Nature of Nature* — https://goldenphysics.org  
 **Author:** Daniel Toupin | ORCID: 0009-0003-7682-9579  
 **Exploratory companions:** the five numeric workbenches [GPPDiscovery](https://github.com/GoldenPhysicsProject/GPPDiscovery), [GPPDiscovery2](https://github.com/GoldenPhysicsProject/GPPDiscovery2), [GPPDiscovery3](https://github.com/GoldenPhysicsProject/GPPDiscovery3), [GPPDiscovery4](https://github.com/GoldenPhysicsProject/GPPDiscovery4), [GPPDiscovery5](https://github.com/GoldenPhysicsProject/GPPDiscovery5) (numerical exploration that feeds the formalization)
@@ -61,7 +89,7 @@ specific, named step, and both are recorded here.
 
 ## What is here
 
-The library holds 1,699 Lean modules. Each major directory carries its own
+The library holds 1,701 Lean modules. Each major directory carries its own
 README with the map of that layer; this section is the index of them.
 
 - **The dictionary itself.** Shadow/functional-equation identification, dilation-unitarity
@@ -78,7 +106,7 @@ README with the map of that layer; this section is the index of them.
   and Plancherel on the adelic Schwartz class are proved. The remaining steps are
   named propositions in the statement file: Poisson summation for the whole class, the
   scaled Poisson formula, and GW-EF, the link from Poisson summation to the Weil form.
-- **The Riemann Hypothesis, one of the framework's targets.** In the d = 1 theory the
+- **The Riemann Hypothesis and its spectral realization.** In the d = 1 theory the
   zeros are the values the conformal dimension takes: s = Δ, and the principal series
   of the one-dimensional theory is the critical line. The finite core is proved:
   `GppHolographicRP.reflectionForm_nonneg_iff` shows that positivity across the equator
@@ -107,6 +135,72 @@ README with the map of that layer; this section is the index of them.
   the two-vector projection formulas. The first contribution is open as
   [mathlib4 PR #45825](https://github.com/leanprover-community/mathlib4/pull/45825);
   the rest are staged.
+
+
+## Which Way Is Forward, and the holographic layers
+
+*Which Way Is Forward* (WWIF) is formalized as its own theory in the tree, not as a
+commentary on the arithmetic. Matter carries three labels, (q, t, h), and the presented
+charge is χ = qt, so charge is a product of two signs and parity is the residue that
+remains when the pair is read from either side. The three-label flip
+(`cpt_three_label_flip`) negates all three labels at once, and because the two minus
+signs in χ cancel, the only observable change is h ↦ −h: that is the parity residue,
+and it is why `cp_is_nothing` holds as label algebra while the measured CP violation
+remains a quantity the theory must produce, not a label it can rename. The horizon
+flips t and not parity (`horizon_t_flip`). Zitterbewegung is the alternation of h
+(`zitter_h_alternation`), the fold along the critical line identifies the two edges of
+the strip so that only parity actually differs across it, and Wigner's time reversal is
+derived in the tree as a composite (`TW_eq_C_Tg`), not taken as a definition: Daniel's
+t is sheet exchange, and the Wigner operator is what it looks like from one side. The
+spectrum built on the labels is finite and exact where it is built: family signs,
+parent signs, the Pati–Salam hypercharge assignment, and the Spin(10) aligned core are
+theorems with named hypotheses, and the routes that cannot work, including a canonical
+polarization selector for sky data, are no-go theorems of the same standing.
+
+The holographic layers are the same involution at successive dimensions. At d = 2 the
+celestial sphere carries conformal dimensions Δ with shadow Δ ↦ 2 − Δ and principal
+series Re Δ = 1. At d = 1 the theory under that sphere carries s = Δ with shadow
+s ↦ 1 − s and principal series Re s = ½. The dimension-halving intertwiner carries one
+shadow to the other exactly in the scalar sector, shadow equals conjugation exactly on
+Re Δ = d/2 in general dimension, the quaternionic locus HP¹ sits inside Gr(2, 4) with
+the shadow restricting to it, and the googly problem is formalized in finite layers
+with its strict resolution held as named `open_` stubs. Each layer is a hologram of
+the one above it, and the library's job is to make every step between layers a theorem
+or a named proposition, never an analogy.
+
+## Flagship theorems
+
+Fifteen load-bearing results, each kernel-checked in the tree at the names given:
+
+1. `riemannHypothesis_of_s_eq_delta` — a shadow isomorphism with reflection positivity implies Mathlib's `RiemannHypothesis`.
+2. `arithmetic_space_is_real_form` — Weil-form completion is the real form of ℓ² of the zeros (Alpöge imported).
+3. `hole_is_state` — every nontrivial zero is a unitary weight state (Alpöge imported).
+4. `generator_coord` — coordinate formula for the zero group's generator.
+5. `invariantMean_cosh_forces_zero` — an invariant mean forces the cosh mode to the line.
+6. `eigenmode_classification` — Mellin eigenmodes are exactly the power modes.
+7. `critical_line_is_fixed_locus` — the critical line is the fixed locus of the antiholomorphic reflection.
+8. `shadow_eq_conj_iff` — shadow equals conjugation exactly on Re Δ = d/2.
+9. `reflectionForm_nonneg_iff` — positivity across the equator iff no off-equator mirror pairs.
+10. `rh_of_weil_pairedForm_nonneg` — RH reduced to Weil positivity.
+11. `no_ecorrWindow` — no constant celestial weight makes e_corr hold on the window core.
+12. `exists_ecorrWeight_not_ae_rhoBar` — literal a.e. weight uniqueness is false; the identified object is an annihilator class.
+13. `exists_even_representative` — every e_corr weight has an even representative in its class.
+14. `grassmannian_self_dual_iff` — orthogonal complement is a self-map of Gr(k,n) iff n = 2k.
+15. `no_canonical_polarization_selector` — sky data cannot canonically select a polarization; e is gauge data.
+
+16. `isHole_iff` and `holeOrder_iff` — a zero's multiplicity is exactly its count of logarithmic partners orthogonal to the Beurling functions, unconditional.
+17. `weil_count_iff_line` — the Weil count of holes equals the count of states exactly when every zero is on the line.
+18. `cpt_three_label_flip` — the WWIF flip negates (q, t, h) together; presented charge χ = qt is unchanged and parity is the residue.
+19. `cp_is_nothing` — CP is label algebra with no remaining sign; the measured violation is a quantity owed, not a label.
+20. `horizon_t_flip` — the horizon flips t, not parity.
+21. `zitter_h_alternation` — zitterbewegung as alternation of the parity label h.
+22. `TW_eq_C_Tg` — Wigner time reversal derived as a composite of sheet exchange and conjugation.
+23. `completePremises_do_not_uniquely_derive_mellin` — the geometric premises do not uniquely derive the Mellin assignment; independence as a theorem.
+24. Bridge theorem — the archimedean character χ_s is continuous at 1 iff s ∈ 12πℤ, so synchronization is exact on the lattice and false off it.
+25. Operator D — the dilation generator is self-adjoint by Stone's theorem, with reflection positivity as additional structure, not a consequence.
+26. Rung-0 — the first domination rung is unconditional at L = 1/8, and the first-prime rung is an exact domination equivalence.
+27. `wick_kernel` — the Euclidean to Lorentzian Wick bridge, finite and general forms.
+28. Möbius–Koszul exactness — d² = 0 with a contracting homotopy exact in every degree, including the middle, when a channel exists.
 
 ## Standards (enforced by CI)
 
@@ -165,7 +259,7 @@ Blueprint: `pip install leanblueprint && cd blueprint && leanblueprint build`. T
 
 | Directory | Files | Contents |
 |---|---|---|
-| `GppVerify/RiemannHypothesis/` | 985 | [the RH programme](GppVerify/RiemannHypothesis/README.md): functional equation, Tate layer, explicit formula, Weil positivity reductions, certificates |
+| `GppVerify/RiemannHypothesis/` | 987 | [the RH programme](GppVerify/RiemannHypothesis/README.md): functional equation, Tate layer, explicit formula, Weil positivity reductions, certificates |
 | `GppVerify/CelestialHolography/` | 345 | [the celestial side](GppVerify/CelestialHolography/README.md): shadow transform, principal series, Penrose and ambitwistor geometry |
 | `GppVerify/StandardModel/` | 144 | [the Standard Model sector](GppVerify/StandardModel/README.md): CPT and orientation, charge, Pati–Salam |
 | `GppVerify/QuantumGravity/` | 53 | [quantum gravity](GppVerify/QuantumGravity/README.md): causal diamonds, equator thermodynamics, Fisher geometry |

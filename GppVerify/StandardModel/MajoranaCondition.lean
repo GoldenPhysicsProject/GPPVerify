@@ -179,28 +179,18 @@ theorem open_majorana_from_penrose_ward : True := trivial
 
 /-! ## Neutrino physics predictions -/
 
-/-- Lightest neutrino is massless.
-    SOURCE: zitterbewegung paper, pred:massless.
-    ARGUMENT: The lightest neutrino has no T-boundary mass term because
-    no Majorana mass can be written without violating T-boundary symmetry.
-    The two heavier generations acquire Dirac masses from Yukawa couplings. -/
-theorem open_lightest_neutrino_massless : True := trivial
 -- FRAMEWORK CLAIM + physical prediction: whether the lightest neutrino is massless is not
 -- settled by mathematics. LIBRARY GAP as well: Yukawa coupling theory + T-boundary spectral
 -- analysis, needed to state it.
 -- OBJECTION (GPPVerify2, 2026-09-01): relies on the T-boundary acting as a chirality exchange;
 -- Wigner T preserves helicity. See the module header.
 
-/-- Inverted hierarchy from T-boundary: two massive, one massless -/
-theorem open_neutrino_inverted_hierarchy : True := trivial
 -- SOURCE: zitterbewegung paper, cor:neutrino
 -- FRAMEWORK CLAIM + open experimental question: the mass ordering is not known. LIBRARY GAP
 -- as well: neutrino mass matrix spectral theory.
 -- OBJECTION (GPPVerify2, 2026-09-01): relies on the T-boundary acting as a chirality exchange;
 -- Wigner T preserves helicity. See the module header.
 
-/-- Neutrino delocalisation: ψ is supported across T-boundary -/
-theorem open_neutrino_delocalisation : True := trivial
 -- SOURCE: zitterbewegung paper, cor:neutrino
 -- ARGUMENT: The T-boundary Dirac equation has solutions extending
 -- continuously across t=0. FRAMEWORK CLAIM: T-boundary delocalisation is proposed by the framework, not established.
@@ -210,8 +200,6 @@ theorem open_neutrino_delocalisation : True := trivial
 
 /-! ## Mirror matter -/
 
-/-- T-image of baryon sector = mirror baryon sector -/
-theorem open_T_image_baryons : True := trivial
 -- SOURCE: zitterbewegung paper, thm:dm-bound
 -- ARGUMENT: T-reversal maps the pre-Big-Bang sector to the post-Big-Bang sector.
 -- Mirror baryons are the T-image of ordinary baryons.
@@ -220,8 +208,6 @@ theorem open_T_image_baryons : True := trivial
 -- OBJECTION (GPPVerify2, 2026-09-01): relies on the T-boundary acting as a chirality exchange;
 -- Wigner T preserves helicity. See the module header.
 
-/-- Mirror baryon abundance ≥ ordinary baryon abundance -/
-theorem open_mirror_baryon_abundance : True := trivial
 -- SOURCE: zitterbewegung paper, thm:dm-bound
 -- The argument is: T-reflection is an isometry, so ρ_mirror ≥ ρ_baryon.
 -- FRAMEWORK CLAIM + physical prediction: a mirror-baryon abundance is not a theorem.

@@ -121,8 +121,5 @@ theorem shadow_catwise_enhancement :
 -- `open_dipole_survey_fit` retired 2026-11-29: a four-survey data fit (χ² = 0.166,
 -- Bayesian evidence ln B = 7.77), not a proof obligation.
 
-/-- Inflation as near-critical Bost–Connes: β_inf = 1+ε, just above the
-    β_c = 1 phase transition. Requires BC Hamiltonian analysis. -/
-theorem open_bost_connes_inflation_phase : True := trivial
 
 end GppUnifiedDipole
