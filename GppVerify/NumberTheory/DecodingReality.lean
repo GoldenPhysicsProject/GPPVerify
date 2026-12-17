@@ -149,16 +149,7 @@ theorem cp_phase_fraction_simplified :
 -- `GppWeinbergSU5.weinberg_su5` (`g'²/(g²+g'²) = 3/8` at unification), checked on the `5` and
 -- the `10`. Tree level at the unification scale; running to `M_Z` is not included.
 
-/-- The full quark mass spectrum m_u:m_c:m_t and m_d:m_s:m_b from
-    Casimir eigenvalues and κ corrections. Requires fitting procedure. -/
-theorem open_quark_masses_from_casimir_cascade : True := trivial
 
-/-- Koide ratio K = 2/3 from Spin(8) triality action on Jordan algebra eigenvalues.
-    Requires exceptional group theory (Spin(8), G₂, F₄). -/
-theorem open_koide_from_spin8_triality : True := trivial
 
-/-- CP phase δ_CKM = 137π/360 from Jacobi sum J(χ₄⁵, χ₃⁷) = e^(iπ/6).
-    Requires analytic number theory: Jacobi sums, Hecke Grössencharacters. -/
-theorem open_cp_phase_from_jacobi_sum : True := trivial
 
 end GppDecodingReality

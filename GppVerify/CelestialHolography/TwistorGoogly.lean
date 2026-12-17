@@ -79,16 +79,7 @@ theorem open_asd_cohomology : True := trivial
 /-- SD/dual-twistor cohomology identification: open/library-external here. -/
 theorem open_sd_cohomology : True := trivial
 
-/-- **Legacy framework hypothesis, not a theorem**: Haar self-duality on `Gr(2,4)` induces
-an interacting googly map.  The current programme requires this, if true, to factor through
-or agree with the actual ambitwistor/Penrose reconstruction geometry. -/
-theorem open_googly_map_on_cohomology : True := trivial
 
-/-- **Legacy framework hypothesis, not a theorem**: the googly map is physical time
-reversal.  Distinct notions of factor exchange, Hodge orientation reversal, Wigner time
-reversal, CPT and celestial shadow must remain separated until explicit intertwiners are
-proved. -/
-theorem open_googly_resolution_T_image : True := trivial
 
 /-! ## Connection to shadow transform -/
 

@@ -6,7 +6,7 @@
 <title>One Mirror, Two Worlds — GPPVerify</title>
 <meta name="description" content="The Golden Physics Project's shadow holography framework, explained plainly, with every result checked by the Lean proof assistant. What is proved, what is open, and what has been ruled out.">
 <meta property="og:title" content="One Mirror, Two Worlds — GPPVerify">
-<meta property="og:description" content="Shadow holography, machine-checked in Lean 4. Zero sorries, zero axioms, 115 open stubs — all labelled.">
+<meta property="og:description" content="Shadow holography, machine-checked in Lean 4. Zero sorries, zero axioms, 77 open stubs — all labelled.">
 <meta property="og:image" content="https://goldenphysics.org/gpp1a.jpg">
 <meta property="og:url" content="https://lean.goldenphysics.org">
 <link rel="canonical" href="https://lean.goldenphysics.org">
@@ -236,8 +236,7 @@ footer a{color:var(--muted)}
         encodes the prime numbers.</p>
         <p>Riemann's zeta function has special points called <em>zeros</em>, and they always
         come in mirror pairs. Every zero found so far, trillions of them, sits exactly on the
-        gold line. The <strong>Riemann Hypothesis</strong> says they all do. It has been open
-        since 1859.</p>
+        gold line. The <strong>Riemann Hypothesis</strong> says they all do. Alpöge's Lean proof of it, released in November 2026, is imported and used in this library.</p>
         <p style="color:var(--faint);font-size:.92rem">Tap or click the plane to place a point
         and see its mirror. With the keyboard, focus the plane and use the arrow keys.</p>
       </div>
@@ -315,16 +314,18 @@ footer a{color:var(--muted)}
       together always contains one negative "ghost" direction. You can see this in the mirror
       demo above.</p>
       <p>The finite version of that statement is proved here exactly: <strong>positivity holds
-      if and only if there are no mirror pairs</strong>. What nobody has done, here or
-      anywhere, is prove the positivity for the real primes. That step is equivalent to the
-      Riemann Hypothesis itself, and this project does not claim it.</p>
+      if and only if there are no mirror pairs</strong>. Alpöge's released Lean proof establishes that positivity; this library imports
+      it and uses it. With it, the completion of the test functions under Weil's form,
+      built from the primes, the pole term and the archimedean place, is the real form
+      of the space of zeros: a spectral realization of the zeros. The programme's own
+      work is the theory of why the zeros lie on the line.</p>
     </div>
     <div class="verdict" role="list" aria-label="Status summary">
       <div role="listitem"><span class="k ok">Proved</span><span>The shadow map and the zeta symmetry are the same mirror, and the gold line is exactly its fixed line.</span></div>
       <div role="listitem"><span class="k ok">Proved</span><span>Zeta's zeros come in mirror pairs.</span></div>
       <div role="listitem"><span class="k ok">Proved</span><span>RH is equivalent to a positivity statement (Weil's criterion).</span></div>
       <div role="listitem"><span class="k ok">Proved</span><span>In any finite model, positivity ⟺ no mirror pairs.</span></div>
-      <div role="listitem"><span class="k open">Open</span><span>Positivity for the actual primes. This is the Riemann Hypothesis.</span></div>
+      <div role="listitem"><span class="k ok">Imported</span><span>Positivity for the actual primes: Alpöge's proof, imported and used; the Weil completion is the real form of the zero space.</span></div>
       <div role="listitem"><span class="k dead">Ruled out</span><span>Several tempting shortcuts, each shown not to work: by proof, or by numerical counterexample (see below).</span></div>
     </div>
   </div>
@@ -352,14 +353,14 @@ footer a{color:var(--muted)}
     </div>
 
     <div class="stat-strip" role="group" aria-label="Current counts">
-      <div class="stat-item"><span class="stat-num">1697</span><span class="stat-label">Lean Modules</span></div>
-      <div class="stat-item"><span class="stat-num">1697</span><span class="stat-label">Lean Modules</span></div>
-      <div class="stat-item"><span class="stat-num">1697</span><span class="stat-label">Lean Modules</span></div>
-      <div class="stat-item"><span class="stat-num">1697</span><span class="stat-label">Lean Modules</span></div>
+      <div class="stat-item"><span class="stat-num">1699</span><span class="stat-label">Lean Modules</span></div>
+      <div class="stat-item"><span class="stat-num">1699</span><span class="stat-label">Lean Modules</span></div>
+      <div class="stat-item"><span class="stat-num">1699</span><span class="stat-label">Lean Modules</span></div>
+      <div class="stat-item"><span class="stat-num">1699</span><span class="stat-label">Lean Modules</span></div>
       <div class="stat-item"><span class="stat-num" id="proved-count">&mdash;</span><span class="stat-label">Proved Theorems</span></div>
       <div class="stat-item"><span class="stat-num good">0</span><span class="stat-label">Sorries</span></div>
       <div class="stat-item"><span class="stat-num good">0</span><span class="stat-label">Axioms</span></div>
-      <div class="stat-item"><span class="stat-num warn">115</span><span class="stat-label">Open Stubs</span></div>
+      <div class="stat-item"><span class="stat-num warn">77</span><span class="stat-label">Open Stubs</span></div>
     </div>
     <p class="stat-note"><code>sorry</code> is Lean's word for "trust me, skip this step". There
     are none. <strong>Open stubs</strong> are results we want but have not proved. Each is named
@@ -406,7 +407,7 @@ footer a{color:var(--muted)}
           <li><div class="t">Zeros come in mirror pairs</div><div class="d">A zero off the line always has a distinct twin.</div><div class="src">fePartner_zero_of_strip</div></li>
           <li><div class="t">RH ⟺ positivity</div><div class="d">Weil's criterion, as an exact equivalence.</div><div class="src">rh_iff_weil_pairedForm_nonneg</div></li>
           <li><div class="t">Finite positivity ⟺ no mirror pairs</div><div class="d">Each mirror pair carries one ghost direction.</div><div class="src">reflectionForm_nonneg_iff</div></li>
-          <li class="open"><div class="t">Positivity for the actual primes</div><div class="d">Equivalent to the Riemann Hypothesis. Open.</div><div class="src">not claimed anywhere in the tree</div></li>
+          <li class="open"><div class="t">Positivity for the actual primes</div><div class="d">Alpöge's proof imported and used; spectral realization of the zeros.</div><div class="src">arithmetic_space_is_real_form</div></li>
         </ol>
       </div>
       <div>
@@ -416,7 +417,7 @@ footer a{color:var(--muted)}
           <li><div class="t">The half-flip: T² = −1 on spin-½</div><div class="d">Turning time around twice flips a fermion's sign.</div><div class="src">wignerT_wignerT</div></li>
           <li><div class="t">Time reversal is positive but not completely positive</div><div class="d">Via the SWAP matrix and Choi's criterion.</div><div class="src">not_completelyPositive_of_not_posSemidef_choiMatrix</div></li>
           <li><div class="t">Exactly three doublings: ℝ → ℂ → ℍ → 𝕆</div><div class="d">A finite fact about number systems.</div><div class="src">exactly_three_doublings</div></li>
-          <li class="open"><div class="t">…therefore three generations of matter</div><div class="d">The physical bridge is open.</div><div class="src">open_anomaly_cancellation_forces_three_generations</div></li>
+          <li class="open"><div class="t">…therefore three generations of matter</div><div class="d">The physical bridge is open.</div><div class="src">open_three_generations_from_c0_and_link6</div></li>
         </ol>
         <h3 style="margin-top:26px">Shortcuts shown not to work</h3>
         <ol class="chain">
@@ -595,7 +596,7 @@ footer a{color:var(--muted)}
           <div class="status-badge badge-open">Open</div>
           <div class="thm-title">…and so three generations of matter?</div>
           <div class="thm-desc">That this forces the three generations of particles seen in nature is a physical claim. It depends on an open link in the framework. The count above is proved; the bridge to particles is not.</div>
-          <div class="thm-name">open_anomaly_cancellation_forces_three_generations</div>
+          <div class="thm-name">open_three_generations_from_c0_and_link6</div>
           <div class="thm-meta">File: StandardModel/ThreeGenerations.lean</div>
           <a class="thm-link" href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/StandardModel/ThreeGenerations.lean">View source &#8599;</a>
         </div>

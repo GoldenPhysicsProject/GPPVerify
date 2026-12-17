@@ -304,8 +304,6 @@ lemma sum_conj_mul_real_re_nonneg {ι : Type*} (S : Finset ι) (c : ι → ℂ) 
 -- (a Haar square is positive-type but need not be reflection positive). The shadow involution
 -- itself is formalized where it is a theorem (the ξ-symmetries and the Δ ↔ 2−Δ dictionary).
 
-/-- OS reconstruction: Euclidean OS axioms → Minkowski Wightman axioms -/
-theorem open_os_reconstruction_theorem : True := trivial
 -- SOURCE: Osterwalder-Schrader 1973/1975; referenced in wightman_paper.tex
 
 /-! ## Universal positivity construction -/
