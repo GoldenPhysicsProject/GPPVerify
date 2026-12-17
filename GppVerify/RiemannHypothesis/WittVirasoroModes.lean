@@ -385,7 +385,7 @@ theorem deformedGen_bracket (τ : ℝ) (m n : ℤ) :
     · by_cases hm : m = 0
       · subst hm
         simp [central]
-      · simp [hm, central] <;> push_cast <;> ring
+      · simp [hm, central, Complex.I_sq] <;> push_cast <;> ring
   · apply Prod.ext
     · ext k
       simp [h, Finsupp.single_apply] <;> (try split_ifs) <;> simp_all <;>
@@ -396,10 +396,11 @@ theorem deformedGen_bracket (τ : ℝ) (m n : ℤ) :
         push_cast <;> ring
     · by_cases hm : m = 0
       · subst hm
-        simp [h]
+        have hn : n ≠ 0 := by simpa using h
+        simp [hn, central]
       · by_cases hn : n = 0
         · subst hn
-          simp [h]
+          simp [hm, h, central]
         · simp [hm, hn, h]
 
 /-- The `κ` label of the charged-fermion representation:
