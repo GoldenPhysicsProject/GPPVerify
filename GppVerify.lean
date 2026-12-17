@@ -2937,3 +2937,5 @@ import GppVerify.RiemannHypothesis.ECorrTwoPacketSelector
 import GppVerify.CelestialHolography.RankTwoProjectiveSystem
 import GppVerify.RiemannHypothesis.ArchimedeanLaplaceFinite
 import GppVerify.RiemannHypothesis.ECorrConcretePackets
+import GppVerify.StringTheory.AffineInvolutionClassification
+import GppVerify.StringTheory.VenezianoPoleResidue
