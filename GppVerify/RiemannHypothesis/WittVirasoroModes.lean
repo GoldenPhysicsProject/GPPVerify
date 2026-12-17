@@ -425,7 +425,6 @@ theorem centralCharge_kappa (τ : ℝ) :
     simp [kappa]
   rw [hκ]
   simp [pow_two, Complex.mul_re, Complex.mul_im]
-  ring_nf
 
 /-- Unitary range: real `τ` gives `c = 1 + 12τ² ≥ 1`, with equality
 only at `τ = 0` (the undeformed `c = 1` charged fermion). -/
