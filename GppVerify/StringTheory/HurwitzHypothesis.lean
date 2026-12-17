@@ -17,15 +17,17 @@ Lane C2 of the "Why String Theory Works" v5 Lean queue (bridge entry 2026-12-16,
 ## The hypothesis
 
 `HurwitzClassification` is a `Prop`, not an axiom. It says: every finite-dimensional real vector
-space `A` with a norm, a bilinear unital multiplication, and a multiplicative norm
-(`IsAbsoluteValuedAlgebra A`) has dimension `1`, `2`, `4` or `8` and is isometrically isomorphic,
+space `A` with a norm, a bilinear unital multiplication, a multiplicative norm and a nonzero
+element (`IsAbsoluteValuedAlgebra A`, whose `nontrivial` field excludes the zero algebra) has
+dimension `1`, `2`, `4` or `8` and is isometrically isomorphic,
 as a unital algebra, to `ℝ`, to `Cx`, to `Hq` or to `Oc` respectively (the concrete tower of
 `CayleyDickson.lean`). No associativity is assumed. Unitality is part of the premise: without a
 unit the classification is false (an isotope such as `x ∘ y = x̄ ȳ` on `ℂ` is a division algebra
 that is not isomorphic to `ℂ` as an algebra).
 
 The hard direction is **imported as a hypothesis**: the classical source is Hurwitz 1898 for norms
-coming from a quadratic form and Urbanik–Wright 1960 for an arbitrary multiplicative norm. Every
+coming from a quadratic form and Albert 1947 with Urbanik–Wright 1960 for an arbitrary
+multiplicative norm. Every
 declaration below that uses it takes `h : HurwitzClassification` as an explicit hypothesis, so the
 dependence is visible in each statement.
 
@@ -44,9 +46,9 @@ dependence is visible in each statement.
 ## What is conditional on `h`
 
 * `dimension_mem_of_hurwitz`: `finrank ℝ A ∈ {1, 2, 4, 8}`.
-* `green_schwarz_classical_dimension`: `finrank ℝ A + 2 ∈ {3, 4, 6, 10}`. This is the *classical*
-  statement (the existence of the three-term identity in those worldvolume dimensions). Quantum
-  consistency of the string needs anomaly cancellation and singles out `D = 10`; that is outside
+* `green_schwarz_classical_dimension`: `finrank ℝ A + 2 ∈ {3, 4, 6, 10}`. The statement is the
+  dimension arithmetic behind the classical Green–Schwarz dimensions, which is what is proved.
+  Quantum consistency of the string needs anomaly cancellation and singles out `D = 10`; that is outside
   this module.
 
 Scope. The statements concern the named hypothesis and its consequences. They say nothing about
