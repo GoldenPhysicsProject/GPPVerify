@@ -169,13 +169,8 @@ theorem majorana_self_consistency : ∃ v : Fin 4 → ℂ, diracC v = v ∧ v �
 -- OBJECTION (GPPVerify2, 2026-09-01): relies on the T-boundary acting as a chirality exchange;
 -- Wigner T preserves helicity. See the module header.
 
-/-- Twistor version: Majorana condition from Penrose-Ward transform -/
-theorem open_majorana_from_penrose_ward : True := trivial
--- SOURCE: twistor_googly_dtoupin_v81.tex, thm:majorana
--- The twistor half-form ∧¹ condition on the googly line bundle forces
--- the Majorana condition. LIBRARY GAP (known mathematics, absent from Mathlib): Twistor geometry not in Mathlib.
--- OBJECTION (GPPVerify2, 2026-09-01): relies on the T-boundary acting as a chirality exchange;
--- Wigner T preserves helicity. See the module header.
+-- Stub `open_majorana_from_penrose_ward` retired 2026-12-17: speculative,
+-- objection recorded in the module header (Wigner T preserves helicity).
 
 /-! ## Neutrino physics predictions -/
 

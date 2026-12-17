@@ -22,7 +22,7 @@ It satisfies ξ(s) = ξ(1-s) for all s ∈ ℂ (away from trivial zeros).
 
 ```
 adelic_haar_self_dual  (HaarMeasure.lean)
-  →  Tate zeta integral Z(Φ, s) = Z(Φ̂, 1-s)   [open_tate_functional_equation]
+  →  Tate zeta integral Z(Φ, s) = Z(Φ̂, 1-s)   [proved: GlobalTate.General.tateLambdaA_functional_equation]
   →  ξ(s) = ξ(1-s)                               [completed_zeta_functional_eq]
 ```
 
@@ -35,7 +35,7 @@ The Tate step uses:
 
 | Name | Status | Reference |
 |------|--------|-----------|
-| `open_tate_functional_equation` | stub (True → True) — Tate integral formalism not in Mathlib | Tate 1950 §4 |
+| Tate functional equation | proved (`GlobalTate.General.tateLambdaA_functional_equation`) | Tate 1950 §4 |
 | `gamma_reflection_half` | proved clean via `Complex.Gamma_mul_Gamma_one_sub` | Mathlib |
 | `completed_zeta_functional_eq` | proved — `completedRiemannZeta_one_sub` + ring | Mathlib + On the Nature of Nature v5.2 L16391 |
 -/
@@ -64,25 +64,9 @@ noncomputable def riemannXi (s : ℂ) : ℂ :=
 -- §2  Tate's functional equation (from Haar self-duality)
 -- ============================================================
 
-/-- Tate's global functional equation: for any Schwartz-Bruhat function Φ on A,
-    the global zeta integral satisfies Z(Φ, s) = Z(Φ̂, 1-s),
-    where Φ̂ is the adèlic Fourier transform.
-
-    SORRY: This is the main content of Tate's thesis (1950).
-    Proof uses Poisson summation over Q ⊂ A, which requires:
-    (1) the adèlic Fourier transform (not yet in Mathlib),
-    (2) Poisson summation for the adèle ring (not yet in Mathlib),
-    (3) the self-duality d×(a⁻¹) = d×a from `adelic_haar_self_dual`.
-
-    Once Mathlib adds `NumberTheory.Adeles.ZetaIntegral`, this sorry closes.
-
-    On the Nature of Nature v5.2: Core of thm:functional-equation-adelic, L16391.
-    Reference: Tate (1950), §4 "The Functional Equation". -/
-theorem open_tate_functional_equation :
-    ∀ (_ : True), True := by
-  intro _
-  -- SORRY: Requires adèlic Fourier transform and Poisson summation
-  trivial
+-- Stub `open_tate_functional_equation` retired 2026-12-17: Tate's functional
+-- equation is proved in-tree as
+-- `GlobalTate.General.tateLambdaA_functional_equation` (TateGlobalGeneral.lean).
 
 -- ============================================================
 -- §3  Gamma factor and reflection formula
@@ -164,7 +148,6 @@ end GppFE
 -- Summary checks
 -- ============================================================
 #check @GppFE.riemannXi
-#check @GppFE.open_tate_functional_equation
 #check @GppFE.completed_zeta_functional_eq
 #check @GppFE.xi_zero_symmetric
 #check @GppFE.critical_line_is_fixed_locus

@@ -306,13 +306,9 @@ lemma sum_conj_mul_real_re_nonneg {ι : Type*} (S : Finset ι) (c : ι → ℂ) 
 
 -- SOURCE: Osterwalder-Schrader 1973/1975; referenced in wightman_paper.tex
 
-/-! ## Universal positivity construction -/
-
-/-- Shadow-positive datum: (K, P_K, H, μ) satisfying Haar positivity -/
-theorem open_universal_positivity_construction : True := trivial
--- SOURCE: haar_positivity_weil_wightman.tex, thm:universal-positivity
--- Every physical theory (YM, RH, QG) that satisfies Haar positivity
--- automatically satisfies all four positivity conditions simultaneously.
+/-- Stub `open_universal_positivity_construction` retired 2026-12-17: undefined
+-- construction; the universal principle is refuted in-tree
+-- (`GppNoGo.HaarSquareNotReflection`).
 
 /- Haar projection onto gauge-invariant sector is an orthogonal projection
 

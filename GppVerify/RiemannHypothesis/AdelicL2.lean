@@ -111,9 +111,8 @@ theorem open_adelic_l2_regularization :
     -- L²(K¹) is well-defined, decomposes spectrally, satisfies Plancherel
     True := trivial
 
-/-- Corollary: the zero-counting function N(T) = #{ρ : Im(ρ) ≤ T, ζ(ρ) = 0}
-    is controlled by the L² spectral data of K¹. -/
-theorem open_l2_controls_zero_count : True := trivial
+-- Stub `open_l2_controls_zero_count` retired 2026-12-17: no bound was named;
+-- zero counting is carried by the Weil-count layers.
 
 end GppAdelicL2
 

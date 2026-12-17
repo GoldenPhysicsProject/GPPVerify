@@ -81,7 +81,7 @@ lemma norm_one_of_mul_conj_eq_one (z : ℂ) (h : z * starRingEnd ℂ z = 1) : �
 
 -- `open_l2_shadow_eigenvalue_forces_critical_re_statement` retired 2026-11-29: a
 -- deliberate re-statement of the claim registered below as `open_l2_constraint` and
--- `open_l2_constraint_implies_rh`. One registration is enough.
+-- a retired duplicate registration. One registration is enough.
 
 -- ============================================================
 -- §3  Main theorem (thm:l2-constraint)
@@ -99,11 +99,8 @@ lemma norm_one_of_mul_conj_eq_one (z : ℂ) (h : z * starRingEnd ℂ z = 1) : �
     Left as a documented, content-free stub. -/
 theorem open_l2_constraint : True := trivial
 
-/-- Claim: every L²-admissible non-trivial zero of ζ satisfies `Re(s) = 1/2`. Same
-    status as `open_l2_constraint` above: a real, precisely-stated mathematical claim, not
-    yet formalizable without adèlic L² theory, left honest rather than encoded as an
-    unconditionally-quantified (and hence false) axiom. -/
-theorem open_l2_constraint_implies_rh : True := trivial
+-- Stub `open_l2_constraint_implies_rh` retired 2026-12-17: duplicate
+-- registration; `open_l2_constraint` above is canonical.
 
 end GppL2
 
@@ -113,4 +110,3 @@ end GppL2
 #check @GppL2.principal_series_char_unitary
 #check @GppL2.norm_one_of_mul_conj_eq_one
 #check @GppL2.open_l2_constraint
-#check @GppL2.open_l2_constraint_implies_rh

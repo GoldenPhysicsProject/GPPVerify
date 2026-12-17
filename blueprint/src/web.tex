@@ -199,7 +199,7 @@ the Lean source.
 
 \begin{theorem}[Tate Functional Equation]
   \label{thm:tate-fe}
-  \lean{GppFE.open_tate_functional_equation}
+  \lean{GlobalTate.General.tateLambdaA_functional_equation}
   \uses{thm:adelic-haar}
   For any Schwartz-Bruhat function $\Phi$ on $\mathbb{A}$:
   $Z(\Phi, s) = Z(\hat\Phi, 1-s)$.
@@ -691,7 +691,7 @@ stub.
 
 \begin{theorem}[Spectral Weil Closes Arithmetic Admissibility]
   \label{thm:spectral-weil}
-  \lean{GppSpectralWeil.open_spectral_weil}
+  \lean{GppMeyerSpectralWeil.MeyerTarget}
   \uses{lem:adelic-l2-regularization}
   The Weil explicit formula expresses $\sum_\rho h(\rho)$ in terms of local data.
   Meyer's (2005) spectral interpretation identifies the adèlic $L^2$ spectrum
@@ -846,13 +846,13 @@ hypothesis) is recorded in the module docs and deliberately \emph{not} claimed.
 
 \begin{corollary}[Open: if a zero were $L^2$-admissible it would lie on the critical line]
   \label{cor:l2-rh}
-  \lean{GppL2.open_l2_constraint_implies_rh}
+  \lean{GppL2.open_l2_constraint}
   \uses{thm:l2-constraint}
   Every $L^2$-admissible non-trivial zero $\rho$ of $\zeta(s)$ satisfies
   $\mathrm{Re}(\rho) = \tfrac{1}{2}$.
 
   \textbf{Status: open, and not a proof of RH.} The Lean declaration is
-  \texttt{open\_l2\_constraint\_implies\_rh : True}. No argument is given that the
+  \texttt{open\_l2\_constraint : True} (the duplicate corollary registration was retired 2026-12-17). No argument is given that the
   non-trivial zeros are $L^2$-admissible; supplying one is exactly the missing step.
 \end{corollary}
 
@@ -1010,7 +1010,7 @@ positivity. Formalized here without appeal to any physics input.
 
 \begin{theorem}[Three Generations from Division Algebras]
   \label{cor:three-generations-anomaly}
-  \lean{GppShadow.open_three_generations_from_c0_and_link6}
+  \lean{GppLink6.three_generations_from_c0}
   \uses{lem:hurwitz}
   The three Cayley--Dickson doublings $\mathbb{R}\to\mathbb{C}$,
   $\mathbb{C}\to\mathbb{H}$, $\mathbb{H}\to\mathbb{O}$
@@ -1019,7 +1019,7 @@ positivity. Formalized here without appeal to any physics input.
 
 \begin{theorem}[Anomaly Cancellation Forces 3 Generations]
   \label{thm:anomaly-cancel}
-  \lean{GppShadow.open_three_generations_from_c0_and_link6}
+  \lean{GppLink6.three_generations_from_c0}
   \uses{cor:three-generations-anomaly}
   With $c_{4D}^{\mathrm{Weyl}} = 0$ and SM gauge group,
   anomaly cancellation (Boyle--Turok 2021) forces
@@ -1122,7 +1122,7 @@ standing rule against cataloguing manuscript errors in the public tree.
 
 \begin{lemma}[Born Rule from Haar Measure]
   \label{lem:born-rule-haar}
-  \lean{GppBorn.open_born_rule_from_haar}
+  \lean{GppBorn.open_gleason_uniqueness}
   \uses{thm:adelic-haar, lem:fujisaki}
   The Born rule $P(\psi) = |\langle\phi|\psi\rangle|^2$ arises as the unique
   probability measure on $L^2(K^1)$ induced by Haar measure and
@@ -1412,7 +1412,7 @@ Mathlib blocker.
 
 \begin{corollary}[Cosmological Constant Unique]
   \label{cor:lambda-unique}
-  \lean{GppRigidity.open_cosmological_constant_unique}
+  \lean{GppRigidity.open_einstein_uniqueness_from_shadow}
   \uses{thm:rigidity}
   Dark energy (cosmological constant $\Lambda$) is the only free parameter
   in the gravitational action consistent with shadow symmetry.
@@ -8294,7 +8294,7 @@ tree --- genuinely eliminated, not renamed:
 Open results are parked as \texttt{theorem foo : True := trivial} (or
 \texttt{$\forall$ (\_ : True), True}) --- the repo's deliberate convention, carrying a doc
 comment that names the precise upstream gap, rather than smuggling the claim in as an axiom
-or leaving a live \texttt{sorry}. There are currently \textbf{77} such stubs.
+or leaving a live \texttt{sorry}. There are currently \textbf{52} such stubs.
 
 \medskip
 \noindent\textbf{That number was wrong until 2026-08-31, and the way it was wrong is worth

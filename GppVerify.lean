@@ -17,8 +17,8 @@ import GppVerify.RiemannHypothesis.HaarMeasure
 import GppVerify.RiemannHypothesis.FunctionalEquation
 
 -- Shadow = time reversal (thm:shadow-cpt, most-cited result)
--- NOTE: open_three_generations_from_c0_and_link6 carries
---       "depends on thm:link6 — open problem"
+-- NOTE: three generations is GppLink6.three_generations_from_c0, conditional
+--       on the Link 6 hypotheses in its statement (duplicate stub retired 2026-12-17)
 import GppVerify.RiemannHypothesis.ShadowSymmetry
 
 -- Spectral multiplicity argument (two_zeros_at_ordinate, riemannZeta_conj).
@@ -38,10 +38,9 @@ import GppVerify.RiemannHypothesis.MomentumGeneratorNoPointSpectrum
 
 -- ── Standard Model ───────────────────────────────────────────
 -- Three generations from Cayley-Dickson tower (cor:three-generations-anomaly)
--- NOTE: open_three_generations_from_c0_and_link6 carries
---       "depends on thm:link6 — open problem" and is an open_ stub; it was renamed
---       2026-09-01, having previously been stated as `(3 : ℕ) = 3 := rfl`. Its
---       duplicate registration open_three_generations was retired 2026-11-29.
+-- NOTE: the typed theorem is GppLink6.three_generations_from_c0, conditional
+--       on Link 6 hypotheses; duplicate stub registrations were retired
+--       2026-11-29 and 2026-12-17.
 import GppVerify.StandardModel.ThreeGenerations
 
 -- ── Celestial Holography ─────────────────────────────────────
@@ -59,8 +58,8 @@ import GppVerify.CelestialHolography.ShadowDiscontinuity
 -- analytic celestial-sewing identity (inverse-Mellin of the pair shadow discontinuity =
 -- momentum-space pair closure) is isolated as a LOCAL hypothesis,
 -- ShadowPairSewing.sewing_identity, not proved here and not a global axiom -- it does
--- NOT discharge the existing open_celestial_amplitude_has_cut / open_disc_equals_loop_integrand /
--- open_shadow_disc_mellin_density stubs above, which are untouched. No axiom, no sorry.
+-- NOT discharge the existing open_celestial_amplitude_has_cut stub above,
+-- which is untouched (duplicate disc/mellin stubs retired 2026-12-17). No axiom, no sorry.
 import GppVerify.CelestialHolography.TreeLoopSewing
 
 -- Dispersion reconstruction: proves the general (physics-convention-independent)

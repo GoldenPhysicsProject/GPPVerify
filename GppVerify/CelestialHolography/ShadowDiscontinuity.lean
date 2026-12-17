@@ -78,14 +78,12 @@ lemma residue_simple_pole (c : ℂ) (z z0 : ℂ) (h : z ≠ z0) :
     Gap: requires celestial amplitude theory (not in Mathlib). -/
 theorem open_celestial_amplitude_has_cut : True := trivial
 
-/-- The discontinuity across the shadow cut equals the loop integrand.
-    This replaces Feynman diagrams with analytic continuation.
-    Gap: requires unitarity cut equations + celestial OPE theory. -/
-theorem open_disc_equals_loop_integrand : True := trivial
+-- Stub `open_disc_equals_loop_integrand` retired 2026-12-17: duplicate
+-- registration of `open_shadow_discontinuity` / the sewing identity carried
+-- as a local hypothesis in TreeLoopSewing.
 
-/-- The shadow discontinuity is related to the zeta zero density via Mellin.
-    Gap: requires Mellin transform theory on celestial amplitudes. -/
-theorem open_shadow_disc_mellin_density : True := trivial
+-- Stub `open_shadow_disc_mellin_density` retired 2026-12-17: no formula was
+-- stated; duplicate of the shadow-discontinuity obligation above.
 
 -- ============================================================
 -- §3  Main theorem (thm:shadow-discontinuity)

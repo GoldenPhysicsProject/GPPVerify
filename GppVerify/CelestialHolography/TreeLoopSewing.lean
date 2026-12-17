@@ -26,10 +26,10 @@ This file formalizes the two layers the paper itself keeps logically separate (i
    needs an explicit six-point celestial derivation (its own boxed equation in §"Remaining
    analytic theorem"), rather than smuggling it in.
 
-The existing infrastructure stubs
-in `GppShadowDisc` (`open_celestial_amplitude_has_cut`, `open_disc_equals_loop_integrand`,
-`open_shadow_disc_mellin_density` — all `theorem foo : True := trivial`, the repo's honest
-convention, not axioms despite older naming). Those stay exactly as they are: the
+The existing infrastructure stub
+in `GppShadowDisc` (`open_celestial_amplitude_has_cut` — `theorem foo : True := trivial`,
+the repo's honest convention, not an axiom despite older naming; the duplicate
+disc/mellin registrations were retired 2026-12-17). That stays exactly as it is: the
 analytic sewing identity is the local hypothesis isolated in `ShadowPairSewing` below.
 
 ## Loop-count convention (paper correction tracked here)

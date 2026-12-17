@@ -81,7 +81,7 @@ GppVerify/RiemannHypothesis/PadicMultiplicativeMeasure.lean :: * :: named open s
 GppVerify/RiemannHypothesis/FinitePeterWeyl.lean :: * :: stub record: the hit states that the open_ stub records the statement
 GppVerify/RiemannHypothesis/DigammaSeries.lean :: * :: stub record: the section records why the stub stays
 GppVerify/RiemannHypothesis/FluxBound.lean :: Nothing here proves|not proved here|not formalized|remain OPEN :: the (FLUX-BOUND) open-step records; the "Nothing here proves it" line is PR #672's flagged keep — the open_ honesty record — and the rest are the paper-vs-tree status records of the named lemmas and the programme status line
-GppVerify/RHSpectralMultiplicity.lean :: Placeholder|open problem in mathematics :: the Placeholder comments sit inside open_ stub bodies (open_K_trace_class, open_plancherel_atom_one, open_meyer_spectral_weil); the other hit states the mathematical fact that zero simplicity is an open problem
+GppVerify/RHSpectralMultiplicity.lean :: Placeholder|open problem in mathematics :: the Placeholder comments sit inside open_ stub bodies (open_K_trace_class); the other hit states the mathematical fact that zero simplicity is an open problem
 
 # ---- thm:link6 dependency annotations -------------------------------------------
 GppVerify/StandardModel/ThreeGenerations.lean :: * :: thm:link6 dependency annotations on the Link-6-dependent theorems and open_ stubs, plus the 2026-09-01 rename correction record

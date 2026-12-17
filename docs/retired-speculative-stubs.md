@@ -1,6 +1,6 @@
 # Retired speculative stubs
 
-Removed from the Lean tree 2026-12-16. Each was a `theorem open_... : True := trivial` stub with no proof dependents (only comments or `#check` lines referenced any of them). They are recorded here so the claims are not lost; restoring one is a one-line stub plus its docstring from git history.
+Removed from the Lean tree 2026-12-16 (first batch) and 2026-12-17 (second batch, Daniel-approved). Each was a `theorem open_... : True := trivial` stub with no proof dependents (only comments or `#check` lines referenced any of them). They are recorded here so the claims are not lost; restoring one is a one-line stub plus its docstring from git history.
 
 - `open_T_image_baryons` — was in `GppVerify/StandardModel/MajoranaCondition.lean`
 - `open_anomaly_cancellation_forces_three_generations` — was in `GppVerify/StandardModel/ThreeGenerations.lean`
@@ -41,4 +41,32 @@ Removed from the Lean tree 2026-12-16. Each was a `theorem open_... : True := tr
 - `open_weyl_curvature_zero_at_boundary` — was in `GppVerify/Cosmology/DarkEnergy.lean`
 - `open_wightman_axioms_satisfied` — was in `GppVerify/YangMills/MassGap.lean`
 
-Kept stubs (77) are the named programme obligations: RH core (flux, Weil, spectral, adelic, BT-sigma, sewing discontinuity), Wightman/OS/CPT/spin-statistics, Yang-Mills existence and mass gap, googly/celestial reconstruction, BSD gaps, Tate, and external physics inputs for Link 6.
+## Second batch, 2026-12-17 (Daniel-approved, stubs 77 → 52)
+
+- `open_tate_functional_equation` — was in `GppVerify/RiemannHypothesis/FunctionalEquation.lean`; proved as `GlobalTate.General.tateLambdaA_functional_equation`
+- `open_weil_explicit_formula` — was in `GppVerify/RiemannHypothesis/SpectralWeil.lean`; proved assembly layers / Meyer typed structure
+- `open_spectral_sum_well_defined` — was in `GppVerify/RiemannHypothesis/SpectralWeil.lean`; typed Weil-count assembly
+- `open_three_generations_from_c0_and_link6` — was in `GppVerify/RiemannHypothesis/ShadowSymmetry.lean`; typed `GppLink6.three_generations_from_c0`
+- `open_meyer_spectral_weil` — was in `GppVerify/RHSpectralMultiplicity.lean`; typed `GppMeyerSpectralWeil.MeyerSpectralWeil` / `MeyerTarget`
+- `open_plancherel_atom_one` — was in `GppVerify/RHSpectralMultiplicity.lean`; typed `AtomWeightOne`, `rh_iff_atomWeightOne` proved
+- `open_weil_distribution_positivity` — was in `GppVerify/RiemannHypothesis/SpectralWeil.lean`; named ARP / Weil-form obligation
+- `open_spectral_weil` — was in `GppVerify/RiemannHypothesis/SpectralWeil.lean`; conflated duplicate; Meyer typed carrier
+- `open_spectral_weil_closes_arithmetic_admissibility` — was in `GppVerify/RiemannHypothesis/SpectralWeil.lean`; obsolete referent
+- `open_disc_equals_loop_integrand` — was in `GppVerify/CelestialHolography/ShadowDiscontinuity.lean`; duplicate of shadow-discontinuity / sewing hypothesis
+- `open_cut_shadow_correspondence` — was in `GppVerify/CelestialHolography/TwistorGoogly.lean`; duplicate registration
+- `open_shadow_discontinuity_one_loop` — was in `GppVerify/CelestialHolography/TwistorGoogly.lean`; duplicate registration
+- `open_wightman_all_six` — was in `GppVerify/QuantumGravity/WightmanAxioms.lean`; duplicate of W1-W6
+- `open_l2_constraint_forces_critical_line` — was in `GppVerify/RiemannHypothesis/HaarMeasure.lean`; duplicate of `open_l2_constraint`
+- `open_l2_constraint_implies_rh` — was in `GppVerify/RiemannHypothesis/L2Constraint.lean`; duplicate of `open_l2_constraint`
+- `open_cosmological_constant_unique` — was in `GppVerify/GeneralRelativity/Rigidity.lean`; duplicate corollary of Einstein uniqueness stub
+- `open_born_rule_from_haar` — was in `GppVerify/QuantumGravity/BornRuleHaar.lean`; duplicate/misstated; Gleason gap stays
+- `open_celestial_holography` — was in `GppVerify/CelestialHolography/TwistorGoogly.lean`; umbrella registration
+- `open_l2_controls_zero_count` — was in `GppVerify/RiemannHypothesis/AdelicL2.lean`; no bound named
+- `open_universal_positivity_construction` — was in `GppVerify/RiemannHypothesis/HaarPositivityWeil.lean`; undefined; principle refuted in-tree
+- `open_shadow_disc_mellin_density` — was in `GppVerify/CelestialHolography/ShadowDiscontinuity.lean`; no formula stated
+- `open_haar_selfduality_unifies_rh_and_wightman` — was in `GppVerify/QuantumGravity/WightmanAxioms.lean`; speculative unification
+- `open_majorana_from_penrose_ward` — was in `GppVerify/StandardModel/MajoranaCondition.lean`; speculative, objection recorded
+- `open_weinberg_soft_tree` — was in `GppVerify/CelestialHolography/Link6.lean`; input carried in `Link6Hypothesis`
+- `open_cachazo_strominger` — was in `GppVerify/CelestialHolography/Link6.lean`; input carried in `Link6Hypothesis`
+
+Kept stubs (52) are the named programme obligations: write-now analysis targets, machinery chains we build ourselves (Peter-Weyl K1, Penrose/twistor, Wightman/OS, FluxBound certificates), and programme-weight named propositions (RH core, celestial identifications, Yang-Mills, BSD). Audit: stub-audit-77-2026-12-17.
