@@ -342,6 +342,18 @@ def deformedGen (τ : ℝ) (n : ℤ) : Ext :=
     (Complex.I * (τ : ℂ) * (n : ℂ)) • Finsupp.single n 1,
     if n = 0 then -((τ : ℂ) ^ 2 / 2) else 0)
 
+/-- Closed form of the extended bracket on single-mode elements. -/
+theorem extBracket_single (m n : ℤ) (a b c d α γ : ℂ) :
+    extBracket (Finsupp.single m a, Finsupp.single m b, α)
+        (Finsupp.single n c, Finsupp.single n d, γ) =
+      ((a * c * ((n - m : ℤ) : ℂ)) • Finsupp.single (m + n) 1,
+        (a * d * (n : ℂ)) • Finsupp.single (m + n) 1 +
+          (b * c * (-(m : ℂ))) • Finsupp.single (m + n) 1,
+        (if m + n = 0 then a * c * (central 1 m : ℂ) else 0) +
+          (if m + n = 0 then b * d * (m : ℂ) else 0)) := by
+  unfold extBracket
+  simp [Finsupp.sum_single_index]
+
 /-- **Feigin–Fuks bracket.** The deformed generators satisfy Virasoro
 with central charge `c = 1 + 12τ²`:
 `[D_m, D_n] = (n - m)D_{m+n} + δ_{m+n,0} · central (1 + 12τ²) m · K`.
@@ -351,10 +363,17 @@ theorem deformedGen_bracket (τ : ℝ) (m n : ℤ) :
       ((n - m : ℤ) : ℂ) • deformedGen τ (m + n) +
         (if m + n = 0 then (central (1 + 12 * τ ^ 2) m : ℂ) else 0) •
           extK := by
+  have hD : ∀ k : ℤ, deformedGen τ k =
+      (Finsupp.single k 1,
+        Finsupp.single k (Complex.I * (τ : ℂ) * (k : ℂ)),
+        if k = 0 then -((τ : ℂ) ^ 2 / 2) else 0) := by
+    intro k
+    simp [deformedGen, Finsupp.smul_single]
+  rw [hD m, hD n, extBracket_single, hD (m + n)]
+  unfold extK
   by_cases h : m + n = 0
   · have hn : n = -m := by omega
     subst hn
-    unfold extBracket deformedGen extK
     apply Prod.ext
     · ext k
       simp [Finsupp.single_apply] <;> (try split_ifs) <;> simp_all <;>
@@ -367,8 +386,7 @@ theorem deformedGen_bracket (τ : ℝ) (m n : ℤ) :
       · subst hm
         simp [central]
       · simp [hm, central] <;> push_cast <;> ring
-  · unfold extBracket deformedGen extK
-    apply Prod.ext
+  · apply Prod.ext
     · ext k
       simp [h, Finsupp.single_apply] <;> (try split_ifs) <;> simp_all <;>
         push_cast <;> ring
