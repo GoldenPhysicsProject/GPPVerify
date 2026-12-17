@@ -94,7 +94,7 @@ structure DSymbol (d : ℕ) where
 transpositions. -/
 theorem DSymbol.cyclic (D : DSymbol d) (a b c : Fin d) :
     D.symm3 a b c = D.symm3 b c a := by
-  rw [D.swap₁₂ a b c, D.swap₂₃ b a c, D.swap₁₂ a c b]
+  rw [D.swap₁₂ a b c, D.swap₂₃ b a c]
 
 /-- Wick three-current contraction at the finite layer:
 `Σ_{a,b,c} d a b c · J a · J b · J c` for current values `J`. -/
