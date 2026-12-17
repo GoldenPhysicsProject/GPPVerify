@@ -109,9 +109,9 @@ theorem sugawaraCentral_hdual_zero {k : ℂ} (hk : k ≠ 0) (d : ℕ) :
   unfold sugawaraCentral
   simp [hk]
 
-/-- Level zero: `c = 0` away from critical level. -/
-theorem sugawaraCentral_level_zero {hdual : ℂ} (h : hdual ≠ 0)
-    (d : ℕ) : sugawaraCentral 0 hdual d = 0 := by
+/-- Level zero: `c = 0`. -/
+theorem sugawaraCentral_level_zero (hdual : ℂ) (d : ℕ) :
+    sugawaraCentral 0 hdual d = 0 := by
   unfold sugawaraCentral
   simp
 
