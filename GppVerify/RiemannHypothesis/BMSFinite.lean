@@ -73,7 +73,7 @@ theorem bmsCentral_neg (c : ℂ) (m : ℤ) :
 the global Poincaré subalgebra carries no central extension. -/
 theorem bmsCentral_wedge (c : ℂ) {m : ℤ} (h : m = -1 ∨ m = 0 ∨ m = 1) :
     bmsCentral c m = 0 := by
-  rcases h with rfl | rfl | rfl <;> simp [bmsCentral]
+  rcases h with rfl | rfl | rfl <;> simp [bmsCentral] <;> norm_num
 
 /-- Jacobi coefficient identity, `LLL` and `LLM` triples (same Witt
 coefficient): cyclic sum of `(m - n)(m + n - p)` vanishes. -/
