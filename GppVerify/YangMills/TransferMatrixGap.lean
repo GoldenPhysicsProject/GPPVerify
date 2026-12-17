@@ -40,7 +40,7 @@ and a unit vector `Ω` with `T Ω = Ω`. `P = |Ω⟩⟨Ω|` is the rank-one proj
 * `spectrum_subset_of_gap_le`: `ρ ≤ r` puts `spec T ⊆ {1} ∪ closedBall 0 r`, through the explicit
   inverse of `z - T` built from the inverse of `z - S` (`isUnit_sub_add_of`).
 * `diagData c`: the model `T = diag(1, c)` on `ℂ²` (so `TransferData` is inhabited), with
-  `c ≤ ρ` (`diag_le_gapNorm`), and `no_uniform_gap_diag_family`: the family
+  `ρ = c` (`diag_gapNorm_eq`), and `no_uniform_gap_diag_family`: the family
   `T_L = diag(1, 1 - 1/(L+2))` has a gap for each `L` and no uniform gap.
 
 ## Scope
@@ -60,7 +60,10 @@ namespace GppTransferGap
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
 /-- A transfer operator with its vacuum: a self-adjoint `0 ≤ T ≤ 1` and a unit vector `Ω` with
-`T Ω = Ω`. -/
+`T Ω = Ω`. The clustering results of this file use only `symm`, `norm_Ω` and `fix`; the fields
+`nonneg` and `le_one` (so `spec T ⊆ [0, 1]`) are carried for the physical-units logarithm of the
+Y4 target. The family statements fix one Hilbert space `H` for all members; the proofs are
+pointwise in `L`. -/
 structure TransferData (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H] where
   T : H →L[ℂ] H
@@ -385,7 +388,8 @@ end TransferData
 /-! ### A concrete model: `T = diag(1, λ)` on `ℂ²`
 
 `diagData λ` is the data with `H = ℂ²` (Euclidean), `Ω = e₀`, `T e₀ = e₀`, `T e₁ = λ e₁`. It shows
-`TransferData` is inhabited, and its gap norm is exactly `λ` (the saturated control of Y3). -/
+`TransferData` is inhabited, and its gap norm is exactly `λ`, `diag_gapNorm_eq` (the saturated
+control of Y3). -/
 
 open scoped ComplexConjugate in
 /-- The diagonal transfer operator `diag(1, λ)` on `ℂ²`. -/
@@ -460,6 +464,28 @@ theorem diag_le_gapNorm (c : ℝ) (h0 : 0 ≤ c) (h1 : c ≤ 1) :
     (by simp) (diag_perp c h0 h1) (diag_eigen c h0 h1)
   simpa [abs_of_nonneg h0] using this
 
+theorem diag_S_apply (c : ℝ) (h0 : 0 ≤ c) (h1 : c ≤ 1) (x : EuclideanSpace ℂ (Fin 2)) :
+    (diagData c h0 h1).S x = WithLp.toLp 2 ![0, (c : ℂ) * x 1] := by
+  rw [TransferData.S_apply, TransferData.P_apply, diagData_T, diagData_Ω, diagT_apply]
+  ext i; fin_cases i <;> simp [EuclideanSpace.inner_single_left]
+
+/-- The diagonal model has gap norm at most `c`. -/
+theorem diag_gapNorm_le (c : ℝ) (h0 : 0 ≤ c) (h1 : c ≤ 1) :
+    (diagData c h0 h1).gapNorm ≤ c := by
+  refine ContinuousLinearMap.opNorm_le_bound _ h0 (fun x => ?_)
+  rw [diag_S_apply, EuclideanSpace.norm_eq]
+  simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, norm_zero, norm_mul,
+    Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg h0]
+  have h : ‖x.ofLp 1‖ ≤ ‖x‖ := PiLp.norm_apply_le x 1
+  rw [show (0 : ℝ) ^ 2 + (c * ‖x.ofLp 1‖) ^ 2 = (c * ‖x.ofLp 1‖) ^ 2 by ring,
+    Real.sqrt_sq (by positivity)]
+  exact mul_le_mul_of_nonneg_left h h0
+
+/-- The diagonal model has gap norm exactly `c`: the saturated control. -/
+theorem diag_gapNorm_eq (c : ℝ) (h0 : 0 ≤ c) (h1 : c ≤ 1) :
+    (diagData c h0 h1).gapNorm = c :=
+  le_antisymm (diag_gapNorm_le c h0 h1) (diag_le_gapNorm c h0 h1)
+
 /-- The family `T_L = diag(1, 1 - 1/(L+2))` has a gap for every `L` and no uniform gap:
 `∀ L ∃ m` holds and `∃ m ∀ L` fails. -/
 theorem no_uniform_gap_diag_family :
@@ -498,6 +524,7 @@ theorem no_uniform_gap_diag_family :
 #print axioms GppTransferGap.TransferData.no_uniform_gap_of_eigenvalues
 #print axioms GppTransferGap.TransferData.fixed_eq_proj_of_gap_lt_one
 #print axioms GppTransferGap.TransferData.spectrum_subset_of_gap_le
+#print axioms GppTransferGap.diag_gapNorm_eq
 #print axioms GppTransferGap.no_uniform_gap_diag_family
 
 end GppTransferGap
