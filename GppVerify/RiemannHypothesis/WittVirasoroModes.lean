@@ -355,45 +355,28 @@ theorem deformedGen_bracket (τ : ℝ) (m n : ℤ) :
   · have hn : n = -m := by omega
     subst hn
     unfold extBracket deformedGen extK
-    simp only [Finsupp.sum_single_index, Finsupp.smul_sum, Finsupp.sum_smul_index,
-      add_neg_cancel, ↓reduceIte]
     apply Prod.ext
     · ext k
-      simp only [Prod.fst_add, Prod.fst_smul, Finsupp.add_apply,
-        Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul]
-      split_ifs <;> simp_all <;> push_cast <;> ring
+      simp [Finsupp.single_apply] <;> (try split_ifs) <;> simp_all <;>
+        push_cast <;> ring
     apply Prod.ext
     · ext k
-      simp only [Prod.fst_add, Prod.snd_add, Prod.fst_smul, Prod.snd_smul,
-        Finsupp.add_apply, Finsupp.sub_apply, Finsupp.smul_apply,
-        Finsupp.single_apply, smul_eq_mul, Pi.zero_apply]
-      split_ifs <;> simp_all <;> push_cast <;> ring
-    · simp only [Prod.snd_add, Prod.snd_smul, smul_eq_mul, add_neg_cancel,
-        ↓reduceIte, neg_eq_zero]
-      by_cases hm : m = 0
+      simp [Finsupp.single_apply] <;> (try split_ifs) <;> simp_all <;>
+        push_cast <;> ring
+    · by_cases hm : m = 0
       · subst hm
         simp [central]
-      · simp only [hm, ↓reduceIte, central]
-        push_cast
-        ring
+      · simp [hm, central] <;> push_cast <;> ring
   · unfold extBracket deformedGen extK
-    simp only [Finsupp.sum_single_index, Finsupp.smul_sum, Finsupp.sum_smul_index,
-      h, ↓reduceIte, add_zero, zero_smul]
     apply Prod.ext
     · ext k
-      simp only [Prod.fst_add, Prod.fst_smul, Finsupp.add_apply,
-        Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul,
-        Pi.zero_apply, add_zero]
-      split_ifs <;> simp_all <;> push_cast <;> ring
+      simp [h, Finsupp.single_apply] <;> (try split_ifs) <;> simp_all <;>
+        push_cast <;> ring
     apply Prod.ext
     · ext k
-      simp only [Prod.fst_add, Prod.snd_add, Prod.fst_smul, Prod.snd_smul,
-        Finsupp.add_apply, Finsupp.sub_apply, Finsupp.smul_apply,
-        Finsupp.single_apply, smul_eq_mul, Pi.zero_apply, add_zero]
-      split_ifs <;> simp_all <;> push_cast <;> ring
-    · simp only [Prod.snd_add, Prod.snd_smul, smul_eq_mul, h, ↓reduceIte,
-        add_zero, mul_zero]
-      by_cases hm : m = 0
+      simp [h, Finsupp.single_apply] <;> (try split_ifs) <;> simp_all <;>
+        push_cast <;> ring
+    · by_cases hm : m = 0
       · subst hm
         simp [h]
       · by_cases hn : n = 0
