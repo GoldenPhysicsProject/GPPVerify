@@ -40,8 +40,7 @@ theorem weightOf_kappa (τ : ℝ) :
     weightOf (kappa τ) = ((1 / 4 + τ ^ 2 : ℝ) : ℂ) := by
   unfold weightOf kappa
   push_cast
-  rw [Complex.I_mul_I]
-  ring
+  linear_combination (-((τ : ℂ) ^ 2)) * Complex.I_mul_I
 
 /-- Weight on the fixed line is at least `1/4`: the principal-series
 bound, equality only at `τ = 0`. -/
