@@ -16,7 +16,7 @@ forced coefficient by coefficient as each prime lag enters; the
 remaining freedom is exactly the annihilator at that scale.
 -/
 
-open MeasureTheory GppPacketPairing GppECorrEnlargedWindow
+open MeasureTheory GppPacketPairing GppECorrEnlargedWindow GppArchimedeanId
 
 namespace GppECorrPrimeTwoForcing
 
