@@ -26,17 +26,27 @@ base, so it applies to a base with no associativity: `Cx = CD ℝ`, `Hq = CD Cx`
   level 3), so each of the three is a normed division algebra in the composition sense;
 * `ℂ` is commutative, `ℍ` is associative and not commutative, `𝕆` is alternative (left, right and
   flexible forms) and not associative, with an explicit witness;
-* `tri = 0` at all four levels, with the definition fixed below.
+* the Baez–Huerta spinor trilinear `tri = 0` at all four levels (`tri_real`, `tri_cx`, `tri_hq`,
+  `tri_oc`), and the real-part associator identity `Re((xy)z) = Re(x(yz))` under its own name
+  (`re_assoc_*`); `tri` is *not* the real-part identity;
+* the associator of `𝕆` is alternating (`assoc_swap_left_oc`, `assoc_swap_right_oc`);
+* `nsq x = 0 → x = 0` (`nsq_eq_zero_*`) and `ofReal 1` is a two-sided unit (`ofReal_one_mul_*`,
+  `mul_ofReal_one_*`) at each doubled level; together with `mul_star_self_*` and `nsq_mul_*` these
+  are the composition-algebra statements.
 
-## The definition of `tri` used here (dependency on v5)
+## The definition of `tri`
 
-The v5 definition of `tri` is not fixed in the bridge at the time of writing. This module uses the
-real part of the associator,
-`tri x y z = Re ((x y) z) - Re (x (y z))`,
-with `Re (a, b) = Re a` recursively. The module does not rely on the v4 argument that contracts a
-symmetric tensor with an antisymmetric one; the vanishing is the component computation. If v5 fixes
-a different `tri`, the lemmas `assoc_oc` and `tri_*` are the pieces to adapt, and the dependency is
-flagged for the v5 author.
+For spinors `ψ, φ, χ ∈ 𝕂²` (`𝕂 × 𝕂`), set `Aᵢⱼ = ψᵢ conj(φⱼ) + φᵢ conj(ψⱼ)` and `tr A = A₀₀ + A₁₁`.
+The trace-reversed bracket acts by `((ψ·φ) χ)ᵢ = Σⱼ Aᵢⱼ χⱼ − (tr A) χᵢ`, every product
+parenthesized as written, and
+`tri ψ φ χ = (ψ·φ) χ + (φ·χ) ψ + (χ·ψ) φ`, componentwise. This is the Baez–Huerta 3-ψ's rule
+(Proposition 9 and Theorem 11 of *Division algebras and supersymmetry I*, with the trace reversal
+`Ã = A − (tr A)·1` of Proposition 9). The bracket without the trace reversal fails already over `ℝ`:
+`no_trace_reversal_fails_real` exhibits `ψ = φ = e₁`, `χ = e₂` with value `2 e₂`. The statements
+below carry the trace-reversed form.
+
+The vanishing is a component computation. No contraction of a symmetric tensor with an
+antisymmetric one is used.
 
 ## Bridge to Mathlib
 
@@ -170,18 +180,123 @@ theorem alt_left_oc (x y : Oc) : (x * x) * y = x * (x * y) := by ext <;> simp <;
 theorem alt_right_oc (x y : Oc) : (y * x) * x = y * (x * x) := by ext <;> simp <;> ring
 theorem flexible_oc (x y : Oc) : (x * y) * x = x * (y * x) := by ext <;> simp <;> ring
 
-/-! ## `tri = 0` -/
+/-! ## The real-part associator identity `Re((xy)z) = Re(x(yz))` -/
 
-/-- `tri x y z = Re ((x y) z) - Re (x (y z))` at each level (see the module header). -/
-def tri₀ (x y z : ℝ) : ℝ := (x * y) * z - x * (y * z)
-def tri₁ (x y z : Cx) : ℝ := re₁ ((x * y) * z) - re₁ (x * (y * z))
-def tri₂ (x y z : Hq) : ℝ := re₂ ((x * y) * z) - re₂ (x * (y * z))
-def tri₃ (x y z : Oc) : ℝ := re₃ ((x * y) * z) - re₃ (x * (y * z))
+def re_assoc₀ (x y z : ℝ) : ℝ := (x * y) * z - x * (y * z)
+def re_assoc₁ (x y z : Cx) : ℝ := re₁ ((x * y) * z) - re₁ (x * (y * z))
+def re_assoc₂ (x y z : Hq) : ℝ := re₂ ((x * y) * z) - re₂ (x * (y * z))
+def re_assoc₃ (x y z : Oc) : ℝ := re₃ ((x * y) * z) - re₃ (x * (y * z))
 
-theorem tri₀_eq_zero (x y z : ℝ) : tri₀ x y z = 0 := by simp [tri₀]; ring
-theorem tri₁_eq_zero (x y z : Cx) : tri₁ x y z = 0 := by simp [tri₁]; ring
-theorem tri₂_eq_zero (x y z : Hq) : tri₂ x y z = 0 := by simp [tri₂]; ring
-theorem tri₃_eq_zero (x y z : Oc) : tri₃ x y z = 0 := by simp [tri₃]; ring
+theorem re_assoc₀_eq_zero (x y z : ℝ) : re_assoc₀ x y z = 0 := by simp [re_assoc₀]; ring
+theorem re_assoc₁_eq_zero (x y z : Cx) : re_assoc₁ x y z = 0 := by simp [re_assoc₁]; ring
+theorem re_assoc₂_eq_zero (x y z : Hq) : re_assoc₂ x y z = 0 := by simp [re_assoc₂]; ring
+theorem re_assoc₃_eq_zero (x y z : Oc) : re_assoc₃ x y z = 0 := by simp [re_assoc₃]; ring
+
+/-! ## The spinor trilinear `tri` (Baez–Huerta 3-ψ's rule) -/
+
+section spinor
+variable {A : Type} [Add A] [Sub A] [Mul A] [Star A]
+
+/-- `((ψ·φ) χ)` for the trace-reversed bracket: `Σⱼ Aᵢⱼ χⱼ − (tr A) χᵢ`. -/
+def brk (ψ φ χ : A × A) : A × A :=
+  ((ψ.1 * star φ.1 + φ.1 * star ψ.1) * χ.1 + (ψ.1 * star φ.2 + φ.1 * star ψ.2) * χ.2
+      - ((ψ.1 * star φ.1 + φ.1 * star ψ.1) + (ψ.2 * star φ.2 + φ.2 * star ψ.2)) * χ.1,
+   (ψ.2 * star φ.1 + φ.2 * star ψ.1) * χ.1 + (ψ.2 * star φ.2 + φ.2 * star ψ.2) * χ.2
+      - ((ψ.1 * star φ.1 + φ.1 * star ψ.1) + (ψ.2 * star φ.2 + φ.2 * star ψ.2)) * χ.2)
+
+/-- `tri ψ φ χ = (ψ·φ) χ + (φ·χ) ψ + (χ·ψ) φ`. -/
+def tri (ψ φ χ : A × A) : A × A :=
+  ((brk ψ φ χ).1 + (brk φ χ ψ).1 + (brk χ ψ φ).1,
+   (brk ψ φ χ).2 + (brk φ χ ψ).2 + (brk χ ψ φ).2)
+
+end spinor
+
+theorem tri_real (ψ φ χ : ℝ × ℝ) : tri ψ φ χ = (0, 0) := by
+  ext <;> simp [tri, brk] <;> ring
+
+theorem tri_cx (ψ φ χ : Cx × Cx) : tri ψ φ χ = (0, 0) := by
+  ext <;> simp [tri, brk] <;> ring
+
+theorem tri_hq (ψ φ χ : Hq × Hq) : tri ψ φ χ = (0, 0) := by
+  obtain ⟨⟨⟨a1, a2⟩, ⟨a3, a4⟩⟩, ⟨⟨a5, a6⟩, ⟨a7, a8⟩⟩⟩ := ψ
+  obtain ⟨⟨⟨b1, b2⟩, ⟨b3, b4⟩⟩, ⟨⟨b5, b6⟩, ⟨b7, b8⟩⟩⟩ := φ
+  obtain ⟨⟨⟨c1, c2⟩, ⟨c3, c4⟩⟩, ⟨⟨c5, c6⟩, ⟨c7, c8⟩⟩⟩ := χ
+  simp only [tri, brk, CD.mul_fst, CD.mul_snd, CD.add_fst, CD.add_snd, CD.sub_fst, CD.sub_snd,
+    CD.star_fst, CD.star_snd, CD.neg_fst, CD.neg_snd, star_real, CD.zero_fst, CD.zero_snd,
+    Prod.mk.injEq, CD.ext_iff]
+  repeat' apply And.intro
+  all_goals ring
+
+set_option maxHeartbeats 4000000 in
+theorem tri_oc (ψ φ χ : Oc × Oc) : tri ψ φ χ = (0, 0) := by
+  obtain ⟨⟨⟨⟨a1, a2⟩, ⟨a3, a4⟩⟩, ⟨⟨a5, a6⟩, ⟨a7, a8⟩⟩⟩, ⟨⟨⟨a9, a10⟩, ⟨a11, a12⟩⟩, ⟨⟨a13, a14⟩, ⟨a15, a16⟩⟩⟩⟩ := ψ
+  obtain ⟨⟨⟨⟨b1, b2⟩, ⟨b3, b4⟩⟩, ⟨⟨b5, b6⟩, ⟨b7, b8⟩⟩⟩, ⟨⟨⟨b9, b10⟩, ⟨b11, b12⟩⟩, ⟨⟨b13, b14⟩, ⟨b15, b16⟩⟩⟩⟩ := φ
+  obtain ⟨⟨⟨⟨c1, c2⟩, ⟨c3, c4⟩⟩, ⟨⟨c5, c6⟩, ⟨c7, c8⟩⟩⟩, ⟨⟨⟨c9, c10⟩, ⟨c11, c12⟩⟩, ⟨⟨c13, c14⟩, ⟨c15, c16⟩⟩⟩⟩ := χ
+  simp only [tri, brk, CD.mul_fst, CD.mul_snd, CD.add_fst, CD.add_snd, CD.sub_fst, CD.sub_snd,
+    CD.star_fst, CD.star_snd, CD.neg_fst, CD.neg_snd, star_real, CD.zero_fst, CD.zero_snd,
+    Prod.mk.injEq, CD.ext_iff]
+  repeat' apply And.intro
+  all_goals ring
+
+/-- The bracket without the trace reversal. -/
+def brkNoTrace (ψ φ χ : ℝ × ℝ) : ℝ × ℝ :=
+  ((ψ.1 * φ.1 + φ.1 * ψ.1) * χ.1 + (ψ.1 * φ.2 + φ.1 * ψ.2) * χ.2,
+   (ψ.2 * φ.1 + φ.2 * ψ.1) * χ.1 + (ψ.2 * φ.2 + φ.2 * ψ.2) * χ.2)
+
+/-- The cyclic sum without the trace reversal is not zero over `ℝ`:
+`ψ = φ = (1, 0)`, `χ = (0, 1)` gives `(0, 2)`. -/
+theorem no_trace_reversal_fails_real :
+    ¬ ∀ ψ φ χ : ℝ × ℝ,
+      (brkNoTrace ψ φ χ).1 + (brkNoTrace φ χ ψ).1 + (brkNoTrace χ ψ φ).1 = 0 ∧
+      (brkNoTrace ψ φ χ).2 + (brkNoTrace φ χ ψ).2 + (brkNoTrace χ ψ φ).2 = 0 := by
+  intro h
+  have := (h (1, 0) (1, 0) (0, 1)).2
+  norm_num [brkNoTrace] at this
+
+/-! ## The associator of `𝕆` is alternating -/
+
+def assoc (x y z : Oc) : Oc := (x * y) * z - x * (y * z)
+
+set_option maxHeartbeats 4000000 in
+theorem assoc_swap_left_oc (x y z : Oc) : assoc x y z = -assoc y x z := by
+  ext <;> simp [assoc] <;> ring
+
+set_option maxHeartbeats 4000000 in
+theorem assoc_swap_right_oc (x y z : Oc) : assoc x y z = -assoc x z y := by
+  ext <;> simp [assoc] <;> ring
+
+/-! ## `nsq x = 0` forces `x = 0`, and `ofReal 1` is a unit -/
+
+theorem nsq₁_nonneg (x : Cx) : 0 ≤ nsq₁ x :=
+  add_nonneg (mul_self_nonneg _) (mul_self_nonneg _)
+theorem nsq₂_nonneg (x : Hq) : 0 ≤ nsq₂ x := add_nonneg (nsq₁_nonneg _) (nsq₁_nonneg _)
+
+theorem nsq_eq_zero_cx (x : Cx) (h : nsq₁ x = 0) : x = 0 := by
+  simp only [nsq₁, nsq₀] at h
+  ext <;> simp <;> nlinarith [mul_self_nonneg x.fst, mul_self_nonneg x.snd]
+
+theorem nsq_eq_zero_hq (x : Hq) (h : nsq₂ x = 0) : x = 0 := by
+  have a := nsq₁_nonneg x.fst
+  have b := nsq₁_nonneg x.snd
+  have h' : nsq₁ x.fst + nsq₁ x.snd = 0 := h
+  have h1 : nsq₁ x.fst = 0 := by linarith
+  have h2 : nsq₁ x.snd = 0 := by linarith
+  ext <;> simp [nsq_eq_zero_cx _ h1, nsq_eq_zero_cx _ h2]
+
+theorem nsq_eq_zero_oc (x : Oc) (h : nsq₃ x = 0) : x = 0 := by
+  have a := nsq₂_nonneg x.fst
+  have b := nsq₂_nonneg x.snd
+  have h' : nsq₂ x.fst + nsq₂ x.snd = 0 := h
+  have h1 : nsq₂ x.fst = 0 := by linarith
+  have h2 : nsq₂ x.snd = 0 := by linarith
+  ext <;> simp [nsq_eq_zero_hq _ h1, nsq_eq_zero_hq _ h2]
+
+theorem ofReal_one_mul_cx (x : Cx) : ofReal₁ 1 * x = x := by ext <;> simp
+theorem mul_ofReal_one_cx (x : Cx) : x * ofReal₁ 1 = x := by ext <;> simp
+theorem ofReal_one_mul_hq (x : Hq) : ofReal₂ 1 * x = x := by ext <;> simp
+theorem mul_ofReal_one_hq (x : Hq) : x * ofReal₂ 1 = x := by ext <;> simp
+theorem ofReal_one_mul_oc (x : Oc) : ofReal₃ 1 * x = x := by ext <;> simp
+theorem mul_ofReal_one_oc (x : Oc) : x * ofReal₃ 1 = x := by ext <;> simp
 
 /-! ## The levels `ℂ` and `ℍ` are Mathlib's -/
 
@@ -232,7 +347,23 @@ open GppCayleyDickson in
 open GppCayleyDickson in
 #print axioms alt_left_oc
 open GppCayleyDickson in
-#print axioms tri₃_eq_zero
+#print axioms re_assoc₃_eq_zero
+open GppCayleyDickson in
+#print axioms tri_real
+open GppCayleyDickson in
+#print axioms tri_cx
+open GppCayleyDickson in
+#print axioms tri_hq
+open GppCayleyDickson in
+#print axioms tri_oc
+open GppCayleyDickson in
+#print axioms no_trace_reversal_fails_real
+open GppCayleyDickson in
+#print axioms assoc_swap_left_oc
+open GppCayleyDickson in
+#print axioms assoc_swap_right_oc
+open GppCayleyDickson in
+#print axioms nsq_eq_zero_oc
 open GppCayleyDickson in
 #print axioms toQuaternion_mul
 open GppCayleyDickson in
