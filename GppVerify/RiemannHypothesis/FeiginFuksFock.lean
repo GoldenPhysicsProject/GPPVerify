@@ -77,12 +77,12 @@ theorem extAdjoint_deformedGen (τ : ℝ) (n : ℤ) :
       Finsupp.mapDomain_single, Finsupp.mapRange_single]
     congr 1
     simp only [map_mul, Complex.conj_I, Complex.conj_ofReal,
-      Complex.conj_intCast]
+      map_intCast]
     push_cast
     ring
   · by_cases hn : n = 0
     · subst hn
-      simp
+      apply Complex.ext <;> simp
     · have hn' : -n ≠ 0 := by simpa using hn
       simp [hn, hn']
 
@@ -119,12 +119,9 @@ def lower (config : FockConfig) (k : ℕ) : FockConfig :=
 theorem energy_raise (config : FockConfig) (k : ℕ) :
     energy (raise config k) = energy config + k := by
   unfold energy raise
-  rw [Finsupp.sum_add_index]
-  · simp
-  · intro a
-    simp
-  · intro a b₁ b₂
-    ring
+  rw [Finsupp.sum_add_index' (fun a => by simp)
+    (fun a b₁ b₂ => by ring)]
+  simp [Finsupp.sum_single_index]
 
 /-- Creation operator `a†_k` on finite-particle states. -/
 def create (k : ℕ) (ψ : FockState) : FockState :=
@@ -166,8 +163,13 @@ theorem annihilate_create_sub_create_annihilate
     have hocc : (raise config k) k = config k + 1 := by
       simp [raise]
     have hraise_lower : lower (raise config k) k = config := by
-      unfold lower raise
-      rw [add_comm, Finsupp.add_sub_cancel]
+      ext j
+      by_cases hj : j = k
+      · subst hj
+        simp only [lower, raise, Finsupp.sub_apply, Finsupp.add_apply,
+          Finsupp.single_apply_eq]
+        omega
+      · simp [lower, raise, Finsupp.single_apply, hj]
     rw [hocc, hraise_lower]
     congr 1
     push_cast
@@ -181,7 +183,7 @@ theorem annihilate_create_sub_create_annihilate
       by_cases hj : j = k
       · subst hj
         simp only [raise, lower, Finsupp.add_apply, Finsupp.sub_apply,
-          Finsupp.single_apply, if_true]
+          Finsupp.single_apply_eq]
         omega
       · simp [raise, lower, Finsupp.single_apply, hj]
     rw [hraise_lower']
