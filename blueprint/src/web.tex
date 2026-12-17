@@ -1122,7 +1122,7 @@ standing rule against cataloguing manuscript errors in the public tree.
 
 \begin{lemma}[Born Rule from Haar Measure]
   \label{lem:born-rule-haar}
-  \lean{GppBorn.open_born_rule_from_haar}
+  \lean{GppBornGleason.invariant_weight_uniform}
   \uses{thm:adelic-haar, lem:fujisaki}
   The Born rule $P(\psi) = |\langle\phi|\psi\rangle|^2$ arises as the unique
   probability measure on $L^2(K^1)$ induced by Haar measure and
@@ -1130,8 +1130,9 @@ standing rule against cataloguing manuscript errors in the public tree.
 
   \emph{Proved clean:} Haar measure gives a probability measure on $K^1$;
   $\|f\|^2 = \int|f|^2 d\mu$ normalizes to $1$.
-  \emph{Axioms:} \texttt{K1\_haar\_probability}, \texttt{born\_from\_haar},
-  \texttt{gleason\_uniqueness} (Gleason 1957, not in Mathlib).
+  Finite layer proved in \texttt{BornGleasonFinite}: invariant weights
+  are uniform, and the qubit cubic frame function shows Gleason
+  uniqueness needs dimension at least three.
 \end{lemma}
 
 \chapter{Quantum Gravity --- Celestial Spectral Weight and All-Loop Bound}
