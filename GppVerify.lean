@@ -2939,5 +2939,6 @@ import GppVerify.RiemannHypothesis.ECorrTwoPacketSelector
 import GppVerify.CelestialHolography.RankTwoProjectiveSystem
 import GppVerify.RiemannHypothesis.ArchimedeanLaplaceFinite
 import GppVerify.RiemannHypothesis.ECorrConcretePackets
+import GppVerify.StringTheory.KerrCFTZeroSpin
 import GppVerify.StringTheory.CayleyDickson
 import GppVerify.StringTheory.HurwitzHypothesis
