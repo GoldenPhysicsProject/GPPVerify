@@ -73,17 +73,21 @@ theorem virBracket_bracketGen_gen (c : ℝ) (m n p : ℤ) :
         (if m + n + p = 0 then
           ((n - m : ℤ) : ℂ) * (central c (m + n) : ℂ) else 0) •
           centralGen := by
-  unfold virBracket bracketGen gen centralGen
+  have hb : bracketGen c m n =
+      (Finsupp.single (m + n) (((n - m : ℤ) : ℂ)),
+        if m + n = 0 then (central c m : ℂ) else 0) := by
+    simp [bracketGen, Finsupp.smul_single]
+  rw [hb]
+  unfold virBracket gen centralGen
   apply Prod.ext
   · ext k
-    simp [Finsupp.single_apply] <;> (try split_ifs) <;> simp_all <;>
-      push_cast <;> ring
+    simp [Finsupp.single_apply, Finsupp.sum_single_index] <;>
+      (try split_ifs) <;> simp_all <;> push_cast <;> ring
   · by_cases h : m + n + p = 0
     · have hp : p = -(m + n) := by omega
       subst hp
       simp [h, Finsupp.sum_single_index]
-    · have hp : m + n + p ≠ 0 := h
-      simp [h, Finsupp.sum_single_index, show m + n + p ≠ 0 from hp]
+    · simp [h, Finsupp.sum_single_index]
 
 /-- **Jacobi identity on Virasoro generators**, every central charge
 `c`: the cyclic sum of double brackets vanishes. The Witt part is
@@ -101,7 +105,7 @@ theorem virBracket_jacobi_gen (c : ℝ) (m n p : ℤ) :
   by_cases h : p + m + n = 0
   · have h1 : m + n + p = 0 := by omega
     have h2 : n + p + m = 0 := by omega
-    rw [if_pos h1, if_pos h2, if_pos h]
+    simp only [h, ↓reduceIte]
     have hwitt := witt_jacobi_coeff m n p
     have hcentral := central_cocycle_jacobi c h1
     apply Prod.ext
@@ -115,7 +119,7 @@ theorem virBracket_jacobi_gen (c : ℝ) (m n p : ℤ) :
       linear_combination hcentral
   · have h1 : m + n + p ≠ 0 := by omega
     have h2 : n + p + m ≠ 0 := by omega
-    rw [if_neg h1, if_neg h2, if_neg h]
+    simp only [h, ↓reduceIte]
     have hwitt := witt_jacobi_coeff m n p
     apply Prod.ext
     · simp only [Prod.fst_add, Prod.fst_smul, gen, centralGen,
@@ -153,7 +157,7 @@ theorem virBracket_stdGen (c : ℝ) (m n : ℤ) :
   · ext k
     simp [Finsupp.single_apply] <;> (try split_ifs) <;> simp_all <;>
       push_cast <;> ring
-  · simp
+  · split_ifs <;> simp
 
 end GppVirasoroJacobi
 
