@@ -355,7 +355,8 @@ theorem deformedGen_bracket (τ : ℝ) (m n : ℤ) :
   · have hn : n = -m := by omega
     subst hn
     unfold extBracket deformedGen extK
-    simp only [Finsupp.sum_single_index, add_neg_cancel, ↓reduceIte]
+    simp only [Finsupp.sum_single_index, Finsupp.smul_sum, Finsupp.sum_smul_index,
+      add_neg_cancel, ↓reduceIte]
     apply Prod.ext
     · ext k
       simp only [Prod.fst_add, Prod.fst_smul, Finsupp.add_apply,
@@ -376,8 +377,8 @@ theorem deformedGen_bracket (τ : ℝ) (m n : ℤ) :
         push_cast
         ring
   · unfold extBracket deformedGen extK
-    simp only [Finsupp.sum_single_index, h, ↓reduceIte, add_zero,
-      zero_smul]
+    simp only [Finsupp.sum_single_index, Finsupp.smul_sum, Finsupp.sum_smul_index,
+      h, ↓reduceIte, add_zero, zero_smul]
     apply Prod.ext
     · ext k
       simp only [Prod.fst_add, Prod.fst_smul, Finsupp.add_apply,
@@ -413,7 +414,7 @@ theorem kappa_re (τ : ℝ) : (kappa τ).re = 1 / 2 := by
 across the fold. -/
 theorem kappa_shadow (τ : ℝ) :
     shadowWeight (kappa τ) = starRingEnd ℂ (kappa τ) := by
-  apply Complex.ext <;> simp [kappa, shadowWeight]
+  apply Complex.ext <;> simp [kappa, shadowWeight] <;> norm_num
 
 /-- Central charge as a function of `κ`:
 `c = 1 - 12(κ - 1/2)²`, which on the critical line is `1 + 12τ²`. -/
@@ -424,7 +425,7 @@ theorem centralCharge_kappa (τ : ℝ) :
     simp [kappa]
   rw [hκ]
   simp [pow_two, Complex.mul_re, Complex.mul_im]
-  ring
+  ring_nf
 
 /-- Unitary range: real `τ` gives `c = 1 + 12τ² ≥ 1`, with equality
 only at `τ = 0` (the undeformed `c = 1` charged fermion). -/
