@@ -51,7 +51,7 @@ theorem primeTwo_coefficient_forced {L a : ℝ}
         ‖hline f.1 r‖ ^ 2) =
       (GppRungOneReductionTwo.primeTwoA - a) *
         ∫ r : ℝ, Real.cos (Real.log 2 * r) * ‖hline f.1 r‖ ^ 2 := by
-    rw [integral_mul_left]
+    rw [← MeasureTheory.integral_const_mul]
     refine integral_congr_ae (Filter.Eventually.of_forall fun r => ?_)
     unfold targetTwo GppRungOneReductionTwo.primeTwoCos
     rw [mul_comm r (Real.log 2)]
