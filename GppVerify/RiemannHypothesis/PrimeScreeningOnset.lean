@@ -58,7 +58,8 @@ theorem eulerCoeff_kappa_abs {p : ℕ} (_hp : 0 < p) (τ : ℝ) :
   congr 1
   simp only [Complex.mul_re, Complex.neg_re, Complex.add_re,
     Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im,
-    Complex.one_re, Complex.one_im]
+    Complex.one_re, Complex.one_im, Complex.div_re, Complex.div_im]
+  norm_num
   ring
 
 /-- At `p = 2`, `τ = 0`: coefficient is `exp(-(log 2)/2) = 1/√2`
@@ -76,7 +77,7 @@ theorem eulerCoeff_shadow_conj (p : ℕ) (τ : ℝ) :
   unfold eulerCoeff kappa
   rw [← Complex.exp_conj]
   congr 1
-  apply Complex.ext <;> simp only [Complex.mul_re, Complex.mul_im, Complex.neg_re, Complex.neg_im, Complex.add_re, Complex.add_im, Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im, Complex.conj_re, Complex.conj_im] <;> ring
+  apply Complex.ext <;> simp only [Complex.mul_re, Complex.mul_im, Complex.neg_re, Complex.neg_im, Complex.add_re, Complex.add_im, Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im, Complex.conj_re, Complex.conj_im, Complex.div_re, Complex.div_im] <;> norm_num <;> ring
 
 end GppPrimeScreeningOnset
 
