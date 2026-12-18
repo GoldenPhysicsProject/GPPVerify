@@ -66,7 +66,7 @@ theorem phase_tempered (p : ℕ) (γ : ℝ) :
   rw [Complex.norm_exp]
   simp only [Complex.mul_re, Complex.neg_re, Complex.I_re, Complex.I_im,
     Complex.ofReal_re, Complex.ofReal_im]
-  ring
+  simp
 
 /-- Joint diagonalization, stated whole: one sequence, every
 prime defect, scalar action. The spectral basis is the family
