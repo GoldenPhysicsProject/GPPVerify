@@ -57,7 +57,7 @@ theorem windingAmp_one_modulus_lt_one {p : ℕ} (hp : 2 ≤ p)
   have h : ‖windingAmp p 1 (kappa γ)‖ =
       Real.exp (-(Real.log p) / 2) := by
     unfold windingAmp
-    simp only [Nat.cast_one]
+    simp only [Nat.cast_one, neg_mul, one_mul]
     exact powerSeq_eigen_modulus_equator (p := p) (by omega) γ
   rw [h]
   rw [Real.exp_lt_one_iff]
