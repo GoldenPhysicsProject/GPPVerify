@@ -111,19 +111,28 @@ conjugates it. -/
 theorem bigT_ne_danielT : ∃ ψ : Carrier, bigT ψ ≠ danielT ψ := by
   refine ⟨fun _ => Complex.I, fun h => ?_⟩
   have h1 := congrFun h (true, true, true)
-  simp [bigT, danielT, Tg, Complex.ext_iff] at h1
+  simp only [bigT, danielT, Tg, flipT] at h1
+  rw [Complex.ext_iff] at h1
+  simp at h1
+  norm_num at h1
 
 /-- Big `T` is not Daniel's CPT operator. -/
 theorem bigT_ne_danielCPT : ∃ ψ : Carrier, bigT ψ ≠ danielCPT ψ := by
   refine ⟨fun _ => Complex.I, fun h => ?_⟩
   have h1 := congrFun h (true, true, true)
-  simp [bigT, danielCPT, Complex.ext_iff] at h1
+  simp only [bigT, danielCPT, cptLabel] at h1
+  rw [Complex.ext_iff] at h1
+  simp at h1
+  norm_num at h1
 
 /-- Big `T` is not Wigner's `T`. -/
 theorem bigT_ne_wignerT : ∃ ψ : Carrier, bigT ψ ≠ TW ψ := by
   refine ⟨fun _ => Complex.I, fun h => ?_⟩
   have h1 := congrFun h (true, true, true)
-  simp [bigT, TW, Complex.ext_iff] at h1
+  simp only [bigT, TW, wignerLabel] at h1
+  rw [Complex.ext_iff] at h1
+  simp at h1
+  norm_num at h1
 
 /-- Daniel's little `t` is not Wigner's `T` at label scope: little
 `t` flips `t` alone, Wigner also flips `q` to hold `χ` fixed. -/
@@ -438,12 +447,23 @@ theorem quadrant_shadow {s : ℂ} (hre : s.re ≠ 1 / 2) (him : s.im ≠ 0) :
     quadrant (shadow s) = (!(quadrant s).1, !(quadrant s).2) := by
   have hre' : (1 / 2 < (shadow s).re) ↔ ¬ (1 / 2 < s.re) := by
     simp only [shadow, Complex.sub_re, Complex.one_re]
-    constructor <;> intro h <;> linarith
-  have him' : (shadow s).im = -s.im := by
-    simp [shadow]
-  simp only [quadrant, him']
-  by_cases h1 : 1 / 2 < s.re <;> by_cases h2 : 0 < s.im <;>
-    simp [h1, h2, hre'] <;> linarith [him]
+    constructor <;> intro h <;> linarith [hre]
+  have him' : (shadow s).im = -s.im := by simp [shadow]
+  have e1 : decide (1 / 2 < (shadow s).re) = !(decide (1 / 2 < s.re)) := by
+    by_cases h : 1 / 2 < s.re
+    · have h' : ¬ (1 / 2 < (shadow s).re) := by
+        rw [hre']; exact not_not_intro h
+      simp [h, h']
+    · have h' : 1 / 2 < (shadow s).re := hre'.mpr h
+      simp [h, h']
+  have e2 : decide (0 < (shadow s).im) = !(decide (0 < s.im)) := by
+    by_cases h : 0 < s.im
+    · have h' : ¬ (0 < (shadow s).im) := by rw [him']; linarith
+      simp [h, h']
+    · have h' : 0 < (shadow s).im := by rw [him']; linarith [him]
+      simp [h, h']
+  simp only [quadrant]
+  exact Prod.ext e1 e2
 
 /-- Shadow composed with conjugation exchanges interior and
 exterior while holding the upper/lower reading: this is the
@@ -454,19 +474,35 @@ theorem quadrant_shadow_conj {s : ℂ} (hre : s.re ≠ 1 / 2) :
   have hre' : (1 / 2 < (shadow ((starRingEnd ℂ) s)).re) ↔
       ¬ (1 / 2 < s.re) := by
     simp only [shadow, Complex.sub_re, Complex.one_re, Complex.conj_re]
-    constructor <;> intro h <;> linarith
-  have him' : (shadow ((starRingEnd ℂ) s)).im = s.im := by
-    simp [shadow]
-  simp only [quadrant, him']
-  by_cases h1 : 1 / 2 < s.re <;> by_cases h2 : 0 < s.im <;>
-    simp [h1, h2, hre']
+    constructor <;> intro h <;> linarith [hre]
+  have him' : (shadow ((starRingEnd ℂ) s)).im = s.im := by simp [shadow]
+  have e1 : decide (1 / 2 < (shadow ((starRingEnd ℂ) s)).re) =
+      !(decide (1 / 2 < s.re)) := by
+    by_cases h : 1 / 2 < s.re
+    · have h' : ¬ (1 / 2 < (shadow ((starRingEnd ℂ) s)).re) := by
+        rw [hre']; exact not_not_intro h
+      simp [h, h']
+    · have h' : 1 / 2 < (shadow ((starRingEnd ℂ) s)).re := hre'.mpr h
+      simp [h, h']
+  have e2 : decide (0 < (shadow ((starRingEnd ℂ) s)).im) =
+      decide (0 < s.im) := by rw [him']
+  simp only [quadrant]
+  exact Prod.ext e1 e2
 
 /-- Conjugation exchanges upper and lower hemispheres. -/
 theorem quadrant_conj {s : ℂ} (him : s.im ≠ 0) :
     quadrant ((starRingEnd ℂ) s) = ((quadrant s).1, !(quadrant s).2) := by
-  simp only [quadrant, Complex.conj_re, Complex.conj_im]
-  by_cases h1 : 1 / 2 < s.re <;> by_cases h2 : 0 < s.im <;>
-    simp [h1, h2] <;> linarith [him]
+  have e1 : decide (1 / 2 < ((starRingEnd ℂ) s).re) =
+      decide (1 / 2 < s.re) := by simp
+  have e2 : decide (0 < ((starRingEnd ℂ) s).im) =
+      !(decide (0 < s.im)) := by
+    by_cases h : 0 < s.im
+    · have h' : ¬ (0 < ((starRingEnd ℂ) s).im) := by simp; linarith
+      simp [h, h']
+    · have h' : 0 < ((starRingEnd ℂ) s).im := by simp; linarith [him]
+      simp [h, h']
+  simp only [quadrant]
+  exact Prod.ext e1 e2
 
 open GppDiskHaarInversion in
 /-- The disk form packaged: fold is the unit circle, left is
