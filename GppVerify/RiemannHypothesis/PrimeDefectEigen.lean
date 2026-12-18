@@ -39,7 +39,6 @@ theorem eigen_alpha_eq {a : ℕ → ℂ} {p : ℕ} {α : ℂ}
   have h1 := h 1
   simp at h1
   rw [eq_div_iff ha]
-  rw [mul_comm]
   exact h1.symm
 
 /-- Eigen iterates: `a_{p^k n} = α^k a_n`. -/
@@ -66,7 +65,7 @@ theorem spectator_not_eigen {p : ℕ} (hp : 2 ≤ p) :
   simp at h1
   have hp1 : p ≠ 1 := by omega
   simp [hp1] at h1
-  rw [h1] at htemp
+  rw [← h1] at htemp
   simp [Tempered] at htemp
 
 /-- Tempered is exactly the fixed-line condition for the Euler
