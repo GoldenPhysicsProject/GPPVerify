@@ -111,19 +111,19 @@ conjugates it. -/
 theorem bigT_ne_danielT : ∃ ψ : Carrier, bigT ψ ≠ danielT ψ := by
   refine ⟨fun _ => Complex.I, fun h => ?_⟩
   have h1 := congrFun h (true, true, true)
-  simp [bigT, danielT, Tg] at h1
+  simp [bigT, danielT, Tg, Complex.ext_iff] at h1
 
 /-- Big `T` is not Daniel's CPT operator. -/
 theorem bigT_ne_danielCPT : ∃ ψ : Carrier, bigT ψ ≠ danielCPT ψ := by
   refine ⟨fun _ => Complex.I, fun h => ?_⟩
   have h1 := congrFun h (true, true, true)
-  simp [bigT, danielCPT] at h1
+  simp [bigT, danielCPT, Complex.ext_iff] at h1
 
 /-- Big `T` is not Wigner's `T`. -/
 theorem bigT_ne_wignerT : ∃ ψ : Carrier, bigT ψ ≠ TW ψ := by
   refine ⟨fun _ => Complex.I, fun h => ?_⟩
   have h1 := congrFun h (true, true, true)
-  simp [bigT, TW] at h1
+  simp [bigT, TW, Complex.ext_iff] at h1
 
 /-- Daniel's little `t` is not Wigner's `T` at label scope: little
 `t` flips `t` alone, Wigner also flips `q` to hold `χ` fixed. -/
@@ -429,24 +429,44 @@ theorem im_wOf_pos_iff {s : ℂ} (h1 : s ≠ 1) :
 
 /-- The hemisphere quadrant of `s`: (right of the fold, above the
 real axis). The four values are the four hemispheres. -/
-def quadrant (s : ℂ) : Bool × Bool :=
+noncomputable def quadrant (s : ℂ) : Bool × Bool :=
   (decide (1 / 2 < s.re), decide (0 < s.im))
 
-/-- Shadow exchanges interior and exterior hemispheres: right of
-the fold becomes left of the fold, the upper/lower reading held. -/
-theorem quadrant_shadow {s : ℂ} (hre : s.re ≠ 1 / 2) :
-    quadrant (shadow s) = (!quadrant s |>.1, (quadrant s).2) := by
-  simp only [quadrant, shadow, Complex.sub_re, Complex.one_re,
-    Complex.sub_im, Complex.one_im, zero_sub]
+/-- Shadow exchanges interior and exterior hemispheres and
+reverses the upper/lower reading: both quadrant signs flip. -/
+theorem quadrant_shadow {s : ℂ} (hre : s.re ≠ 1 / 2) (him : s.im ≠ 0) :
+    quadrant (shadow s) = (!(quadrant s).1, !(quadrant s).2) := by
+  have hre' : (1 / 2 < (shadow s).re) ↔ ¬ (1 / 2 < s.re) := by
+    simp only [shadow, Complex.sub_re, Complex.one_re]
+    constructor <;> intro h <;> linarith
+  have him' : (shadow s).im = -s.im := by
+    simp [shadow]
+  simp only [quadrant, him']
   by_cases h1 : 1 / 2 < s.re <;> by_cases h2 : 0 < s.im <;>
-    simp [h1, h2] <;> linarith
+    simp [h1, h2, hre'] <;> linarith [him]
+
+/-- Shadow composed with conjugation exchanges interior and
+exterior while holding the upper/lower reading: this is the
+hemisphere passage of the fold. -/
+theorem quadrant_shadow_conj {s : ℂ} (hre : s.re ≠ 1 / 2) :
+    quadrant (shadow ((starRingEnd ℂ) s)) =
+      (!(quadrant s).1, (quadrant s).2) := by
+  have hre' : (1 / 2 < (shadow ((starRingEnd ℂ) s)).re) ↔
+      ¬ (1 / 2 < s.re) := by
+    simp only [shadow, Complex.sub_re, Complex.one_re, Complex.conj_re]
+    constructor <;> intro h <;> linarith
+  have him' : (shadow ((starRingEnd ℂ) s)).im = s.im := by
+    simp [shadow]
+  simp only [quadrant, him']
+  by_cases h1 : 1 / 2 < s.re <;> by_cases h2 : 0 < s.im <;>
+    simp [h1, h2, hre']
 
 /-- Conjugation exchanges upper and lower hemispheres. -/
 theorem quadrant_conj {s : ℂ} (him : s.im ≠ 0) :
     quadrant ((starRingEnd ℂ) s) = ((quadrant s).1, !(quadrant s).2) := by
   simp only [quadrant, Complex.conj_re, Complex.conj_im]
   by_cases h1 : 1 / 2 < s.re <;> by_cases h2 : 0 < s.im <;>
-    simp [h1, h2] <;> linarith
+    simp [h1, h2] <;> linarith [him]
 
 open GppDiskHaarInversion in
 /-- The disk form packaged: fold is the unit circle, left is
@@ -479,8 +499,8 @@ theorem googlyShadow_snd (d : ℂ) (p : ℂ × ℂ) :
     (googlyShadow d p).2 = -p.2 := rfl
 
 /-- Helicity reverses under shadow passage: `λ ↦ -λ`. -/
-theorem helicity_flip (d λ : ℂ) (Δ : ℂ) :
-    (googlyShadow d (Δ, λ)).2 = -λ := rfl
+theorem helicity_flip (d lam : ℂ) (Δ : ℂ) :
+    (googlyShadow d (Δ, lam)).2 = -lam := rfl
 
 theorem googlyShadow_googlyShadow (d : ℂ) (p : ℂ × ℂ) :
     googlyShadow d (googlyShadow d p) = p := by
@@ -502,8 +522,8 @@ theorem googly_pair_distinct {d : ℂ} {p : ℂ × ℂ} (hJ : p.2 ≠ 0) :
   intro h
   apply hJ
   have h2 := congrArg Prod.snd h
-  simp [googlyShadow] at h2
-  linarith [h2]
+  simp only [googlyShadow] at h2
+  linear_combination -h2 / 2
 
 /-- Fixed labels of the googly passage sit on the fold with zero
 helicity: `Δ = d / 2` and `J = 0`. -/
@@ -513,9 +533,13 @@ theorem googlyShadow_eq_self_iff {d : ℂ} {p : ℂ × ℂ} :
   simp only [googlyShadow, Prod.mk.injEq]
   constructor
   · rintro ⟨h1, h2⟩
-    constructor <;> linarith
+    constructor
+    · linear_combination -h1 / 2
+    · linear_combination -h2 / 2
   · rintro ⟨h1, h2⟩
-    constructor <;> linarith
+    constructor
+    · linear_combination -2 * h1
+    · rw [h2]; simp
 
 /-- Spin-two googly exchange: `+2` helicity passes to `-2`. -/
 theorem graviton_helicity_passage (d Δ : ℂ) :
@@ -554,7 +578,7 @@ hemispheres; googly passage `(Δ, J) ↦ (d - Δ, -J)`, `λ ↦ -λ`.
 Exact label / representation / finite-model scope; the prime
 sewing identity is a separate open proposition, not asserted here. -/
 theorem shadow_cpt_fold_googly (c : ℂ) (ψ φ : Carrier) (l : Lab)
-    (x y : ℝ) (d Δ λ : ℂ) :
+    (x y : ℝ) (d Δ lam : ℂ) :
     danielT (c • ψ) = (starRingEnd ℂ) c • danielT ψ ∧
     ip (danielT ψ) (danielT φ) = (starRingEnd ℂ) (ip ψ φ) ∧
     (∃ ψ' : Carrier, bigT ψ' ≠ danielT ψ') ∧
@@ -566,14 +590,14 @@ theorem shadow_cpt_fold_googly (c : ℂ) (ψ φ : Carrier) (l : Lab)
       pairIP (embed ψ) (embed φ) ∧
     (Future true x y ↔ Past false x y) ∧
     (Future false x y ↔ Past true x y) ∧
-    (-λ) ^ 2 = λ ^ 2 ∧
-    googlyShadow d (Δ, λ) = (d - Δ, -λ) :=
+    (-lam) ^ 2 = lam ^ 2 ∧
+    googlyShadow d (Δ, lam) = (d - Δ, -lam) :=
   ⟨danielT_smul c ψ, danielT_antiunitary ψ φ, bigT_ne_danielT,
    danielT_label_ne_wignerLabel, danielCPT_chi_invariant l,
    danielCPT_parity_residue l, pairSwap_embed ψ,
    pairSwap_unitary (embed ψ) (embed φ),
    (both_futures_others_past x y).1, (both_futures_others_past x y).2,
-   sq_neg_root λ, rfl⟩
+   sq_neg_root lam, rfl⟩
 
 end GppShadowCPTFoldGoogly
 
