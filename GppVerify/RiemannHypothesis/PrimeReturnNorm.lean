@@ -57,9 +57,9 @@ theorem eigenvalue_one_forces_line {p σ : ℝ} (hp : 1 < p)
     (h : returnRatio p σ * ‖z‖ = ‖z‖) : σ = 1 / 2 := by
   have hnorm : ‖z‖ ≠ 0 := norm_ne_zero_iff.2 hz
   have hratio : returnRatio p σ = 1 := by
-    have := mul_right_cancel₀ hnorm (a := returnRatio p σ)
-      (b := 1) (by simpa using h)
-    exact this
+    have h2 : returnRatio p σ * ‖z‖ = 1 * ‖z‖ := by
+      rw [one_mul]; exact h
+    exact mul_right_cancel₀ hnorm h2
   exact (returnRatio_eq_one_iff hp).1 hratio
 
 end GppPrimeReturn
