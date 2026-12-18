@@ -17,7 +17,7 @@ vacuum anchor unless `τ = 0`. Finite algebraic layer only.
 namespace GppECorrIndependence
 
 /-- Flip character on exponents of two: `(-1)^n`. -/
-def flipChar (n : ℤ) : ℝ := (-1) ^ n
+noncomputable def flipChar (n : ℤ) : ℝ := (-1) ^ n
 
 theorem flipChar_mul (m n : ℤ) :
     flipChar (m + n) = flipChar m * flipChar n := by
