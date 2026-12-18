@@ -55,11 +55,11 @@ theorem paritySwap_eq_self_iff {α : Type*}
   constructor
   · intro h
     have h1 := congrArg HemispherePair.front h
-    exact h1
+    exact h1.symm
   · intro h
     cases x
-    simp [paritySwap, OnEquator] at h ⊢
-    exact h.symm
+    simp only [paritySwap, OnEquator, HemispherePair.mk.injEq] at h ⊢
+    exact ⟨h.symm, h⟩
 
 /-- Orientation sign: front `+1`, back `-1`. Swap flips it.
 Neither half is negative; sign lives in the reading. -/
