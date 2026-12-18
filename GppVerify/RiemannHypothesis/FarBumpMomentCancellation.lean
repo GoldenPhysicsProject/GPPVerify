@@ -495,6 +495,17 @@ theorem hline_phiRes {φ : ℝ → ℝ} (hφ : IsTestFunction φ) (a c X t : ℝ
   push_cast
   ring
 
+/-- **Support bound.** A real test function vanishes outside some `[−R, R]`; this is the `L₀`
+fixed before the far bumps are placed at distance `X ≥ L₀`. -/
+theorem exists_support_bound {φ : ℝ → ℝ} (hφ : IsTestFunction φ) :
+    ∃ R : ℝ, ∀ x : ℝ, R < |x| → φ x = 0 := by
+  obtain ⟨R, hR⟩ := isBounded_iff_forall_norm_le.mp hφ.2.isCompact.isBounded
+  refine ⟨R, fun x hx => ?_⟩
+  by_contra hne
+  have := hR x (subset_tsupport _ hne)
+  rw [Real.norm_eq_abs] at this
+  linarith
+
 /-- **Weak-form annihilation (corrected (7)).**  Let `D` be a measurable weight of polynomial
 growth with `∫ D ‖f̂‖² = 0` for every real test function `f` supported in `[−L/2, L/2]` with
 `f̂(1) = f̂(0) = 0`, for every `L > 0`.  Then `∫ D Re φ̂ = 0` for every even real test function
@@ -505,13 +516,7 @@ theorem weak_even_annihilation {D : ℝ → ℝ} (hD : Measurable D) (hb : PolyB
         ∫ t : ℝ, D t * ‖hline f t‖ ^ 2 = 0)
     {φ : ℝ → ℝ} (hφ : IsTestFunction φ) (hφe : ∀ x, φ (-x) = φ x) :
     ∫ t : ℝ, D t * (hline φ t).re = 0 := by
-  obtain ⟨R, hR⟩ : ∃ R : ℝ, ∀ x, R < |x| → φ x = 0 := by
-    obtain ⟨R, hR⟩ := isBounded_iff_forall_norm_le.mp hφ.2.isCompact.isBounded
-    refine ⟨R, fun x hx => ?_⟩
-    by_contra hne
-    have := hR x (subset_tsupport _ hne)
-    rw [Real.norm_eq_abs] at this
-    linarith
+  obtain ⟨R, hR⟩ := exists_support_bound hφ
   set mc := ∫ x : ℝ, φ x * Real.cosh (x / 2) with hmc
   set ms := ∫ x : ℝ, φ x * (x * Real.sinh (x / 2)) with hms
   set I0 := ∫ t : ℝ, D t * (hline φ t).re with hI0
