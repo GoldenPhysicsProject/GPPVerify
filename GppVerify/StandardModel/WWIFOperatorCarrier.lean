@@ -18,7 +18,7 @@ standard inner product. Operators:
   that holds the presented charge `χ = qt` fixed while reversing `t` (uniqueness proved).
   `T̂_W = Ĉ T̂_g` is then a **theorem**, not a definition: the non-circularity rule of the brief;
 * `danielCPT ψ = conj (ψ ∘ cptLabel)`, **Daniel's CPT operator**: the simultaneous flip
-  `(q, t, h) ↦ (-q, -t, -h)` with `q = C`, `h = P`, `t = T`, presented charge `χ = q t`
+  `(q, t, h) ↦ (-q, -t, -h)` with `q = C`, `h = P`, and little `t` is the `t` in CPT (big `T` is thermodynamic reversal, a different operation), presented charge `χ = q t`
   invariant and parity `h` the visible residue. Shadow symmetry is CPT in CFT: this operator
   is the boundary CPT passage between the two holograms;
 * `Θ̂ = P̂ T̂_g`, the historical Wigner composite of WWIF v31, retained at that exact scope.
@@ -92,7 +92,7 @@ Not Wigner's `T` (`TW` below holds `χ` and `h` fixed; Daniel's `t` is one leg o
 simultaneous CPT flip and reverses the helicity reading with the parity label). -/
 def danielT (ψ : Carrier) : Carrier := Tg ψ
 
-/-- **Daniel's CPT label map**: `(q, t, h) ↦ (-q, -t, -h)`, `q = C`, `h = P`, `t = T`. -/
+/-- **Daniel's CPT label map**: `(q, t, h) ↦ (-q, -t, -h)`, `q = C`, `h = P`, and little `t` is the `t` in CPT (big `T` is thermodynamic reversal, a different operation). -/
 def cptLabel (l : Lab) : Lab := (!l.1, !l.2.1, !l.2.2)
 
 /-- **Daniel's CPT operator**: conjugation composed with the simultaneous three-label

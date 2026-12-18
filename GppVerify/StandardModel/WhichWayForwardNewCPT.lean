@@ -10,7 +10,7 @@ import Mathlib.Tactic
 # Which Way Is Forward: the three-label CPT flip
 
 WWIF v32 label backing (Daniel, 2026-12-12), in Daniel's names throughout:
-the three labels are `(q, t, h)` with `q = C`, `h = P`, `t = T`, and the
+the three labels are `(q, t, h)` with `q = C`, `h = P`, and little `t` is the `t` in CPT (big `T` is thermodynamic reversal, a different operation), and the
 presented charge is `χ = q t`. The label carrier and single flips are those
 of `WWIFOperatorCarrier`; this module states the four label theorems of the
 v32 text on that carrier:
