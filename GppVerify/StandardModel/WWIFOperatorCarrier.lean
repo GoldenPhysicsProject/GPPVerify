@@ -10,20 +10,27 @@ State space `ℂ^{ {±}³ }`, the functions on the label set `(q, t, h)` (`true 
 standard inner product. Operators:
 
 * `Ĉ ψ = ψ ∘ flipQ`, `P̂ ψ = ψ ∘ flipH`: **linear and unitary**;
-* `T̂_g ψ = conj (ψ ∘ flipT)`: the temporal half flip, **antilinear and antiunitary**, built from the
-  temporal-carrier label map and complex conjugation (a permutation of the two time labels alone
-  would be linear);
+* `T̂_g ψ = conj (ψ ∘ flipT)`: **Daniel's `t` operator** (`danielT`), the sheet exchange and
+  arrow flip, **antilinear and antiunitary**. His `t` is not Wigner's `T`: reversing the arrow
+  together with the parity label reverses the helicity reading, positive left positive becoming
+  negative right negative;
 * `T̂_W ψ = conj (ψ ∘ wignerLabel)` where `wignerLabel` is **specified independently** as the label map
   that holds the presented charge `χ = qt` fixed while reversing `t` (uniqueness proved).
   `T̂_W = Ĉ T̂_g` is then a **theorem**, not a definition: the non-circularity rule of the brief;
-* `Θ̂ = P̂ T̂_g`, the CPT operator in arrow form.
+* `danielCPT ψ = conj (ψ ∘ cptLabel)`, **Daniel's CPT operator**: the simultaneous flip
+  `(q, t, h) ↦ (-q, -t, -h)` with `q = C`, `h = P`, and little `t` is the `t` in CPT (big `T` is thermodynamic reversal, a different operation), presented charge `χ = q t`
+  invariant and parity `h` the visible residue. Shadow symmetry is CPT in CFT: this operator
+  is the boundary CPT passage between the two holograms;
+* `Θ̂ = P̂ T̂_g`, the historical Wigner composite of WWIF v31, retained at that exact scope.
+  It flips `χ` and `h`; it is not Daniel's CPT operator.
 
 Proved: antilinearity and antiunitarity of `T̂_g, T̂_W, Θ̂`; unitarity of `Ĉ, P̂`; all squares are
 the identity; `Ĉ, P̂, T̂_g` pairwise commute (so the commutation sign `λ = +1`; `T̂_W² = λ T̂_g²`
 holds with equality `1 = 1`); `T̂_W = Ĉ T̂_g`; `Ĉ P̂ T̂_W = P̂ T̂_g` (the two charge flips cancel);
 and the observables-level statements of Theorem 9.12 and the remarks that follow it
-(`C T_g` acts trivially on `(χ, h)`; `C P T_g` acts as `P` alone; `Θ` flips `χ` and `h`; the bare
-`T_g` flips the presented charge).
+(`C T_g` acts trivially on `(χ, h)`; Daniel's CPT `C P T_g` acts on `(χ, h)` as `P` alone,
+which is the parity residue; the historical `Θ` flips `χ` and `h`; the bare arrow flip
+reverses the presented charge).
 
 **Scope (milestone 1 only).** This is a finite carrier: consistency of the operator algebra with the
 label maps, (anti)linearity, squares and phases. Fields, spacetime arguments and dynamics are
@@ -77,8 +84,25 @@ def Phat (ψ : Carrier) : Carrier := fun l => ψ (flipH l)
 def Tg (ψ : Carrier) : Carrier := fun l => (starRingEnd ℂ) (ψ (flipT l))
 /-- `T̂_W`, built from the independent label map. -/
 def TW (ψ : Carrier) : Carrier := fun l => (starRingEnd ℂ) (ψ (wignerLabel l))
-/-- `Θ̂ = P̂ T̂_g`. -/
+/-- `Θ̂ = P̂ T̂_g`, the historical Wigner composite. Not Daniel's CPT operator. -/
 def Theta (ψ : Carrier) : Carrier := Phat (Tg ψ)
+
+/-- **Daniel's `t` operator**: sheet exchange and arrow flip, `flipT` with conjugation.
+Not Wigner's `T` (`TW` below holds `χ` and `h` fixed; Daniel's `t` is one leg of the
+simultaneous CPT flip and reverses the helicity reading with the parity label).
+The fold is not a second time dimension: it is the other end of the same time
+dimension, the past of one side the future of the other, both futures the
+other's past; the second forwards actually is backwards, hence the
+antiunitary reading. -/
+def danielT (ψ : Carrier) : Carrier := Tg ψ
+
+/-- **Daniel's CPT label map**: `(q, t, h) ↦ (-q, -t, -h)`, `q = C`, `h = P`, and little `t` is the `t` in CPT (big `T` is thermodynamic reversal, a different operation). -/
+def cptLabel (l : Lab) : Lab := (!l.1, !l.2.1, !l.2.2)
+
+/-- **Daniel's CPT operator**: conjugation composed with the simultaneous three-label
+flip. Antilinear and antiunitary (proved below); `χ = q t` invariant, parity `h` the
+visible residue; positive left positive passes to negative right negative. -/
+def danielCPT (ψ : Carrier) : Carrier := fun l => (starRingEnd ℂ) (ψ (cptLabel l))
 
 /-! ### Involutive label maps -/
 
@@ -94,7 +118,8 @@ theorem TW_eq_C_Tg (ψ : Carrier) : TW ψ = Chat (Tg ψ) := by
   funext l
   simp only [TW, Chat, Tg, wignerLabel_eq, flipQ_flipT_comm]
 
-/-- The two charge flips cancel: `Ĉ P̂ T̂_W = P̂ T̂_g` (CPT built from Wigner's `T` is `Θ̂`). -/
+/-- The two charge flips cancel: `Ĉ P̂ T̂_W = P̂ T̂_g`. CPT assembled from Wigner's `T`
+is the historical composite `Θ̂`, which flips `χ`; Daniel's CPT operator is `danielCPT`. -/
 theorem CPTW_eq_Theta (ψ : Carrier) : Chat (Phat (TW ψ)) = Theta ψ := by
   funext l
   simp [Chat, Phat, TW, Theta, Tg, wignerLabel_eq, flipT, flipQ, flipH]
@@ -178,11 +203,17 @@ def obs (l : Lab) : Bool × Bool := (chi l, l.2.2)
 /-- `C T_g` (the diagonal reversal) changes no observable. -/
 theorem CTg_trivial_on_obs (l : Lab) : obs (flipQ (flipT l)) = obs l := by revert l; decide
 
-/-- The false candidate `C P T_g` acts on `(χ, h)` as `P` alone. -/
+/-- **Parity residue.** Daniel's CPT label map acts on the observables `(χ, h)` as `P`
+alone: `χ = q t` is invariant and `h` flips. -/
+theorem danielCPT_acts_as_P_on_obs (l : Lab) : obs (cptLabel l) = obs (flipH l) := by
+  revert l; decide
+
+/-- Legacy name for `danielCPT_acts_as_P_on_obs`, retained for API stability. -/
 theorem CPTg_acts_as_P (l : Lab) : obs (flipH (flipQ (flipT l))) = obs (flipH l) := by
   revert l; decide
 
-/-- `Θ = P T_g` flips both `χ` and `h`. -/
+/-- The historical composite `Θ = P T_g` flips both `χ` and `h`, which separates it
+from Daniel's CPT operator, under which `χ` is invariant. -/
 theorem Theta_flips_chi_h (l : Lab) :
     chi (flipH (flipT l)) = !chi l ∧ (flipH (flipT l)).2.2 = !l.2.2 := by
   revert l; decide
@@ -190,9 +221,82 @@ theorem Theta_flips_chi_h (l : Lab) :
 /-- The bare arrow flip reverses the presented charge. -/
 theorem Tg_flips_chi (l : Lab) : chi (flipT l) = !chi l := by revert l; decide
 
-/-- Label action of `Θ` as stated in Theorem 9.12: `(q, t, h) ↦ (q, ¬t, ¬h)`. -/
+/-- Label action of the historical `Θ`: `(q, t, h) ↦ (q, ¬t, ¬h)`. The `q` leg is
+missing, so this is not Daniel's CPT flip `(q, t, h) ↦ (-q, -t, -h)`. -/
 theorem Theta_label_action (l : Lab) :
     flipH (flipT l) = (l.1, !l.2.1, !l.2.2) := by revert l; decide
+
+/-! ### Daniel's CPT operator, packaged
+
+Shadow symmetry is CPT in CFT. On this carrier the statement is the following
+bundle: the simultaneous flip `(q, t, h) ↦ (-q, -t, -h)`, `χ = q t` invariant,
+parity `h` flipped as the visible residue, the operator antilinear and
+antiunitary with square the identity, positive left positive passing to
+negative right negative, and separation from both Wigner's `T` (which holds
+`h` fixed) and the historical composite `Θ` (which flips `χ`). -/
+
+theorem cptLabel_cptLabel (l : Lab) : cptLabel (cptLabel l) = l := by revert l; decide
+
+theorem cptLabel_eq_composite (l : Lab) :
+    cptLabel l = flipQ (flipT (flipH l)) := by revert l; decide
+
+/-- `χ = q t` is invariant under Daniel's CPT flip. -/
+theorem danielCPT_chi_invariant (l : Lab) : chi (cptLabel l) = chi l := by revert l; decide
+
+/-- Parity is the visible residue: `h` flips under Daniel's CPT flip, so the
+helicity reading reverses across the two holograms. -/
+theorem danielCPT_parity_residue (l : Lab) : (cptLabel l).2.2 = !l.2.2 := by revert l; decide
+
+/-- Positive left positive passes to negative right negative. -/
+theorem danielCPT_second_hologram :
+    cptLabel (true, true, false) = (false, false, true) := by decide
+
+theorem danielCPT_add (ψ φ : Carrier) : danielCPT (ψ + φ) = danielCPT ψ + danielCPT φ := by
+  funext l; simp [danielCPT]
+theorem danielCPT_smul (c : ℂ) (ψ : Carrier) :
+    danielCPT (c • ψ) = (starRingEnd ℂ) c • danielCPT ψ := by
+  funext l; simp [danielCPT]
+
+theorem danielCPT_antiunitary (ψ φ : Carrier) :
+    ip (danielCPT ψ) (danielCPT φ) = (starRingEnd ℂ) (ip ψ φ) := by
+  unfold ip danielCPT
+  rw [map_sum]
+  simpa using sum_comp_perm cptLabel cptLabel_cptLabel
+    (fun l => (starRingEnd ℂ) ((starRingEnd ℂ) (ψ l) * φ l)) |>.trans (by simp)
+
+theorem danielCPT_sq (ψ : Carrier) : danielCPT (danielCPT ψ) = ψ := by
+  funext l; simp [danielCPT, cptLabel_cptLabel]
+
+/-- Daniel's CPT operator is the composite of his three legs. -/
+theorem danielCPT_eq_composite (ψ : Carrier) :
+    danielCPT ψ = Chat (Phat (danielT ψ)) := by
+  funext l
+  simp only [danielCPT, Chat, Phat, danielT, Tg, cptLabel, flipQ, flipT, flipH]
+
+/-- Separation from Wigner's `T`: Wigner's label map holds `h` fixed, Daniel's
+CPT flip reverses it, so the label maps differ. -/
+theorem danielCPT_ne_wignerLabel : ∃ l : Lab, cptLabel l ≠ wignerLabel l := by decide
+
+/-- Separation from the historical composite `Θ`: `Θ` flips `χ`, Daniel's CPT
+flip holds `χ` invariant, so the label maps differ. -/
+theorem danielCPT_ne_thetaLabel : ∃ l : Lab, cptLabel l ≠ flipH (flipT l) := by decide
+
+/-- **Daniel's CPT operator, packaged.** Simultaneous three-label flip, `χ`
+invariant, parity residue, antilinear, antiunitary, square the identity,
+second hologram, and separation from Wigner's `T` and from `Θ`. -/
+theorem daniel_cpt_operator (ψ φ : Carrier) (c : ℂ) :
+    (∀ l : Lab, cptLabel l = (!l.1, !l.2.1, !l.2.2)) ∧
+    (∀ l : Lab, chi (cptLabel l) = chi l) ∧
+    (∀ l : Lab, (cptLabel l).2.2 = !l.2.2) ∧
+    danielCPT (c • ψ) = (starRingEnd ℂ) c • danielCPT ψ ∧
+    ip (danielCPT ψ) (danielCPT φ) = (starRingEnd ℂ) (ip ψ φ) ∧
+    danielCPT (danielCPT ψ) = ψ ∧
+    cptLabel (true, true, false) = (false, false, true) ∧
+    (∃ l : Lab, cptLabel l ≠ wignerLabel l) ∧
+    (∃ l : Lab, cptLabel l ≠ flipH (flipT l)) :=
+  ⟨fun _l => rfl, danielCPT_chi_invariant, danielCPT_parity_residue,
+   danielCPT_smul c ψ, danielCPT_antiunitary ψ φ, danielCPT_sq ψ,
+   danielCPT_second_hologram, danielCPT_ne_wignerLabel, danielCPT_ne_thetaLabel⟩
 
 /-! ## Kramers refinement: `T̂_g² = T̂_W² = −1`
 
@@ -259,5 +363,6 @@ end GppWWIFCarrier
 #print axioms GppWWIFCarrier.TW_antiunitary
 #print axioms GppWWIFCarrier.Theta_antiunitary
 #print axioms GppWWIFCarrier.CPTg_acts_as_P
+#print axioms GppWWIFCarrier.daniel_cpt_operator
 #print axioms GppWWIFCarrier.TWS_sq
 #print axioms GppWWIFCarrier.TgS_antiunitary
