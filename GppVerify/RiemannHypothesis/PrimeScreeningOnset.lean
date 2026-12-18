@@ -51,10 +51,10 @@ def eulerCoeff (p : ℕ) (κ : ℂ) : ℂ :=
 /-- On the fixed line the coefficient modulus is `p^{-1/2}`,
 independent of the ordinate `τ`. -/
 theorem eulerCoeff_kappa_abs {p : ℕ} (hp : 0 < p) (τ : ℝ) :
-    Complex.abs (eulerCoeff p (kappa τ)) =
+    ‖eulerCoeff p (kappa τ)‖ =
       Real.exp (-(Real.log p) / 2) := by
   unfold eulerCoeff kappa
-  rw [Complex.abs_exp]
+  rw [Complex.norm_exp]
   congr 1
   simp [Complex.mul_re, Complex.neg_re, Complex.add_re,
     Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im]
@@ -63,7 +63,7 @@ theorem eulerCoeff_kappa_abs {p : ℕ} (hp : 0 < p) (τ : ℝ) :
 /-- At `p = 2`, `τ = 0`: coefficient is `exp(-(log 2)/2) = 1/√2`
 in modulus, the first screening strength. -/
 theorem eulerCoeff_two_zero_abs :
-    Complex.abs (eulerCoeff 2 (kappa 0)) =
+    ‖eulerCoeff 2 (kappa 0)‖ =
       Real.exp (-(Real.log 2) / 2) :=
   eulerCoeff_kappa_abs (by norm_num) 0
 
@@ -73,7 +73,7 @@ theorem eulerCoeff_shadow_conj (p : ℕ) (τ : ℝ) :
     eulerCoeff p (kappa (-τ)) =
       starRingEnd ℂ (eulerCoeff p (kappa τ)) := by
   unfold eulerCoeff kappa
-  rw [← Complex.conj_exp]
+  rw [← Complex.exp_conj]
   congr 1
   simp [Complex.ext_iff]
   constructor <;> simp <;> ring
