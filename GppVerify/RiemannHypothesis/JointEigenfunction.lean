@@ -12,12 +12,24 @@ import Mathlib.Tactic
 `s = Δ` regardless; this is the mechanism layer. The power
 sequence `a_n = n^{-κ}` is a simultaneous eigenfunction of
 every decimation operator: `D_p a = p^{-κ} a` for all `p` at
-once. Eigen is therefore not extra arithmetic input on the
-spectral side — the joint spectral basis diagonalizes all prime
-defects by construction, and the eigenvalue phase
-`p^{-iγ}` for `κ = 1/2 + iγ` lies on the unit circle, the
-equator. Off the equator the modulus `p^{-Re κ}` moves off
-`p^{-1/2}`: the `F_θ` control breaks exactly there.
+once, with one label `κ` shared by every prime. At
+`κ = 1/2 + iγ` the eigenvalue phase `p^{-iγ}` lies on the unit
+circle, the equator, and the modulus is the tempered `p^{-1/2}`.
+Off the equator the modulus `p^{-Re κ}` moves off `p^{-1/2}`:
+the `F_θ` control breaks exactly there.
+
+Scope. The theorems here are about the power-sequence family,
+one member per label `κ`. Joint eigen-ness of a sequence is a
+weaker property than being a power sequence: the sequence
+`a_n = (-1)^{v_2(n)} n^{-1/2}` is a tempered joint eigenfunction
+of every `D_p`, with eigenvalue `-2^{-1/2}` at `p = 2` and
+`p^{-1/2}` at odd `p`, and it is not a power sequence. What
+singles out the power sequences is one common `γ` for all
+primes, the global-compatibility premise (Item 2 of the
+adjunction list); the independence statements
+`flip_not_globalCompat` and `localUnitary_not_globalCompat` in
+`SewingAdjunctionIndependence` record that this premise is not
+implied by unitary local characters.
 -/
 
 noncomputable section
@@ -68,9 +80,12 @@ theorem phase_tempered (p : ℕ) (γ : ℝ) :
     Complex.ofReal_re, Complex.ofReal_im]
   simp
 
-/-- Joint diagonalization, stated whole: one sequence, every
-prime defect, scalar action. The spectral basis is the family
-of power sequences; eigen is its defining property. -/
+/-- Joint diagonalization of the prime defects by one power
+sequence: one sequence, every prime defect, scalar action. Each
+`powerSeq κ` is a joint eigenfunction. Completeness of the power
+family among joint eigenfunctions, and the selection of one `κ`
+across all primes, are separate questions; the second is Item 2
+of the adjunction list. -/
 theorem joint_diagonalization (κ : ℂ) :
     ∀ p : ℕ, 1 ≤ p →
       decimate p (powerSeq κ) =
