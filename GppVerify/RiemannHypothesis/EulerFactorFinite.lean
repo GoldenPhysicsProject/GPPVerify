@@ -58,7 +58,8 @@ theorem windingAmp_one_modulus_lt_one {p : ℕ} (hp : 2 ≤ p)
       Real.exp (-(Real.log p) / 2) := by
     unfold windingAmp
     simp only [Nat.cast_one, neg_mul, one_mul]
-    exact powerSeq_eigen_modulus_equator (p := p) (by omega) γ
+    convert powerSeq_eigen_modulus_equator (p := p) (by omega) γ using 2
+    ring
   rw [h]
   rw [Real.exp_lt_one_iff]
   have hlog : 0 < Real.log p := by
