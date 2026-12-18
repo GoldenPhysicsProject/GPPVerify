@@ -85,7 +85,7 @@ theorem norm_wOf_lt_one_iff (s : ℂ) (h1 : s ≠ 1) :
     constructor
     · intro h
       nlinarith [h, norm_nonneg s, norm_nonneg (1 - s),
-        mul_pos (sub_pos.mpr h) (show (0:ℝ) < ‖s‖ + ‖1 - s‖ by positivity)]
+        mul_pos (sub_pos.mpr h) (add_pos_of_nonneg_of_pos (norm_nonneg s) hpos)]
     · intro h
       by_contra hle
       push_neg at hle
@@ -107,7 +107,7 @@ theorem norm_wOf_gt_one_iff (s : ℂ) (h1 : s ≠ 1) :
     constructor
     · intro h
       nlinarith [h, norm_nonneg s, norm_nonneg (1 - s),
-        mul_pos (sub_pos.mpr h) (show (0:ℝ) < ‖1 - s‖ + ‖s‖ by positivity)]
+        mul_pos (sub_pos.mpr h) (add_pos_of_pos_of_nonneg hpos (norm_nonneg s))]
     · intro h
       by_contra hle
       push_neg at hle
