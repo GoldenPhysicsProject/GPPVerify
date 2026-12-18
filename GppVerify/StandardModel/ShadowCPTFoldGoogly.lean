@@ -447,21 +447,26 @@ theorem quadrant_shadow {s : ℂ} (hre : s.re ≠ 1 / 2) (him : s.im ≠ 0) :
     quadrant (shadow s) = (!(quadrant s).1, !(quadrant s).2) := by
   have hre' : (1 / 2 < (shadow s).re) ↔ ¬ (1 / 2 < s.re) := by
     simp only [shadow, Complex.sub_re, Complex.one_re]
-    constructor <;> intro h <;> linarith [hre]
+    constructor
+    · intro h; linarith
+    · intro h
+      by_contra hc
+      exact hre (by linarith [le_of_not_gt h, le_of_not_gt hc])
   have him' : (shadow s).im = -s.im := by simp [shadow]
   have e1 : decide (1 / 2 < (shadow s).re) = !(decide (1 / 2 < s.re)) := by
     by_cases h : 1 / 2 < s.re
     · have h' : ¬ (1 / 2 < (shadow s).re) := by
         rw [hre']; exact not_not_intro h
-      simp [h, h']
+      rw [decide_eq_false h', decide_eq_true h]; rfl
     · have h' : 1 / 2 < (shadow s).re := hre'.mpr h
-      simp [h, h']
+      rw [decide_eq_true h', decide_eq_false h]; rfl
   have e2 : decide (0 < (shadow s).im) = !(decide (0 < s.im)) := by
     by_cases h : 0 < s.im
     · have h' : ¬ (0 < (shadow s).im) := by rw [him']; linarith
-      simp [h, h']
-    · have h' : 0 < (shadow s).im := by rw [him']; linarith [him]
-      simp [h, h']
+      rw [decide_eq_false h', decide_eq_true h]; rfl
+    · have hlt : s.im < 0 := lt_of_le_of_ne (le_of_not_gt h) him
+      have h' : 0 < (shadow s).im := by rw [him']; linarith
+      rw [decide_eq_true h', decide_eq_false h]; rfl
   simp only [quadrant]
   exact Prod.ext e1 e2
 
@@ -474,16 +479,20 @@ theorem quadrant_shadow_conj {s : ℂ} (hre : s.re ≠ 1 / 2) :
   have hre' : (1 / 2 < (shadow ((starRingEnd ℂ) s)).re) ↔
       ¬ (1 / 2 < s.re) := by
     simp only [shadow, Complex.sub_re, Complex.one_re, Complex.conj_re]
-    constructor <;> intro h <;> linarith [hre]
+    constructor
+    · intro h; linarith
+    · intro h
+      by_contra hc
+      exact hre (by linarith [le_of_not_gt h, le_of_not_gt hc])
   have him' : (shadow ((starRingEnd ℂ) s)).im = s.im := by simp [shadow]
   have e1 : decide (1 / 2 < (shadow ((starRingEnd ℂ) s)).re) =
       !(decide (1 / 2 < s.re)) := by
     by_cases h : 1 / 2 < s.re
     · have h' : ¬ (1 / 2 < (shadow ((starRingEnd ℂ) s)).re) := by
         rw [hre']; exact not_not_intro h
-      simp [h, h']
+      rw [decide_eq_false h', decide_eq_true h]; rfl
     · have h' : 1 / 2 < (shadow ((starRingEnd ℂ) s)).re := hre'.mpr h
-      simp [h, h']
+      rw [decide_eq_true h', decide_eq_false h]; rfl
   have e2 : decide (0 < (shadow ((starRingEnd ℂ) s)).im) =
       decide (0 < s.im) := by rw [him']
   simp only [quadrant]
@@ -497,10 +506,13 @@ theorem quadrant_conj {s : ℂ} (him : s.im ≠ 0) :
   have e2 : decide (0 < ((starRingEnd ℂ) s).im) =
       !(decide (0 < s.im)) := by
     by_cases h : 0 < s.im
-    · have h' : ¬ (0 < ((starRingEnd ℂ) s).im) := by simp; linarith
-      simp [h, h']
-    · have h' : 0 < ((starRingEnd ℂ) s).im := by simp; linarith [him]
-      simp [h, h']
+    · have himc : ((starRingEnd ℂ) s).im = -s.im := by simp
+      have h' : ¬ (0 < ((starRingEnd ℂ) s).im) := by rw [himc]; linarith
+      rw [decide_eq_false h', decide_eq_true h]; rfl
+    · have himc : ((starRingEnd ℂ) s).im = -s.im := by simp
+      have hlt : s.im < 0 := lt_of_le_of_ne (le_of_not_gt h) him
+      have h' : 0 < ((starRingEnd ℂ) s).im := by rw [himc]; linarith
+      rw [decide_eq_true h', decide_eq_false h]; rfl
   simp only [quadrant]
   exact Prod.ext e1 e2
 
