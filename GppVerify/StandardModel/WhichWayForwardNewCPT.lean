@@ -90,9 +90,18 @@ theorem zitter_h_alternation (l : Lab) :
     sgn (flipH l).2.2 = -sgn l.2.2 := by
   revert l; decide
 
+/-- The label flip of this module is the label map of Daniel's CPT operator
+in `WWIFOperatorCarrier`, so the operator packaging there
+(`GppWWIFCarrier.daniel_cpt_operator`) is the operator form of
+`cpt_three_label_flip`: antilinear, antiunitary, `χ` invariant, parity the
+visible residue, separated from Wigner's `T` and from the historical `Θ`. -/
+theorem cptFlip_eq_cptLabel (l : Lab) : cptFlip l = GppWWIFCarrier.cptLabel l := by
+  revert l; decide
+
 end GppWWIFNewCPT
 
 #print axioms GppWWIFNewCPT.cpt_three_label_flip
 #print axioms GppWWIFNewCPT.cp_is_nothing
 #print axioms GppWWIFNewCPT.horizon_t_flip
 #print axioms GppWWIFNewCPT.zitter_h_alternation
+#print axioms GppWWIFNewCPT.cptFlip_eq_cptLabel
