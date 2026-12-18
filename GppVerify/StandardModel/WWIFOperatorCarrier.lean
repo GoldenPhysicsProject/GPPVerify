@@ -294,7 +294,7 @@ theorem daniel_cpt_operator (ψ φ : Carrier) (c : ℂ) :
     cptLabel (true, true, false) = (false, false, true) ∧
     (∃ l : Lab, cptLabel l ≠ wignerLabel l) ∧
     (∃ l : Lab, cptLabel l ≠ flipH (flipT l)) :=
-  ⟨fun l => rfl, danielCPT_chi_invariant, danielCPT_parity_residue,
+  ⟨fun _l => rfl, danielCPT_chi_invariant, danielCPT_parity_residue,
    danielCPT_smul c ψ, danielCPT_antiunitary ψ φ, danielCPT_sq ψ,
    danielCPT_second_hologram, danielCPT_ne_wignerLabel, danielCPT_ne_thetaLabel⟩
 
