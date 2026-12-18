@@ -34,7 +34,7 @@ theorem wOf_shadow (s : ℂ) (hs : s ≠ 0) (h1 : s ≠ 1) :
     wOf (1 - s) = 1 / wOf s := by
   unfold wOf
   field_simp
-  ring
+  exact mul_inv_cancel₀ hs
 
 /-- `s = 0` maps to the origin. -/
 theorem wOf_zero : wOf 0 = 0 := by simp [wOf]
@@ -51,8 +51,16 @@ theorem norm_eq_iff_re_half (s : ℂ) :
       have h2 : ‖s‖ ^ 2 = ‖1 - s‖ ^ 2 := by
         rw [← Complex.normSq_eq_norm_sq, ← Complex.normSq_eq_norm_sq]
         exact h
-      have := sq_eq_sq (norm_nonneg s) (norm_nonneg (1 - s))
-      exact this.mp h2
+      rcases (sq_eq_sq_iff_eq_or_eq_neg).mp h2 with h3 | h3
+      · exact h3
+      · have h4 : ‖s‖ + ‖1 - s‖ = 0 := by linarith
+        have h5 : ‖s‖ = 0 :=
+          (add_eq_zero_iff_of_nonneg (norm_nonneg s)
+            (norm_nonneg (1 - s))).mp h4 |>.1
+        have h6 : ‖1 - s‖ = 0 :=
+          (add_eq_zero_iff_of_nonneg (norm_nonneg s)
+            (norm_nonneg (1 - s))).mp h4 |>.2
+        rw [h5, h6]
   rw [h]
   simp [Complex.normSq_apply, Complex.sub_re, Complex.sub_im]
   constructor <;> intro h <;> linarith [h]
@@ -61,8 +69,8 @@ theorem norm_eq_iff_re_half (s : ℂ) :
 theorem norm_wOf_eq_one_iff (s : ℂ) (h1 : s ≠ 1) :
     ‖wOf s‖ = 1 ↔ s.re = 1 / 2 := by
   unfold wOf
-  rw [norm_div, div_eq_one_iff_eq (by
-    simp [sub_ne_zero, h1])]
+  rw [norm_div, div_eq_one_iff_eq
+    (norm_ne_zero_iff.mpr (sub_ne_zero.mpr (Ne.symm h1)))]
   exact norm_eq_iff_re_half s
 
 /-- Interior is the left half-plane. -/
@@ -76,11 +84,12 @@ theorem norm_wOf_lt_one_iff (s : ℂ) (h1 : s ≠ 1) :
   have hsq : ‖s‖ < ‖1 - s‖ ↔ ‖s‖ ^ 2 < ‖1 - s‖ ^ 2 := by
     constructor
     · intro h
-      exact pow_lt_pow_left h (norm_nonneg s) (by norm_num)
+      nlinarith [h, norm_nonneg s, norm_nonneg (1 - s),
+        mul_pos (sub_pos.mpr h) (show (0:ℝ) < ‖s‖ + ‖1 - s‖ by positivity)]
     · intro h
       by_contra hle
       push_neg at hle
-      exact not_lt.mpr (pow_le_pow_left (norm_nonneg (1 - s)) hle 2) h
+      nlinarith [hle, norm_nonneg s, norm_nonneg (1 - s), h]
   rw [hsq, ← Complex.normSq_eq_norm_sq, ← Complex.normSq_eq_norm_sq]
   simp [Complex.normSq_apply, Complex.sub_re, Complex.sub_im]
   constructor <;> intro h <;> nlinarith [h]
@@ -97,11 +106,12 @@ theorem norm_wOf_gt_one_iff (s : ℂ) (h1 : s ≠ 1) :
   have hsq : ‖1 - s‖ < ‖s‖ ↔ ‖1 - s‖ ^ 2 < ‖s‖ ^ 2 := by
     constructor
     · intro h
-      exact pow_lt_pow_left h (norm_nonneg (1 - s)) (by norm_num)
+      nlinarith [h, norm_nonneg s, norm_nonneg (1 - s),
+        mul_pos (sub_pos.mpr h) (show (0:ℝ) < ‖1 - s‖ + ‖s‖ by positivity)]
     · intro h
       by_contra hle
       push_neg at hle
-      exact not_lt.mpr (pow_le_pow_left (norm_nonneg s) hle 2) h
+      nlinarith [hle, norm_nonneg s, norm_nonneg (1 - s), h]
   rw [hsq, ← Complex.normSq_eq_norm_sq, ← Complex.normSq_eq_norm_sq]
   simp [Complex.normSq_apply, Complex.sub_re, Complex.sub_im]
   constructor <;> intro h <;> nlinarith [h]
@@ -114,7 +124,7 @@ theorem haar_density_inversion (w : ℂ) (hw : w ≠ 0) :
     (1 / ‖1 / w‖ ^ 2) * (1 / ‖w‖ ^ 4) = 1 / ‖w‖ ^ 2 := by
   rw [norm_div, norm_one]
   field_simp
-  ring
+  exact mul_inv_cancel₀ hs
 
 /-- Spread operator: the adjoint-side correspondence of
 decimation. `(S_p a)(m) = a(m/p)` when `p ∣ m`, else `0`. -/
@@ -141,7 +151,7 @@ theorem spread_decimate_apply (p : ℕ) (hp : 0 < p) (a : ℕ → ℂ)
       if p ∣ m then a m else 0 := by
   by_cases hm : p ∣ m
   · obtain ⟨k, hk⟩ := hm
-    simp [spread, decimate, hm, hk, Nat.mul_div_cancel_left k hp]
+    simp [spread, decimate, hk, Nat.mul_div_cancel_left k hp]
   · simp [spread, hm]
 
 end GppDiskHaarInversion
