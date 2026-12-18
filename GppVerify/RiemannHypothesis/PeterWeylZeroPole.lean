@@ -48,7 +48,7 @@ open scoped BigOperators ComplexConjugate
 
 namespace GppPeterWeylZeroPole
 
-open GppFinitePeterWeyl
+open GppFinitePeterWeyl MeasureTheory
 
 variable {α : Type*} [AddCommGroup α] [Fintype α]
 
@@ -59,8 +59,10 @@ inversion on the unit circle. -/
 theorem coeff_inversion (f : α → ℂ) (ψ : AddChar α ℂ) :
     coeff (fun a => f (-a)) ψ = coeff f ψ⁻¹ := by
   unfold coeff
-  rw [← Finset.expect_equiv (Equiv.neg α)]
-  refine Finset.expect_congr rfl (fun a _ => ?_)
+  symm
+  refine Fintype.expect_equiv (Equiv.neg α)
+    (fun a => conj (ψ⁻¹ a) * f a)
+    (fun a => conj (ψ a) * f (-a)) (fun a => ?_)
   simp [Equiv.neg_apply, AddChar.inv_apply]
 
 /-- The Haar norm is unchanged by inversion: Peter–Weyl at the
@@ -68,8 +70,10 @@ zero pole and Peter–Weyl at the infinity pole have the same
 Plancherel mass. -/
 theorem plancherel_inversion (f : α → ℂ) :
     𝔼 a, conj (f (-a)) * f (-a) = 𝔼 a, conj (f a) * f a := by
-  rw [← Finset.expect_equiv (Equiv.neg α)]
-  refine Finset.expect_congr rfl (fun a _ => ?_)
+  symm
+  refine Fintype.expect_equiv (Equiv.neg α)
+    (fun a => conj (f a) * f a)
+    (fun a => conj (f (-a)) * f (-a)) (fun a => ?_)
   simp [Equiv.neg_apply]
 
 /-- The zero mode is fixed by inversion: the trivial-character
