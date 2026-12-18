@@ -1,6 +1,6 @@
 # GPPVerify
 
-The Golden Physics Project's Lean 4 + Mathlib library: **1,710 modules, 13,526
+The Golden Physics Project's Lean 4 + Mathlib library: **1,713 modules, 13,608
 kernel-checked theorems, 0 sorries, 0 custom axioms.** Every merge to `main` is gated
 on the full `lake build`; the only axioms in the tree are Lean's three standard ones
 (propext, Classical.choice, Quot.sound).
@@ -89,7 +89,7 @@ specific, named step, and both are recorded here.
 
 ## What is here
 
-The library holds 1,710 Lean modules. Each major directory carries its own
+The library holds 1,713 Lean modules. Each major directory carries its own
 README with the map of that layer; this section is the index of them.
 
 - **The dictionary itself.** Shadow/functional-equation identification, dilation-unitarity
@@ -259,7 +259,7 @@ Blueprint: `pip install leanblueprint && cd blueprint && leanblueprint build`. T
 
 | Directory | Files | Contents |
 |---|---|---|
-| `GppVerify/RiemannHypothesis/` | 989 | [the RH programme](GppVerify/RiemannHypothesis/README.md): functional equation, Tate layer, explicit formula, Weil positivity reductions, certificates |
+| `GppVerify/RiemannHypothesis/` | 990 | [the RH programme](GppVerify/RiemannHypothesis/README.md): functional equation, Tate layer, explicit formula, Weil positivity reductions, certificates |
 | `GppVerify/CelestialHolography/` | 345 | [the celestial side](GppVerify/CelestialHolography/README.md): shadow transform, principal series, Penrose and ambitwistor geometry |
 | `GppVerify/StandardModel/` | 144 | [the Standard Model sector](GppVerify/StandardModel/README.md): CPT and orientation, charge, Pati–Salam |
 | `GppVerify/QuantumGravity/` | 53 | [quantum gravity](GppVerify/QuantumGravity/README.md): causal diamonds, equator thermodynamics, Fisher geometry |
@@ -273,7 +273,7 @@ Blueprint: `pip install leanblueprint && cd blueprint && leanblueprint build`. T
 | `GppVerify/QuantumInformation/` | 4 | quantum information sectors |
 | `GppVerify/QuantumFieldTheory/` | 12 | QFT sectors |
 | `GppVerify/ThreadS/`, `ThreadHT/`, `ThreadWeilSemibound/` | 2 | self-contained research threads |
-| `GppVerify/Certificates/`, `StringTheory/`, `YangMills/` | 14 | single-file sectors |
+| `GppVerify/Certificates/`, `StringTheory/`, `YangMills/` | 16 | single-file sectors |
 | `discovery/` | | exploratory notes that sit next to the Lean threads they feed |
 | `docs/` | | [dated working notes](docs/README.md), and the [Tate guide](docs/TATE-GUIDE.md) |
 | `blueprint/` | | the technical blueprint source |

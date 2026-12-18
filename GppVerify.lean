@@ -2585,6 +2585,12 @@ import GppVerify.RiemannHypothesis.WindowBall
 import GppVerify.NoGo.BoundaryU2PontryaginDensity
 import GppVerify.YangMills.QuaternionicHopfClutching
 import GppVerify.YangMills.SU3HolonomyGeneration
+-- YM continuum lane Y2/Y6a: Haar/gauge averaging projection (normalized Haar
+-- load-bearing, unnormalized P^2 = mass • P trap) and the Schur-complement
+-- gap certificate with constant min(s,d)/(1+b/d)^2, hidden-mode and
+-- non-normal controls. Finite layers; no continuum claim.
+import GppVerify.YangMills.HaarGaugeProjection
+import GppVerify.YangMills.SchurComplementGapCertificate
 import GppVerify.NoGo.ShadowSectorNoSelector
 import GppVerify.Upstream.DigammaVerticalBounds4
 import GppVerify.RiemannHypothesis.OddFaceSineAtoms
@@ -2948,4 +2954,5 @@ import GppVerify.StringTheory.CelestialOPEResidues
 import GppVerify.YangMills.TransferMatrixGap
 import GppVerify.StringTheory.UniversalityCouplingFalsifier
 import GppVerify.RiemannHypothesis.SewingFormSpec
+import GppVerify.RiemannHypothesis.FarBumpMomentCancellation
 import GppVerify.RiemannHypothesis.SewingAdjunctionIndependence
