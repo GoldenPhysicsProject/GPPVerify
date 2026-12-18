@@ -50,7 +50,7 @@ def eulerCoeff (p : ℕ) (κ : ℂ) : ℂ :=
 
 /-- On the fixed line the coefficient modulus is `p^{-1/2}`,
 independent of the ordinate `τ`. -/
-theorem eulerCoeff_kappa_abs {p : ℕ} (hp : 0 < p) (τ : ℝ) :
+theorem eulerCoeff_kappa_abs {p : ℕ} (_hp : 0 < p) (τ : ℝ) :
     ‖eulerCoeff p (kappa τ)‖ =
       Real.exp (-(Real.log p) / 2) := by
   unfold eulerCoeff kappa
