@@ -34,7 +34,7 @@ theorem wOf_shadow (s : ℂ) (hs : s ≠ 0) (h1 : s ≠ 1) :
     wOf (1 - s) = 1 / wOf s := by
   unfold wOf
   field_simp
-  exact mul_inv_cancel₀ hs
+  simp [div_self hs]
 
 /-- `s = 0` maps to the origin. -/
 theorem wOf_zero : wOf 0 = 0 := by simp [wOf]
@@ -124,7 +124,6 @@ theorem haar_density_inversion (w : ℂ) (hw : w ≠ 0) :
     (1 / ‖1 / w‖ ^ 2) * (1 / ‖w‖ ^ 4) = 1 / ‖w‖ ^ 2 := by
   rw [norm_div, norm_one]
   field_simp
-  exact mul_inv_cancel₀ hs
 
 /-- Spread operator: the adjoint-side correspondence of
 decimation. `(S_p a)(m) = a(m/p)` when `p ∣ m`, else `0`. -/
