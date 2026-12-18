@@ -2947,3 +2947,4 @@ import GppVerify.RiemannHypothesis.PrimeDefectEigen
 import GppVerify.RiemannHypothesis.DecimationOperators
 import GppVerify.RiemannHypothesis.DiskHaarInversion
 import GppVerify.RiemannHypothesis.HemispherePair
+import GppVerify.RiemannHypothesis.JointEigenfunction
