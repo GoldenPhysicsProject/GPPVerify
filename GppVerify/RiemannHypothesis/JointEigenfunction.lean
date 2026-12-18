@@ -47,7 +47,6 @@ theorem powerSeq_eigen (κ : ℂ) {p : ℕ} (hp : 1 ≤ p) :
     rw [Nat.cast_mul, Real.log_mul (by positivity) (by positivity)]
     push_cast
     rw [mul_add, neg_mul, Complex.exp_add]
-    ring
 
 /-- At the equator label `κ = 1/2 + iγ` the eigenvalue modulus
 is `p^{-1/2}` exactly, independent of `γ`: the tempered phase
@@ -65,8 +64,9 @@ theorem phase_tempered (p : ℕ) (γ : ℝ) :
       (Real.log p : ℂ))) := by
   unfold Tempered
   rw [Complex.norm_exp]
-  simp [Complex.mul_re, Complex.neg_re, Complex.I_re, Complex.I_im,
+  simp only [Complex.mul_re, Complex.neg_re, Complex.I_re, Complex.I_im,
     Complex.ofReal_re, Complex.ofReal_im]
+  ring
 
 /-- Joint diagonalization, stated whole: one sequence, every
 prime defect, scalar action. The spectral basis is the family
