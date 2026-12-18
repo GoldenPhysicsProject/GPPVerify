@@ -56,12 +56,10 @@ theorem eulerCoeff_kappa_abs {p : ℕ} (hp : 0 < p) (τ : ℝ) :
   unfold eulerCoeff kappa
   rw [Complex.norm_exp]
   congr 1
-  have hlog : ((Real.log p : ℝ) : ℂ) = Complex.log (p : ℂ) := by
-    rw [Complex.ofReal_log (by exact_mod_cast hp.le)]
-    norm_cast
-  simp [Complex.mul_re, Complex.neg_re, Complex.add_re,
+  simp only [Complex.mul_re, Complex.neg_re, Complex.add_re,
     Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im,
-    Complex.log_re, Complex.log_im, Complex.ofReal_arg]
+    Complex.one_re, Complex.one_im]
+  ring
 
 /-- At `p = 2`, `τ = 0`: coefficient is `exp(-(log 2)/2) = 1/√2`
 in modulus, the first screening strength. -/
@@ -78,7 +76,7 @@ theorem eulerCoeff_shadow_conj (p : ℕ) (τ : ℝ) :
   unfold eulerCoeff kappa
   rw [← Complex.exp_conj]
   congr 1
-  apply Complex.ext <;> simp <;> ring
+  apply Complex.ext <;> simp only [Complex.mul_re, Complex.mul_im, Complex.neg_re, Complex.neg_im, Complex.add_re, Complex.add_im, Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im, Complex.conj_re, Complex.conj_im] <;> ring
 
 end GppPrimeScreeningOnset
 
