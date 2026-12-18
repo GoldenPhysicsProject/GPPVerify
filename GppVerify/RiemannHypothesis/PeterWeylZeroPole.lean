@@ -5,6 +5,7 @@ Authors: Daniel Toupin (with AI assistance from Turbo)
 -/
 import GppVerify.RiemannHypothesis.FinitePeterWeyl
 import GppVerify.RiemannHypothesis.DiskHaarInversion
+import Mathlib.Analysis.Fourier.AddCircle
 
 /-!
 # Peter–Weyl at the zero pole
@@ -141,6 +142,23 @@ theorem interior_exterior_exchange (w : ℂ) (hw : w ≠ 0) :
     ‖w‖ < 1 ↔ 1 < ‖w⁻¹‖ := by
   rw [norm_inv]
   exact (one_lt_inv₀ (norm_pos_iff.mpr hw)).symm
+
+/-- Peter–Weyl on the unit circle itself: the characters
+`fourier n`, `n : ℤ`, form a Hilbert basis of `L²` of the circle
+for normalized Haar measure. This is the compact group carrying
+the decomposition at both poles; inversion exchanges the labels
+`n` and `-n` and fixes the zero mode. -/
+noncomputable def circlePeterWeylBasis (T : ℝ) [Fact (0 < T)] :
+    HilbertBasis ℤ ℂ (Lp ℂ 2 (AddCircle.haarAddCircle (T := T))) :=
+  fourierBasis (T := T)
+
+/-- The zero mode on the circle is the Haar average: evaluation at
+the zero pole and evaluation at the infinity pole extract this
+same coefficient in the two inverted charts. -/
+theorem circle_zero_mode_eq_haar_average (T : ℝ) [Fact (0 < T)]
+    (f : AddCircle T → ℂ) :
+    fourierCoeff f 0 = ∫ t, f t ∂(AddCircle.haarAddCircle (T := T)) := by
+  simp [fourierCoeff]
 
 end GppPeterWeylZeroPole
 
