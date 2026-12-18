@@ -2951,3 +2951,7 @@ import GppVerify.StringTheory.OctonionBridge
 import GppVerify.StringTheory.CelestialGaussianFalsifier
 import GppVerify.StringTheory.CelestialOPECoefficient
 import GppVerify.StringTheory.CelestialOPEResidues
+import GppVerify.YangMills.TransferMatrixGap
+import GppVerify.StringTheory.UniversalityCouplingFalsifier
+import GppVerify.RiemannHypothesis.SewingFormSpec
+import GppVerify.RiemannHypothesis.FarBumpMomentCancellation
