@@ -10,7 +10,7 @@ import Mathlib.Tactic
 # Which Way Is Forward: the three-label CPT flip
 
 WWIF v32 label backing (Daniel, 2026-12-12), in Daniel's names throughout:
-the three labels are `(q, t, h)` with `q = C`, `h = P`, `t = T`, and the
+the three labels are `(q, t, h)` with `q = C`, `h = P`, and little `t` is the `t` in CPT (big `T` is thermodynamic reversal, a different operation), and the
 presented charge is `χ = q t`. The label carrier and single flips are those
 of `WWIFOperatorCarrier`; this module states the four label theorems of the
 v32 text on that carrier:
@@ -90,9 +90,18 @@ theorem zitter_h_alternation (l : Lab) :
     sgn (flipH l).2.2 = -sgn l.2.2 := by
   revert l; decide
 
+/-- The label flip of this module is the label map of Daniel's CPT operator
+in `WWIFOperatorCarrier`, so the operator packaging there
+(`GppWWIFCarrier.daniel_cpt_operator`) is the operator form of
+`cpt_three_label_flip`: antilinear, antiunitary, `χ` invariant, parity the
+visible residue, separated from Wigner's `T` and from the historical `Θ`. -/
+theorem cptFlip_eq_cptLabel (l : Lab) : cptFlip l = GppWWIFCarrier.cptLabel l := by
+  revert l; decide
+
 end GppWWIFNewCPT
 
 #print axioms GppWWIFNewCPT.cpt_three_label_flip
 #print axioms GppWWIFNewCPT.cp_is_nothing
 #print axioms GppWWIFNewCPT.horizon_t_flip
 #print axioms GppWWIFNewCPT.zitter_h_alternation
+#print axioms GppWWIFNewCPT.cptFlip_eq_cptLabel

@@ -2971,4 +2971,5 @@ import GppVerify.RiemannHypothesis.DiskHaarInversion
 import GppVerify.RiemannHypothesis.HemispherePair
 import GppVerify.RiemannHypothesis.JointEigenfunction
 import GppVerify.RiemannHypothesis.BoundaryCPTOrbit
+import GppVerify.StandardModel.ShadowCPTFoldGoogly
 import GppVerify.RiemannHypothesis.PeterWeylZeroPole
