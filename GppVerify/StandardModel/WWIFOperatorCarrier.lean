@@ -89,7 +89,11 @@ def Theta (ψ : Carrier) : Carrier := Phat (Tg ψ)
 
 /-- **Daniel's `t` operator**: sheet exchange and arrow flip, `flipT` with conjugation.
 Not Wigner's `T` (`TW` below holds `χ` and `h` fixed; Daniel's `t` is one leg of the
-simultaneous CPT flip and reverses the helicity reading with the parity label). -/
+simultaneous CPT flip and reverses the helicity reading with the parity label).
+The fold is not a second time dimension: it is the other end of the same time
+dimension, the past of one side the future of the other, both futures the
+other's past; the second forwards actually is backwards, hence the
+antiunitary reading. -/
 def danielT (ψ : Carrier) : Carrier := Tg ψ
 
 /-- **Daniel's CPT label map**: `(q, t, h) ↦ (-q, -t, -h)`, `q = C`, `h = P`, and little `t` is the `t` in CPT (big `T` is thermodynamic reversal, a different operation). -/
