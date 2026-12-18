@@ -293,9 +293,37 @@ theorem coeff_eq_zeta {α : ℕ → ℂ} {τ : ℝ} (h2 : GlobalCompat α τ) (h
   rw [levels_two_three h2 h3 hp]
   simp
 
+/-! ### Attaching the local layer to the form's coefficients -/
+
+/-- **The coefficient sitting in `w_N` at a prime power.** For a prime `p` and `k ≥ 1`,
+`Λ(p^k)/√(p^k) = (log p) p^{−k/2}`, which is the level-3 local coefficient `localCoeff 1 p k`. -/
+theorem pc_prime_pow {p : ℕ} (hp : p.Prime) {k : ℕ} (hk : 1 ≤ k) :
+    pc (p ^ k) = localCoeff 1 p k := by
+  unfold pc localCoeff
+  have hp0 : (0 : ℝ) < p := by exact_mod_cast hp.pos
+  rw [ArithmeticFunction.vonMangoldt_apply_pow (by omega), ArithmeticFunction.vonMangoldt_apply_prime hp,
+    one_pow, Complex.one_re, mul_one]
+  rw [Nat.cast_pow, Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul hp0.le,
+    div_eq_mul_inv, ← Real.rpow_neg (by positivity)]
+  congr 2
+  ring
+
+/-- The prime-power coefficient of `w_N` is the `θ = 0` (`ζ`) coefficient. -/
+theorem pc_prime_pow_eq_theta_zero {p : ℕ} (hp : p.Prime) {k : ℕ} (hk : 1 ≤ k) :
+    pc (p ^ k) = thetaCoeff 0 p k := by
+  rw [pc_prime_pow hp hk]
+  unfold localCoeff thetaCoeff
+  simp
+
+/-- Under levels 2 and 3 the local coefficient equals the coefficient `pc (p^k)` of `w_N`. -/
+theorem coeff_eq_pc {α : ℕ → ℂ} {τ : ℝ} (h2 : GlobalCompat α τ) (h3 : ArchTrivial τ)
+    {p : ℕ} (hp : p.Prime) {k : ℕ} (hk : 1 ≤ k) : localCoeff (α p) p k = pc (p ^ k) := by
+  rw [coeff_eq_zeta h2 h3 hp k, pc_prime_pow_eq_theta_zero hp hk]
+
 end GppSewingFormSpec
 
 #print axioms GppSewingFormSpec.Qspec_eq_Qlag
 #print axioms GppSewingFormSpec.Qspec_consistent
 #print axioms GppSewingFormSpec.wN_polyBdd
 #print axioms GppSewingFormSpec.real_theta_excluded
+#print axioms GppSewingFormSpec.coeff_eq_pc
