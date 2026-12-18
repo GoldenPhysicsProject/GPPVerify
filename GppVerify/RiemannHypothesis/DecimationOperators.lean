@@ -34,7 +34,9 @@ theorem decimate_apply (p : ℕ) (a : ℕ → ℂ) (n : ℕ) :
 theorem decimate_comp (p q : ℕ) (a : ℕ → ℂ) :
     decimate p (decimate q a) = decimate (p * q) a := by
   funext n
-  simp [decimate, mul_assoc]
+  simp only [decimate]
+  congr 1
+  ring
 
 /-- Decimations commute: the finite Hecke shadow. -/
 theorem decimate_comm (p q : ℕ) (a : ℕ → ℂ) :
