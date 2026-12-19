@@ -47,7 +47,6 @@ theorem reflectR_eq_self_iff (x : ℝ × ℝ) :
 theorem reflectR_diff (x : ℝ × ℝ) :
     (reflectR x).1 - (reflectR x).2 = -(x.1 - x.2) := by
   simp [reflectR]
-  ring
 
 /-- Sum coordinate fixed under R: diagonal content. -/
 theorem reflectR_sum (x : ℝ × ℝ) :
