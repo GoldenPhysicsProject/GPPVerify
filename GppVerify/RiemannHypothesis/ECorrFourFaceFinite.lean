@@ -50,11 +50,14 @@ theorem shadowFace_eq_self_iff (F : FourFace) :
     shadowFace F = F ↔ F.archimedean = F.prime := by
   constructor
   · intro h
-    have := congrArg FourFace.archimedean h
-    exact this
+    have h1 := congrArg FourFace.archimedean h
+    simp only [shadowFace] at h1
+    exact h1.symm
   · intro h
-    cases F
-    simp [shadowFace, h]
+    cases F with
+    | mk d a pr =>
+        simp only [] at h
+        simp [shadowFace, h, h.symm]
 
 /-- On the equator e_corr is the diagonal alone: faces
 cancel, positivity is diagonal positivity. -/
