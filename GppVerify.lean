@@ -2970,6 +2970,7 @@ import GppVerify.RiemannHypothesis.PrimeDefectEigen
 import GppVerify.RiemannHypothesis.DecimationOperators
 import GppVerify.RiemannHypothesis.DiskHaarInversion
 import GppVerify.RiemannHypothesis.HemispherePair
+import GppVerify.RiemannHypothesis.PeterWeylCompactificationSchema
 import GppVerify.RiemannHypothesis.JointEigenfunction
 import GppVerify.RiemannHypothesis.BoundaryCPTOrbit
 import GppVerify.StandardModel.ShadowCPTFoldGoogly
