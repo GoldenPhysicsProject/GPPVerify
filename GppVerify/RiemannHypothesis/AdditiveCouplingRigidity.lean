@@ -21,17 +21,24 @@ This module records the elementary arithmetic of that coupling.
 ## Results
 
 * `eq_one_of_compMult_unimodular_traceClass` (Theorem 1): `CompMult α`, `Unimodular α` and
-  `TraceClassShiftComm α` together give `α m = 1` for every `m ≥ 1`. In particular the
-  dilation line `n ↦ n^{iτ}`, `τ ≠ 0`, lies outside the class cut out by these three
-  hypotheses.
+  `TraceClassShiftComm α` together give `α m = 1` for every `m ≥ 1`. The dilation line
+  `n ↦ n^{iτ}`, `τ ≠ 0`, has `CompMult` and `Unimodular` and is not identically `1`, so the
+  summability hypothesis is what separates it from the conclusion.
 * `conj_phase_blind`: conjugating an operator by `c • U` returns the conjugation by `U`, for
   every nonzero scalar `c`. Couplings built from inner conjugation alone therefore cannot
   detect a scalar phase.
-* `exists_unimodular_traceClass_not_one`, `exists_compMult_traceClass_not_unimodular`,
-  `mTau_compMult_unimodular_not_one` (Theorem 3): each of the three hypotheses of
-  Theorem 1 is needed, with an explicit sequence that satisfies the other two.
+* `exists_unimodular_traceClass_not_one` and `exists_compMult_traceClass_not_unimodular`
+  (Theorem 3, parts a and b): the multiplicativity hypothesis and the unimodularity hypothesis
+  are each needed, with an explicit sequence that satisfies the other two hypotheses and is not
+  identically `1`.
 * `eq_one_of_periodic_compMult` (Theorem 4): a completely multiplicative sequence with
   `α q ≠ 0` and `α (n + q) = λ α n`, `λ ≠ 0`, has `λ = 1` and is identically `1`.
+  `eq_one_of_periodic_compMult_of_two_le` removes the hypothesis `λ ≠ 0` for `2 ≤ q`, and
+  `exists_periodic_compMult_q_one_lam_zero` shows it is needed at `q = 1`.
+
+`TraceClassShiftComm` is a summability condition on the differences `α (n+1) - α n`; the
+identification with the trace class for the weighted shift on `ℓ²(ℕ_{>0})` is the reading of
+the condition, and no operator is constructed here.
 -/
 
 namespace GppAdditiveCoupling
@@ -46,8 +53,9 @@ def CompMult (α : ℕ → ℂ) : Prop :=
 def Unimodular (α : ℕ → ℂ) : Prop :=
   ∀ n : ℕ, 1 ≤ n → ‖α n‖ = 1
 
-/-- The shift commutator `[U_α, S]` on `ℓ²(ℕ_{>0})` is trace class: the weighted-shift weights
-`‖α (n+1) - α n‖` are summable. -/
+/-- The weighted-shift weights `‖α (n+1) - α n‖` of `[U_α, S]` on `ℓ²(ℕ_{>0})` are summable.
+This summability condition is the trace-class condition read through the weighted shift; no
+operator is constructed in this module. -/
 def TraceClassShiftComm (α : ℕ → ℂ) : Prop :=
   Summable (fun n : ℕ => ‖α (n + 2) - α (n + 1)‖)
 
@@ -95,7 +103,7 @@ theorem conj_phase_blind {V : Type*} [AddCommGroup V] [Module ℂ V]
     smul_smul]
   rw [inv_mul_cancel₀ hc, one_smul]
 
-/-! ### Theorem 3: the three hypotheses are independent -/
+/-! ### Theorem 3: multiplicativity and unimodularity are each needed -/
 
 /-- `‖exp (i a) - exp (i b)‖ ≤ |a - b|` for real `a b`. -/
 theorem norm_exp_I_sub_le (a b : ℝ) :
@@ -136,22 +144,40 @@ theorem abs_inv_diff_le (n : ℕ) :
   · rw [sub_nonneg]
     exact one_div_le_one_div_of_le h1 (by linarith)
 
-/-- Dropping complete multiplicativity: `n ↦ exp (i / n)` is unimodular with trace-class shift
-commutator, is not completely multiplicative, and is not identically `1`. -/
+/-- Dropping complete multiplicativity: `n ↦ exp (i (1 - 1/n))` has `α 1 = 1`, is unimodular
+with trace-class shift commutator, is not identically `1`, and fails complete multiplicativity
+at `4 = 2 * 2`. -/
 theorem exists_unimodular_traceClass_not_one :
-    ∃ α : ℕ → ℂ, Unimodular α ∧ TraceClassShiftComm α ∧ ¬ CompMult α ∧
+    ∃ α : ℕ → ℂ, α 1 = 1 ∧ Unimodular α ∧ TraceClassShiftComm α ∧ ¬ CompMult α ∧
       ∃ m : ℕ, 1 ≤ m ∧ α m ≠ 1 := by
-  refine ⟨fun n => Complex.exp (Complex.I * ((1 / (n : ℝ) : ℝ) : ℂ)), ?_, ?_, ?_, 2, by norm_num, ?_⟩
+  refine ⟨fun n => Complex.exp (Complex.I * ((1 - 1 / (n : ℝ) : ℝ) : ℂ)), by simp, ?_, ?_, ?_,
+    2, by norm_num, ?_⟩
   · intro n _
     exact Complex.norm_exp_I_mul_ofReal _
   · refine Summable.of_nonneg_of_le (fun n => norm_nonneg _) (fun n => ?_) summable_inv_sq_succ
     refine (norm_exp_I_sub_le _ _).trans ?_
-    simpa using abs_inv_diff_le n
-  · rintro ⟨h1, -⟩
-    have h : Complex.exp (Complex.I * ((1 / ((1 : ℕ) : ℝ) : ℝ) : ℂ)) ≠ 1 :=
+    have h := abs_inv_diff_le n
+    rw [abs_sub_comm] at h
+    have e : (1 - 1 / ((n + 2 : ℕ) : ℝ)) - (1 - 1 / ((n + 1 : ℕ) : ℝ)) =
+        1 / ((n + 1 : ℕ) : ℝ) - 1 / ((n + 2 : ℕ) : ℝ) := by ring
+    simpa [e] using h
+  · rintro ⟨-, h⟩
+    have h22 := h 2 2 (by norm_num) (by norm_num)
+    rw [← Complex.exp_add] at h22
+    have e1 : Complex.exp (Complex.I * ((1 / 4 : ℝ) : ℂ)) = 1 := by
+      have : Complex.exp (Complex.I * ((1 / 4 : ℝ) : ℂ)) =
+          Complex.exp (Complex.I * ((1 - 1 / ((2 : ℕ) : ℝ) : ℝ) : ℂ) +
+            Complex.I * ((1 - 1 / ((2 : ℕ) : ℝ) : ℝ) : ℂ)) /
+          Complex.exp (Complex.I * ((1 - 1 / ((2 * 2 : ℕ) : ℝ) : ℝ) : ℂ)) := by
+        rw [← Complex.exp_sub]
+        congr 1
+        push_cast
+        ring
+      rw [this, ← h22, div_self (Complex.exp_ne_zero _)]
+    exact exp_I_ne_one (by norm_num) (by linarith [Real.pi_gt_three]) e1
+  · have : Complex.exp (Complex.I * ((1 - 1 / ((2 : ℕ) : ℝ) : ℝ) : ℂ)) ≠ 1 :=
       exp_I_ne_one (by norm_num) (by linarith [Real.pi_gt_three])
-    exact h h1
-  · exact exp_I_ne_one (by norm_num) (by linarith [Real.pi_gt_three])
+    simpa using this
 
 /-- Dropping unimodularity: `n ↦ 1 / n` is completely multiplicative with trace-class shift
 commutator, is not unimodular, and is not identically `1`. -/
@@ -172,82 +198,13 @@ theorem exists_compMult_traceClass_not_unimodular :
     have := congrArg Complex.re h
     simp at this
 
-/-- The dilation line `m_τ n = exp (i τ log n)`. -/
-noncomputable def mTau (τ : ℝ) (n : ℕ) : ℂ :=
-  Complex.exp (Complex.I * ((τ * Real.log n : ℝ) : ℂ))
-
-/-- Dropping the trace-class hypothesis: for `τ ≠ 0` the dilation line `m_τ` is completely
-multiplicative and unimodular, and is not identically `1`. -/
-theorem mTau_compMult_unimodular_not_one {τ : ℝ} (hτ : τ ≠ 0) :
-    CompMult (mTau τ) ∧ Unimodular (mTau τ) ∧ ∃ m : ℕ, 1 ≤ m ∧ mTau τ m ≠ 1 := by
-  refine ⟨⟨by simp [mTau], ?_⟩, fun n _ => Complex.norm_exp_I_mul_ofReal _, ?_⟩
-  · intro m n hm hn
-    have hm' : (m : ℝ) ≠ 0 := by positivity
-    have hn' : (n : ℝ) ≠ 0 := by positivity
-    simp only [mTau]
-    rw [← Complex.exp_add, Nat.cast_mul, Real.log_mul hm' hn']
-    congr 1
-    push_cast
-    ring
-  · by_contra hall
-    push Not at hall
-    -- two consecutive terms both equal to 1 force a nonzero small phase to equal 1
-    obtain ⟨N, hN⟩ := exists_nat_gt (|τ| / Real.pi)
-    set n := N + 1 with hn
-    have hn1 : (1 : ℝ) ≤ n := by simp [hn]
-    have hnpos : (0 : ℝ) < n := by linarith
-    have ha := hall n (by omega)
-    have hb := hall (n + 1) (by omega)
-    set x : ℝ := τ * (Real.log ((n + 1 : ℕ) : ℝ) - Real.log n) with hx
-    have hexp : Complex.exp (Complex.I * (x : ℂ)) = 1 := by
-      have : Complex.exp (Complex.I * (x : ℂ)) =
-          mTau τ (n + 1) / mTau τ n := by
-        simp only [mTau, hx]
-        rw [← Complex.exp_sub]
-        congr 1
-        push_cast
-        ring
-      rw [this, ha, hb, div_one]
-    have hlogpos : 0 < Real.log ((n + 1 : ℕ) : ℝ) - Real.log n := by
-      rw [sub_pos]
-      exact Real.log_lt_log hnpos (by push_cast; linarith)
-    have hlogle : Real.log ((n + 1 : ℕ) : ℝ) - Real.log n ≤ 1 / n := by
-      rw [← Real.log_div (by push_cast; linarith) hnpos.ne']
-      calc Real.log (((n + 1 : ℕ) : ℝ) / n) ≤ ((n + 1 : ℕ) : ℝ) / n - 1 :=
-            Real.log_le_sub_one_of_pos (by positivity)
-        _ = 1 / n := by push_cast; field_simp; ring
-    have hxne : x ≠ 0 := mul_ne_zero hτ hlogpos.ne'
-    have hxlt : |x| < Real.pi := by
-      rw [hx, abs_mul, abs_of_pos hlogpos]
-      have hNn : (N : ℝ) + 1 = n := by simp [hn]
-      have h1 : |τ| < Real.pi * n := by
-        have := (div_lt_iff₀ Real.pi_pos).1 hN
-        rw [← hNn]
-        nlinarith [Real.pi_pos]
-      calc |τ| * (Real.log ((n + 1 : ℕ) : ℝ) - Real.log n) ≤ |τ| * (1 / n) :=
-            mul_le_mul_of_nonneg_left hlogle (abs_nonneg _)
-        _ < Real.pi := by
-          rw [mul_one_div, div_lt_iff₀ hnpos]
-          linarith
-    rcases lt_or_gt_of_ne hxne with hneg | hpos
-    · have h' : Complex.exp (Complex.I * ((-x : ℝ) : ℂ)) = 1 := by
-        have : Complex.exp (Complex.I * ((-x : ℝ) : ℂ)) = (Complex.exp (Complex.I * (x : ℂ)))⁻¹ := by
-          rw [← Complex.exp_neg]
-          congr 1
-          push_cast
-          ring
-        rw [this, hexp, inv_one]
-      exact exp_I_ne_one (by linarith) (by rw [abs_of_neg hneg] at hxlt; linarith) h'
-    · exact exp_I_ne_one hpos (by rw [abs_of_pos hpos] at hxlt; linarith) hexp
-
 /-! ### Theorem 4: period-`q` rigidity -/
 
-/-- **Period-`q` rigidity.** A completely multiplicative sequence with `α q ≠ 0` and
-`α (n + q) = λ α n` for a nonzero `λ` has `λ = 1` and is identically `1`. -/
-theorem eq_one_of_periodic_compMult {α : ℕ → ℂ} (hM : CompMult α) {q : ℕ} (hq : 1 ≤ q)
-    (hαq : α q ≠ 0) {lam : ℂ} (hlam : lam ≠ 0)
-    (hper : ∀ n : ℕ, 1 ≤ n → α (n + q) = lam * α n) :
-    lam = 1 ∧ ∀ m : ℕ, 1 ≤ m → α m = 1 := by
+/-- A completely multiplicative sequence with `α q ≠ 0` and `α (n + q) = λ α n` has
+`α m = λ ^ (m - 1)` for every `m ≥ 1`. -/
+theorem eq_pow_of_periodic_compMult {α : ℕ → ℂ} (hM : CompMult α) {q : ℕ} (hq : 1 ≤ q)
+    (hαq : α q ≠ 0) {lam : ℂ} (hper : ∀ n : ℕ, 1 ≤ n → α (n + q) = lam * α n) :
+    ∀ m : ℕ, 1 ≤ m → α m = lam ^ (m - 1) := by
   have hmul : ∀ m : ℕ, 1 ≤ m → α (m * q) = lam ^ (m - 1) * α q := by
     intro m hm
     induction m, hm using Nat.le_induction with
@@ -261,11 +218,18 @@ theorem eq_one_of_periodic_compMult {α : ℕ → ℂ} (hM : CompMult α) {q : �
         omega
       rw [this, hper _ hmq, ih, hp]
       ring
-  have hpow : ∀ m : ℕ, 1 ≤ m → α m = lam ^ (m - 1) := by
-    intro m hm
-    have h := hM.2 m q hm hq
-    rw [hmul m hm] at h
-    exact (mul_right_cancel₀ hαq h).symm
+  intro m hm
+  have h := hM.2 m q hm hq
+  rw [hmul m hm] at h
+  exact (mul_right_cancel₀ hαq h).symm
+
+/-- **Period-`q` rigidity.** A completely multiplicative sequence with `α q ≠ 0` and
+`α (n + q) = λ α n` for a nonzero `λ` has `λ = 1` and is identically `1`. -/
+theorem eq_one_of_periodic_compMult {α : ℕ → ℂ} (hM : CompMult α) {q : ℕ} (hq : 1 ≤ q)
+    (hαq : α q ≠ 0) {lam : ℂ} (hlam : lam ≠ 0)
+    (hper : ∀ n : ℕ, 1 ≤ n → α (n + q) = lam * α n) :
+    lam = 1 ∧ ∀ m : ℕ, 1 ≤ m → α m = 1 := by
+  have hpow := eq_pow_of_periodic_compMult hM hq hαq hper
   have h2 : α 2 = lam := by simpa using hpow 2 (by norm_num)
   have h4 : α 4 = lam ^ 3 := by simpa using hpow 4 (by norm_num)
   have h22 : α 4 = α 2 * α 2 := by simpa using hM.2 2 2 (by norm_num) (by norm_num)
@@ -276,11 +240,39 @@ theorem eq_one_of_periodic_compMult {α : ℕ → ℂ} (hM : CompMult α) {q : �
   refine ⟨hl, fun m hm => ?_⟩
   rw [hpow m hm, hl, one_pow]
 
-end GppAdditiveCoupling
+/-- For `2 ≤ q` the hypothesis `λ ≠ 0` is a consequence of `α q ≠ 0`: `α q = λ ^ (q - 1)`. -/
+theorem eq_one_of_periodic_compMult_of_two_le {α : ℕ → ℂ} (hM : CompMult α) {q : ℕ}
+    (hq : 2 ≤ q) (hαq : α q ≠ 0) {lam : ℂ}
+    (hper : ∀ n : ℕ, 1 ≤ n → α (n + q) = lam * α n) :
+    lam = 1 ∧ ∀ m : ℕ, 1 ≤ m → α m = 1 := by
+  have hpow := eq_pow_of_periodic_compMult hM (by omega) hαq hper
+  have hlam : lam ≠ 0 := by
+    intro h
+    apply hαq
+    rw [hpow q (by omega), h, zero_pow (by omega)]
+  exact eq_one_of_periodic_compMult hM (by omega) hαq hlam hper
+
+/-- Sharpness of the hypotheses of `eq_one_of_periodic_compMult_of_two_le`: at `q = 1`,
+`λ = 0` the indicator of `{1}` is completely multiplicative, has `α 1 ≠ 0`, satisfies
+`α (n + 1) = 0 * α n`, and is not identically `1`. -/
+theorem exists_periodic_compMult_q_one_lam_zero :
+    ∃ α : ℕ → ℂ, CompMult α ∧ α 1 ≠ 0 ∧ (∀ n : ℕ, 1 ≤ n → α (n + 1) = 0 * α n) ∧
+      ∃ m : ℕ, 1 ≤ m ∧ α m ≠ 1 := by
+  refine ⟨fun n => if n = 1 then 1 else 0, ⟨by simp, ?_⟩, by simp, ?_, 2, by norm_num, by simp⟩
+  · intro m n hm hn
+    by_cases hm1 : m = 1
+    · subst hm1
+      simp
+    · have : m * n ≠ 1 := fun h => hm1 (Nat.eq_one_of_mul_eq_one_right h)
+      simp [hm1, this]
+  · intro n hn
+    have h0 : n ≠ 0 := by omega
+    simp [h0]
 
 #print axioms GppAdditiveCoupling.eq_one_of_compMult_unimodular_traceClass
 #print axioms GppAdditiveCoupling.conj_phase_blind
 #print axioms GppAdditiveCoupling.exists_unimodular_traceClass_not_one
 #print axioms GppAdditiveCoupling.exists_compMult_traceClass_not_unimodular
-#print axioms GppAdditiveCoupling.mTau_compMult_unimodular_not_one
 #print axioms GppAdditiveCoupling.eq_one_of_periodic_compMult
+#print axioms GppAdditiveCoupling.eq_one_of_periodic_compMult_of_two_le
+#print axioms GppAdditiveCoupling.exists_periodic_compMult_q_one_lam_zero
