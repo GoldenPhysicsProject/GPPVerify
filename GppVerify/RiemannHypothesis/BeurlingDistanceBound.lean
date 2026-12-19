@@ -37,6 +37,7 @@ theorem integral_Ioc_norm_cpow_sub_one_sq {ρ : ℂ} (h : 1 / 2 < ρ.re) :
   have hpt : Set.EqOn (fun x : ℝ => ‖(x : ℂ) ^ (ρ - 1)‖ ^ 2)
       (fun x : ℝ => x ^ (2 * ρ.re - 2)) (Ioc 0 1) := by
     intro x hx
+    beta_reduce
     rw [norm_cpow_eq_rpow_re_of_pos hx.1]
     have hre : (ρ - 1).re = ρ.re - 1 := by simp
     rw [hre, ← Real.rpow_natCast, ← Real.rpow_mul hx.1.le]
@@ -88,11 +89,11 @@ theorem beurling_error_sq_ge_of_offline_zero
       measurable_const.mul (measurable_beurling (θ k)))
   have hgi := integrableOn_cpow_sub_one h0
   have hgF : IntegrableOn (fun x : ℝ => (x : ℂ) ^ (ρ - 1) * F x) (Ioc 0 1) :=
-    Integrable.mul_bdd hgi hFm.aestronglyMeasurable (Eventually.of_forall hFb)
+    Integrable.mul_bdd hgi hFm.aestronglyMeasurable (Filter.Eventually.of_forall hFb)
   have hgb : ∀ k, IntegrableOn (fun x : ℝ => (x : ℂ) ^ (ρ - 1) * beurling (θ k) x)
       (Ioc 0 1) :=
     fun k => Integrable.mul_bdd hgi (measurable_beurling (θ k)).aestronglyMeasurable
-      (Eventually.of_forall (norm_beurling_le (hθ k).1))
+      (Filter.Eventually.of_forall (norm_beurling_le (hθ k).1))
   have hP : ∫ x in Ioc (0 : ℝ) 1, (x : ℂ) ^ (ρ - 1) * F x = 1 / ρ := by
     have hpt : (fun x : ℝ => (x : ℂ) ^ (ρ - 1) * F x) =
         fun x : ℝ => (x : ℂ) ^ (ρ - 1) -
@@ -104,12 +105,12 @@ theorem beurling_error_sq_ge_of_offline_zero
     have hz0 : ∀ k ∈ (Finset.univ : Finset (Fin m)),
         ∫ x in Ioc (0 : ℝ) 1, c k * (((x : ℝ) : ℂ) ^ (ρ - 1) * beurling (θ k) x) = 0 := by
       intro k _
-      rw [integral_const_mul, beurling_orthogonal (hθ k).1 (hθ k).2 h0 hlt hz, mul_zero]
+      rw [MeasureTheory.integral_const_mul, beurling_orthogonal (hθ k).1 (hθ k).2 h0 hlt hz, mul_zero]
     rw [Finset.sum_eq_zero hz0, sub_zero]
   have hF2 : IntegrableOn (fun x : ℝ => ‖F x‖ ^ 2) (Ioc 0 1) :=
     IntegrableOn.of_bound measure_Ioc_lt_top (hFm.norm.pow_const 2).aestronglyMeasurable
       (C ^ 2)
-      (Eventually.of_forall fun x => by
+      (Filter.Eventually.of_forall fun x => by
         rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
         exact pow_le_pow_left₀ (norm_nonneg _) (hFb x) 2)
   have hg2 := integrableOn_norm_cpow_sq hhalf
@@ -133,9 +134,9 @@ theorem beurling_error_sq_ge_of_offline_zero
             nlinarith [key, hd, mul_pos hδ hδ]
           linarith
       _ = (δ⁻¹ * E) / 2 + δ * B / 2 := by
-          rw [hEdef, hBdef, integral_div,
-            integral_add (hF2.const_mul δ⁻¹) (hg2.const_mul δ), integral_const_mul,
-            integral_const_mul]
+          rw [hEdef, hBdef, MeasureTheory.integral_div,
+            integral_add (hF2.const_mul δ⁻¹) (hg2.const_mul δ), MeasureTheory.integral_const_mul,
+            MeasureTheory.integral_const_mul]
           ring
   rw [hP, norm_div, norm_one] at hbound
   have hδB : δ * B = 1 / ‖ρ‖ := by
@@ -143,9 +144,10 @@ theorem beurling_error_sq_ge_of_offline_zero
   have hδinv : δ⁻¹ = ‖ρ‖ / (2 * ρ.re - 1) := by
     rw [hδdef, inv_div]
   rw [hδB, hδinv] at hbound
+  have hrw : ‖ρ‖ / (2 * ρ.re - 1) * E = ‖ρ‖ * E / (2 * ρ.re - 1) := by ring
   have h3 : 1 / ‖ρ‖ ≤ ‖ρ‖ * E / (2 * ρ.re - 1) := by linarith
   have h4 : 2 * ρ.re - 1 ≤ E * ‖ρ‖ ^ 2 := by
-    have h5 := (div_le_div_iff hr ha).mp h3
+    have h5 := (div_le_div_iff₀ hr ha).mp h3
     nlinarith [h5]
   rw [hEdef] at h4 ⊢
   exact (div_le_iff₀ (by positivity : (0 : ℝ) < ‖ρ‖ ^ 2)).2 h4
