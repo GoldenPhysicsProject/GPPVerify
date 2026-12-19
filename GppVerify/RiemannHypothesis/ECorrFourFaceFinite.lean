@@ -57,7 +57,8 @@ theorem shadowFace_eq_self_iff (F : FourFace) :
     cases F with
     | mk d a pr =>
         simp only [] at h
-        simp [shadowFace, h, h.symm]
+        subst h
+        rfl
 
 /-- On the equator e_corr is the diagonal alone: faces
 cancel, positivity is diagonal positivity. -/
