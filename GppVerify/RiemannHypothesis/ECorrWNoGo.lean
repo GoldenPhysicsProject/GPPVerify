@@ -24,12 +24,12 @@ pieces of that question, each at its exact scope.
   (`eq_spread_decimate_of_decimate_intertwine`): intertwining at a single prime
   with injective `U_p` gives `W a = W (C_p (D_p a))`, where `C_p` is the spread.
   `W` sees only the `p`-divisible part of `a`.
-* **Injectivity of the flow side is essential**
-  (`exists_intertwiner_spectator`). On the fibre `ℂ²` with
-  `D_2 = diag(1, -1)`, `D_p = I` for odd primes, the projection `W = [1 0]`
-  intertwines every `D_p` with the trivial character, is nonzero and surjective,
-  and the spectator eigenvalue at `2` is `-1`. Intertwining without a kernel
-  computation on `W` fixes nothing about the spectator sector.
+* **Injectivity of `W` is essential** (`exists_intertwiner_spectator`). On the
+  fibre `ℂ²` with `D_2 = diag(1, -1)`, `D_p = I` for odd primes, the projection
+  `W = [1 0]` intertwines every `D_p` with the trivial character (the identity, an
+  injective flow side) and is nonzero, while the spectator eigenvalue at `2` is
+  `-1` and lies in the kernel of `W`. Intertwining without a kernel computation
+  on `W` fixes nothing about the spectator sector.
 * **The `(A1)` receipt** (`traceClassShiftComm_iff_eq_one`). Under complete
   multiplicativity and unimodularity, `(A1)` (`TraceClassShiftComm`) is
   *equivalent* to `α ≡ 1` on positive indices: forward is Theorem 1 of
