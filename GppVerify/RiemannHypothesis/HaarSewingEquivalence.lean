@@ -15,11 +15,11 @@ two statements are one statement:
 
 Content. The classification of continuous unitary characters (`χ t = exp (i τ t)`) is the
 mathematical content of the forward direction and lives in `HaarSewingIdentification`; the
-converse is the evident character `t ↦ exp (i τ t)`. The one-flow premise therefore states
-Item 2 in the language of the flow and adds no strength beyond it. What remains open for the
-sewing identification is the intertwiner `W` that identifies finite prime decimation with
-`U (log p)` on all of `ℝ` and carries the continuity of the flow to the finite fibre, the
-`e_corr` fiber identification, and reality (`τ = 0`) as its own input.
+converse is the evident character `t ↦ exp (i τ t)`. The one-flow premise therefore
+states Item 2 in the language of the flow, with the same strength. The sewing identification
+is completed by three further inputs: the intertwiner `W` that identifies finite prime
+decimation with `U (log p)` on all of `ℝ` and carries the continuity of the flow to the
+finite fibre, the `e_corr` fiber identification, and reality (`τ = 0`) as its own input.
 
 Sign convention. `HaarSewingIdentification.flow t f x = f (x + t)`, which is
 `GppSewingFormSpec.U (-t)` (there `U a f y = f (y - a)`).
