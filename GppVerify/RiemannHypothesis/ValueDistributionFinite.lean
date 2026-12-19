@@ -30,8 +30,8 @@ theorem logVariance_pos {T : ℝ} (hT : Real.exp 1 < T) :
   unfold logVariance
   apply div_pos _ (by norm_num)
   apply Real.log_pos
-  rw [Real.lt_log_iff_exp_lt (by positivity)]
-  exact hT
+  have hTpos : 0 < T := lt_trans (Real.exp_pos 1) hT
+  exact (Real.lt_log_iff_exp_lt hTpos).mpr hT
 
 theorem logVariance_mono {T₁ T₂ : ℝ}
     (h₁ : 1 < T₁) (h : T₁ ≤ T₂) :
