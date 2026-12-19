@@ -40,8 +40,10 @@ theorem meanSpacing_anti {T₁ T₂ : ℝ}
     (h₁ : 2 * Real.pi < T₁) (h : T₁ ≤ T₂) :
     meanSpacing T₂ ≤ meanSpacing T₁ := by
   unfold meanSpacing
-  apply inv_le_inv_of_le₀ (archDensity_pos h₁)
-  exact archDensity_mono (by linarith [Real.pi_pos]) h
+  have hpos₂ : 0 < archDensity T₂ :=
+    archDensity_pos (by linarith)
+  exact (inv_le_inv₀ hpos₂ (archDensity_pos h₁)).mpr
+    (archDensity_mono (by linarith [Real.pi_pos]) h)
 
 end GppSpacingFinite
 
