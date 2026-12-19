@@ -27,9 +27,9 @@ position question: what pins `diameter τ` to `diameter 0`, equivalently
   sign `ε ∈ {1, -1}` with `0 ≤ ε ^ k * (α p ^ k).re` for every `k`: the
   channel sign at the `k`-fold self-gluing of the prime boundary is the
   `k`-th power of the prime orientation sign, and the oriented channel
-  weight is nonnegative. This is strictly weaker than `PosPrime` off the
-  dilation line: the flip character satisfies it (`orientMult_flipChar`)
-  while failing `PosPrime` (`not_posPrime_flipChar`), and the real shift
+  weight is nonnegative. `OrientMult` does not imply `PosPrime`: the flip
+  character satisfies it (`orientMult_flipChar`) while failing `PosPrime`
+  (`not_posPrime_flipChar`). The real shift
   satisfies `PosPrime` (`posPrime_alphaTheta`) while failing unitarity
   (`GppECorrKleinReality.alphaTheta_not_unimodular`).
   `tau_eq_zero_of_orientMult_globalCompat`: under global compatibility it
@@ -46,9 +46,13 @@ position question: what pins `diameter τ` to `diameter 0`, equivalently
   product of the data at `τ` and at `a`), `centre_add`, `diameter_add_image`
   (translation by `a * I` carries `diameter τ` to `diameter (τ + a)`), and
   `centre_mem_diameter` (the centre lies on the marked diameter for every
-  `τ`). The pin statements `tau_eq_zero_of_diameter_eq` and
-  `tau_eq_zero_of_centre_eq` are the position content: equality with the
-  fixed diameter or centre is exactly `τ = 0`, and
+  `τ`). The diameter and centre are defined by their imaginary coordinate
+  (`diameter τ = {s | s.im = τ}`, `centre τ = 1 / 2 + τ * I`), so
+  `centre_mem_diameter`, `tau_eq_zero_of_diameter_eq` and
+  `tau_eq_zero_of_centre_eq` are definitional bookkeeping: equality with the
+  fixed diameter or centre is `τ = 0` by definition. The non-definitional
+  content is the per-channel clauses (`PosPrime`, `OrientMult`,
+  `OrientConst`) above. And
   `posPrime_not_translation_invariant` records that per-channel positivity
   is not transported by translation, unlike the joint relations.
 
@@ -266,8 +270,7 @@ theorem orientMult_flipChar : OrientMult flipChar := by
     simp
 
 /-- The flip character fails per-channel positivity at `n = 2`:
-`PosPrime` is strictly stronger than orientation multiplicativity off the
-dilation line. -/
+`OrientMult` does not imply `PosPrime`: the flip separates them. -/
 theorem not_posPrime_flipChar : ¬ PosPrime flipChar := by
   intro hpos
   have h2 := hpos 2 (by norm_num)
@@ -393,7 +396,8 @@ noncomputable def centre (τ : ℝ) : ℂ := 1 / 2 + τ * Complex.I
 def diameter (τ : ℝ) : Set ℂ := {s : ℂ | s.im = τ}
 
 /-- The centre lies on the marked diameter for every `τ`: the
-centre–diameter tie for the datum's own diameter is automatic. -/
+centre–diameter tie for the datum's own diameter is automatic by the
+definition of `diameter` and `centre`. -/
 theorem centre_mem_diameter (τ : ℝ) : centre τ ∈ diameter τ := by
   simp [centre, diameter]
 
