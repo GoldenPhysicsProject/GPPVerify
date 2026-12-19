@@ -31,6 +31,11 @@ This module records the elementary arithmetic of that coupling.
   (Theorem 3, parts a and b): the multiplicativity hypothesis and the unimodularity hypothesis
   are each needed, with an explicit sequence that satisfies the other two hypotheses and is not
   identically `1`.
+* `mTau_compMult_unimodular_not_one`, `mTau_not_traceClass`, `mTau_hilbertSchmidt` and
+  `mTau_separation` (Theorem 2 and Theorem 3, part c): for `τ ≠ 0` the dilation line
+  `m_τ n = exp (i τ log n)` is completely multiplicative, unimodular, Hilbert–Schmidt, and not
+  trace class; the last property is Theorem 1 applied to `m_τ`, and the Hilbert–Schmidt bound is
+  `‖m_τ (n+2) - m_τ (n+1)‖ ≤ |τ| / (n+1)`.
 * `eq_one_of_periodic_compMult` (Theorem 4): a completely multiplicative sequence with
   `α q ≠ 0` and `α (n + q) = λ α n`, `λ ≠ 0`, has `λ = 1` and is identically `1`.
   `eq_one_of_periodic_compMult_of_two_le` removes the hypothesis `λ ≠ 0` for `2 ≤ q`, and
@@ -103,7 +108,7 @@ theorem conj_phase_blind {V : Type*} [AddCommGroup V] [Module ℂ V]
     smul_smul]
   rw [inv_mul_cancel₀ hc, one_smul]
 
-/-! ### Theorem 3: multiplicativity and unimodularity are each needed -/
+/-! ### Theorem 3: multiplicativity and unimodularity are each needed (parts a, b) -/
 
 /-- `‖exp (i a) - exp (i b)‖ ≤ |a - b|` for real `a b`. -/
 theorem norm_exp_I_sub_le (a b : ℝ) :
@@ -127,7 +132,8 @@ theorem exp_I_ne_one {x : ℝ} (h0 : 0 < x) (hπ : x < Real.pi) :
   simp at him
   linarith
 
-/-- The summable bound `1 / (n+1)^2` used for the three trace-class comparisons. -/
+/-- The summable bound `1 / (n+1)^2` used for the trace-class comparisons and the
+Hilbert–Schmidt bound. -/
 theorem summable_inv_sq_succ : Summable (fun n : ℕ => 1 / ((n : ℝ) + 1) ^ 2) := by
   have h := (summable_nat_add_iff 1).2 (Real.summable_one_div_nat_pow.2 (by norm_num : 1 < 2))
   simpa using h
@@ -197,6 +203,125 @@ theorem exists_compMult_traceClass_not_unimodular :
   · intro h
     have := congrArg Complex.re h
     simp at this
+
+/-- The dilation line `m_τ n = exp (i τ log n)`. -/
+noncomputable def mTau (τ : ℝ) (n : ℕ) : ℂ :=
+  Complex.exp (Complex.I * ((τ * Real.log n : ℝ) : ℂ))
+
+/-- Dropping the trace-class hypothesis: for `τ ≠ 0` the dilation line `m_τ` is completely
+multiplicative and unimodular, and is not identically `1`. -/
+theorem mTau_compMult_unimodular_not_one {τ : ℝ} (hτ : τ ≠ 0) :
+    CompMult (mTau τ) ∧ Unimodular (mTau τ) ∧ ∃ m : ℕ, 1 ≤ m ∧ mTau τ m ≠ 1 := by
+  refine ⟨⟨by simp [mTau], ?_⟩, fun n _ => Complex.norm_exp_I_mul_ofReal _, ?_⟩
+  · intro m n hm hn
+    have hm' : (m : ℝ) ≠ 0 := by positivity
+    have hn' : (n : ℝ) ≠ 0 := by positivity
+    simp only [mTau]
+    rw [← Complex.exp_add, Nat.cast_mul, Real.log_mul hm' hn']
+    congr 1
+    push_cast
+    ring
+  · by_contra hall
+    push Not at hall
+    -- two consecutive terms both equal to 1 force a nonzero small phase to equal 1
+    obtain ⟨N, hN⟩ := exists_nat_gt (|τ| / Real.pi)
+    set n := N + 1 with hn
+    have hn1 : (1 : ℝ) ≤ n := by simp [hn]
+    have hnpos : (0 : ℝ) < n := by linarith
+    have ha := hall n (by omega)
+    have hb := hall (n + 1) (by omega)
+    set x : ℝ := τ * (Real.log ((n + 1 : ℕ) : ℝ) - Real.log n) with hx
+    have hexp : Complex.exp (Complex.I * (x : ℂ)) = 1 := by
+      have : Complex.exp (Complex.I * (x : ℂ)) =
+          mTau τ (n + 1) / mTau τ n := by
+        simp only [mTau, hx]
+        rw [← Complex.exp_sub]
+        congr 1
+        push_cast
+        ring
+      rw [this, ha, hb, div_one]
+    have hlogpos : 0 < Real.log ((n + 1 : ℕ) : ℝ) - Real.log n := by
+      rw [sub_pos]
+      exact Real.log_lt_log hnpos (by push_cast; linarith)
+    have hlogle : Real.log ((n + 1 : ℕ) : ℝ) - Real.log n ≤ 1 / n := by
+      rw [← Real.log_div (by push_cast; linarith) hnpos.ne']
+      calc Real.log (((n + 1 : ℕ) : ℝ) / n) ≤ ((n + 1 : ℕ) : ℝ) / n - 1 :=
+            Real.log_le_sub_one_of_pos (by positivity)
+        _ = 1 / n := by push_cast; field_simp; ring
+    have hxne : x ≠ 0 := mul_ne_zero hτ hlogpos.ne'
+    have hxlt : |x| < Real.pi := by
+      rw [hx, abs_mul, abs_of_pos hlogpos]
+      have hNn : (N : ℝ) + 1 = n := by simp [hn]
+      have h1 : |τ| < Real.pi * n := by
+        have := (div_lt_iff₀ Real.pi_pos).1 hN
+        rw [← hNn]
+        nlinarith [Real.pi_pos]
+      calc |τ| * (Real.log ((n + 1 : ℕ) : ℝ) - Real.log n) ≤ |τ| * (1 / n) :=
+            mul_le_mul_of_nonneg_left hlogle (abs_nonneg _)
+        _ < Real.pi := by
+          rw [mul_one_div, div_lt_iff₀ hnpos]
+          linarith
+    rcases lt_or_gt_of_ne hxne with hneg | hpos
+    · have h' : Complex.exp (Complex.I * ((-x : ℝ) : ℂ)) = 1 := by
+        have : Complex.exp (Complex.I * ((-x : ℝ) : ℂ)) = (Complex.exp (Complex.I * (x : ℂ)))⁻¹ := by
+          rw [← Complex.exp_neg]
+          congr 1
+          push_cast
+          ring
+        rw [this, hexp, inv_one]
+      exact exp_I_ne_one (by linarith) (by rw [abs_of_neg hneg] at hxlt; linarith) h'
+    · exact exp_I_ne_one hpos (by rw [abs_of_pos hpos] at hxlt; linarith) hexp
+
+/-- **Not trace class.** For `τ ≠ 0` the dilation line does not satisfy `(A1)`: if it did,
+Theorem 1 would make it identically `1`. -/
+theorem mTau_not_traceClass {τ : ℝ} (hτ : τ ≠ 0) : ¬ TraceClassShiftComm (mTau τ) := by
+  intro hA
+  obtain ⟨hM, hU, m, hm, hne⟩ := mTau_compMult_unimodular_not_one hτ
+  exact hne (eq_one_of_compMult_unimodular_traceClass hM hU hA m hm)
+
+/-- The squared weights `‖α (n+1) - α n‖ ^ 2` are summable (Hilbert–Schmidt reading of the
+shift commutator, as a summability condition). -/
+def HilbertSchmidtShiftComm (α : ℕ → ℂ) : Prop :=
+  Summable (fun n : ℕ => ‖α (n + 2) - α (n + 1)‖ ^ 2)
+
+/-- Consecutive differences of the dilation line are `O (1 / n)`:
+`‖m_τ (n+2) - m_τ (n+1)‖ ≤ |τ| / (n + 1)`. -/
+theorem norm_mTau_diff_le (τ : ℝ) (n : ℕ) :
+    ‖mTau τ (n + 2) - mTau τ (n + 1)‖ ≤ |τ| / ((n : ℝ) + 1) := by
+  have h := norm_exp_I_sub_le (τ * Real.log ((n + 2 : ℕ) : ℝ)) (τ * Real.log ((n + 1 : ℕ) : ℝ))
+  refine h.trans ?_
+  have hn1 : (0 : ℝ) < (n : ℝ) + 1 := by positivity
+  have hpos1 : (0 : ℝ) < ((n + 1 : ℕ) : ℝ) := by positivity
+  have hlt : Real.log ((n + 1 : ℕ) : ℝ) ≤ Real.log ((n + 2 : ℕ) : ℝ) :=
+    Real.log_le_log hpos1 (by push_cast; linarith)
+  have hlog : Real.log ((n + 2 : ℕ) : ℝ) - Real.log ((n + 1 : ℕ) : ℝ) ≤ 1 / ((n : ℝ) + 1) := by
+    rw [← Real.log_div (by positivity) hpos1.ne']
+    calc Real.log (((n + 2 : ℕ) : ℝ) / ((n + 1 : ℕ) : ℝ))
+        ≤ ((n + 2 : ℕ) : ℝ) / ((n + 1 : ℕ) : ℝ) - 1 :=
+          Real.log_le_sub_one_of_pos (by positivity)
+      _ = 1 / ((n : ℝ) + 1) := by push_cast; field_simp; ring
+  rw [← mul_sub, abs_mul, abs_of_nonneg (sub_nonneg.2 hlt)]
+  calc |τ| * (Real.log ((n + 2 : ℕ) : ℝ) - Real.log ((n + 1 : ℕ) : ℝ))
+      ≤ |τ| * (1 / ((n : ℝ) + 1)) := mul_le_mul_of_nonneg_left hlog (abs_nonneg _)
+    _ = |τ| / ((n : ℝ) + 1) := by rw [mul_one_div]
+
+/-- **Hilbert–Schmidt.** The dilation line has square-summable shift differences. -/
+theorem mTau_hilbertSchmidt (τ : ℝ) : HilbertSchmidtShiftComm (mTau τ) := by
+  refine Summable.of_nonneg_of_le (fun n => by positivity) (fun n => ?_)
+    (summable_inv_sq_succ.mul_left (τ ^ 2))
+  calc ‖mTau τ (n + 2) - mTau τ (n + 1)‖ ^ 2 ≤ (|τ| / ((n : ℝ) + 1)) ^ 2 :=
+        pow_le_pow_left₀ (norm_nonneg _) (norm_mTau_diff_le τ n) 2
+    _ = τ ^ 2 * (1 / ((n : ℝ) + 1) ^ 2) := by
+        rw [div_pow, sq_abs]
+        ring
+
+/-- **Separation of the dilation line.** For `τ ≠ 0`, `m_τ` is completely multiplicative,
+unimodular and Hilbert–Schmidt, and is not trace class. -/
+theorem mTau_separation {τ : ℝ} (hτ : τ ≠ 0) :
+    CompMult (mTau τ) ∧ Unimodular (mTau τ) ∧ HilbertSchmidtShiftComm (mTau τ) ∧
+      ¬ TraceClassShiftComm (mTau τ) :=
+  ⟨(mTau_compMult_unimodular_not_one hτ).1, (mTau_compMult_unimodular_not_one hτ).2.1,
+    mTau_hilbertSchmidt τ, mTau_not_traceClass hτ⟩
 
 /-! ### Theorem 4: period-`q` rigidity -/
 
@@ -276,3 +401,8 @@ theorem exists_periodic_compMult_q_one_lam_zero :
 #print axioms GppAdditiveCoupling.eq_one_of_periodic_compMult
 #print axioms GppAdditiveCoupling.eq_one_of_periodic_compMult_of_two_le
 #print axioms GppAdditiveCoupling.exists_periodic_compMult_q_one_lam_zero
+#print axioms GppAdditiveCoupling.mTau_compMult_unimodular_not_one
+#print axioms GppAdditiveCoupling.mTau_not_traceClass
+#print axioms GppAdditiveCoupling.norm_mTau_diff_le
+#print axioms GppAdditiveCoupling.mTau_hilbertSchmidt
+#print axioms GppAdditiveCoupling.mTau_separation
