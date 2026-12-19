@@ -36,9 +36,8 @@ is **not** asserted here — that is the named premise
 Davenport–Heilbronn analogues, whose prime sides differ. No sequence `α` occurs: the
 hypothesis `(A1)` (`TraceClassShiftComm`, `AdditiveCouplingRigidity`) is neither used
 nor derived in this module; it remains a named premise of the rigidity theorem there.
-The dilation control `M_τ` likewise does not occur here. `s = Δ` is the identity; this
-module is one layer of its derivation, the signed form whose diagonal the sewing has
-to reproduce.
+The dilation control `M_τ` likewise does not occur here. `s = Δ` regardless; this is the
+mechanism layer, the signed form whose diagonal the sewing has to reproduce.
 
 Unconditional. No `sorry`, no axioms beyond the standard three, no named premises.
 -/
