@@ -63,7 +63,7 @@ structure CompactificationChart where
 
 /-- The disk chart `w = s / (1 - s)` of `DiskHaarInversion.lean`
 supplies every chart field. -/
-def diskChart : CompactificationChart where
+noncomputable def diskChart : CompactificationChart where
   chart := GppDiskHaarInversion.wOf
   boundary_iff := GppDiskHaarInversion.norm_wOf_eq_one_iff
   interior_iff := GppDiskHaarInversion.norm_wOf_lt_one_iff
@@ -91,7 +91,7 @@ structure FinitePeterWeylDecomposition (α : Type*) [AddCommGroup α]
         conj (GppFinitePeterWeyl.coeff f ψ) * GppFinitePeterWeyl.coeff f ψ
 
 /-- `FinitePeterWeyl.lean` supplies every decomposition field. -/
-def finiteDecomposition (α : Type*) [AddCommGroup α] [Fintype α] :
+theorem finiteDecomposition (α : Type*) [AddCommGroup α] [Fintype α] :
     FinitePeterWeylDecomposition α where
   orth := GppFinitePeterWeyl.orth
   expansion := GppFinitePeterWeyl.fourier_expansion
@@ -113,7 +113,7 @@ structure PeterWeylCompactificationSchema (α : Type*) [AddCommGroup α]
 /-- The assembled schema: disk chart, finite Peter–Weyl
 decomposition, and the Cayley-circle harmonic mass of
 `CayleyCircleHarmonic.lean`. -/
-def diskFiniteSchema (α : Type*) [AddCommGroup α] [Fintype α] :
+noncomputable def diskFiniteSchema (α : Type*) [AddCommGroup α] [Fintype α] :
     PeterWeylCompactificationSchema α where
   chart := diskChart
   decomposition := finiteDecomposition α
@@ -144,12 +144,14 @@ theorem shadow_of_schema (s : ℂ) (hs : s ≠ 0) (h1 : s ≠ 1) :
     S.chart.chart (1 - s) = 1 / S.chart.chart s :=
   S.chart.shadow_inversion s hs h1
 
+include S in
 /-- Schema expansion: every carrier function is the sum of its
 Peter–Weyl coefficients against the characters. -/
 theorem expansion_of_schema (f : α → ℂ) :
     f = ∑ ψ : AddChar α ℂ, GppFinitePeterWeyl.coeff f ψ • (ψ : α → ℂ) :=
   S.decomposition.expansion f
 
+include S in
 /-- Schema Plancherel: Haar norm is coefficient norm, so inversion
 of the label set preserves total Peter–Weyl mass. -/
 theorem plancherel_of_schema (f : α → ℂ) :
@@ -159,6 +161,7 @@ theorem plancherel_of_schema (f : α → ℂ) :
           GppFinitePeterWeyl.coeff f ψ :=
   S.decomposition.plancherel f
 
+include S in
 /-- Schema mass: the boundary Haar density is a probability
 density. -/
 theorem mass_of_schema :
