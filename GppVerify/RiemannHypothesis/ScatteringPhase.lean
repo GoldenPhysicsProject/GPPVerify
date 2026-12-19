@@ -67,7 +67,6 @@ theorem prime_eq_inv_arch_of_sewing {S : Finset ℕ} {θ γ : ℝ}
     unfold archPhase
     exact Complex.exp_ne_zero _
   field_simp at h ⊢
-  rw [mul_comm] at h
   exact h
 
 end GppScatteringPhase
