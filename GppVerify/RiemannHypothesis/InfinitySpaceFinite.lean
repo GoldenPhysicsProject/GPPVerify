@@ -32,12 +32,13 @@ theorem recip_recip (w : ℝ) (hw : w ≠ 0) :
 norm above one. -/
 theorem recip_gt_one {w : ℝ} (h0 : 0 < w) (h1 : w < 1) :
     1 < 1 / w := by
-  rw [one_lt_one_div h0 h1]
+  exact one_lt_one_div h0 h1
 
 theorem recip_lt_one {w : ℝ} (h1 : 1 < w) :
     1 / w < 1 := by
   have h0 : (0:ℝ) < w := by linarith
-  exact one_div_lt_one_of_lt h1
+  rw [div_lt_one h0]
+  exact h1
 
 end GppInfinitySpaceFinite
 
