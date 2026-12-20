@@ -23,8 +23,10 @@ The distinction every route turns on is paired versus unpaired.
   factor `(1 - lam z) (1 - lam conj z)` is likewise a positive real
   (`eulerPaired_pos`). Operator determinants, Fredholm determinants of
   a real-form-preserving operator, and the reality of `ξ` on the
-  critical line are all of this paired kind: they see `|α| = 1`,
-  unitarity, the `K`-form, and are blind to the centre.
+  critical line are modelled here as of this paired kind (the
+  module proves the paired values, not that those objects are
+  paired): the paired value sees `|α| = 1`, unitarity, the `K`-form,
+  and is blind to the centre.
 * The determinant section of `DetRay` is the unpaired Pfaffian square
   `z ^ 2`. Its ray membership is reality at the primes, false on
   `M_1` at `n = 4`. Getting `z ^ 2` rather than `z * conj z` from a
@@ -37,7 +39,8 @@ The distinction every route turns on is paired versus unpaired.
   prime-factor ray membership. What does factor is ray membership at
   every finite cutoff: successive ratios recover each factor, so
   all-cutoffs determinant ray membership is exactly factorwise ray
-  membership (`cutoffDetRay_iff`) — the anchor restated at cutoff
+  membership, given nonvanishing factors (`cutoffDetRay_iff`, with
+  hypothesis `∀ k, z k ≠ 0`) — the anchor restated at cutoff
   strength, not a derivation of it.
 * Connectedness plus continuity gives a continuous angle lift, not a
   common angle. The channel path `t ↦ exp (i τ t)` is continuous and
@@ -48,14 +51,16 @@ The distinction every route turns on is paired versus unpaired.
 * Determinant positivity is weaker than form positivity:
   `diag (-1, -1)` has determinant `1` and a negative quadratic-form
   value (`det_pos_not_form_pos`). So a sewing determinant being
-  nonnegative cannot substitute for hybrid form positivity, which
-  itself needs the spectral upper bound priced in the hybrid lane.
+  nonnegative cannot substitute for form positivity; the hybrid
+  lane's reading is that form positivity additionally needs a
+  spectral upper bound, a statement of that lane.
 
 Controls: the flip and the real shift satisfy `DetRay`
 (`detRay_flipChar`, `detRay_alphaTheta`); their gates remain global
-compatibility/continuity and unitarity respectively. Davenport–
-Heilbronn has no multiplicative datum, hence no prime determinant
-section; multiplicativity remains its gate.
+compatibility/continuity and unitarity respectively. In the
+framework's reading, Davenport–Heilbronn has no multiplicative
+datum and so no prime determinant section; that reading is not
+formalised in this module, and multiplicativity remains its gate.
 
 Exact scope. Finite-dimensional and coefficient-level algebra: paired
 and unpaired determinant values, finite cutoff products, a continuous
