@@ -22,10 +22,11 @@ therefore
 
 * `(A0log)`: `(1 / log N) ∑_{n<N} ‖α (n+2) - α (n+1)‖ / (n+1) → 0`,
 
-which is strictly weaker than lane 19's `(A0)` as a sequence condition
-(the lane note proves `(A0) → (A0log)` by Abel summation; the converse
-fails for variation concentrated on sparse blocks) and is supplied by
-sewing with room to spare: the Hilbert–Schmidt rung gives weighted
+which the lane note compares with lane 19's `(A0)` as a sequence
+condition (it proves `(A0) → (A0log)` by Abel summation and records
+that the converse fails for variation concentrated on sparse blocks;
+neither comparison is formalised in this module), and which is
+supplied by sewing with room to spare: the Hilbert–Schmidt rung gives weighted
 variation `O(1)`, not merely `o(log N)`, by Cauchy–Schwarz against
 `∑ 1/(n+1)^2` (`a0log_of_hilbertSchmidt`). In particular the dilation
 line satisfies `(A0log)` at every centre (`mTau_a0log`).
@@ -37,8 +38,9 @@ logarithmic mean tends to `0`
 forces `α ≡ 1` on positives
 (`eq_one_of_compMult_unimodular_a0log_p1log`). Even
 `limsup |logMean| > 0` would pin (lane note); convergence to a nonzero
-limit is more than enough. Since `(A0)` implies `(A0log)`, this
-settles lane 19's open variant under `(M) + (U) + (A0)` as well.
+limit is more than enough. Given the lane note's implication
+`(A0) → (A0log)`, this settles lane 19's open variant under
+`(M) + (U) + (A0)` as well.
 
 But `(P1log)` is not derivable from sewing plus Item 2, for the same
 reason `(P1)` is not: it is the anchor in logarithmic form. The
@@ -49,9 +51,9 @@ and fails `(P1log)` at every `τ ≠ 0` (`mTau_not_p1log`). Quantitatively
 logarithmic mean tends to `0` at rate `O(1/log N)` — at `τ = 1` its
 modulus is `0.16982` at `N = 10^3` and `0.04507` at `N = 10^5` —
 whereas the Cesàro mean rotates at modulus `1/√(1+τ²)`. On the Item-2
-line `(P1log)` holds exactly at `τ = 0`: the pole of the twisted
-Dirichlet series sits at `1 + iτ`, and `(P1log)` is the residue
-statement at `s = 1`. Sewing supplies the Tauberian side condition
+line `(P1log)` fails at every `τ ≠ 0` (`mTau_not_p1log`); in the
+lane note's reading the pole of the twisted Dirichlet series sits at
+`1 + iτ` and `(P1log)` is the residue statement at `s = 1`. Sewing supplies the Tauberian side condition
 `(A0log)` (indeed `O(1)` weighted variation) but not the pole's
 address; multiplicative slow oscillation, Wiener–Ikehara boundary
 input, and the pole face are priced in the lane note, and each is the
@@ -67,8 +69,8 @@ mean tends to `1/3`, lane note); dropping `(M)` leaves the constant
 sequence `-1`, satisfying `(A0log)` and `(P1log)` with limit `-1`
 (`constNeg_a0log_p1log_not_compMult`). The real shift `F_θ` at
 `θ = 1` is `invSeq`, killed by `(P1log)` with limit `0` and by
-unitarity; Davenport–Heilbronn is killed by `(M)` at `6 = 2 * 3`
-(lane note).
+unitarity; in the framework's reading Davenport–Heilbronn is killed by `(M)`
+at `6 = 2 * 3` (lane note).
 
 Exact scope. Sequence-level logarithmic conditions read through the
 weighted shift; the `(A0) → (A0log)` implication and the quantitative
@@ -101,8 +103,9 @@ def P1log (α : ℕ → ℂ) : Prop :=
 noncomputable def weightedVar (α : ℕ → ℂ) (N : ℕ) : ℝ :=
   ∑ n ∈ Finset.range N, ‖α (n + 2) - α (n + 1)‖ / (n + 1 : ℕ)
 
-/-- `(A0log)`: weighted variation is `o(log N)`. Strictly weaker than
-`(A0)` as a sequence condition; implied by the Hilbert–Schmidt rung. -/
+/-- `(A0log)`: weighted variation is `o(log N)`. Implied by the
+Hilbert–Schmidt rung (`a0log_of_hilbertSchmidt`); the lane note
+compares it with `(A0)`. -/
 def A0log (α : ℕ → ℂ) : Prop :=
   Tendsto (fun N : ℕ => weightedVar α N / Real.log N) atTop (𝓝 0)
 
@@ -589,8 +592,8 @@ theorem eq_one_of_compMult_unimodular_a0log_p1log {α : ℕ → ℂ}
 
 /-- **`(P1log)` is not derivable from sewing plus Item 2.** The
 dilation line satisfies `(M)`, unimodularity and `(A0log)` and fails
-`(P1log)` at every nonzero centre. On the Item-2 line `(P1log)` is
-exactly `τ = 0`: the same anchor as `(P1)`, in logarithmic form. -/
+`(P1log)` at every nonzero centre: the same anchor as `(P1)`, in
+logarithmic form. -/
 theorem mTau_not_p1log {τ : ℝ} (hτ : τ ≠ 0) : ¬ P1log (mTau τ) := by
   intro hP
   obtain ⟨hM, hU, m, hm, hne⟩ := mTau_compMult_unimodular_not_one hτ
@@ -782,8 +785,8 @@ theorem flipSeq_not_a0log : ¬ A0log flipSeq := by
 dilation line satisfies it) but is not a consequence of the four faces
 alone (the flip, completely multiplicative and unimodular, fails it);
 `(P1log)` is the anchor in logarithmic form (the dilation line fails
-it at every nonzero centre, so on the Item-2 line it is exactly
-`τ = 0`); and `(M) + (U) + (A0log) + (P1log)` rigidity holds, with
+it at every nonzero centre, so on the Item-2 line it fails away
+from `τ = 0`); and `(M) + (U) + (A0log) + (P1log)` rigidity holds, with
 each hypothesis load-bearing against `mTau`/`invSeq`, `flipSeq`, and
 the constant `-1` respectively. -/
 theorem logMean_pricing_package {τ : ℝ} (hτ : τ ≠ 0) :

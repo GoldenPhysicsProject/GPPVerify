@@ -60,9 +60,9 @@ The finite models below classify each candidate exactly.
 Controls: the flip and the real shift satisfy the Majorana
 commutation at every prime (`majoranaCommute_flipChar`,
 `majoranaCommute_alphaTheta`); their gates remain continuity/global
-compatibility and unitarity. Davenport–Heilbronn has no multiplicative
-datum, hence no channel operator for a sheet conjugation to commute
-with; multiplicativity remains its gate.
+compatibility and unitarity. In the framework's reading Davenport–
+Heilbronn has no multiplicative datum, hence no channel operator for a
+sheet conjugation to commute with; multiplicativity remains its gate.
 
 Exact scope. Finite-dimensional and coefficient-level models of the
 values these constructions would constrain: phase conjugations on

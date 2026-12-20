@@ -20,10 +20,12 @@ and scalar level, with the failing packet located in each.
   `avg ≤ C` bootstrapped by rescaling or by powering the centre
   `τ ↦ kτ` can exclude centres only if `C < 2`; at `C ≥ 2` the
   countermodel value `C - margin τ` stays positive at every centre
-  and every power (`bootstrap_ceiling`). The actual surplus grows
-  like `log k` under powering, but the archimedean face of `avg`
-  grows by the same amount: growth cancelling growth leaves the
-  hybrid value invariant (`power_bootstrap_cancels`).
+  and every power (`bootstrap_ceiling`). In the hybrid lane's
+  reading the surplus grows like `log k` under powering while the
+  archimedean face of `avg` grows by the same amount, and growth
+  cancelling growth leaves the hybrid value invariant; the module
+  proves the arithmetic of that cancellation, the identity
+  `(A + g) + (-g - m) = A - m` (`power_bootstrap_cancels`).
 * **Pole normalisation does not fix the core scale.** On the finite
   model `coreForm C x a b = C x² + (a² - b²)` — core coordinate `x`,
   pole coordinates `(a, b)` of signature `(1, 1)` — the pole face is
@@ -44,13 +46,14 @@ and scalar level, with the failing packet located in each.
   (`half_lt_primeCoeff_three`). A pole-normalised diagonal
   `C = 1 / 2` therefore survives the prime-2 insertion and fails
   first at prime 3, on the explicit packet `(1, 1)`
-  (`insertion_gram_prime_three_fails`). The diagonal that survives
-  every prime insertion is at most `2 / e`
-  (`primeCoeff_le_two_div_exp`), so the insertion Gram prices the
-  diagonal scale in a window around `0.735`, not at the pole
-  normalisation `1 / 2`: reflection positivity across the fixed
-  circle with prime insertions is a scale statement, and the scale
-  is not the pole scale.
+  (`insertion_gram_prime_three_fails`). The diagonal `2 / e` survives
+  every prime insertion (`primeCoeff_le_two_div_exp`), so the least
+  diagonal surviving every prime insertion lies above `1 / 2` (prime 3
+  fails there) and at most `2 / e ≈ 0.7358`: the insertion Gram prices
+  the diagonal scale in that window, not at the pole normalisation
+  `1 / 2`. Reflection positivity across the fixed circle with prime
+  insertions is, in this reading, a scale statement, and the scale is
+  not the pole scale.
 * **Positivity at all scales gives no vanishing constant.** The
   constant family `C(L) = C` is positive at every scale and does
   not tend to `0` (`constant_scale_not_tendsto_zero`); scaled forms
@@ -66,8 +69,8 @@ insertion Gram is sign-blind, and the flip's gate remains Item 2
 continuity. The real shift coefficient `primeCoeff 2 * 2 ^ θ`
 exceeds `primeCoeff 2` for `θ > 0` (`theta_coeff_gt`), so its Gram
 threshold is strictly higher; its gate remains unitarity.
-Davenport–Heilbronn has a lag-`log 6` coefficient where
-`primeCoeff`-type data vanish; any nonzero off-diagonal `c` with
+In the framework's reading Davenport–Heilbronn has a lag-`log 6`
+coefficient where `primeCoeff`-type data vanish; any nonzero off-diagonal `c` with
 `|c| > C` violates the insertion Gram on `(1, 1)` or `(1, -1)`
 (`gramForm_violating_packet`), and its gate remains
 multiplicativity. For `M_τ` the gate is the vanishing constant in
@@ -180,9 +183,9 @@ theorem bootstrap_ceiling {C : ℝ} (hC : 2 ≤ C) (τ : ℝ) :
 
 /-- **Power-bootstrap cancellation.** If under powering the centre
 the averaged term grows by `g k` (archimedean growth) and the
-surplus decreases by the same `g k`, the hybrid value is invariant:
-the growth that would beat a fixed constant is exactly cancelled
-by the archimedean face. -/
+surplus decreases by the same `g k`, the hybrid value is invariant;
+the hypothesis is the cancellation, and the theorem is its
+arithmetic. -/
 theorem power_bootstrap_cancels (A m : ℝ) (g : ℕ → ℝ) (k : ℕ) :
     (A + g k) + (-g k - m) = A - m := by ring
 
@@ -309,9 +312,9 @@ theorem insertion_gram_prime_three_fails :
     linarith
 
 /-- Every prime coefficient is at most `2 / e`: a diagonal of
-`2 / e` survives every prime insertion in the finite Gram model,
-and the required diagonal scale is priced near `0.735`, not at the
-pole normalisation `1 / 2`. -/
+`2 / e` survives every prime insertion in the finite Gram model, so
+the least surviving diagonal is at most `2 / e`, not the pole
+normalisation `1 / 2` (prime 3 already fails there). -/
 theorem primeCoeff_le_two_div_exp (p : ℕ) (hp : 1 ≤ p) :
     primeCoeff p ≤ 2 / Real.exp 1 := by
   unfold primeCoeff

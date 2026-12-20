@@ -29,10 +29,10 @@ different in kind.
   rung `‖α (n+2) - α (n+1)‖ → 0` implies `(A0)`
   (`a0_of_tendsto_zero_diff`), and trace class implies `(A0)`
   (`a0_of_traceClass`). Quantitatively `(A0)` allows cumulative
-  variation `o(N)`; sewing produces `O(log N)` on the dilation line
-  (lane 17: cumulative variation `|τ| log N + C(τ)`, Dixmier trace
-  `|τ|`), so `(A0)` sits a factor `N / log N` below the weak-`𝔖₁`
-  borderline. The four faces alone, without Item 2, do not give
+  variation `o(N)`; in lane 17's reading the dilation line has
+  cumulative variation `|τ| log N + C(τ)` and Dixmier trace `|τ|`
+  (asymptotics of the lane note, not part of this module), so `(A0)`
+  sits a factor `N / log N` below the weak-`𝔖₁` borderline. The four faces alone, without Item 2, do not give
   `(A0)`: the prime-2 flip `flipSeq n = (-1) ^ (n.factorization 2)` is
   completely multiplicative and unimodular, hence a model of the
   sewing algebra with coefficients `Re α = ±1`, and its average
@@ -44,8 +44,9 @@ different in kind.
 * **`(P1)` is the anchor.** The dilation line satisfies `(M)`,
   unimodularity, Hilbert–Schmidt and `(A0)`, and fails `(P1)` for
   every `τ ≠ 0` (`mTau_not_p1`, by the rigidity theorem applied
-  contrapositively). So `(P1)` is not derivable from sewing plus
-  Item 2: on the Item-2 line `(P1)` holds exactly at `τ = 0`, the
+  contrapositively). So, with the dilation line as the model of
+  sewing plus Item 2, `(P1)` is not derivable from sewing plus
+  Item 2: on the Item-2 line `(P1)` fails at every `τ ≠ 0`, the
   same twist-breaking anchor as `(A1)`, Item 3 reality, and hybrid
   positivity plus `(★)` (lanes 5, 16, 18: the hybrid bottom crosses
   zero at window `L ≈ 2.60` for `τ = 1`, and the whole-window margin
@@ -67,8 +68,8 @@ limit in `(P1)` is essential; dropping `(A0)` leaves `flipSeq`
 dropping `(M)` leaves the constant sequence `-1`, which satisfies
 `(A0)` and `(P1)` (`constNeg_a0_p1_not_compMult`). The real shift
 `F_θ` at `θ = 1` is `invSeq`, killed by `(P1)` with limit `0` and by
-unitarity; Davenport–Heilbronn is killed by `(M)` at `6 = 2 * 3`
-(lane note).
+unitarity; in the framework's reading Davenport–Heilbronn is killed by `(M)`
+at `6 = 2 * 3` (lane note).
 
 Exact scope. Sequence-level Cesàro conditions read through the
 weighted shift; no sewing operator, Dirichlet series, or pole is
@@ -300,7 +301,8 @@ theorem eq_one_of_compMult_a0_p1 {α : ℕ → ℂ} (hM : CompMult α)
 
 /-- **`(P1)` is not derivable from sewing plus Item 2.** The dilation line
 satisfies `(M)`, unimodularity and `(A0)` and fails `(P1)` at every
-nonzero centre. On the Item-2 line `(P1)` is exactly `τ = 0`. -/
+nonzero centre, so `(P1)` fails at every nonzero centre of the Item-2
+line. -/
 theorem mTau_not_p1 {τ : ℝ} (hτ : τ ≠ 0) : ¬ P1 (mTau τ) := by
   intro hP1
   obtain ⟨hM, -, m, hm, hne⟩ := mTau_compMult_unimodular_not_one hτ
