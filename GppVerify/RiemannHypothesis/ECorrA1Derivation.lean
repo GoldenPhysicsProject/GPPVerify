@@ -5,19 +5,23 @@ import GppVerify.RiemannHypothesis.AdditiveCouplingRigidity
 # Deriving (A1): the exact ideal threshold
 
 `(A1)` is `TraceClassShiftComm α`: the weighted-shift weights
-`‖α (n+1) - α n‖` of `[U_α, S]` are summable (`𝔖₁`). The four-face
-sewing data, with flow continuity (Item 2), land on the dilation line
-`m_τ n = exp (i τ log n)`, whose weights are `~ |τ| / n`: Hilbert–Schmidt
-(`𝔖₂`, `mTau_hilbertSchmidt`), in every `𝔖_p`, `p > 1`, and in weak `𝔖₁`,
-but not in `𝔖₁` for `τ ≠ 0` (`mTau_not_traceClass`). This module
+`‖α (n+1) - α n‖` of `[U_α, S]` are summable (`𝔖₁`). In the sewing
+lane's reading, the four-face sewing data with flow continuity (Item 2)
+land on the dilation line `m_τ n = exp (i τ log n)`. Its weights are
+at most `|τ| / (n+1)` (`mTau_weakS1`): Hilbert–Schmidt (`𝔖₂`,
+`mTau_hilbertSchmidt`), weak `𝔖₁`, and not in `𝔖₁` for `τ ≠ 0`
+(`mTau_not_traceClass`). This module
 classifies, at exact scope, which weakenings of `(A1)` still pin
 `α ≡ 1` under complete multiplicativity `(M)` and unimodularity `(U)`,
 and which do not. The threshold is the harmonic sequence `1 / n`
 itself.
 
-Pinning weakenings (strictly weaker than `(A1)` as conditions on the
-weight sequence; under `(M) + (U)` each is therefore equivalent to
-`α ≡ 1`, as `(A1)` is):
+Pinning weakenings (under `(M) + (U)` each implies `α ≡ 1`, as
+`(A1)` does; the converse is immediate, since `α ≡ 1` has zero
+variation, and is not stated as a theorem. `(A1)` implies geometric
+Dixmier zero, `geometricDixmierZero_of_traceClass`; the natural-order
+`Lorentz12Variation` below is a separate sufficient condition that
+the module does not compare with `(A1)`):
 
 * **Block variation.** If for every `m ≥ 1` the variation over some
   geometric block `[m^j, m^(j+1))` is arbitrarily small, then
@@ -42,7 +46,8 @@ weight sequence; under `(M) + (U)` each is therefore equivalent to
   the squared block variation by the block's weighted sum times
   `∑ 1 / k ≤ m`, and the weighted block sums tend to `0`.
 
-Non-pinning weakenings, with `m_τ`, `τ ≠ 0`, as countermodel:
+Non-pinning weakenings (conditions the dilation line `m_τ`, `τ ≠ 0`,
+satisfies):
 
 * **Weak `𝔖₁`** (`WeakS1Variation`, weights `O (1 / n)`):
   `mTau_weakS1`, with constant `|τ|`.
@@ -54,28 +59,30 @@ Non-pinning weakenings, with `m_τ`, `τ ≠ 0`, as countermodel:
 
 And `m_τ` fails every pinning weakening above
 (`mTau_not_geometricDixmierZero`, `mTau_not_lorentz12`), by the pinning
-theorems and `mTau_compMult_unimodular_not_one`. Quantitatively its
-block variation over `[2^j, 2^(j+1))` tends to `|τ| * log 2`, its
-cumulative variation is `|τ| * log N + O (1)` (Dixmier trace `|τ|`),
-and its Lorentz `L^{1,2}` partial sums grow like `τ² * log N`: the
-sewing output sits exactly on the weak-`𝔖₁` side of the threshold, and
-every condition on the pinning side is a twist-breaking anchor
-equivalent to `τ = 0` on the Item-2 line, not a sewing output.
+theorems and `mTau_compMult_unimodular_not_one`. The asymptotic
+reading (block variation over `[2^j, 2^(j+1))` near `|τ| * log 2`,
+cumulative variation near `|τ| * log N`, Dixmier trace `|τ|`, Lorentz
+`L^{1,2}` partial sums near `τ² * log N`) belongs to the sewing lane's
+note; the module proves the failures and the weak-`𝔖₁` upper bound.
+In that reading the sewing output sits on the weak-`𝔖₁` side of the
+threshold, and every condition on the pinning side is a
+twist-breaking anchor equivalent to `τ = 0` on the Item-2 line.
 
 Relative-trace / Krein readings do not cross the threshold either:
 the conjugated shift `U_α⁻¹ S U_α` is a weighted shift with weights
 `α (n+1) / α n`, and `‖α (n+1) / α n - 1‖ = ‖α (n+1) - α n‖`
 (`norm_div_sub_one_of_unimodular`): conjugation is unitarily trivial
-(relative trace and spectral shift of the pair vanish), while the
-difference from `S` has exactly the `(A1)` weights, weak-`𝔖₁` and not
-`𝔖₁` for `m_τ`. A relative trace sees the conjugation, not the
-commutator's singular values.
+(the reading is that relative trace and spectral shift of the pair
+vanish), while the difference from `S` has exactly the `(A1)` weights,
+weak-`𝔖₁` and not `𝔖₁` for `m_τ`. The module proves the weight
+identity; the relative-trace reading is the sewing lane's.
 
 Controls: the flip and the real shift satisfy the paired determinant
 clauses and die by continuity and unitarity (`detRay_flipChar`,
-`detRay_alphaTheta`, `alphaTheta_not_unimodular`); Davenport–Heilbronn
-has no multiplicative datum. None of the ideal conditions here is
-their gate; for `m_τ` the gate is exactly the harmonic threshold.
+`detRay_alphaTheta`, `alphaTheta_not_unimodular`); in the framework's
+reading Davenport–Heilbronn has no multiplicative datum. None of the
+ideal conditions here is their gate; in the sewing lane's reading the
+gate for `m_τ` is the harmonic threshold.
 
 Exact scope. Sequence-level Schatten/Lorentz/Dixmier conditions read
 through the weighted shift `[U_α, S]`, as in
@@ -159,9 +166,9 @@ theorem norm_alpha_sub_one_le_blockVar {α : ℕ → ℂ} (hM : CompMult α)
 
 /-- **Block pinning.** If every `m ≥ 1` has arbitrarily small
 geometric block variation, then `α ≡ 1` under `(M)` and `(U)`. This
-is strictly weaker than `(A1)` as a condition on the weights: `(A1)`
-makes every tail block small, but one small block per `m` suffices,
-and the averaged condition below produces exactly that. -/
+is implied by `(A1)` (every tail block of a summable sequence is
+small), and one small block per `m` suffices; the averaged condition
+below produces exactly that. -/
 theorem eq_one_of_blockVar_small {α : ℕ → ℂ} (hM : CompMult α)
     (hU : Unimodular α)
     (hsmall : ∀ m : ℕ, 1 ≤ m → ∀ ε : ℝ, 0 < ε →
@@ -181,8 +188,9 @@ theorem eq_one_of_blockVar_small {α : ℕ → ℂ} (hM : CompMult α)
 is at most `ε * J` for some `J ≥ 1`, for every `m ≥ 2` and `ε > 0`:
 the Dixmier mean `(1 / log N) * cumVar α N` has `liminf` zero along
 geometric scales `N = m^J` (where `log N = J * log m`). For the
-dilation line the Dixmier mean tends to `|τ|`, so this fails for
-every `τ ≠ 0` (`mTau_not_geometricDixmierZero`). -/
+dilation line the sewing lane's reading is that the Dixmier mean is
+`|τ|`; the module proves that geometric Dixmier zero fails for every
+`τ ≠ 0` (`mTau_not_geometricDixmierZero`). -/
 def GeometricDixmierZero (α : ℕ → ℂ) : Prop :=
   ∀ m : ℕ, 2 ≤ m → ∀ ε : ℝ, 0 < ε →
     ∃ J : ℕ, 1 ≤ J ∧ cumVar α (m ^ J) ≤ ε * J
@@ -190,8 +198,9 @@ def GeometricDixmierZero (α : ℕ → ℂ) : Prop :=
 /-- **Averaged variation pins.** Geometric Dixmier zero implies
 `α ≡ 1` under `(M)` and `(U)`: the block partition of `[1, m^J)`
 has a block of variation at most the average `ε`, and the block
-bound finishes. Averaged variation `o (log N)` — far weaker than
-the summability `(A1)` — already separates the dilation line. -/
+bound finishes. Averaged variation `o (log N)` is implied by `(A1)`
+(`geometricDixmierZero_of_traceClass`) and already separates the
+dilation line. -/
 theorem eq_one_of_geometricDixmierZero {α : ℕ → ℂ} (hM : CompMult α)
     (hU : Unimodular α) (hD : GeometricDixmierZero α) :
     ∀ m : ℕ, 1 ≤ m → α m = 1 := by
@@ -227,7 +236,9 @@ theorem geometricDixmierZero_of_traceClass {α : ℕ → ℂ}
         ∑ k ∈ Finset.range (m ^ (J + 1) - 1), ‖α (k + 2) - α (k + 1)‖ := by
       apply Finset.sum_congr rfl
       intro k _
-      congr 2 <;> omega
+      have h1 : 1 + k + 1 = k + 2 := by omega
+      have h2 : 1 + k = k + 1 := by omega
+      rw [h1, h2]
     rw [heq]
     apply Summable.sum_le_tsum
     · intro i _
@@ -249,9 +260,9 @@ theorem geometricDixmierZero_of_traceClass {α : ℕ → ℂ}
 /-- **Lorentz-type `L^{1,2}` variation** in natural order:
 `∑ k * ‖α (k+1) - α k‖ ^ 2 < ∞`. For a decreasing weight sequence
 this is the Lorentz `L^{1,2}` condition `∑ k * (d*_k) ^ 2 < ∞` on
-the rearrangement; the dilation line's weights decrease, and its
-partial sums grow like `τ² * log N`, so it fails there for `τ ≠ 0`
-(`mTau_not_lorentz12`). -/
+the rearrangement (the dilation line's weights are bounded by the
+decreasing sequence `|τ| / (n+1)`); the module proves that the
+condition fails for `τ ≠ 0` (`mTau_not_lorentz12`). -/
 def Lorentz12Variation (α : ℕ → ℂ) : Prop :=
   Summable (fun k : ℕ => (k : ℝ) * ‖α (k + 1) - α k‖ ^ 2)
 
@@ -262,7 +273,8 @@ Cauchy–Schwarz gives
 block sum is at most `m`, and the weighted block sums are
 differences of partial sums of a convergent series, hence
 arbitrarily small far out. The same argument with Hölder gives
-every Lorentz `L^{1,q}`, `q < ∞`; `q = ∞` is weak `𝔖₁`, which does
+the Lorentz `L^{1,q}` conditions for `q < ∞` (a reading of the sewing
+lane, stated here only for `q = 2`); `q = ∞` is weak `𝔖₁`, which does
 not pin (`mTau_weakS1`). -/
 theorem eq_one_of_lorentz12 {α : ℕ → ℂ} (hM : CompMult α)
     (hU : Unimodular α) (hL : Lorentz12Variation α) :
@@ -337,8 +349,10 @@ theorem eq_one_of_lorentz12 {α : ℕ → ℂ} (hM : CompMult α)
           apply one_div_le_one_div_of_le
           · exact_mod_cast pow_pos (by omega : 0 < m) j
           · exact_mod_cast hk.1
-      _ ≤ (m * m ^ j : ℕ) • (1 / (m ^ j : ℝ)) :=
-          nsmul_le_nsmul (by positivity) hcard
+      _ ≤ (m * m ^ j : ℕ) • (1 / (m ^ j : ℝ)) := by
+          rw [nsmul_eq_mul, nsmul_eq_mul]
+          exact mul_le_mul_of_nonneg_right (by exact_mod_cast hcard)
+            (by positivity)
       _ = m := by
           rw [nsmul_eq_mul]
           push_cast
@@ -349,10 +363,11 @@ theorem eq_one_of_lorentz12 {α : ℕ → ℂ} (hM : CompMult α)
     calc (∑ k ∈ Finset.Ico (m ^ j) (m ^ (j + 1)), ‖α (k + 1) - α k‖) ^ 2
         ≤ (∑ k ∈ Finset.Ico (m ^ j) (m ^ (j + 1)), b k) *
             ∑ k ∈ Finset.Ico (m ^ j) (m ^ (j + 1)), (1 : ℝ) / k := hcs
-      _ ≤ (ε ^ 2 / m) * m := by
-          apply mul_le_mul (le_of_lt hj) hharm
-          · exact Finset.sum_nonneg fun k _ => by positivity
-          · positivity
+      _ ≤ (∑ k ∈ Finset.Ico (m ^ j) (m ^ (j + 1)), b k) * m :=
+          mul_le_mul_of_nonneg_left hharm
+            (Finset.sum_nonneg fun k _ => hbnn k)
+      _ < (ε ^ 2 / m) * m :=
+          mul_lt_mul_of_pos_right hj (by positivity)
       _ = ε ^ 2 := by
           field_simp [show (m : ℝ) ≠ 0 by exact_mod_cast (by omega : m ≠ 0)]
   have := sq_lt_sq.mp hsq
@@ -384,8 +399,8 @@ def WeightedInvVariation (α : ℕ → ℂ) : Prop :=
 /-- The dilation line has summable `1 / n`-weighted variation:
 terms are at most `|τ| / (n+1) ^ 2`. Weighted trace class with a
 weight `w` admits `m_τ` whenever `∑ w_n / n < ∞`; the threshold
-weight is `1 / log n`, whose weighted sum for `m_τ` diverges like
-`|τ| * log log N`. -/
+weight is `1 / log n` (the sewing lane's reading: its weighted sum
+for `m_τ` diverges like `|τ| * log log N`). -/
 theorem mTau_weightedInv (τ : ℝ) : WeightedInvVariation (mTau τ) := by
   refine Summable.of_nonneg_of_le (fun n => by positivity) (fun n => ?_)
     (summable_inv_sq_succ.mul_left |τ|)
@@ -393,21 +408,21 @@ theorem mTau_weightedInv (τ : ℝ) : WeightedInvVariation (mTau τ) := by
   calc ‖mTau τ (n + 2) - mTau τ (n + 1)‖ / ((n : ℝ) + 1)
       ≤ (|τ| / ((n : ℝ) + 1)) / ((n : ℝ) + 1) :=
         div_le_div_of_nonneg_right (norm_mTau_diff_le τ n) hn.le
-    _ = |τ| * (1 / ((n : ℝ) + 1) ^ 2) := by field_simp; ring
+    _ = |τ| * (1 / ((n : ℝ) + 1) ^ 2) := by field_simp
 
-/-- The dilation line at `τ ≠ 0` fails geometric Dixmier zero: its
-Dixmier mean tends to `|τ|`, not `0`. By
+/-- The dilation line at `τ ≠ 0` fails geometric Dixmier zero, by
 `eq_one_of_geometricDixmierZero` and `mTau` not being identically
-`1`. -/
+`1`; the sewing lane's reading is that its Dixmier mean is `|τ|`. -/
 theorem mTau_not_geometricDixmierZero {τ : ℝ} (hτ : τ ≠ 0) :
     ¬ GeometricDixmierZero (mTau τ) := by
   intro hD
   obtain ⟨hM, hU, m, hm, hne⟩ := mTau_compMult_unimodular_not_one hτ
   exact hne (eq_one_of_geometricDixmierZero hM hU hD m hm)
 
-/-- The dilation line at `τ ≠ 0` fails Lorentz `L^{1,2}` variation:
-its partial sums grow like `τ² * log N`. By `eq_one_of_lorentz12`
-and `mTau` not being identically `1`. -/
+/-- The dilation line at `τ ≠ 0` fails Lorentz `L^{1,2}` variation, by
+`eq_one_of_lorentz12` and `mTau` not being identically `1`; the
+sewing lane's reading is that its partial sums grow like
+`τ² * log N`. -/
 theorem mTau_not_lorentz12 {τ : ℝ} (hτ : τ ≠ 0) :
     ¬ Lorentz12Variation (mTau τ) := by
   intro hL
@@ -419,13 +434,12 @@ theorem mTau_not_lorentz12 {τ : ℝ} (hτ : τ ≠ 0) :
 /-- **Conjugation weights are the commutator weights.** For
 unimodular `α`, the conjugated shift `U_α⁻¹ S U_α` has weights
 `α (n+1) / α n`, and `‖α (n+1) / α n - 1‖ = ‖α (n+1) - α n‖`: the
-difference `U_α⁻¹ S U_α - S` has exactly the `(A1)` singular
-values, while the pair `(S, U_α⁻¹ S U_α)` is unitarily equivalent,
-so every relative-trace / spectral-shift invariant of the pair
-vanishes. Krein-type data see the conjugation, not the commutator;
-they cannot supply `(A1)`, and for `m_τ` the difference is
-weak-`𝔖₁`, not `𝔖₁`, with Dixmier trace `|τ|` for its absolute
-value. -/
+difference `U_α⁻¹ S U_α - S` has exactly the `(A1)` weights. The
+sewing lane's reading is that the pair `(S, U_α⁻¹ S U_α)` is
+unitarily equivalent, so relative-trace / spectral-shift invariants of
+the pair vanish and Krein-type data see the conjugation rather than
+the commutator; for `m_τ` the difference is weak-`𝔖₁` and not `𝔖₁`
+by the lemmas above. This theorem is the weight identity. -/
 theorem norm_div_sub_one_of_unimodular {α : ℕ → ℂ} (hU : Unimodular α)
     {n : ℕ} (hn : 1 ≤ n) :
     ‖α (n + 1) / α n - 1‖ = ‖α (n + 1) - α n‖ := by

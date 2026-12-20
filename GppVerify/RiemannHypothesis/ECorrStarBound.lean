@@ -14,18 +14,21 @@ The identity is `B_τ(packet) = avg + surplus`, where `avg` is the
 average of the untwisted form on the two modulations and
 `surplus ≤ -margin τ`, with the guaranteed margin
 `margin τ = 8τ²/(1 + 4τ²)` (half the centre surplus bound
-`16τ²/(1 + 4τ²)`). The classification is a sharp threshold in the
+`16τ²/(1 + 4τ²)`); the packet identity and the surplus bound are
+supplied by the hybrid lane, and here `margin` is the scalar
+function of `τ` that enters the threshold arithmetic. The classification is a sharp threshold in the
 constant of any proposed upper bound `avg ≤ C`:
 
 * If `C < margin τ`, hybrid positivity fails
   (`hybrid_neg_of_avg_lt_margin`).
-* If `C ≥ margin τ`, the countermodel `avg = C`, `surplus = -margin τ`
-  satisfies positivity, the identity, and the surplus bound with
-  `τ ≠ 0` (`threshold_sharp`). This is the finite shadow of the
-  `C‖·‖²` countermodel: positivity of the untwisted form, the
-  identity, and the exact surplus are all present, and only the
-  prime-side identification — the spectral weight being the zero-gap
-  distribution rather than the constant `C` — is absent.
+* If `C ≥ margin τ`, the scalar countermodel `avg = C`,
+  `surplus = -margin τ` has nonnegative sum (`threshold_sharp`, stated
+  for abstract reals `C` and `m`, with `m = margin τ` at the
+  application). This is the scalar shadow of the `C‖·‖²` countermodel
+  of the hybrid lane, whose reading is that positivity of the
+  untwisted form, the identity, and the surplus are all present and
+  only the prime-side identification — the spectral weight being the
+  zero-gap distribution rather than the constant `C` — is absent.
 * Reflection positivity, Gram positivity, and complete positivity of
   a sewing channel, without a normalisation, give no constant at
   all: the scaled Gram matrix `C • I` is positive for every `C ≥ 0`
@@ -52,15 +55,18 @@ constant of any proposed upper bound `avg ≤ C`:
   under (★); hence the prime tail beyond any cutoff must cancel the
   truncated weight, to within the (★) error
   (`tail_cancels_truncated`, `star_iff_tail_cancels`). The
-  cancellation is the explicit-formula/zero-location content; no
-  finite packet computation at `p = 2, 3` contains it.
+  cancellation is, in the hybrid lane's reading, the
+  explicit-formula/zero-location content; the module proves the
+  scalar equivalence (`star_iff_tail_cancels`) and nothing about
+  `p = 2, 3` packets themselves.
 
 Controls: the flip and the real shift satisfy the paired/determinant
-clauses and die by continuity and unitarity
-(`detRay_flipChar`, `detRay_alphaTheta` in the determinant module);
-Davenport–Heilbronn has no multiplicative datum. None of the bounds
-classified here is their gate, and for `M_τ` the gate is exactly the
-vanishing constant in (★).
+clauses (`detRay_flipChar`, `detRay_alphaTheta` in the determinant
+module), and their gates are continuity and unitarity. In the
+framework's reading Davenport–Heilbronn has no multiplicative datum.
+None of the bounds classified here is their gate, and in the hybrid
+lane's reading the gate for `M_τ` is exactly the vanishing constant
+in (★).
 
 Exact scope. Finite-dimensional and scalar algebra: the threshold in
 the constant of an upper bound, scaled Gram/Kraus models of
@@ -102,9 +108,9 @@ theorem hybrid_neg_of_avg_lt_margin {avg surplus C m : ℝ}
 /-- **An upper bound at or above the margin does not kill hybrid
 positivity.** With `avg = C` (the `C‖·‖²` countermodel value on a
 unit packet) and surplus bounded below by `-M ≤ C`, the hybrid value
-is nonnegative. Positivity, the identity, and the surplus are all
-satisfied at `τ ≠ 0`; only the prime-side identification of the
-untwisted form is absent. -/
+is nonnegative. For abstract reals the arithmetic is the scalar
+shadow of the hybrid lane's countermodel, whose reading is that only
+the prime-side identification of the untwisted form is absent. -/
 theorem hybrid_nonneg_countermodel {surplus C M : ℝ}
     (hsurplus : -M ≤ surplus) (hMC : M ≤ C) :
     0 ≤ C + surplus := by
@@ -147,10 +153,10 @@ theorem scaledGram_form (C : ℝ) (v : Fin 2 → ℝ) :
 
 /-- **Reflection/Gram positivity gives no upper bound.** For every
 proposed bound `B` there is a positive Gram form whose value at a
-unit vector exceeds `B`. Positivity is a lower-bound notion; (★) is
-an upper bound, and no scaling-invariant positivity hypothesis —
-reflection positivity, Gram positivity, determinant positivity —
-supplies its constant. -/
+unit vector exceeds `B`. Positivity is a lower-bound notion and (★)
+is an upper bound; the scaled Gram matrix `C • I` is the finite model
+of reflection, Gram, and determinant positivity, and it supplies no
+constant. -/
 theorem positivity_no_upper_bound (B : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧
       (∀ v : Fin 2 → ℝ,
@@ -219,9 +225,9 @@ theorem margin_pos {τ : ℝ} (hτ : τ ≠ 0) : 0 < margin τ := by
 
 /-- **The contraction threshold.** A normalised bound `avg ≤ 1`
 (a contractive sewing channel, a reflection-positive contraction)
-beats the guaranteed margin exactly when `1/2 < |τ|`. It would
-exclude `M_1` and every large centre, and it would not exclude any
-centre with `|τ| ≤ 1/2`. Contractivity is therefore at most a
+beats the guaranteed margin exactly when `1/2 < |τ|`. The margin
+argument would then exclude `M_1` and every centre with `|τ| > 1/2`,
+and does not exclude any centre with `|τ| ≤ 1/2`. Contractivity is therefore at most a
 large-centre bound; the small-centre content of (★) — a constant
 tending to `0` — is not a normalisation. -/
 theorem one_lt_margin_iff (τ : ℝ) : 1 < margin τ ↔ 1 / 2 < |τ| := by
@@ -295,8 +301,9 @@ the prime tail cancels the truncated weight to within `ε`. A finite
 prime packet computation therefore cannot supply (★): what it
 computes is the truncated weight, a fixed nonzero number, and (★) is
 the statement that the tail beyond every cutoff cancels it. That
-cancellation is the explicit formula with zeros located — the
-zero-gap input — not finite sewing algebra. -/
+cancellation is, in the hybrid lane's reading, the explicit formula
+with zeros located — the zero-gap input; this theorem is the scalar
+equivalence. -/
 theorem star_iff_tail_cancels (truncated tail ε : ℝ) :
     |truncated + tail| ≤ ε ↔ |tail - (-truncated)| ≤ ε := by
   have h : truncated + tail = tail - (-truncated) := by ring
