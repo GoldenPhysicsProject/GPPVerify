@@ -34,8 +34,9 @@ an orientation sign law would add to it.
   the tower lemma read on `Re (z ^ (2 ^ j))`. Consequently
   `OrientMult α` is exactly reality at every prime
   (`orientMult_iff_prime_real`), with no unitarity needed; under
-  unimodularity it is `α p ∈ {1, -1}`
-  (`alpha_prime_eq_one_or_neg_one_of_orientMult_unimodular`). The real
+  unimodularity it forces `α p ∈ {1, -1}` at every prime
+  (`alpha_prime_eq_one_or_neg_one_of_orientMult_unimodular`, the forward
+  direction as proved). The real
   shift satisfies it (`orientMult_alphaTheta`); unitarity is the gate that
   kills the shift, and global compatibility is the gate that kills the
   flip (`orientMult_flipChar` in `ECorrDiameterPosition`).
@@ -124,7 +125,8 @@ noncomputable def channelSymbol (α : ℕ → ℂ) (p k : ℕ) (r : ℝ) : ℝ :
     (channel α p k).im * Real.sin (r * ((k : ℝ) * Real.log p)))
 
 /-- The even part of the channel symbol carries exactly the real
-projection: this is all a real test space integrates. -/
+projection `Re (α p ^ k)`. Reading this as what a real test space integrates
+is framing, not a statement proved here. -/
 theorem channelSymbol_even (α : ℕ → ℂ) (p k : ℕ) (r : ℝ) :
     (channelSymbol α p k r + channelSymbol α p k (-r)) / 2 =
       -2 * ((channel α p k).re * Real.cos (r * ((k : ℝ) * Real.log p))) := by
