@@ -2994,3 +2994,4 @@ import GppVerify.RiemannHypothesis.ConcreteOperatorFinite
 import GppVerify.RiemannHypothesis.ZeroOrbitalFinite
 import GppVerify.RiemannHypothesis.PrincipalSeriesFinite
 import GppVerify.RiemannHypothesis.UnitarityFinite
+import GppVerify.RiemannHypothesis.TemperedFinite
