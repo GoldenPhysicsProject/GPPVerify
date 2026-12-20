@@ -487,7 +487,7 @@ theorem a1_threshold_package {τ : ℝ} (hτ : τ ≠ 0) :
     mTau_not_lorentz12 hτ,
     GppECorrDeterminantSection.detRay_flipChar,
     GppECorrDeterminantSection.detRay_alphaTheta,
-    fun θ hθ => GppECorrKleinReality.alphaTheta_not_unimodular hθ⟩
+    fun _θ hθ => GppECorrKleinReality.alphaTheta_not_unimodular hθ⟩
 
 end GppECorrA1Derivation
 
