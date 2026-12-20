@@ -25,8 +25,10 @@ symmetries, the Klein four of the `s`-plane datum read at coefficient level:
   `‖α n‖ = 1`. The composite therefore sees only the modulus: under
   `Unimodular α` it is automatic (`kInv_of_unimodular`), for every centre
   `τ` of the dilation line (`kInv_mTau`), while `C` and `Θ` separately send
-  `GppAdditiveCoupling.mTau τ` to `GppAdditiveCoupling.mTau (-τ)` (`conj_mTau`, `inv_mTau`) and fail for `τ ≠ 0`
-  already at `n = 3` (`im_mTau_three_ne_zero`).
+  `GppAdditiveCoupling.mTau τ` to `GppAdditiveCoupling.mTau (-τ)` (`conj_mTau`, `inv_mTau`). Reality
+  fails at `n = 3` for `τ = 1` (`im_mTau_three_ne_zero`), and for every `τ ≠ 0` at
+  `n = 3` or `n = 5` (`tau_eq_zero_of_im_three_five`, `globalCompat_mTau`); at
+  `τ = π / log 3` the value at `3` is real (`im_mTau_pi_div_log_three`).
 * `tau_eq_zero_of_im_three_five`: under `GlobalCompat α τ`, reality at `3`
   and `5` pins `τ = 0`. This is `GppHaarSewing.tau_eq_zero_of_real_at_three_five`
   restated in this module's vocabulary; the corollaries
