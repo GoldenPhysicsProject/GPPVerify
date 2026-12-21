@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>One Mirror, Two Worlds — GPPVerify</title>
-<meta name="description" content="The Golden Physics Project's shadow holography framework, explained plainly, with every result checked by the Lean proof assistant. What is proved, what is open, and what has been ruled out.">
+<meta name="description" content="s = Δ. The Golden Physics Project's shadow holography: the claim, the concrete operators that carry it, what is proved in Lean, what is open, and the receipts.">
 <meta property="og:title" content="One Mirror, Two Worlds — GPPVerify">
-<meta property="og:description" content="Shadow holography, machine-checked in Lean 4. Zero sorries, zero axioms, 52 open stubs — all labelled.">
+<meta property="og:description" content="s = Δ: celestial holography's shadow at d = 1 is Riemann's mirror, and the primes sew the theory. Machine-checked in Lean 4. Zero sorries, zero axioms, 52 open stubs — all labelled.">
 <meta property="og:image" content="https://goldenphysics.org/gpp1a.jpg">
 <meta property="og:url" content="https://lean.goldenphysics.org">
 <link rel="canonical" href="https://lean.goldenphysics.org">
@@ -204,23 +204,30 @@ footer a{color:var(--muted)}
   <div class="wrap">
     <p class="eyebrow">Golden Physics Project · Verified mathematics</p>
     <h1>One mirror,<br>two worlds</h1>
-    <p class="lede">Physicists who study how particles scatter across the sky found a symmetry
-    they call the <em>shadow</em>. Mathematicians have had the same symmetry for more than 160 years,
-    in Riemann's work on the prime numbers. The Golden Physics Project treats the two as
-    <strong>one mirror</strong>, and asks how much each world can explain about the other.</p>
-    <p class="lede" style="margin-top:14px">This site is where that is checked, by a computer, one
-    logical step at a time, with nothing taken on trust. It also says plainly what has
-    <strong>not</strong> been shown.</p>
+    <p class="lede"><strong>s = Δ.</strong> Celestial holography, the physics of how particles
+    scatter across the sky, carries a symmetry called the <em>shadow</em>: every mode of
+    dimension Δ has a partner of dimension d − Δ, and the fixed line is Re Δ = d/2. At
+    d = 1 that is Riemann's mirror s ↦ 1 − s exactly, and the critical line Re s = ½ is its
+    fixed line. The shadow is boundary CPT: the second hologram is the first read backwards
+    in time, and the strip is folded, left literally right.</p>
+    <p class="lede" style="margin-top:14px">So the Riemann Hypothesis is the statement that
+    the zeros sit on the fixed line, and the programme here is the theory of <strong>why</strong>:
+    build the d = 1 theory whole, with the primes sewing it, and unitarity forces
+    Re Δ = ½. We're trying to find the math that works to explain facts of both
+    mathematical truth and empirical science and show they aren't different. This site tells
+    that story with concrete operators, then shows the receipts:
+    every result checked by the Lean proof assistant, with what is proved, what is open, and
+    what has been ruled out each labelled as exactly what it is.</p>
     <div class="actions">
       <a class="btn primary" href="#mirror">Start with the mirror</a>
-      <a class="btn" href="#checked">What's been checked</a>
+      <a class="btn" href="#mechanism">The mechanism</a>
+      <a class="btn" href="#checked">The receipts</a>
       <a class="btn" href="blueprint/">Technical blueprint</a>
     </div>
   </div>
 </header>
 
 <main>
-
 <section id="mirror">
   <div class="wrap mirror-grid">
     <div>
@@ -257,6 +264,48 @@ footer a{color:var(--muted)}
   </div>
 </section>
 
+
+<section id="mechanism">
+  <div class="wrap">
+    <p class="eyebrow">The mechanism</p>
+    <h2>Primes sew the theory. The operators are concrete.</h2>
+    <div class="prose">
+      <p class="lede">A claim about why the zeros lie on the line needs machinery, not analogy.
+      The machinery is a chain of explicit operators. Each link below states what it is and
+      exactly how far it has been carried: proved in Lean, proved as mathematics with the
+      Lean formalization queued, or open.</p>
+    </div>
+    <div class="checks">
+      <div><h3>The intertwiner Φ<sub>g₁</sub> · in Lean</h3><p>Spreading a sequence across the
+      multiples of each prime and dilating a function on the half-line are the same operation,
+      carried by one bounded, strictly injective operator Φ<sub>g₁</sub> with the exact Schur
+      constant Γ(1/4)²/(4√π). It is not unitary and not bounded below, and the formalization
+      says so. <code>phiG1_summary</code></p></div>
+      <div><h3>The Euler sieve · in Lean</h3><p>Sieving the theta kernel prime by prime, in
+      operator norm, extracts a rank-one Archimedean vacuum: the forward sieve converges where
+      the inverse Euler product diverges. No zeta function, no Mertens estimate and no
+      Riemann Hypothesis enter the argument. <code>tendsto_Ksieve_vac</code></p></div>
+      <div><h3>The weight is selected, not assumed · proved, formalization queued</h3><p>The
+      correction weight ρ̄ has a pole at z = i/2, so no entire analytic selector can carry it,
+      and the old trivial-intersection hypothesis is false. Full lag agreement against one
+      nonzero window forces the weight to be ρ̄ everywhere. The weight is the only one that
+      fits. <code>eCorrWeight_rhoBar</code></p></div>
+      <div><h3>Positivity has three exact faces · bound open</h3><p>Weil positivity is
+      identically the signed lag form, identically a scattering causality inequality, and
+      identically a contraction bound ‖C<sub>M</sub>‖ ≤ 1, sharp at M = 11. The identities
+      are proved. The bound itself, without importing Alpöge, is the open joint.</p></div>
+      <div><h3>The α = ½ threshold · proved, formalization queued</h3><p>Bounded spread-to-flow
+      intertwiners exist exactly at α = ½ and above. Below ½, including the unitary case,
+      the only bounded intertwiner is zero. The critical line is where the machinery first
+      exists, which is the operator form of Re Δ = ½ being forced.</p></div>
+      <div><h3>The controls fail where they must · in Lean</h3><p>Shifted and twisted controls,
+      F<sub>θ</sub> and M<sub>τ</sub>, are carried through the same arguments and break at
+      exactly the places the real object holds: prime 2 kills the modulus twist, primes 2 and
+      3 together pin the phase. A mechanism that also worked for the controls would prove
+      nothing.</p></div>
+    </div>
+  </div>
+</section>
 <section id="hologram">
   <div class="wrap">
     <p class="eyebrow">Why "holography"</p>
@@ -326,60 +375,10 @@ footer a{color:var(--muted)}
       <div role="listitem"><span class="k ok">Proved</span><span>RH is equivalent to a positivity statement (Weil's criterion).</span></div>
       <div role="listitem"><span class="k ok">Proved</span><span>In any finite model, positivity ⟺ no mirror pairs.</span></div>
       <div role="listitem"><span class="k ok">Imported</span><span>Positivity for the actual primes: Alpöge's proof, imported and used; the Weil completion is the real form of the zero space.</span></div>
+      <div role="listitem"><span class="k open">Open</span><span>The contraction bound ‖C<sub>M</sub>‖ ≤ 1 proved from the sewing itself, without importing Alpöge. That is the programme's own proof of positivity, and it is not done yet.</span></div>
+      <div role="listitem"><span class="k open">Open</span><span>The completed derivation of s = Δ from the prime-sewn d = 1 theory. The identity is the claim; the derivation is the work in progress, joint by joint above.</span></div>
       <div role="listitem"><span class="k dead">Ruled out</span><span>Several tempting shortcuts, each shown not to work: by proof, or by numerical counterexample (see below).</span></div>
     </div>
-  </div>
-</section>
-
-<section id="checked">
-  <div class="wrap">
-    <p class="eyebrow">What's been checked, and by whom</p>
-    <h2>Checked by a machine that can't be argued with</h2>
-    <div class="prose">
-      <p class="lede">Every result on this site is written in <strong>Lean</strong>, a proof
-      checker. Lean accepts a proof only if every step follows from the rules of logic. It
-      doesn't care who wrote the proof or how convincing it sounds.</p>
-    </div>
-    <div class="checks">
-      <div><h3>Independent tools</h3><p>Lean is built by the Lean Focused Research Organization.
-      Our proofs lean on <strong>Mathlib</strong>, a shared library written by hundreds of
-      mathematicians. Neither was written by this project.</p></div>
-      <div><h3>No hidden assumptions</h3><p>Every proof uses only Lean's three standard logical
-      axioms, the same ones all of Mathlib uses. Nothing of our own is assumed, and an audit
-      script checks this.</p></div>
-      <div><h3>Checked in public</h3><p>Every change is rebuilt from scratch on GitHub's servers,
-      and the full history of those runs is public. Anyone can rerun it on their own computer
-      in four commands.</p></div>
-    </div>
-
-    <div class="stat-strip" role="group" aria-label="Current counts">
-      <div class="stat-item"><span class="stat-num">1820</span><span class="stat-label">Lean Modules</span></div>
-      <div class="stat-item"><span class="stat-num">1820</span><span class="stat-label">Lean Modules</span></div>
-      <div class="stat-item"><span class="stat-num">1820</span><span class="stat-label">Lean Modules</span></div>
-      <div class="stat-item"><span class="stat-num">1820</span><span class="stat-label">Lean Modules</span></div>
-      <div class="stat-item"><span class="stat-num" id="proved-count">&mdash;</span><span class="stat-label">Proved Theorems</span></div>
-      <div class="stat-item"><span class="stat-num good">0</span><span class="stat-label">Sorries</span></div>
-      <div class="stat-item"><span class="stat-num good">0</span><span class="stat-label">Axioms</span></div>
-      <div class="stat-item"><span class="stat-num warn">52</span><span class="stat-label">Open Stubs</span></div>
-    </div>
-    <p class="stat-note"><code>sorry</code> is Lean's word for "trust me, skip this step". There
-    are none. <strong>Open stubs</strong> are results we want but have not proved. Each is named
-    <code>open_…</code> and asserts nothing, so it can never be mistaken for a proof. CI rejects
-    any that are named otherwise, and it fails the build if a number on this page stops matching
-    the code.</p>
-
-    <div class="areas" id="areas" hidden>
-      <h3>Where the proved results are</h3>
-      <div id="area-rows"></div>
-      <p class="meta" id="area-meta"></p>
-    </div>
-
-    <p class="stat-note" style="margin-top:28px"><strong style="color:var(--text)">What "checked" does and does not mean.</strong>
-    A checked theorem is true <em>given its stated assumptions</em>. Where a result depends on
-    physics (for example, a value from quantum field theory), that input appears as an explicit
-    assumption in the statement, never as a hidden axiom. The link between celestial physics and
-    the zeta function is an exact structural match. It is not an experimental result, and nothing
-    here claims that the zeta function is literally a physical quantity.</p>
   </div>
 </section>
 
@@ -618,6 +617,55 @@ footer a{color:var(--muted)}
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="checked">
+  <div class="wrap">
+    <p class="eyebrow">The receipts</p>
+    <h2>Then the numbers, checked by a machine that can't be argued with</h2>
+    <div class="prose">
+      <p class="lede">Every result on this site is written in <strong>Lean</strong>, a proof
+      checker. Lean accepts a proof only if every step follows from the rules of logic. It
+      doesn't care who wrote the proof or how convincing it sounds.</p>
+    </div>
+    <div class="checks">
+      <div><h3>Independent tools</h3><p>Lean is built by the Lean Focused Research Organization.
+      Our proofs lean on <strong>Mathlib</strong>, a shared library written by hundreds of
+      mathematicians. Neither was written by this project.</p></div>
+      <div><h3>No hidden assumptions</h3><p>Every proof uses only Lean's three standard logical
+      axioms, the same ones all of Mathlib uses. Nothing of our own is assumed, and an audit
+      script checks this.</p></div>
+      <div><h3>Checked in public</h3><p>Every change is rebuilt from scratch on GitHub's servers,
+      and the full history of those runs is public. Anyone can rerun it on their own computer
+      in four commands.</p></div>
+    </div>
+
+    <div class="stat-strip" role="group" aria-label="Current counts">
+      <div class="stat-item"><span class="stat-num">1819</span><span class="stat-label">Lean Modules</span></div>
+      <div class="stat-item"><span class="stat-num" id="proved-count">&mdash;</span><span class="stat-label">Proved Theorems</span></div>
+      <div class="stat-item"><span class="stat-num good">0</span><span class="stat-label">Sorries</span></div>
+      <div class="stat-item"><span class="stat-num good">0</span><span class="stat-label">Axioms</span></div>
+      <div class="stat-item"><span class="stat-num warn">52</span><span class="stat-label">Open Stubs</span></div>
+    </div>
+    <p class="stat-note"><code>sorry</code> is Lean's word for "trust me, skip this step". There
+    are none. <strong>Open stubs</strong> are results we want but have not proved. Each is named
+    <code>open_…</code> and asserts nothing, so it can never be mistaken for a proof. CI rejects
+    any that are named otherwise, and it fails the build if a number on this page stops matching
+    the code.</p>
+
+    <div class="areas" id="areas" hidden>
+      <h3>Where the proved results are</h3>
+      <div id="area-rows"></div>
+      <p class="meta" id="area-meta"></p>
+    </div>
+
+    <p class="stat-note" style="margin-top:28px"><strong style="color:var(--text)">What "checked" does and does not mean.</strong>
+    A checked theorem is true <em>given its stated assumptions</em>. Where a result depends on
+    physics (for example, a value from quantum field theory), that input appears as an explicit
+    assumption in the statement, never as a hidden axiom. The link between celestial physics and
+    the zeta function is an exact structural match. It is not an experimental result, and nothing
+    here claims that the zeta function is literally a physical quantity.</p>
   </div>
 </section>
 
