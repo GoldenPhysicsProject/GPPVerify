@@ -23,6 +23,16 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 WEB = REPO / "blueprint" / "src" / "web"
 
+# Same GoatCounter account as goldenphysics.org, with every lean-site path
+# prefixed /lean so the subdomain is distinguishable in the Pages list
+# instead of merging into the main site's identical paths.
+GOATCOUNTER = """<script>
+window.goatcounter = {path: function() { return '/lean' + location.pathname; }};
+</script>
+<script data-goatcounter="https://goldenphysics.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+"""
+
 STUB = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Moved to the blueprint</title>
@@ -47,6 +57,15 @@ def main() -> int:
         shutil.rmtree(out)
     shutil.copytree(WEB, out / "blueprint")
     (out / "blueprint" / "CNAME").unlink(missing_ok=True)
+    for page in (out / "blueprint").rglob("*.html"):
+        text = page.read_text(encoding="utf-8")
+        if "goldenphysics.goatcounter.com" in text:
+            continue
+        if "</body>" in text:
+            text = text.replace("</body>", GOATCOUNTER + "</body>", 1)
+        else:
+            text += GOATCOUNTER
+        page.write_text(text, encoding="utf-8")
     shutil.copy2(REPO / "index.html", out / "index.html")
     subprocess.run([sys.executable, str(REPO / "scripts" / "landing_status.py"),
                     str(out / "status.json")], check=True)
