@@ -18,17 +18,18 @@ What is proved here, at exact scope:
 * **Regularity away from the pole loci (sufficient condition).** As a
   function of `s`, `A(·,t)` is differentiable at every `s` with
   `-s ∉ {0,-1,-2,…}` (i.e. `s ∉ ℕ`, the `s`-channel pole locations) and
-  `-s-t ∉ {0,-1,-2,…}`.  The second condition is sufficient, not claimed
-  necessary: at `-s-t ∈ {0,-1,…}` the reciprocal Gamma factor is regular
-  (it vanishes), which this module does not formalize.
+  `-s-t ∉ {0,-1,-2,…}`.  These two displayed hypotheses are the sufficient
+  condition proved here; at `-s-t ∈ {0,-1,…}` the reciprocal Gamma factor
+  vanishes.
 * **Residues are polynomials of degree `n`.** At `s = n ∈ ℕ`, under the
   named hypotheses `t + (k+1) ≠ 0` for `k < n` and `-n-t ∉ {0,-1,…}`,
   `(s-n) A(s,t) → -(1/n!) ∏_{k<n} (t+k+1)` as `s → n`, `s ≠ n`.  The
   residue is `residuePoly n` evaluated at `t`, a polynomial of
   `natDegree` exactly `n`.
 
-No claim is made about meromorphic continuation as a packaged structure,
-crossing beyond the evident `s ↔ t` symmetry, or unitarity.
+The proved layer is the Beta representation, the differentiability
+statement under its displayed hypotheses, the `s ↔ t` symmetry, and the
+residue polynomials with their limit formula.
 -/
 
 namespace GppVeneziano
