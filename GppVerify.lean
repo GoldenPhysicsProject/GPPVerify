@@ -3068,3 +3068,5 @@ import GppVerify.RiemannHypothesis.HaarDecimationFinite
 import GppVerify.RiemannHypothesis.QlagFinite
 import GppVerify.RiemannHypothesis.CesaroClosedForm
 import GppVerify.StringTheory.VenezianoAmplitude
+import GppVerify.RiemannHypothesis.ECorrFullLagSelection
+import GppVerify.RiemannHypothesis.ECorrRhoBarPole
