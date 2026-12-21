@@ -32,13 +32,17 @@ the two theories is the named hypothesis `e_corr` in its operator-weight form, a
 routes that fail are kept as theorems locating exactly where they fail.
 
 **The Riemann Hypothesis in this library.** Alpöge's Lean proof of the Riemann
-Hypothesis (released November 2026) is imported as a dependency and used: with it,
-`hole_is_state` places every nontrivial zero on the principal series, and
-`arithmetic_space_is_real_form` identifies the completion of the test functions
-under Weil's form, built from the primes, the pole term and the archimedean place,
-with the real form of ℓ² of the zeros. That is a spectral realization of the zeros:
-the arithmetic space, built without reference to the zeros, is the zero space.
-The programme's own work is the theory of why the zeros lie on the line, s = Δ.
+Hypothesis (released November 2026) is imported as a dependency and used.
+`hole_is_state` and `arithmetic_space_is_real_form` are stated with the
+hypothesis `(h : RiemannHypothesis)` explicit in their signatures: given RH,
+the first places every nontrivial zero on the principal series, and the second
+identifies the completion of the test functions under Weil's form, built from
+the primes, the pole term and the archimedean place, with the real form of ℓ²
+of the zeros. Theorem 7 bundles the package with that hypothesis discharged by
+the import (`riemannCFT_thm7_unconditional`). That is a spectral realization of
+the zeros: the arithmetic space, built without reference to the zeros, is the
+zero space. The programme's own work is the theory of why the zeros lie on the
+line, s = Δ.
 
 **Independent verification, scoped.** The November 2026 Waterloo verification
 (Michael Rubinstein) concerns Alpöge's released proof, not this tree: its modules
