@@ -54,10 +54,13 @@ import GppVerify
 #print axioms GppTransport.logPrime_lattice_injective
 #print axioms GppTransport.truncated_transport
 
--- Temperedness scaffold. `schwartz_integral_clm_exists` was retired as an axiom on
--- 2026-08-14 (now proved via Mathlib's `SchwartzMap.integralCLM`), so it must show
--- Lean built-ins only. `temperedness_iff_critical_line` should show exactly ONE
--- custom axiom, `exp_growth_not_tempered` — if a second appears, something regressed.
+-- Temperedness scaffold. Both must show Lean built-ins only:
+-- `schwartz_integral_clm_exists` was retired as an axiom on 2026-08-14 (now
+-- proved via Mathlib's `SchwartzMap.integralCLM`), and `exp_growth_not_tempered`
+-- is a proved theorem (`ExpNotTempered.exp_growth_not_tempered`), so
+-- `temperedness_iff_critical_line` carries no custom axiom either. The CI
+-- whitelist gate (`check_axiom_whitelist.py`) enforces this for the whole
+-- sample: every axiom named must be propext, Classical.choice, or Quot.sound.
 #print axioms GppRH.schwartz_integral_clm_exists
 #print axioms GppRH.temperedness_iff_critical_line
 
@@ -443,3 +446,9 @@ import GppVerify
 -- GRH(E) are explicit hypotheses in the statements.
 #print axioms GppMestreRankKernel.analyticRank_eq_zero_11a1
 #print axioms GppMestreRankKernel.analyticRank_eq_one_37a1
+
+-- The imported Alpöge proof and Theorem 7 with its hypothesis discharged by
+-- that import. Both must show Lean built-ins only; these are the two
+-- declarations every unconditional claim on the public page rests on.
+#print axioms GppAlpogeImport.riemannHypothesis_alpoge
+#print axioms GppRiemannCFTThm7.riemannCFT_thm7_unconditional

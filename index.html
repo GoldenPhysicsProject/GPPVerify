@@ -405,7 +405,7 @@ footer a{color:var(--muted)}
           <li><div class="t">Shadow = the mirror, fixed line = the gold line</div><div class="d">Physics' Re Δ = 1 and the zeta line Re s = ½ are the same line.</div><div class="src">critical_lines_coincide · critical_line_is_fixed_locus</div></li>
           <li><div class="t">Zeta is mirror-symmetric</div><div class="d">Riemann's functional equation ξ(s) = ξ(1−s).</div><div class="src">completed_zeta_functional_eq</div></li>
           <li><div class="t">Zeros come in mirror pairs</div><div class="d">A zero off the line always has a distinct twin.</div><div class="src">fePartner_zero_of_strip</div></li>
-          <li><div class="t">RH ⟺ positivity</div><div class="d">Weil's criterion, as an exact equivalence.</div><div class="src">rh_iff_weil_pairedForm_nonneg</div></li>
+          <li><div class="t">RH ⟺ positivity</div><div class="d">Weil's criterion, as an exact equivalence: arithmetic reflection positivity of Weil's form holds if and only if every nontrivial zero lies on the line.</div><div class="src">arp_iff_rh_strip</div></li>
           <li><div class="t">Finite positivity ⟺ no mirror pairs</div><div class="d">Each mirror pair carries one ghost direction.</div><div class="src">reflectionForm_nonneg_iff</div></li>
           <li class="open"><div class="t">Positivity for the actual primes</div><div class="d">Alpöge's proof imported and used; spectral realization of the zeros.</div><div class="src">arithmetic_space_is_real_form</div></li>
         </ol>
@@ -502,8 +502,8 @@ footer a{color:var(--muted)}
       <div class="grid-auto">
         <div class="thm-card proved">
           <div class="status-badge badge-proved">&#10003; Proved</div>
-          <div class="thm-title">RH is exactly a positivity question</div>
-          <div class="thm-desc">RH holds if and only if Weil's paired form is never negative on any finite set of zeros. This reduces RH to positivity. It proves neither side.</div>
+          <div class="thm-title">The finite involution criterion</div>
+          <div class="thm-desc">Every nontrivial zero lies on the critical line if and only if the paired form of the zero involution is positive semidefinite on every finite set of zeros. The finite form of the positivity criterion, exact in both directions.</div>
           <div class="thm-name">rh_iff_weil_pairedForm_nonneg</div>
           <div class="thm-meta">File: RiemannHypothesis/WeilPositivityCriterion.lean</div>
           <a class="thm-link" href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/RiemannHypothesis/WeilPositivityCriterion.lean">View source &#8599;</a>

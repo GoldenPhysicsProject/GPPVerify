@@ -165,13 +165,13 @@ jobs:
           echo "=== Axiom audit ==="
           # No `--run`: the script has no `main`, so `--run` exits nonzero on
           # "unknown declaration 'main'" even when the audit succeeded.
-          # Any `sorryAx` in this output means a flagship theorem rests on a sorry.
+          # Whitelist, not blacklist: every axiom named in the sample must be
+          # one of the standard three (propext, Classical.choice, Quot.sound).
+          # Grepping for sorryAx alone would let Lean.ofReduceBool (native_decide)
+          # or any custom axiom through.
           set -o pipefail
           lake env lean scripts/check_axioms.lean | tee /tmp/axioms.log
-          if grep -F "sorryAx" /tmp/axioms.log; then
-            echo "::error::A flagship theorem depends on sorryAx."
-            exit 1
-          fi
+          python3 scripts/check_axiom_whitelist.py /tmp/axioms.log
 
       - name: Stub census (informational — does NOT fail)
         run: |
