@@ -204,20 +204,27 @@ footer a{color:var(--muted)}
   <div class="wrap">
     <p class="eyebrow">Golden Physics Project · Verified mathematics</p>
     <h1>One mirror,<br>two worlds</h1>
-    <p class="lede"><strong>s = Δ.</strong> Celestial holography, the physics of how particles
-    scatter across the sky, carries a symmetry called the <em>shadow</em>: every mode of
-    dimension Δ has a partner of dimension d − Δ, and the fixed line is Re Δ = d/2. At
-    d = 1 that is Riemann's mirror s ↦ 1 − s exactly, and the critical line Re s = ½ is its
-    fixed line. The shadow is boundary CPT: the second hologram is the first read backwards
-    in time, and the strip is folded, left literally right.</p>
-    <p class="lede" style="margin-top:14px">So the Riemann Hypothesis is the statement that
-    the zeros sit on the fixed line, and the programme here is the theory of <strong>why</strong>:
-    build the d = 1 theory whole, with the primes sewing it, and unitarity forces
-    Re Δ = ½. We're trying to find the math that works to explain facts of both
-    mathematical truth and empirical science and show they aren't different. This site tells
-    that story with concrete operators, then shows the receipts:
-    every result checked by the Lean proof assistant, with what is proved, what is open, and
-    what has been ruled out each labelled as exactly what it is.</p>
+    <p class="lede"><strong>s = Δ.</strong> In celestial holography a scattering process in
+    the bulk is described by a conformal field theory on the celestial sphere, the sphere of
+    directions at infinity. A state of that theory carries a scaling dimension Δ: under a
+    dilation of the sphere it is multiplied by a definite power. The theory has an exact
+    symmetry, the <em>shadow transform</em>, which sends a state of dimension Δ to a state of
+    dimension d − Δ, where d is the dimension of the boundary. A unitary theory lives on the
+    principal series, Re Δ = d/2, because that is where dilation acts without growth or
+    decay and probability is conserved. The shadow fixes that line point by point in real
+    part and reverses the sign of the imaginary part.</p>
+    <p class="lede" style="margin-top:14px">At d = 1 the shadow is Δ ↦ 1 − Δ. That is
+    Riemann's functional equation, s ↦ 1 − s, and the principal series Re Δ = ½ is the
+    critical line. The identification is s = Δ. Physically the shadow is boundary CPT: the
+    partner state is the same state read with charge, parity and time reversed, a positron
+    being an electron read backwards in time. The critical strip is therefore folded, its
+    left half the CPT image of its right. The Riemann Hypothesis says every nontrivial zero
+    of ζ lies on the fixed line. The programme here is the theory of <strong>why</strong>:
+    construct the d = 1 theory from the primes, and unitarity leaves the zeros nowhere else
+    to be. We're trying to find the math that works to explain facts of both mathematical
+    truth and empirical science and show they aren't different. What follows states the
+    mechanism operator by operator, then the receipts: results checked in Lean, each labelled
+    proved, open, or ruled out, at exactly the scope proved.</p>
     <div class="actions">
       <a class="btn primary" href="#mirror">Start with the mirror</a>
       <a class="btn" href="#mechanism">The mechanism</a>
@@ -232,18 +239,23 @@ footer a{color:var(--muted)}
   <div class="wrap mirror-grid">
     <div>
       <p class="eyebrow">The idea</p>
-      <h2>A mirror with a gold line down the middle</h2>
+      <h2>The fixed line of the shadow</h2>
       <div class="prose">
-        <p>Picture a plane of numbers with a gold line running through it. Every point has a
-        partner on the other side of the line, at the same height and the same distance away.
-        Points <em>on</em> the line are their own partners.</p>
-        <p>On the physics side, this reflection is the <em>shadow</em> map, which pairs each
-        way a particle can spread across the celestial sphere with a partner. On the
-        mathematics side, it is the symmetry of Riemann's zeta function, the function that
-        encodes the prime numbers.</p>
-        <p>Riemann's zeta function has special points called <em>zeros</em>, and they always
-        come in mirror pairs. Every zero found so far, trillions of them, sits exactly on the
-        gold line. The <strong>Riemann Hypothesis</strong> says they all do. Alpöge's Lean proof of it, released in November 2026, is imported and used in this library.</p>
+        <p>The completed zeta function ξ(s) satisfies ξ(s) = ξ(1 − s). The map s ↦ 1 − s is
+        reflection in the line Re s = ½: a point at distance x to the right of the line goes
+        to the point at distance x to the left, at the same height. Points on the line are
+        fixed. A zero off the line therefore has a distinct partner zero, and zeros come in
+        such pairs or lie on the line.</p>
+        <p>This reflection is not an accident of one function. It is the d = 1 case of the
+        shadow transform of celestial holography, Δ ↦ d − Δ, whose fixed line Re Δ = d/2 is
+        the principal series of a unitary boundary theory. Read at d = 1, the statement that
+        the zeros lie on Re s = ½ is the statement that the spectrum of the theory is
+        unitary. That is the content of s = Δ.</p>
+        <p>Every zero computed, trillions of them, lies on the line. The
+        <strong>Riemann Hypothesis</strong> is the assertion that all of them do. Alpöge's Lean
+        proof of it, released in November 2026, is imported and used in this library. The work
+        here is the explanation: a construction of the d = 1 theory in which the line is
+        forced by unitarity, not observed case by case.</p>
         <p style="color:var(--faint);font-size:.92rem">Tap or click the plane to place a point
         and see its mirror. With the keyboard, focus the plane and use the arrow keys.</p>
       </div>
@@ -268,41 +280,61 @@ footer a{color:var(--muted)}
 <section id="mechanism">
   <div class="wrap">
     <p class="eyebrow">The mechanism</p>
-    <h2>Primes sew the theory. The operators are concrete.</h2>
+    <h2>The mechanism, operator by operator</h2>
     <div class="prose">
-      <p class="lede">A claim about why the zeros lie on the line needs machinery, not analogy.
-      The machinery is a chain of explicit operators. Each link below states what it is and
-      exactly how far it has been carried: proved in Lean, proved as mathematics with the
-      Lean formalization queued, or open.</p>
+      <p class="lede">The primes enter through the Euler product. Each prime p acts on
+      sequences by spreading, sending the n-th basis vector to the pn-th, and on functions on
+      the half-line by dilation. Sewing the theory means identifying these two actions and
+      extracting the vacuum they define. Every step below is an explicit operator with a
+      stated domain and norm, carried exactly as far as its label says: proved in Lean,
+      proved as mathematics with the Lean formalization queued, or open.</p>
     </div>
     <div class="checks">
-      <div><h3>The intertwiner Φ<sub>g₁</sub> · in Lean</h3><p>Spreading a sequence across the
-      multiples of each prime and dilating a function on the half-line are the same operation,
-      carried by one bounded, strictly injective operator Φ<sub>g₁</sub> with the exact Schur
-      constant Γ(1/4)²/(4√π). It is not unitary and not bounded below, and the formalization
-      says so. <code>phiG1_summary</code></p></div>
-      <div><h3>The Euler sieve · in Lean</h3><p>Sieving the theta kernel prime by prime, in
-      operator norm, extracts a rank-one Archimedean vacuum: the forward sieve converges where
-      the inverse Euler product diverges. No zeta function, no Mertens estimate and no
-      Riemann Hypothesis enter the argument. <code>tendsto_Ksieve_vac</code></p></div>
+      <div><h3>The intertwiner Φ<sub>g₁</sub> · in Lean</h3><p>Φ<sub>g₁</sub> sends the
+      sequence basis vector e<sub>n</sub> to the Gaussian g<sub>n</sub>(x) = e<sup>−πn²x²</sup>
+      on the half-line. It is bounded, with norm at most the square root of the exact Schur
+      constant Γ(1/4)²/(4√π), and strictly injective: no nonzero sequence maps to zero. It
+      intertwines prime spreading on sequences with dilation on functions, Φ C<sub>p</sub> =
+      U<sub>p</sub> Φ for every p. It is not unitary and not bounded below. The arithmetic
+      action and the geometric action are one action, seen in two bases.
+      <code>phiG1_summary</code></p></div>
+      <div><h3>The Euler sieve · in Lean</h3><p>The theta kernel K = ΦΦ† is sieved prime by
+      prime: at each prime p the component divisible by p is removed. The sieved operators
+      decrease to a rank-one projection, the Archimedean vacuum |h⟩⟨h|, and the convergence
+      is in operator norm, with an explicit rate. The forward sieve converges where the
+      inverse Euler product diverges. No zeta function, no Mertens estimate and no Riemann
+      Hypothesis enter the argument; the vacuum is extracted from the primes alone.
+      <code>tendsto_Ksieve_vac</code></p></div>
       <div><h3>The weight is selected, not assumed · proved, formalization queued</h3><p>The
-      correction weight ρ̄ has a pole at z = i/2, so no entire analytic selector can carry it,
-      and the old trivial-intersection hypothesis is false. Full lag agreement against one
-      nonzero window forces the weight to be ρ̄ everywhere. The weight is the only one that
-      fits. <code>eCorrWeight_rhoBar</code></p></div>
-      <div><h3>Positivity has three exact faces · bound open</h3><p>Weil positivity is
-      identically the signed lag form, identically a scattering causality inequality, and
-      identically a contraction bound ‖C<sub>M</sub>‖ ≤ 1, sharp at M = 11. The identities
-      are proved. The bound itself, without importing Alpöge, is the open joint.</p></div>
-      <div><h3>The α = ½ threshold · proved, formalization queued</h3><p>Bounded spread-to-flow
-      intertwiners exist exactly at α = ½ and above. Below ½, including the unitary case,
-      the only bounded intertwiner is zero. The critical line is where the machinery first
-      exists, which is the operator form of Re Δ = ½ being forced.</p></div>
-      <div><h3>The controls fail where they must · in Lean</h3><p>Shifted and twisted controls,
-      F<sub>θ</sub> and M<sub>τ</sub>, are carried through the same arguments and break at
-      exactly the places the real object holds: prime 2 kills the modulus twist, primes 2 and
-      3 together pin the phase. A mechanism that also worked for the controls would prove
-      nothing.</p></div>
+      archimedean correction enters through a weight ρ̄(r) = Re ψ(¼ + ir/2) − log π, the
+      logarithmic derivative of the gamma factor. ρ̄ has a pole at z = i/2, so it admits no
+      entire extension and no analytic selector can carry it; the trivial-intersection
+      hypothesis once used to select it is false. Selection comes from the data instead: two
+      even continuous weights whose lag transforms agree at every lag, against one nonzero
+      window function, are equal everywhere, by injectivity of the Fourier transform. The
+      vacuum's lag transform therefore determines ρ̄ uniquely. <code>eCorrWeight_rhoBar</code></p></div>
+      <div><h3>Positivity, stated three ways · bound open</h3><p>Weil's criterion says RH is
+      equivalent to a certain quadratic form, built from the primes, the pole term and the
+      archimedean weight, being positive semidefinite. That form is identically a signed lag
+      form on window functions, identically a causality inequality for the scattering matrix,
+      and identically the contraction bound ‖C<sub>M</sub>‖ ≤ 1 for an explicit operator
+      C<sub>M</sub>, with M = 11 the sharp threshold. The three identities are proved. The
+      bound itself, proved from the sewing without importing Alpöge, is open. It is the
+      remaining joint.</p></div>
+      <div><h3>The α = ½ threshold · proved, formalization queued</h3><p>Weight the dilation
+      action by a power α and ask when a bounded nonzero intertwiner between spreading and
+      dilation exists. The answer is exact: for α &lt; ½ there is none, including the
+      unitary weighting α = 0; at α = ½ the intertwiner Φ<sub>g₁</sub> exists, is bounded
+      and injective; above ½ it is Hilbert–Schmidt. The exponent ½ is not a convention. It
+      is the unique weight at which the arithmetic and geometric actions can be identified by
+      a bounded operator, and it is Re Δ = ½.</p></div>
+      <div><h3>The controls fail where they must · in Lean</h3><p>Two deformations test every
+      argument: F<sub>θ</sub>, which shifts the weight off the line, and M<sub>τ</sub>, which
+      twists it by a phase n<sup>iτ</sup>. Both are carried through the same proofs and both
+      break. The modulus twist is killed at the prime 2 alone, since |α(2)| = 2<sup>θ</sup>
+      forces θ = 0. The phase twist is quantized at 2 and pinned to τ = 0 by reality at the
+      primes 2 and 3 together, because log 3/log 2 is irrational. An argument that also
+      succeeded for the controls would prove nothing about the line.</p></div>
     </div>
   </div>
 </section>
@@ -311,38 +343,40 @@ footer a{color:var(--muted)}
     <p class="eyebrow">Why "holography"</p>
     <h2>Shadow holography, in three levels</h2>
     <div class="prose">
-      <p class="lede">A hologram is a flat film that stores a whole three-dimensional scene.
-      Mathematics has exact versions of the same trick: two descriptions of one thing, where
-      everything on one side is encoded on the other. Here the lens between them is the
-      <em>Mellin transform</em>, which turns sizes into frequencies. The framework finds the
-      mirror at three nested levels.</p>
+      <p class="lede">Holography here is a precise statement: the data on one side determine
+      the data on the other, by an explicit transform. The transform is the Mellin transform,
+      which resolves a function of scale into modes of definite scaling dimension. The shadow
+      symmetry appears at three levels, each a theorem, not a picture.</p>
     </div>
     <div class="levels">
       <article class="level">
         <span class="n">Level one</span>
-        <h3>A line becomes a sphere</h3>
-        <p>Take all positive sizes and fold them at 1, with big on one side and small on the
-        other. Seen through the lens, this becomes a sphere of frequencies cut in half by the
-        gold line. Folding at 1 turns into the mirror across the line.</p>
+        <h3>Scale inversion is the shadow</h3>
+        <p>On the multiplicative half-line, inversion x ↦ 1/x exchanges large and small
+        scales and preserves the Haar measure dx/x. Under the Mellin transform, inversion
+        becomes reflection of the dimension, Δ ↦ 1 − Δ. The fixed line Re Δ = ½ is where a
+        mode is its own inverse image.</p>
         <p class="pair"><b>Boundary:</b> sizes, folded at 1 · <b>Hologram:</b> the two halves of
         the sphere and the line between them</p>
       </article>
       <article class="level">
         <span class="n">Level two</span>
-        <h3>Whole numbers are notes</h3>
-        <p>The whole numbers behave like the harmonics of a vibrating string, and that pattern
-        looks the same whether you zoom in or out. Through the lens, that sameness is exactly
-        Riemann's mirror symmetry of the zeta function.</p>
+        <h3>The integers under dilation</h3>
+        <p>The counting measure on the positive integers is invariant under the dilations that
+        generate the Euler product. Its Mellin transform is ζ(s), and the invariance is the
+        functional equation ξ(s) = ξ(1 − s). Riemann's symmetry is the statement that the
+        integers, seen at every scale, present the same face.</p>
         <p class="pair"><b>Boundary:</b> harmonics of a circle · <b>Hologram:</b> the functional
         equation ξ(s) = ξ(1−s)</p>
       </article>
       <article class="level">
         <span class="n">Level three</span>
-        <h3>Primes are dials</h3>
-        <p>Every whole number is built from primes in exactly one way, so think of each prime as
-        its own dial. Walking up the gold line turns every dial at once, at speeds that never
-        fall into step. The walk passes arbitrarily close to every setting, so the line is
-        written densely into the dials: <em>a hologram inside a hologram</em>.</p>
+        <h3>The primes and the line</h3>
+        <p>Unique factorization makes the integers a free commutative monoid on the primes.
+        Moving up the critical line multiplies the p-th Euler factor by p<sup>−iγ</sup>, a
+        rotation through angle γ log p. The numbers log p are linearly independent over the
+        rationals, so by Kronecker's theorem these rotations wind densely through the torus of
+        all phase choices. The critical line is densely written into the primes.</p>
         <p class="pair"><b>Boundary:</b> one dial per prime · <b>Hologram:</b> the gold line,
         wound densely through them</p>
       </article>
@@ -354,20 +388,22 @@ footer a{color:var(--muted)}
   <div class="wrap twocol">
     <div class="prose">
       <p class="eyebrow">Where the Riemann Hypothesis sits</p>
-      <h2>Symmetric is proved. Positive is the question.</h2>
-      <p>In hologram language, the mirror symmetry says the picture is <em>symmetric</em>. That
-      part is known (Riemann proved it), and it is checked here.</p>
-      <p>The Riemann Hypothesis asks for more: that the picture is also <em>positive</em>, like a
-      physical system with no negative energies. Every zero on the gold line behaves like a
-      stable, positive mode. A zero off the line would come with its mirror twin, and the pair
-      together always contains one negative "ghost" direction. You can see this in the mirror
-      demo above.</p>
-      <p>The finite version of that statement is proved here exactly: <strong>positivity holds
-      if and only if there are no mirror pairs</strong>. Alpöge's released Lean proof establishes that positivity; this library imports
-      it and uses it. With it, the completion of the test functions under Weil's form,
-      built from the primes, the pole term and the archimedean place, is the real form
-      of the space of zeros: a spectral realization of the zeros. The programme's own
-      work is the theory of why the zeros lie on the line.</p>
+      <h2>Symmetry is proved. Positivity is the question.</h2>
+      <p>The functional equation ξ(s) = ξ(1 − s) is Riemann's theorem. It says the zero set
+      is symmetric under the shadow. Symmetry alone permits zeros off the line, in pairs.</p>
+      <p>What excludes the pairs is positivity. Weil's criterion states RH as the positive
+      semidefiniteness of an explicit quadratic form. The reason is elementary and physical:
+      a zero on the line contributes a positive norm, while a mirror pair off the line spans
+      a two-dimensional space on which the form has one positive and one negative direction.
+      A negative direction is a state of negative norm. A unitary theory has none. RH is the
+      statement that the d = 1 theory is unitary.</p>
+      <p>The finite form of this is proved here exactly: <strong>positivity holds if and only
+      if there are no mirror pairs</strong>. Alpöge's released Lean proof establishes the
+      positivity for the actual primes; this library imports it and uses it, and with it the
+      completion of the test functions under Weil's form is the real form of the space of
+      zeros, a spectral realization of the zeros. The programme's own work is the derivation
+      of that positivity from the prime-sewn theory itself: the contraction bound
+      ‖C<sub>M</sub>‖ ≤ 1, still open, stated above at its exact scope.</p>
     </div>
     <div class="verdict" role="list" aria-label="Status summary">
       <div role="listitem"><span class="k ok">Proved</span><span>The shadow map and the zeta symmetry are the same mirror, and the gold line is exactly its fixed line.</span></div>
@@ -642,7 +678,7 @@ footer a{color:var(--muted)}
     </div>
 
     <div class="stat-strip" role="group" aria-label="Current counts">
-      <div class="stat-item"><span class="stat-num">1819</span><span class="stat-label">Lean Modules</span></div>
+      <div class="stat-item"><span class="stat-num">1820</span><span class="stat-label">Lean Modules</span></div>
       <div class="stat-item"><span class="stat-num" id="proved-count">&mdash;</span><span class="stat-label">Proved Theorems</span></div>
       <div class="stat-item"><span class="stat-num good">0</span><span class="stat-label">Sorries</span></div>
       <div class="stat-item"><span class="stat-num good">0</span><span class="stat-label">Axioms</span></div>
