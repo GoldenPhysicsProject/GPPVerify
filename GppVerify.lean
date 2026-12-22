@@ -3089,3 +3089,5 @@ import GppVerify.RiemannHypothesis.ScattCayley
 import GppVerify.RiemannHypothesis.ScattProduct
 import GppVerify.RiemannHypothesis.ScattSummary
 import GppVerify.RiemannHypothesis.ScattTimeDelay
+import GppVerify.RiemannHypothesis.MertensProduct
+import GppVerify.RiemannHypothesis.SieveRate
