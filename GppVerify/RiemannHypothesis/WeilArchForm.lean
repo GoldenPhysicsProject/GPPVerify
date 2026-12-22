@@ -16,6 +16,10 @@ quadratic form of the multiplier `ρ̄(2π·)` on the Fourier side:
 * `archimedeanTerm_eq_integral`: `archimedeanTerm (autocorr f) = ∫ ρ(ξ) ‖𝓕 S_f(ξ)‖² dξ`, from
   `archimedeanTerm_autocorr_eq`, `hline f r = 𝓕 S_f (−r/2π)`, `ρ(−r/2π) = ρ̄(−r) = ρ̄(r)` and the
   substitution `ξ = −r/2π`.
+Conventions: `h_f(r) = hline f r = ∫ f(u) e^{iru} du = 𝓕 S_f(−r/2π)` and `ρ(ξ) = ρ̄(2πξ)` with
+`ρ̄(r) = Re ψ(1/4 + ir/2) − log π`, exactly as in `archimedeanTerm_autocorr_eq`; `f` is real, so the
+conjugate-linearity of `inner` in its first argument plays no role.
+
 * `exists_hasArch`: `S_f` has a `HasArch` partner `k = F⁻¹(ρ · 𝓕 S_f)` in `L²`, and
   `⟪S_f, k⟫ = archimedeanTerm (autocorr f)`.
 -/

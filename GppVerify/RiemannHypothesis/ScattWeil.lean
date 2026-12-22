@@ -67,52 +67,61 @@ theorem inner_arch_sub_PM_poleKilled {f : ℝ → ℝ} (hf : IsTestFunction f) {
       ∑' ρ : nontrivialZeros, (zeroMult ρ : ℂ) * spectralTransform (autocorr f) ρ := by
   rw [inner_arch_sub_PM_zeroSum hf hsupp hM hk, hpk.1, zero_mul, mul_zero, sub_zero]
 
-/-- A real test function is in the domain of the position operator `U`: `u · f` is a Schwartz
-function with `HasPos f (u · f)`. -/
-theorem exists_hasPos {f : ℝ → ℝ} (hf : IsTestFunction f) :
-    ∃ g : L2R, HasPos ((schw hf).toLp 2) g := by
-  have hc1 : HasCompactSupport (fun u : ℝ => (f u : ℂ)) :=
-    hf.2.comp_left (g := Complex.ofReal) (by simp)
-  have hs1 : ContDiff ℝ ∞ (fun u : ℝ => (f u : ℂ)) := Complex.ofRealCLM.contDiff.comp hf.1
-  have hc2 : HasCompactSupport (fun u : ℝ => (u : ℂ) * (f u : ℂ)) := hc1.mul_left
-  have hs2 : ContDiff ℝ ∞ (fun u : ℝ => (u : ℂ) * (f u : ℂ)) :=
-    (Complex.ofRealCLM.contDiff.comp contDiff_id).mul hs1
-  set Ψ : SchwartzMap ℝ ℂ := hc2.toSchwartzMap hs2 with hΨ
-  refine ⟨Ψ.toLp 2, ?_⟩
-  unfold HasPos
-  filter_upwards [Ψ.coeFn_toLp 2 volume, (schw hf).coeFn_toLp 2 volume] with u e1 e2
+/-- The Schwartz function `u ↦ u f(u)` of a real test function. -/
+def posSchw {f : ℝ → ℝ} (hf : IsTestFunction f) : SchwartzMap ℝ ℂ :=
+  (HasCompactSupport.mul_left (f := fun u : ℝ => (u : ℂ))
+      (hf.2.comp_left (g := Complex.ofReal) (by simp) :
+        HasCompactSupport (fun u : ℝ => (f u : ℂ)))).toSchwartzMap
+    ((Complex.ofRealCLM.contDiff.comp contDiff_id).mul
+      (Complex.ofRealCLM.contDiff.comp hf.1))
+
+/-- The position image `u · f` of a real test function, as an element of `L²(ℝ)`. -/
+def posVec {f : ℝ → ℝ} (hf : IsTestFunction f) : L2R := (posSchw hf).toLp 2
+
+/-- **`HasPos f_L2 (u · f)`.** A real test function lies in the domain of the position operator
+`U`, with image `posVec hf = u · f`. -/
+theorem hasPos_posVec {f : ℝ → ℝ} (hf : IsTestFunction f) :
+    HasPos ((schw hf).toLp 2) (posVec hf) := by
+  unfold HasPos posVec
+  filter_upwards [(posSchw hf).coeFn_toLp 2 volume, (schw hf).coeFn_toLp 2 volume] with u e1 e2
   rw [e1, e2, schw_apply]
   rfl
 
 /-- **The stabilized time delay is the Weil form.** For a real test function `f` vanishing outside
-`[−L/2, L/2]` and `M ≥ ⌊e^L⌋`, with `g = u · f` and `y` the position image of `S_M f`:
-`⟪S_M f, U S_M f⟫ − ⟪f, U f⟫ = Σ_ρ m(ρ) ĝ(ρ) − 2 f̂(1) f̂(0)`. -/
+`[−L/2, L/2]`, `M ≥ ⌊e^L⌋`, and `k` with `HasArch f_L2 k` (`k = H_arch f`), the composite
+`S_M = Sarch ∘ SM M` (`SM M` the prime part only) satisfies `HasPos (S_M f) y` for
+`y = S_M (u f + k − P_M^{lag} f)`, and
+`⟪S_M f, U S_M f⟫ − ⟪f, U f⟫ = Σ_ρ m(ρ) ĝ(ρ) − 2 f̂(1) f̂(0)`
+with `⟪f, U f⟫ = ⟪f, u f⟫` and `ĝ = spectralTransform (autocorr f)`. The functions are real, so
+the conjugate-linearity of `inner` in its first argument plays no role. -/
 theorem timeDelay_eq_zeroSum {f : ℝ → ℝ} (hf : IsTestFunction f) {L : ℝ}
-    (hsupp : ∀ y : ℝ, L / 2 < |y| → f y = 0) {M : ℕ} (hM : ⌊Real.exp L⌋₊ ≤ M) :
-    ∃ g y : L2R, HasPos ((schw hf).toLp 2) g ∧
-      HasPos (Sarch (GppScattProduct.SM M ((schw hf).toLp 2))) y ∧
-      inner ℂ (Sarch (GppScattProduct.SM M ((schw hf).toLp 2))) y -
-          inner ℂ ((schw hf).toLp 2) g =
+    (hsupp : ∀ y : ℝ, L / 2 < |y| → f y = 0) {M : ℕ} (hM : ⌊Real.exp L⌋₊ ≤ M) {k : L2R}
+    (hk : HasArch ((schw hf).toLp 2) k) :
+    HasPos (Sarch (GppScattProduct.SM M ((schw hf).toLp 2)))
+        (Sarch (GppScattProduct.SM M (posVec hf + k - PM M ((schw hf).toLp 2)))) ∧
+      inner ℂ (Sarch (GppScattProduct.SM M ((schw hf).toLp 2)))
+          (Sarch (GppScattProduct.SM M (posVec hf + k - PM M ((schw hf).toLp 2)))) -
+          inner ℂ ((schw hf).toLp 2) (posVec hf) =
         (∑' ρ : nontrivialZeros, (zeroMult ρ : ℂ) * spectralTransform (autocorr f) ρ) -
           2 * (spectralTransform f 1 * spectralTransform f 0) := by
-  obtain ⟨k, hk, _⟩ := exists_hasArch hf
-  obtain ⟨g, hg⟩ := exists_hasPos hf
-  obtain ⟨hy, _⟩ := boxed_SM M hg hk
-  refine ⟨g, _, hg, hy, ?_⟩
+  have hg := hasPos_posVec hf
+  have hy := (boxed_SM M hg hk).1
+  refine ⟨hy, ?_⟩
   rw [boxed_quadratic M hg hk hy]
   exact inner_arch_sub_PM_zeroSum hf hsupp hM hk
 
 /-- **On the pole-neutral core** the time delay is the zero sum itself. -/
 theorem timeDelay_eq_zeroSum_poleKilled {f : ℝ → ℝ} (hf : IsTestFunction f) {L : ℝ}
-    (hsupp : ∀ y : ℝ, L / 2 < |y| → f y = 0) {M : ℕ} (hM : ⌊Real.exp L⌋₊ ≤ M)
-    (hpk : GppPacketPairing.PoleKilled f) :
-    ∃ g y : L2R, HasPos ((schw hf).toLp 2) g ∧
-      HasPos (Sarch (GppScattProduct.SM M ((schw hf).toLp 2))) y ∧
-      inner ℂ (Sarch (GppScattProduct.SM M ((schw hf).toLp 2))) y -
-          inner ℂ ((schw hf).toLp 2) g =
+    (hsupp : ∀ y : ℝ, L / 2 < |y| → f y = 0) {M : ℕ} (hM : ⌊Real.exp L⌋₊ ≤ M) {k : L2R}
+    (hk : HasArch ((schw hf).toLp 2) k) (hpk : GppPacketPairing.PoleKilled f) :
+    HasPos (Sarch (GppScattProduct.SM M ((schw hf).toLp 2)))
+        (Sarch (GppScattProduct.SM M (posVec hf + k - PM M ((schw hf).toLp 2)))) ∧
+      inner ℂ (Sarch (GppScattProduct.SM M ((schw hf).toLp 2)))
+          (Sarch (GppScattProduct.SM M (posVec hf + k - PM M ((schw hf).toLp 2)))) -
+          inner ℂ ((schw hf).toLp 2) (posVec hf) =
         ∑' ρ : nontrivialZeros, (zeroMult ρ : ℂ) * spectralTransform (autocorr f) ρ := by
-  obtain ⟨g, y, hg, hy, h⟩ := timeDelay_eq_zeroSum hf hsupp hM
-  exact ⟨g, y, hg, hy, by rw [h, hpk.1, zero_mul, mul_zero, sub_zero]⟩
+  obtain ⟨hy, h⟩ := timeDelay_eq_zeroSum hf hsupp hM hk
+  exact ⟨hy, by rw [h, hpk.1, zero_mul, mul_zero, sub_zero]⟩
 
 /-- **Agreement with the tree's window core.** On `WindowCore` (`L < log 2`, no prime visible) the
 quadratic form of `H_arch` is the tree's `arithmeticForm`. -/

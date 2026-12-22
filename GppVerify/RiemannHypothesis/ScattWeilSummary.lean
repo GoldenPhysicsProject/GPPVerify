@@ -18,12 +18,16 @@ For a real test function `f` (`C^∞`, compact support) vanishing outside `[−L
    `Λ(n)/√n (g(log n) + g(−log n))`.
 3. `arch_sub_prime`: `⟪f, H_arch f⟫ − ⟪f, P_M^{lag} f⟫ = Σ_ρ m(ρ) ĝ(ρ) − 2 f̂(1) f̂(0)`, via the
    explicit formula of the tree; on `PoleKilled f` it is the zero sum `Σ_ρ m(ρ) ĝ(ρ)`.
-4. `time_delay`: with the boxed identity, `⟪S_M f, U S_M f⟫ − ⟪f, U f⟫` is that same number.
+4. `time_delay`: with the boxed identity, `⟪S_M f, U S_M f⟫ − ⟪f, U f⟫` is that same number, for the
+   composite `S_M = Sarch ∘ SM M` (`SM M` is the prime part only; the archimedean term enters through
+   `Sarch`), with `y = S_M (u f + k − P_M^{lag} f)` and `u f = posVec hf` (`has_pos`).
 5. `window_core_agreement`: on the tree's `WindowCore` (`L < log 2`) the form of `H_arch` is
    `arithmeticForm`.
 
 The identity relates two finite-dimensional-in-`f` quadratic forms. It makes no statement about the
-sign of the zero sum; positivity of `Σ_ρ m(ρ) ĝ(ρ)` on the pole-neutral core is the Weil criterion
+sign of the zero sum; the conventions are those of `archimedeanTerm_autocorr_eq`
+(`h_f(r) = ∫ f(u) e^{iru} du`, factor `1/2π`) and `poleTerm_autocorr` (`f̂(s) = spectralTransform f s`);
+`f` is real, so the conjugate-linearity of `inner` in its first argument plays no role; positivity of `Σ_ρ m(ρ) ĝ(ρ)` on the pole-neutral core is the Weil criterion
 of `GppExplicitFormulaChain`. No zero of `ζ` and no reflection positivity enters as an input.
 -/
 
@@ -56,24 +60,31 @@ theorem arch_sub_prime {f : ℝ → ℝ} (hf : IsTestFunction f) {L : ℝ}
   GppScattWeil.inner_arch_sub_PM_zeroSum hf hsupp hM hk
 
 theorem time_delay {f : ℝ → ℝ} (hf : IsTestFunction f) {L : ℝ}
-    (hsupp : ∀ y : ℝ, L / 2 < |y| → f y = 0) {M : ℕ} (hM : ⌊Real.exp L⌋₊ ≤ M) :
-    ∃ g y : L2R, HasPos ((schw hf).toLp 2) g ∧
-      HasPos (Sarch (GppScattProduct.SM M ((schw hf).toLp 2))) y ∧
-      inner ℂ (Sarch (GppScattProduct.SM M ((schw hf).toLp 2))) y -
-          inner ℂ ((schw hf).toLp 2) g =
+    (hsupp : ∀ y : ℝ, L / 2 < |y| → f y = 0) {M : ℕ} (hM : ⌊Real.exp L⌋₊ ≤ M) {k : L2R}
+    (hk : HasArch ((schw hf).toLp 2) k) :
+    HasPos (Sarch (GppScattProduct.SM M ((schw hf).toLp 2)))
+        (Sarch (GppScattProduct.SM M (GppScattWeil.posVec hf + k - PM M ((schw hf).toLp 2)))) ∧
+      inner ℂ (Sarch (GppScattProduct.SM M ((schw hf).toLp 2)))
+          (Sarch (GppScattProduct.SM M (GppScattWeil.posVec hf + k - PM M ((schw hf).toLp 2)))) -
+          inner ℂ ((schw hf).toLp 2) (GppScattWeil.posVec hf) =
         (∑' ρ : nontrivialZeros, (zeroMult ρ : ℂ) * spectralTransform (autocorr f) ρ) -
           2 * (spectralTransform f 1 * spectralTransform f 0) :=
-  GppScattWeil.timeDelay_eq_zeroSum hf hsupp hM
+  GppScattWeil.timeDelay_eq_zeroSum hf hsupp hM hk
 
 theorem time_delay_poleKilled {f : ℝ → ℝ} (hf : IsTestFunction f) {L : ℝ}
-    (hsupp : ∀ y : ℝ, L / 2 < |y| → f y = 0) {M : ℕ} (hM : ⌊Real.exp L⌋₊ ≤ M)
-    (hpk : GppPacketPairing.PoleKilled f) :
-    ∃ g y : L2R, HasPos ((schw hf).toLp 2) g ∧
-      HasPos (Sarch (GppScattProduct.SM M ((schw hf).toLp 2))) y ∧
-      inner ℂ (Sarch (GppScattProduct.SM M ((schw hf).toLp 2))) y -
-          inner ℂ ((schw hf).toLp 2) g =
+    (hsupp : ∀ y : ℝ, L / 2 < |y| → f y = 0) {M : ℕ} (hM : ⌊Real.exp L⌋₊ ≤ M) {k : L2R}
+    (hk : HasArch ((schw hf).toLp 2) k) (hpk : GppPacketPairing.PoleKilled f) :
+    HasPos (Sarch (GppScattProduct.SM M ((schw hf).toLp 2)))
+        (Sarch (GppScattProduct.SM M (GppScattWeil.posVec hf + k - PM M ((schw hf).toLp 2)))) ∧
+      inner ℂ (Sarch (GppScattProduct.SM M ((schw hf).toLp 2)))
+          (Sarch (GppScattProduct.SM M (GppScattWeil.posVec hf + k - PM M ((schw hf).toLp 2)))) -
+          inner ℂ ((schw hf).toLp 2) (GppScattWeil.posVec hf) =
         ∑' ρ : nontrivialZeros, (zeroMult ρ : ℂ) * spectralTransform (autocorr f) ρ :=
-  GppScattWeil.timeDelay_eq_zeroSum_poleKilled hf hsupp hM hpk
+  GppScattWeil.timeDelay_eq_zeroSum_poleKilled hf hsupp hM hk hpk
+
+theorem has_pos {f : ℝ → ℝ} (hf : IsTestFunction f) :
+    HasPos ((schw hf).toLp 2) (GppScattWeil.posVec hf) :=
+  GppScattWeil.hasPos_posVec hf
 
 theorem window_core_agreement (f : GppPinCelestial.WindowCore) :
     ∃ k : L2R, HasArch ((schw f.2.1).toLp 2) k ∧
