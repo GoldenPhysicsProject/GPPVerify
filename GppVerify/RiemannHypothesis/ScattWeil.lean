@@ -1,0 +1,128 @@
+/-
+Copyright (c) 2026 Daniel Toupin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Daniel Toupin (with AI assistance from Claude)
+-/
+import GppVerify.RiemannHypothesis.WeilPrimeForm
+import GppVerify.RiemannHypothesis.ExplicitFormulaAssembly
+import GppVerify.RiemannHypothesis.PinCelestialWindowCore
+
+/-!
+# The stabilized time delay equals the Weil form on a real test function
+
+For a real test function `f` vanishing outside `[−L/2, L/2]` and `M ≥ ⌊e^L⌋`, with
+`g = autocorr f` and `f_L2 = schw hf`:
+
+* `inner_arch_sub_PM`: `⟪f, H_arch f⟫ − ⟪f, P_M^{lag} f⟫ = weilForm g − poleTerm g`,
+  from `WeilArchForm.exists_hasArch` (`⟪f, H_arch f⟫ = archimedeanTerm g`),
+  `WeilPrimeForm.inner_PM_eq_primeSide` (`⟪f, P_M f⟫ = primeSide g`) and the definition
+  `weilForm g = poleTerm g + archimedeanTerm g − primeSide g`.
+* `inner_arch_sub_PM_zeroSum`: with the explicit formula, this is
+  `Σ_ρ m(ρ) ĝ(ρ) − 2 f̂(1) f̂(0)`.
+* `timeDelay_eq_zeroSum`: with the boxed identity, the Wigner–Smith time delay is that same
+  number: `⟪S_M f, U S_M f⟫ − ⟪f, U f⟫ = Σ_ρ m(ρ) ĝ(ρ) − 2 f̂(1) f̂(0)`.
+-/
+
+open scoped ContDiff InnerProductSpace
+open MeasureTheory GppAlphaHalfShift GppCommStabPosition GppCommStabLag GppMeyerSpectralWeil
+  GppWeilArchForm GppArithmeticReflection GppArchScattering GppFourierPrime GppScattBoxed
+  GppXiZeroCounting GppWeilCriterion GppWeilPrimeForm
+
+noncomputable section
+
+namespace GppScattWeil
+
+/-- `HasArch` determines `k` uniquely. -/
+theorem hasArch_unique {f k k' : L2R} (h : HasArch f k) (h' : HasArch f k') : k = k' := by
+  apply Fi.injective
+  exact Lp.ext (h.trans h'.symm)
+
+/-- **`⟪f, H_arch f⟫ − ⟪f, P_M f⟫ = weilForm g − poleTerm g`.** -/
+theorem inner_arch_sub_PM {f : ℝ → ℝ} (hf : IsTestFunction f) {L : ℝ}
+    (hsupp : ∀ y : ℝ, L / 2 < |y| → f y = 0) {M : ℕ} (hM : ⌊Real.exp L⌋₊ ≤ M) {k : L2R}
+    (hk : HasArch ((schw hf).toLp 2) k) :
+    inner ℂ ((schw hf).toLp 2) k - inner ℂ ((schw hf).toLp 2) (PM M ((schw hf).toLp 2)) =
+      ((weilForm (autocorr f) - poleTerm (autocorr f) : ℝ) : ℂ) := by
+  obtain ⟨k0, hk0, hin⟩ := exists_hasArch hf
+  rw [hasArch_unique hk hk0, hin, inner_PM_eq_primeSide hf hsupp hM]
+  unfold weilForm
+  push_cast
+  ring
+
+/-- **With the explicit formula.** `⟪f, H_arch f⟫ − ⟪f, P_M f⟫ = Σ_ρ m(ρ) ĝ(ρ) − 2 f̂(1) f̂(0)`. -/
+theorem inner_arch_sub_PM_zeroSum {f : ℝ → ℝ} (hf : IsTestFunction f) {L : ℝ}
+    (hsupp : ∀ y : ℝ, L / 2 < |y| → f y = 0) {M : ℕ} (hM : ⌊Real.exp L⌋₊ ≤ M) {k : L2R}
+    (hk : HasArch ((schw hf).toLp 2) k) :
+    inner ℂ ((schw hf).toLp 2) k - inner ℂ ((schw hf).toLp 2) (PM M ((schw hf).toLp 2)) =
+      (∑' ρ : nontrivialZeros, (zeroMult ρ : ℂ) * spectralTransform (autocorr f) ρ) -
+        2 * (spectralTransform f 1 * spectralTransform f 0) := by
+  rw [inner_arch_sub_PM hf hsupp hM hk, Complex.ofReal_sub,
+    (GppExplicitFormulaAssembly.explicit_formula_zeroSum hf).2, GppPacketPairing.poleTerm_autocorr hf]
+
+/-- **On the pole-neutral core** the pole term is absent. -/
+theorem inner_arch_sub_PM_poleKilled {f : ℝ → ℝ} (hf : IsTestFunction f) {L : ℝ}
+    (hsupp : ∀ y : ℝ, L / 2 < |y| → f y = 0) {M : ℕ} (hM : ⌊Real.exp L⌋₊ ≤ M) {k : L2R}
+    (hk : HasArch ((schw hf).toLp 2) k) (hpk : GppPacketPairing.PoleKilled f) :
+    inner ℂ ((schw hf).toLp 2) k - inner ℂ ((schw hf).toLp 2) (PM M ((schw hf).toLp 2)) =
+      ∑' ρ : nontrivialZeros, (zeroMult ρ : ℂ) * spectralTransform (autocorr f) ρ := by
+  rw [inner_arch_sub_PM_zeroSum hf hsupp hM hk, hpk.1, zero_mul, mul_zero, sub_zero]
+
+/-- A real test function is in the domain of the position operator `U`: `u · f` is a Schwartz
+function with `HasPos f (u · f)`. -/
+theorem exists_hasPos {f : ℝ → ℝ} (hf : IsTestFunction f) :
+    ∃ g : L2R, HasPos ((schw hf).toLp 2) g := by
+  have hc1 : HasCompactSupport (fun u : ℝ => (f u : ℂ)) :=
+    hf.2.comp_left (g := Complex.ofReal) (by simp)
+  have hs1 : ContDiff ℝ ∞ (fun u : ℝ => (f u : ℂ)) := Complex.ofRealCLM.contDiff.comp hf.1
+  have hc2 : HasCompactSupport (fun u : ℝ => (u : ℂ) * (f u : ℂ)) := hc1.mul_left
+  have hs2 : ContDiff ℝ ∞ (fun u : ℝ => (u : ℂ) * (f u : ℂ)) :=
+    (Complex.ofRealCLM.contDiff.comp contDiff_id).mul hs1
+  set Ψ : SchwartzMap ℝ ℂ := hc2.toSchwartzMap hs2 with hΨ
+  refine ⟨Ψ.toLp 2, ?_⟩
+  unfold HasPos
+  filter_upwards [Ψ.coeFn_toLp 2 volume, (schw hf).coeFn_toLp 2 volume] with u e1 e2
+  rw [e1, e2, schw_apply]
+  rfl
+
+/-- **The stabilized time delay is the Weil form.** For a real test function `f` vanishing outside
+`[−L/2, L/2]` and `M ≥ ⌊e^L⌋`, with `g = u · f` and `y` the position image of `S_M f`:
+`⟪S_M f, U S_M f⟫ − ⟪f, U f⟫ = Σ_ρ m(ρ) ĝ(ρ) − 2 f̂(1) f̂(0)`. -/
+theorem timeDelay_eq_zeroSum {f : ℝ → ℝ} (hf : IsTestFunction f) {L : ℝ}
+    (hsupp : ∀ y : ℝ, L / 2 < |y| → f y = 0) {M : ℕ} (hM : ⌊Real.exp L⌋₊ ≤ M) :
+    ∃ g y : L2R, HasPos ((schw hf).toLp 2) g ∧
+      HasPos (Sarch (GppScattProduct.SM M ((schw hf).toLp 2))) y ∧
+      inner ℂ (Sarch (GppScattProduct.SM M ((schw hf).toLp 2))) y -
+          inner ℂ ((schw hf).toLp 2) g =
+        (∑' ρ : nontrivialZeros, (zeroMult ρ : ℂ) * spectralTransform (autocorr f) ρ) -
+          2 * (spectralTransform f 1 * spectralTransform f 0) := by
+  obtain ⟨k, hk, _⟩ := exists_hasArch hf
+  obtain ⟨g, hg⟩ := exists_hasPos hf
+  obtain ⟨hy, _⟩ := boxed_SM M hg hk
+  refine ⟨g, _, hg, hy, ?_⟩
+  rw [boxed_quadratic M hg hk hy]
+  exact inner_arch_sub_PM_zeroSum hf hsupp hM hk
+
+/-- **On the pole-neutral core** the time delay is the zero sum itself. -/
+theorem timeDelay_eq_zeroSum_poleKilled {f : ℝ → ℝ} (hf : IsTestFunction f) {L : ℝ}
+    (hsupp : ∀ y : ℝ, L / 2 < |y| → f y = 0) {M : ℕ} (hM : ⌊Real.exp L⌋₊ ≤ M)
+    (hpk : GppPacketPairing.PoleKilled f) :
+    ∃ g y : L2R, HasPos ((schw hf).toLp 2) g ∧
+      HasPos (Sarch (GppScattProduct.SM M ((schw hf).toLp 2))) y ∧
+      inner ℂ (Sarch (GppScattProduct.SM M ((schw hf).toLp 2))) y -
+          inner ℂ ((schw hf).toLp 2) g =
+        ∑' ρ : nontrivialZeros, (zeroMult ρ : ℂ) * spectralTransform (autocorr f) ρ := by
+  obtain ⟨g, y, hg, hy, h⟩ := timeDelay_eq_zeroSum hf hsupp hM
+  exact ⟨g, y, hg, hy, by rw [h, hpk.1, zero_mul, mul_zero, sub_zero]⟩
+
+/-- **Agreement with the tree's window core.** On `WindowCore` (`L < log 2`, no prime visible) the
+quadratic form of `H_arch` is the tree's `arithmeticForm`. -/
+theorem inner_arch_eq_arithmeticForm (f : GppPinCelestial.WindowCore) :
+    ∃ k : L2R, HasArch ((schw f.2.1).toLp 2) k ∧
+      inner ℂ ((schw f.2.1).toLp 2) k = ((GppPinCelestial.arithmeticForm f : ℝ) : ℂ) := by
+  obtain ⟨k, hk, hin⟩ := exists_hasArch f.2.1
+  refine ⟨k, hk, ?_⟩
+  rw [hin, GppPinCelestial.arithmeticForm, GppWindowCancellation.archNeg_add_archFar f.2.1,
+    GppArchimedeanFrequencySplit.archimedeanTerm_autocorr_eq f.2.1]
+  congr 2
+
+end GppScattWeil

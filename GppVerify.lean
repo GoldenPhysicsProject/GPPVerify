@@ -3100,3 +3100,7 @@ import GppVerify.RiemannHypothesis.HeatTraceFinite
 import GppVerify.RiemannHypothesis.BoxedScattSummary
 import GppVerify.RiemannHypothesis.PosFourier
 import GppVerify.RiemannHypothesis.ScattBoxed
+import GppVerify.RiemannHypothesis.ScattWeil
+import GppVerify.RiemannHypothesis.ScattWeilSummary
+import GppVerify.RiemannHypothesis.WeilArchForm
+import GppVerify.RiemannHypothesis.WeilPrimeForm
