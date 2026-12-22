@@ -3091,3 +3091,8 @@ import GppVerify.RiemannHypothesis.ScattSummary
 import GppVerify.RiemannHypothesis.ScattTimeDelay
 import GppVerify.RiemannHypothesis.MertensProduct
 import GppVerify.RiemannHypothesis.SieveRate
+import GppVerify.RiemannHypothesis.ArchScattering
+import GppVerify.RiemannHypothesis.ArchVacuum
+import GppVerify.RiemannHypothesis.FourierMult
+import GppVerify.RiemannHypothesis.FourierPrime
+import GppVerify.RiemannHypothesis.FourierScattSummary
