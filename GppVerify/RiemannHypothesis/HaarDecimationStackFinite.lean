@@ -22,8 +22,7 @@ def haarWeight (diameter : ℝ) : ℝ :=
   diameter
 
 theorem haarWeight_one :
-    haarWeight 1 = 1 := by
-  unfold haarWeight
+    haarWeight 1 = 1 := rfl
 
 theorem decimation_scale :
     (2 : ℝ) / 3 + 1 / 3 = 1 := by
