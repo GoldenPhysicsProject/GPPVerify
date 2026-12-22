@@ -3040,3 +3040,4 @@ import GppVerify.RiemannHypothesis.FThetaStackFinite
 import GppVerify.RiemannHypothesis.FixedLocusStackFinite
 import GppVerify.RiemannHypothesis.SigmaHalfStackFinite
 import GppVerify.RiemannHypothesis.AdelicStackFinite
+import GppVerify.RiemannHypothesis.HaarDecimationStackFinite
