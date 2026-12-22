@@ -274,6 +274,42 @@ footer a{color:var(--muted)}
       </figcaption>
     </figure>
   </div>
+  <div class="wrap">
+    <div class="levels" aria-label="The shadow transform in general dimension">
+      <article class="level">
+        <span class="n">General d</span>
+        <h3>Δ ↦ d − Δ</h3>
+        <p>On a boundary of dimension d, the shadow sends a state of scaling dimension Δ
+        to one of dimension d − Δ. The fixed line is Re Δ = d/2, the principal series,
+        written in full as Δ = d/2 + iλ. On that line the shadow is complex conjugation:
+        Δ = d/2 + iλ maps to d/2 − iλ, the same line read in the opposite direction.
+        Unitarity lives on this line in every dimension, because dilation there neither
+        grows nor decays.</p>
+      </article>
+      <article class="level">
+        <span class="n">d = 1 · this programme</span>
+        <h3>s = Δ, shadow s ↦ 1 − s</h3>
+        <p>At d = 1 the dimension is the zeta variable itself: s = Δ, the shadow is
+        Riemann's mirror s ↦ 1 − s, and the principal series in full is s = ½ + iγ.
+        On that line the shadow is conjugation, s̄ = 1 − s: the point ½ + iγ maps to
+        ½ − iγ. The zeros sit on this line, and the pole of ζ sits at s = 1.</p>
+      </article>
+      <article class="level">
+        <span class="n">d = 2 · the rescaled ruler</span>
+        <h3>Δ<sub>2</sub> = 2s, shadow Δ<sub>2</sub> ↦ 2 − Δ<sub>2</sub></h3>
+        <p>Read the same theory with the d = 2 ruler, Δ<sub>2</sub> = 2s, and every
+        address doubles. The principal series in full is Δ<sub>2</sub> = 1 + iλ, and
+        λ is not a new coordinate: Δ<sub>2</sub> = 2s = 2(½ + iγ) = 1 + 2iγ, so
+        λ = 2γ exactly. The shadow is conjugation, Δ̄<sub>2</sub> = 2 − Δ<sub>2</sub>,
+        sending 1 + iλ to 1 − iλ. The zeros sit at 1 + 2iγ and the same pole sits at
+        Δ<sub>2</sub> = 2. So 1 + iλ and ½ + iγ are visibly one line: same line, same
+        pole, same zeros, with the height doubled along with everything else. Only the
+        ruler changes.
+        The map and the cards below use this d = 2 ruler where they write Re Δ = 1 and
+        Δ ↦ 2 − Δ.</p>
+      </article>
+    </div>
+  </div>
 </section>
 
 
@@ -423,7 +459,10 @@ footer a{color:var(--muted)}
     <p class="eyebrow">How the pieces depend on each other</p>
     <h2>The map</h2>
     <div class="prose"><p>Read each column from top to bottom. Each step builds on the ideas
-    above it. Green steps are proved and checked, and red steps are open. The exact Lean
+    above it. Green steps are proved and checked, and red steps are open. Two steps below
+    use the d = 2 ruler, Δ<sub>2</sub> = 2s, where the shadow reads Δ ↦ 2 − Δ and the
+    fixed line reads Re Δ = 1; that is the same line and the same pole as s ↦ 1 − s and
+    Re s = ½ at d = 1, with every address doubled. The exact Lean
     dependencies can branch, and they are all drawn out in the
     <a href="blueprint/dep_graph_document.html">interactive dependency graph</a>, which
     covers every result and every arrow.</p></div>
@@ -437,7 +476,7 @@ footer a{color:var(--muted)}
         <h3>From the mirror to the Riemann Hypothesis</h3>
         <ol class="chain">
           <li><div class="t">Folding sizes at 1 preserves measure</div><div class="d">The "fold" is a genuine symmetry of the underlying space.</div><div class="src">adelic_haar_self_dual</div></li>
-          <li><div class="t">Shadow = the mirror, fixed line = the gold line</div><div class="d">Physics' Re Δ = 1 and the zeta line Re s = ½ are the same line.</div><div class="src">critical_lines_coincide · critical_line_is_fixed_locus</div></li>
+          <li><div class="t">Shadow = the mirror, fixed line = the gold line</div><div class="d">At d = 2, with Δ<sub>2</sub> = 2s, physics' Re Δ = 1 and the zeta line Re s = ½ are the same line, read on two rulers.</div><div class="src">critical_lines_coincide · critical_line_is_fixed_locus</div></li>
           <li><div class="t">Zeta is mirror-symmetric</div><div class="d">Riemann's functional equation ξ(s) = ξ(1−s).</div><div class="src">completed_zeta_functional_eq</div></li>
           <li><div class="t">Zeros come in mirror pairs</div><div class="d">A zero off the line always has a distinct twin.</div><div class="src">fePartner_zero_of_strip</div></li>
           <li><div class="t">RH ⟺ positivity</div><div class="d">Weil's criterion, as an exact equivalence: arithmetic reflection positivity of Weil's form holds if and only if every nontrivial zero lies on the line.</div><div class="src">arp_iff_rh_strip</div></li>
@@ -448,7 +487,7 @@ footer a{color:var(--muted)}
       <div>
         <h3>The same mirror in physics</h3>
         <ol class="chain">
-          <li><div class="t">Time reversal acts as the shadow</div><div class="d">On the principal series, conjugation is exactly Δ ↦ 2 − Δ.</div><div class="src">shadow_equals_time_reversal</div></li>
+          <li><div class="t">Time reversal acts as the shadow</div><div class="d">On the d = 2 principal series, Δ<sub>2</sub> = 2s, conjugation is exactly Δ ↦ 2 − Δ: the d = 1 mirror s ↦ 1 − s with every address doubled.</div><div class="src">shadow_equals_time_reversal</div></li>
           <li><div class="t">The half-flip: T² = −1 on spin-½</div><div class="d">Turning time around twice flips a fermion's sign.</div><div class="src">wignerT_wignerT</div></li>
           <li><div class="t">Time reversal is positive but not completely positive</div><div class="d">Via the SWAP matrix and Choi's criterion.</div><div class="src">not_completelyPositive_of_not_posSemidef_choiMatrix</div></li>
           <li><div class="t">Exactly three doublings: ℝ → ℂ → ℍ → 𝕆</div><div class="d">A finite fact about number systems.</div><div class="src">exactly_three_doublings</div></li>
@@ -486,7 +525,7 @@ footer a{color:var(--muted)}
         <div class="thm-card proved">
           <div class="status-badge badge-proved">&#10003; Proved</div>
           <div class="thm-title">Physics' line and Riemann's line are the same line</div>
-          <div class="thm-desc">With the translation Δ = 2s, the physicists' condition Re Δ = 1 becomes exactly Re s = ½.</div>
+          <div class="thm-desc">With the d = 2 translation Δ<sub>2</sub> = 2s, the physicists' condition Re Δ = 1 becomes exactly Re s = ½: the same line, read on the doubled ruler.</div>
           <div class="thm-name">critical_lines_coincide</div>
           <div class="thm-meta">File: RiemannHypothesis/ShadowSymmetry.lean</div>
           <a class="thm-link" href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/RiemannHypothesis/ShadowSymmetry.lean">View source &#8599;</a>
@@ -598,7 +637,7 @@ footer a{color:var(--muted)}
         <div class="thm-card proved">
           <div class="status-badge badge-proved">&#10003; Proved</div>
           <div class="thm-title">Time reversal acts as the shadow</div>
-          <div class="thm-desc">On the principal series Δ = 1 + iλ, complex conjugation (which is what time reversal does to these labels) is exactly the shadow map Δ ↦ 2 − Δ.</div>
+          <div class="thm-desc">On the d = 2 principal series Δ = 1 + iλ, with Δ<sub>2</sub> = 2s and λ = 2γ, complex conjugation (which is what time reversal does to these labels) is exactly the shadow map Δ ↦ 2 − Δ, the d = 1 mirror s ↦ 1 − s rescaled.</div>
           <div class="thm-name">shadow_equals_time_reversal</div>
           <div class="thm-meta">File: RiemannHypothesis/ShadowSymmetry.lean</div>
           <a class="thm-link" href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/RiemannHypothesis/ShadowSymmetry.lean">View source &#8599;</a>
@@ -678,12 +717,13 @@ footer a{color:var(--muted)}
     </div>
 
     <div class="stat-strip" role="group" aria-label="Current counts">
-      <div class="stat-item"><span class="stat-num">1871</span><span class="stat-label">Lean Modules</span></div>
-      <div class="stat-item"><span class="stat-num" id="proved-count">&mdash;</span><span class="stat-label">Proved Theorems</span></div>
+      <div class="stat-item"><span class="stat-num" id="modules-count">1871</span><span class="stat-label">Lean Modules</span></div>
+      <div class="stat-item"><span class="stat-num" id="proved-count">14958</span><span class="stat-label">Proved Theorems</span></div>
       <div class="stat-item"><span class="stat-num good">0</span><span class="stat-label">Sorries</span></div>
-      <div class="stat-item"><span class="stat-num good">0</span><span class="stat-label">Axioms</span></div>
-      <div class="stat-item"><span class="stat-num warn">52</span><span class="stat-label">Open Stubs</span></div>
+      <div class="stat-item"><span class="stat-num good" id="axioms-count">0</span><span class="stat-label">Axioms</span></div>
+      <div class="stat-item"><span class="stat-num warn" id="stubs-count">52</span><span class="stat-label">Open Stubs</span></div>
     </div>
+    <p class="meta" id="snapshot-meta"></p>
     <p class="stat-note"><code>sorry</code> is Lean's word for "trust me, skip this step". There
     are none. <strong>Open stubs</strong> are results we want but have not proved. Each is named
     <code>open_…</code> and asserts nothing, so it can never be mistaken for a proof. CI rejects
@@ -848,7 +888,15 @@ window.goatcounter = {path: function() { return '/lean' + location.pathname; }};
   fetch('status.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (s) {
     if (!s) return;
     var n = function (v) { return v.toLocaleString('en-US'); };
+    // Every number in the strip comes from this one snapshot, counted from the
+    // Lean source at deploy, so the strip can never mix two commits. The numbers
+    // written in the HTML are the gated fallback for readers without JavaScript.
+    document.getElementById('modules-count').textContent = n(s.totals.modules);
     document.getElementById('proved-count').textContent = n(s.totals.proved);
+    document.getElementById('axioms-count').textContent = n(s.totals.axioms);
+    document.getElementById('stubs-count').textContent = n(s.totals.stubs);
+    document.getElementById('snapshot-meta').textContent = 'One snapshot, counted from the Lean source at deploy' +
+      (s.commit ? ', commit ' + s.commit.slice(0, 8) : '') + ' (' + s.generated + ').';
     var max = Math.max.apply(null, s.areas.map(function (a) { return a.proved + a.stubs; }));
     var rows = document.getElementById('area-rows');
     s.areas.forEach(function (a) {
