@@ -13,8 +13,8 @@ On `L²(ℝ)` with `F = Lp.fourierTransformₗᵢ ℝ ℂ`, `𝓕f(ξ) = ∫ e^{
 
 * `fourier_fourier : F (F f) = Θ f` and `fourierInv_eq : F⁻¹ = Θ ∘ F`;
 * `hasPos_pairing`: `HasPos f g → HasPos ψ ψ' → ⟪ψ', f⟫ = ⟪ψ, g⟫`;
-* `hasPos_of_pairing`: if `⟪u φ, h⟫ = ⟪φ, y⟫` for every real `φ ∈ C_c^∞(ℝ)` (with `φ`, `uφ` in `L²`),
-  then `HasPos h y`; this is the position-space form of the weak criterion and needs no
+* `hasPos_of_testFunctions`: if `∫ φ (y − u h) = 0` for every real `φ ∈ C_c^∞(ℝ)`, then
+  `HasPos h y`; this is the position-space form of the weak criterion and needs no
   distribution theory on the Fourier side;
 * `hasPos_of_deriv`: if `G ∈ C¹(ℝ)` with `G, G' ∈ L¹ ∩ L²`, then `ψ = F⁻¹ G` satisfies
   `HasPos ψ ((i/2π) F⁻¹ G')`, i.e. `𝓕(u ψ) = (i/2π) G'` (the derivative law `𝓕(f') = 2πiξ 𝓕 f`
