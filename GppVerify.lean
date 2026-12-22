@@ -3038,3 +3038,4 @@ import GppVerify.RiemannHypothesis.UnitarityStackFinite
 import GppVerify.RiemannHypothesis.TemperedStackFinite
 import GppVerify.RiemannHypothesis.FThetaStackFinite
 import GppVerify.RiemannHypothesis.FixedLocusStackFinite
+import GppVerify.RiemannHypothesis.SigmaHalfStackFinite
