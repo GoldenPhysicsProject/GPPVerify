@@ -3,7 +3,8 @@
 
 Five surfaces publish those counts, and a gate checks each of them:
 
-* `index.html` — the stat strip (`Lean Modules`, `Open Stubs`, `Axioms`) and the same numbers
+* `index.html` — the stat strip (`Lean Modules`, `Proved Theorems`, `Open Stubs`, `Axioms`,
+  the no-JavaScript fallback; live values come from the one deploy snapshot) and the same numbers
   stated in prose in the `og:description` meta tag. Gated by `check_landing_claims.py`.
 * `blueprint/src/web.tex` — the sentence "There are currently \\textbf{N} such stubs."
   Gated by `check_stub_naming.py`.

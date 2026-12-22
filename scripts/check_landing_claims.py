@@ -33,8 +33,10 @@ What this checks
 3. Every "View source" link points at a file that exists.
 4. No card badged "Proved" names an `open_`-prefixed declaration (a stub).
 5. Any card naming an `open_` declaration is badged Open.
-6. The stat-strip numbers that are derivable from the tree (module count, stub
-   count, axiom count) match it.
+6. The stat-strip numbers that are derivable from the tree (module count, proved
+   count, stub count, axiom count) match it. The strip's live values all come from
+   the one deploy snapshot in status.json; the numbers written in the HTML are the
+   no-JavaScript fallback, and this gate keeps that fallback true of the tree.
 
 Names carrying a space or an em dash are treated as prose headings, not
 declarations, and are skipped by checks 1 and 4-5 -- but their file paths are
@@ -132,6 +134,7 @@ def tree_counts() -> dict[str, int]:
 # Stat labels the page may carry, mapped to the tree quantity they must equal.
 CHECKED_STATS = {
     "Lean Modules": "modules",
+    "Proved Theorems": "proved",
     "Open Stubs": "stubs",
     "Axioms": "axioms",
 }
@@ -227,7 +230,7 @@ def main() -> int:
         print(
             "\nindex.html is served at lean.goldenphysics.org. Every name, path and\n"
             "number on it must be true of this tree. Fix the page, not this gate.\n"
-            "\nThe three counts above are derived from the tree and have a fixer:\n"
+            "\nThe counts above are derived from the tree and have a fixer:\n"
             "  python3 scripts/sync_published_counts.py\n"
             "Names, paths, links and badges do not, and should not — a claim that has\n"
             "gone false is for a person to look at, not for a script to rewrite."
