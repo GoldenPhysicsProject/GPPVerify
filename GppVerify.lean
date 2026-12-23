@@ -3055,3 +3055,4 @@ import GppVerify.RiemannHypothesis.BeurlingStackFinite
 import GppVerify.RiemannHypothesis.ThetaKernelStackFinite
 import GppVerify.RiemannHypothesis.SchurStackFinite
 import GppVerify.RiemannHypothesis.SewingJointStackFinite
+import GppVerify.RiemannHypothesis.UnitaryEquatorStackFinite
