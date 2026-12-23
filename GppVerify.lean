@@ -3151,4 +3151,5 @@ import GppVerify.RiemannHypothesis.WeightSelectionStackFinite
 import GppVerify.RiemannHypothesis.WignerSmithStackFinite
 import GppVerify.RiemannHypothesis.BlaschkeStackFinite
 import GppVerify.RiemannHypothesis.JointOneStackFinite
+import GppVerify.RiemannHypothesis.LaxPhillipsStackFinite
 import GppVerify.StandardModel.GooglySheetExchange
