@@ -127,6 +127,15 @@ jobs:
         # the 4.33.1 upgrade. Hole found by Codex on its own port and relayed via the bridge.
         run: python3 scripts/check_import_graph.py
 
+      - name: Alpöge firewall gate (FAILS the build)
+        # `#print axioms` cannot show a dependence on Alpöge's proof (it uses only the three standard
+        # axioms), so "proved without Alpöge" is only machine-checkable through the import graph. This
+        # pins the set of modules that transitively import the GRH dependency and keeps the native
+        # Weil/scattering chain (scripts/native_proof_chain.txt) outside it. Reads the tree.
+        run: |
+          python3 scripts/check_alpoge_firewall.py --self-test
+          python3 scripts/check_alpoge_firewall.py
+
       - name: native_decide gate, source-level (FAILS the build)
         # `native_decide` adds `Lean.ofReduceBool` (an axiom that trusts the compiler) to every proof
         # that uses it. The tree is clean as of 2026-12-01; this keeps it clean. Reads the tree, so
