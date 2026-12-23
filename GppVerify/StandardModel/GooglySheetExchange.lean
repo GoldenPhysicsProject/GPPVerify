@@ -63,8 +63,10 @@ discriminate the classes; the fork bites at `d = 2` with helicity.
   nothing below.
 * The `d = 1` analytic carrier (`PSSTimeFlip.conjL2`, `PSSMellinDiag.mellinL2_conjL2`) is the next
   layer: its relation to this pattern is the first obligation after this module.
-* The reality class in which the identification is meant (`J` real or `J` imaginary) is an input
-  from Daniel; both classes are stated, each as the control of the other.
+* The reality class: the Lorentzian real-`J` class (`Δ = 1 + iν`, `J` real) leads, with
+  `parity ∘ weightConj = shadow` on the whole family; the split class (the tree's
+  `principalWeights`, `J` imaginary) is the control, with `weightConj = shadow`. Every weight
+  statement below names its class.
 * No zero of `ζ` and no statement about the Riemann Hypothesis enters.
 
 Daniel's identification (shadow as boundary CPT, `s = Δ` at `d = 1`, the fold) is Daniel's;
@@ -324,18 +326,28 @@ theorem lorentzClass_weightConj_eq_shadow_iff (ν J : ℝ) :
     apply Prod.ext <;> apply Complex.ext <;>
       simp [weightConj, shadow, lorentzWeights] <;> ring
 
-/-- **Finite layer, packaged.** `danielT` and the contact factor exchange are the same
-conjugate-after-swap pattern; contact `E` is conjugate-linear for `J1`; and the weight
-level has the reality-class fork. -/
-theorem googly_t_finite_layer (ψ φ : Carrier) (u : ContactVector) (a b ν J : ℝ) :
+/-- **Finite layer, packaged.** `danielT` is the conjugate-after-swap pattern and is antiunitary;
+the contact factor exchange `E` is the same pattern in the `J1` coordinate, is conjugate-linear for
+`J1`, and is `danielT` on the embedded subspace `inclSlot s` (an intertwining through the
+embedding into slot `s` of both sheets, read back through `toPair`). The weight fork, Lorentzian
+real-`J` class first: `parity ∘ weightConj = shadow` on `lorentzWeights ν J`, and
+`weightConj = shadow ↔ J = 0` there; then the split control on `principalWeights a b`:
+`weightConj = shadow`, and `parity ∘ weightConj = shadow ↔ a = b`. -/
+theorem googly_t_finite_layer (s : Slot) (ψ φ : Carrier) (u : ContactVector) (a b ν J : ℝ) :
     danielT ψ = ofPair (sheetExchange kapSlot (toPair ψ)) ∧
     ip (danielT ψ) (danielT φ) = (starRingEnd ℂ) (ip ψ φ) ∧
+    Prod.map (inclSlot s) (inclSlot s) (toZ (exchangeHalves u)) =
+      toPair (danielT (ofPair (Prod.map (inclSlot s) (inclSlot s) (toZ u)))) ∧
     toZ (exchangeHalves u) = sheetExchange (starRingEnd ℂ) (toZ u) ∧
     toZ (relativeJ u) = Complex.I • toZ u ∧
+    parity (weightConj (lorentzWeights ν J)) = shadow (lorentzWeights ν J) ∧
+    (weightConj (lorentzWeights ν J) = shadow (lorentzWeights ν J) ↔ J = 0) ∧
     weightConj (principalWeights a b) = shadow (principalWeights a b) ∧
-    parity (weightConj (lorentzWeights ν J)) = shadow (lorentzWeights ν J) :=
-  ⟨danielT_eq_pattern ψ, danielT_antiunitary_from_pattern ψ φ, toZ_exchangeHalves u,
-   toZ_relativeJ u, splitClass_weightConj_eq_shadow a b, lorentzClass_parity_weightConj_eq_shadow ν J⟩
+    (parity (weightConj (principalWeights a b)) = shadow (principalWeights a b) ↔ a = b) :=
+  ⟨danielT_eq_pattern ψ, danielT_antiunitary_from_pattern ψ φ,
+   contact_exchange_is_slot_restriction s u, toZ_exchangeHalves u, toZ_relativeJ u,
+   lorentzClass_parity_weightConj_eq_shadow ν J, lorentzClass_weightConj_eq_shadow_iff ν J,
+   splitClass_weightConj_eq_shadow a b, splitClass_parity_weightConj_eq_shadow_iff a b⟩
 
 end GppGooglySheetExchange
 
