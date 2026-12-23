@@ -34,11 +34,13 @@ the root module only imports). It does not say a native theorem is *correct*, on
 is not *downstream of Alpöge*. Comments are stripped before reading imports, with the same
 stripper the other gates share.
 
-`python3 scripts/check_alpoge_firewall.py --self-test` runs five synthetic-graph checks with
-teeth (clean pass; a new importer of a tainted module fails; a tainted native module fails; a
-stale pin fails; a missing declaration fails).
+`python3 scripts/check_alpoge_firewall.py --self-test` runs synthetic-graph and parser checks with teeth
+(clean pass; the manifest package set is pinned; a new importer of a tainted module fails; a tainted native module fails; a stale pin
+fails; a missing declaration fails; a second external root taints; `public`/`private`/`meta`/`all`
+and «quoted» import variants are read, and an `import` line the parser cannot read fails closed).
 """
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -59,6 +61,23 @@ ALLOWED_EXTERNAL = {
     "Plausible", "ImportGraph", "LeanSearchClient", "Cli",
 }
 
+# The exact package set in lake-manifest.json. `ALLOWED_EXTERNAL` trusts import ROOT names, so a new
+# dependency shipping modules under an allowlisted root (e.g. `Mathlib.*`) would not seed taint;
+# pinning the package set closes that: adding or removing a package fails here until this list is
+# edited on purpose. `GRH` is the Alpöge GRH dependency (the only package that seeds taint).
+EXPECTED_PACKAGES = {"mathlib", "GRH", "plausible", "LeanSearchClient", "importGraph", "proofwidgets",
+                     "aesop", "Qq", "batteries", "Cli"}
+
+
+def check_manifest(names: set[str]) -> list[str]:
+    errs = [f"lake-manifest.json: package {n!r} is not in EXPECTED_PACKAGES — a new dependency can hide "
+            f"modules under an allowlisted root; review it, then add it here (and to ALLOWED_EXTERNAL "
+            f"only if its import root is genuinely not the Alpöge dependency)" for n in sorted(names - EXPECTED_PACKAGES)]
+    errs += [f"lake-manifest.json: expected package {n!r} is gone — update EXPECTED_PACKAGES so the "
+             f"pin stays exact" for n in sorted(EXPECTED_PACKAGES - names)]
+    return errs
+
+
 # The modules allowed to depend, transitively, on the Alpöge GRH dependency — each with its reason.
 PINNED_DEPENDENT: dict[str, str] = {
     "GppVerify.RiemannHypothesis.AlpogeGRHImport":
@@ -69,16 +88,32 @@ PINNED_DEPENDENT: dict[str, str] = {
         "the root module imports every module, including the two above",
 }
 
-IMPORT_RE = re.compile(r"^\s*import\s+([A-Za-z_][\w.']*)\s*$", re.M)
+_COMP = r"(?:[A-Za-z_][\w']*|«[^»\n]+»)"
+_NAME = rf"{_COMP}(?:\.{_COMP})*"
+# Lean 4 header: optional `public`/`private`/`meta` prefixes (module system) and optional `all`.
+IMPORT_RE = re.compile(rf"^[ \t]*(?:(?:public|private|meta)[ \t]+)*import(?:[ \t]+all)?[ \t]+({_NAME})[ \t]*$", re.M)
+# Any standalone `import` token. A line carrying one that IMPORT_RE does not consume is an error
+# (fail closed): a syntax variant the parser misses must never read as "imports nothing".
+IMPORT_TOKEN_RE = re.compile(r"(?<![\w.'«])import(?![\w'»])")
 
 
-def read_graph(repo: Path) -> dict[str, list[str]]:
+def parse_imports(text: str) -> tuple[list[str], list[str]]:
+    """Return (module names imported, offending lines the strict parser did not consume)."""
+    imps = [n.replace("«", "").replace("»", "") for n in IMPORT_RE.findall(text)]
+    bad = [ln.strip() for ln in text.splitlines()
+           if IMPORT_TOKEN_RE.search(ln) and not IMPORT_RE.fullmatch(ln)]
+    return imps, bad
+
+
+def read_graph(repo: Path) -> tuple[dict[str, list[str]], list[str]]:
     mods: dict[str, list[str]] = {}
+    unparsed: list[str] = []
     paths = sorted((repo / PACKAGE).rglob("*.lean")) + [repo / f"{ROOT_MODULE}.lean"]
     for p in paths:
         name = ".".join(p.relative_to(repo).with_suffix("").parts)
-        mods[name] = IMPORT_RE.findall(strip_comments(p.read_text(encoding="utf-8")))
-    return mods
+        mods[name], bad = parse_imports(strip_comments(p.read_text(encoding="utf-8")))
+        unparsed += [f"{name}: unparsed `import` line {ln!r}" for ln in bad]
+    return mods, unparsed
 
 
 def taint(mods: dict[str, list[str]]) -> tuple[set[str], dict[str, list[str]]]:
@@ -114,9 +149,10 @@ def parse_registry(text: str) -> list[tuple[str, str]]:
     return rows
 
 
-def evaluate(mods, pinned, native_rows, decls_in) -> list[str]:
+def evaluate(mods, pinned, native_rows, decls_in, unparsed=()) -> list[str]:
     """Return a list of error strings (empty = pass). `decls_in(module)` -> set of short names."""
-    errs: list[str] = []
+    errs: list[str] = [f"{u} — the gate cannot tell what it imports; extend IMPORT_RE or fix the line"
+                       for u in unparsed]
     tainted, seeds = taint(mods)
     for m in sorted(tainted - set(pinned)):
         errs.append(f"{m} depends (transitively) on the Alpöge GRH dependency but is not in "
@@ -139,7 +175,7 @@ def evaluate(mods, pinned, native_rows, decls_in) -> list[str]:
 
 
 def main() -> int:
-    mods = read_graph(REPO)
+    mods, unparsed = read_graph(REPO)
     native_rows = parse_registry(REGISTRY.read_text(encoding="utf-8"))
 
     def decls_in(mod: str) -> set[str]:
@@ -149,7 +185,9 @@ def main() -> int:
         return {m.group("name").rsplit(".", 1)[-1]
                 for m in DECL_RE.finditer(strip_comments(path.read_text(encoding="utf-8")))}
 
-    errs = evaluate(mods, PINNED_DEPENDENT, native_rows, decls_in)
+    errs = evaluate(mods, PINNED_DEPENDENT, native_rows, decls_in, unparsed)
+    manifest = json.loads((REPO / "lake-manifest.json").read_text(encoding="utf-8"))
+    errs += check_manifest({p["name"] for p in manifest["packages"]})
     tainted, seeds = taint(mods)
     print(f"Modules read: {len(mods)}   external dependency seeds: "
           f"{ {m: e for m, e in seeds.items()} }")
@@ -193,6 +231,32 @@ def self_test() -> int:
     e = run(base, dec=lambda m: set()); expect("missing native declaration fails", any("is not declared" in x for x in e))
     g = dict(base); g[P+"C"] = ["SomeNewPackage.Foo"]
     e = run(g); expect("a second external package root taints its importer", any("C depends" in x for x in e))
+    # parser variants (Turbo's audit: `public import` / `private import` / «quoted» parsed to [])
+    D = "GppVerify.RiemannHypothesis.RiemannCFTThm7"
+    for label, line, want in [
+        ("`public import` is read", f"public import {D}", [D]),
+        ("`private import` is read", f"private import {D}", [D]),
+        ("`meta import` is read", f"meta import {D}", [D]),
+        ("`import all` is read", f"import all {D}", [D]),
+        ("`public meta import` stacks", f"public meta import {D}", [D]),
+        ("«quoted» component is unquoted", "import «Some Pkg».Foo", ["Some Pkg.Foo"]),
+        ("plain import still read", f"import {D}", [D])]:
+        imps, bad = parse_imports(line + "\n")
+        expect(label, imps == want and not bad)
+    for label, line in [("two imports on one line fail closed", "import A B"),
+                        ("import with trailing junk fails closed", "import A -- not stripped here\nimport B x"),
+                        ("odd keyword prefix fails closed", "unsafe import A")]:
+        imps, bad = parse_imports(line + "\n")
+        expect(label, len(bad) >= 1)
+    expect("identifiers containing the word are not flagged",
+           parse_imports("theorem import_foo : True := trivial\ndef x.import := 1\nopen Foo in import_bar\n")[1] == [])
+    e = evaluate(base, pinned, native, here, unparsed=["GppVerify.X: unparsed `import` line 'import A B'"])
+    expect("unparsed line is reported as an error naming the module", any("GppVerify.X" in x and "cannot tell" in x for x in e))
+    imps, bad = parse_imports(f"public import {P}Dep\n"); g = dict(base); g[P+"Sneak"] = imps
+    e = run(g); expect("a `public import` of the tainted module now taints its importer", any("Sneak depends" in x for x in e))
+    expect("manifest pin passes on the expected set", check_manifest(set(EXPECTED_PACKAGES)) == [])
+    expect("a new package fails the manifest pin", any("'Evil'" in x for x in check_manifest(set(EXPECTED_PACKAGES) | {"Evil"})))
+    expect("a removed package fails the manifest pin", any("'GRH'" in x for x in check_manifest(set(EXPECTED_PACKAGES) - {"GRH"})))
     print("self-test:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
