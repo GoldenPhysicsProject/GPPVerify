@@ -45,8 +45,8 @@ the sky–contact intertwiner remains a stated target, not a theorem;
 (ii) the Penrose–Ward sheaf-cohomology identification of the label
 sectors with nonlinear SD/ASD bundles is external (LeBrun; Witten;
 Isenberg–Yasskin–Green) and is not reproved here; (iii) the strict
-single-`PT` form of the googly problem remains open — what is proved is
-the nonchiral-parent form; (iv) the arithmetic content (`ζ`, zeros,
+single-`PT` form of the googly problem is the remaining theorem —
+what is proved is the nonchiral-parent form; (iv) the arithmetic content (`ζ`, zeros,
 primes, `e_corr`) has no twistor statement in this file: the label
 translation below is exact, and it is the bridge the arithmetic side
 would have to cross, not a crossing already made.

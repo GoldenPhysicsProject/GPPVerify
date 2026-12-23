@@ -97,7 +97,7 @@ number theory. That is the gap Daniel named.
 
 1. Curved ambitwistor manifold, contact bundle, sky family as geometric
    objects: not in tree. Sky–contact intertwiner remains a stated
-   target (v10 paper §8 conjecture), not proved here.
+   target (v10 paper §8 conjecture), the remaining theorem.
 2. Penrose–Ward sheaf-cohomology identification of label sectors with
    nonlinear SD/ASD bundles: external (LeBrun reconstruction; Witten /
    Isenberg–Yasskin–Green ambitwistor Yang–Mills), cited, not reproved.
