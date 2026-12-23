@@ -106,7 +106,7 @@ number theory. That is the gap Daniel named.
 4. Arithmetic crossing: no twistor statement of ζ, zeros, primes, or
    e_corr exists yet. The label bridge (Δ = 2s, correction = shadow =
    s ↦ 1−s) is exact and is where a twistor arithmetic would have to
-   attach; attaching it is future work, not claimed here.
+   attach; attaching it is the remaining construction.
 5. Operator identification shadow = sheet exchange at the boundary:
    hypothesis in the paper; here the label, sector, contact, and mode
    actions are proved to agree in form, which is the finite content of
