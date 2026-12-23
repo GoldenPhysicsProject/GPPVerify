@@ -50,9 +50,9 @@ GPPVerify spine:
 Scope, stated plainly.  This proves the googly problem is fixed in its
 nonchiral-parent form at finite-dimensional, label and incidence scope:
 one parent, both sectors as projections, exchanged by boundary CPT/PT.
-It does not prove the strict single-`PT` form of the googly problem, and
-it does not construct the curved sky-contact intertwiner, the contact
-bundle, or gluing over a base.  LeBrun reconstruction and the Witten
+The strict single-`PT` form of the googly problem, the curved
+sky-contact intertwiner, the contact bundle, and gluing over a base are
+the remaining construction.  LeBrun reconstruction and the Witten
 ambitwistor Yang-Mills encoding remain external cited theorems.  The
 intertwiner is the remaining theorem that would promote this parent form
 to the curved geometric statement.
@@ -260,8 +260,8 @@ quadric, and on celestial labels is `(Δ, J) ↦ (d - Δ, -J)`.
 
 Exact scope: finite-dimensional, label and incidence statements, proved
 from the existing spine with no added hypotheses.  The strict
-single-`PT` googly form and the curved sky-contact intertwiner remain
-open and are not claimed here. -/
+single-`PT` googly form and the curved sky-contact intertwiner are the
+remaining theorems. -/
 theorem cpt_fixes_googly
     (a : Parent) (l : Lab) (c : ℂ) (ψ : Carrier)
     (z : Twistor) (w : DualTwistor) (dz : Twistor) (dw : DualTwistor)
