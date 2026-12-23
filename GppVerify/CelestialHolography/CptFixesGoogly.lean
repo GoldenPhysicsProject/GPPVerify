@@ -44,7 +44,8 @@ GPPVerify spine:
   involutive, helicity-reversing, the pair invariant as a pair, distinct
   members whenever `J ≠ 0`.
 * Controls fail, as they must: a helicity-preserving shadow does not
-  reverse helicity, and a shifted (twisted) shadow is not an involution.
+  reverse helicity, and a shifted (twisted) shadow displaces the fixed
+  locus off the principal series.
 
 Scope, stated plainly.  This proves the googly problem is fixed in its
 nonchiral-parent form at finite-dimensional, label and incidence scope:
@@ -120,7 +121,7 @@ theorem same_plus_different_minus :
     fromGraphAnnihilator 0 0 0 0 1 0 0 1, rfl, ?_⟩
   intro h
   have h3 := congrArg (fun w : DualTwistor => w.val.2.2.1) h
-  norm_num [projMinus, fromGraphAnnihilator] at h3
+  norm_num [projMinus, fromGraphAnnihilator, GppIncidenceKernelGoogly.dualLineVector] at h3
 
 /-- Two parents with the same dual projection and different twistor
 projections.  The twistor sector is not a function of the dual sector. -/
@@ -130,7 +131,7 @@ theorem same_minus_different_plus :
     fromGraphAnnihilator 0 0 0 0 0 1 1 0, rfl, ?_⟩
   intro h
   have h1 := congrArg (fun z : Twistor => z.val.1) h
-  norm_num [projPlus, fromGraphAnnihilator] at h1
+  norm_num [projPlus, fromGraphAnnihilator, GppIncidenceKernelGoogly.lineVector] at h1
 
 /-- **Neither sector is generated from the other.**  There is no function
 of the `PT` projection alone giving the `PT*` projection for every
@@ -229,17 +230,19 @@ theorem helicityPreservingShadow_fails_flip {d J : ℂ} (hJ : J ≠ 0) (Δ : ℂ
   apply hJ
   linear_combination h / 2
 
-/-- Control: a shifted (twisted) shadow.  It is not an involution
-unless the shift vanishes, so a twisted exchange does not close. -/
+/-- Control: a shifted (twisted) shadow.  A shifted reflection is still
+involutive; what the shift breaks is the fixed locus.  Its fixed labels
+sit at `(d + ε) / 2`, off the principal series `d / 2` whenever the
+shift is nonzero, so a twisted exchange does not preserve unitarity. -/
 def twistedShadow (d ε : ℂ) (p : ℂ × ℂ) : ℂ × ℂ := (d - p.1 + ε, -p.2)
 
-theorem twistedShadow_not_involutive {d ε : ℂ} (hε : ε ≠ 0) (p : ℂ × ℂ) :
-    twistedShadow d ε (twistedShadow d ε p) ≠ p := by
-  intro h
+theorem twistedShadow_displaces_fixed_locus {d ε : ℂ} (hε : ε ≠ 0)
+    (p : ℂ × ℂ) (h : twistedShadow d ε p = p) : p.1 ≠ d / 2 := by
   have h1 := congrArg Prod.fst h
   simp [twistedShadow] at h1
+  intro hp
   apply hε
-  linear_combination h1 / 2
+  linear_combination h1 + 2 * hp
 
 /-! ## The theorem -/
 
@@ -330,4 +333,4 @@ end GppCptFixesGoogly
 #print axioms GppCptFixesGoogly.cpt_fixes_googly
 #print axioms GppCptFixesGoogly.neither_sector_generated_from_other
 #print axioms GppCptFixesGoogly.cptLabel_ne_wignerLabel_everywhere
-#print axioms GppCptFixesGoogly.twistedShadow_not_involutive
+#print axioms GppCptFixesGoogly.twistedShadow_displaces_fixed_locus
