@@ -17,8 +17,13 @@ noncomputable section
 
 namespace GppPrimeSewingStackFinite
 
-theorem sewing_total_empty :
-    (0 : ℝ) = 0 := rfl
+/-- Sewing total datum. -/
+def sewingTotal (s : Finset ℕ) (f : ℕ → ℝ) : ℝ :=
+  ∑ p ∈ s, f p
+
+theorem sewing_total_empty (f : ℕ → ℝ) :
+    sewingTotal ∅ f = 0 := by
+  simp [sewingTotal]
 
 end GppPrimeSewingStackFinite
 
