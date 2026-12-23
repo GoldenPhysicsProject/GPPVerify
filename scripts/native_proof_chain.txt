@@ -1,0 +1,17 @@
+# Native proof chain guarded by scripts/check_alpoge_firewall.py.
+#
+# One line per entry:   <module>  <fully qualified declaration>
+# The module must not (transitively) import the Alpöge GRH dependency, and the declaration
+# must still be declared in that module. These are the declarations the programme's own
+# Weil / scattering chain is built from: the archimedean form, the prime form, the zero-sum
+# identity, the boxed identity and its position dictionary, and the positivity-pairing bridge.
+# Add an entry whenever a new declaration is named as part of the native (Alpöge-free) proof;
+# a stale entry (renamed, moved, deleted) fails the gate, so the list cannot rot silently.
+
+GppVerify.RiemannHypothesis.WeilArchForm       GppWeilArchForm.exists_hasArch
+GppVerify.RiemannHypothesis.WeilPrimeForm      GppWeilPrimeForm.inner_PM_eq_primeSide
+GppVerify.RiemannHypothesis.ScattWeil          GppScattWeil.inner_arch_sub_PM_zeroSum
+GppVerify.RiemannHypothesis.ScattWeil          GppScattWeil.hasPos_posVec
+GppVerify.RiemannHypothesis.ScattWeilSummary   GppScattWeilSummary.time_delay
+GppVerify.RiemannHypothesis.BoxedScattSummary  GppBoxedScattSummary.boxed_quadratic_form
+GppVerify.RiemannHypothesis.PosFourier         GppPosFourier.hasPos_of_testFunctions
