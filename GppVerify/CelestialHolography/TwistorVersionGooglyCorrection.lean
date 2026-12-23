@@ -119,7 +119,6 @@ their negatives; the label itself is sector-neutral data. -/
 structure TwistorLabel where
   delta : ℂ
   spin : ℂ
-  deriving DecidableEq
 
 namespace TwistorLabel
 
@@ -160,7 +159,7 @@ theorem principal_series_correction (ν : ℝ) (J : ℂ) :
 
 /-- The `d = 1` reading: `s = Δ / 2`.  The same pole and the same zeros
 are read on the undoubled ruler; only the ruler changes. -/
-def sOf (l : TwistorLabel) : ℂ := l.delta / 2
+noncomputable def sOf (l : TwistorLabel) : ℂ := l.delta / 2
 
 /-- Under the googly correction the `d = 1` label transforms as
 `s ↦ 1 - s`: the shadow involution of the Riemann strip is the `d = 2`
@@ -181,7 +180,7 @@ theorem principal_iff_critical (l : TwistorLabel) :
 
 /-- Translation to the celestial weight pair `(h, h̄)`: the twistor
 label is the celestial label, `Δ = h + h̄`, `J = h - h̄`. -/
-def toWeights (l : TwistorLabel) : Weights :=
+noncomputable def toWeights (l : TwistorLabel) : Weights :=
   Weights.ofDeltaSpin l.delta l.spin
 
 /-- The googly correction on twistor labels is exactly the celestial
@@ -345,7 +344,7 @@ exchanges the two diagonal Weyl blocks and preserves the vanishing of
 the mixed blocks, so a block-diagonal (Einstein) curvature datum stays
 block-diagonal with sectors swapped. -/
 theorem correction_preserves_einstein_blocks
-    {K : Type*} (F : GppEinsteinChiralCurvatureBlocks.CurvatureBlocks K)
+    {K : Type*} [Zero K] (F : GppEinsteinChiralCurvatureBlocks.CurvatureBlocks K)
     (h : GppEinsteinChiralCurvatureBlocks.MixedBlocksVanish F) :
     GppEinsteinChiralCurvatureBlocks.MixedBlocksVanish
       (GppEinsteinChiralCurvatureBlocks.reverseRiemannHodgeOrientation F) :=
