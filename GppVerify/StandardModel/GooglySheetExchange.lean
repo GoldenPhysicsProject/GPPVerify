@@ -26,11 +26,31 @@ Scope: **finite and algebraic**. No analytic lift, no operator on a function spa
    conjugate-linear for the complex structure `J1`" (`toZ_exchange_relativeJ`).
 4. **Contact `E` is a one-slot restriction of `danielT`** (`contact_exchange_is_slot_restriction`),
    by naturality.
-5. **The weight fork.** With `K` componentwise complex conjugation of a weight pair, and the
-   tree's `parity` (swap) and `shadow`: on the tree's own principal family `(½+ia, ½+ib)` (spin
-   `J = i(a-b)` imaginary) `K = shadow`, and `parity ∘ K = shadow` iff `a = b`; on a real-spin
-   family (`Δ = 1 + iν`, `J` real) `parity ∘ K = shadow` and `K = shadow` iff `J = 0`. Hence
-   "the sheet exchange is the shadow" has a **reality class**, and the other class is its control.
+5. **The weight fork, two reality classes.** With `K` componentwise complex conjugation of a
+   weight pair, and the tree's `parity` (swap) and `shadow`:
+   * **Lorentzian class (leads).** Real spin, `Δ = h + h̄ = 1 + iν`, `J = h - h̄` real
+   (helicity `±1, ±2`): `parity ∘ K = shadow` for all `(ν, J)`
+   (`lorentzClass_parity_weightConj_eq_shadow`), and `K = shadow` iff `J = 0`.
+   * **Split class (control).** The tree's principal family `(½+ia, ½+ib)`, `J = i(a-b)`
+   imaginary, the real form the tree's ambitwistor geometry sits in: `K = shadow`
+   (`splitClass_weightConj_eq_shadow`), `parity ∘ K = shadow` iff `a = b`, and
+   `parity ∘ K = shadow ∘ parity` (`splitClass_parity_weightConj_eq_shadow_parity`): the
+   parity leg is the extra factor there.
+   The two classes differ by whether the sheet exchange is already inside the conjugation or must
+   be composed with it. So "the sheet exchange is the shadow" is `parity ∘ K = shadow` and
+   carries a reality class; every weight statement below names its class.
+
+Three labels stay distinct until a dictionary theorem identifies them: the **sheet** label
+(`t`, or the first/second component of a pair), the Bool **`h`** label (`Lab`), and the weight
+**spin** `J = h - h̄`. The sheet exchange holds `q` and `h` and swaps the sheet
+(`danielT_slot_fixed_sheet_swapped`); a helicity flip comes with the parity leg, which is
+`parity` on weights. `parity` alone is linear and carries no conjugation, so
+`parity = shadow` is false in general (the spine's non-identification of `P` with shadow
+stands); the statement here is `parity ∘ K = shadow`.
+
+At `d = 1` there is no spin: `J = 0`, both classes coincide, and `K = shadow = parity ∘ K`.
+The `d = 1` carrier (`PSSTimeFlip.conjL2`, `PSSMellinDiag.mellinL2_conjL2`) therefore does not
+discriminate the classes; the fork bites at `d = 2` with helicity.
 
 ## Scope and inputs
 
@@ -162,6 +182,12 @@ theorem danielT_eq_pattern (ψ : Carrier) :
     danielT ψ = ofPair (sheetExchange kapSlot (toPair ψ)) := by
   rw [← toPair_danielT, ofPair_toPair]
 
+/-- The induced label map of `danielT`: `q` and `h` are held, the sheet `t` is swapped, and
+the value is conjugated. -/
+theorem danielT_slot_fixed_sheet_swapped (ψ : Carrier) (q t h : Bool) :
+    danielT ψ (q, t, h) = (starRingEnd ℂ) (ψ (q, !t, h)) := by
+  cases t <;> rfl
+
 /-- The slot form: `⟨x, y⟩ = Σ conj (x s) · y s`. -/
 def ipSlot (x y : SlotFn) : ℂ := ∑ s : Slot, (starRingEnd ℂ) (x s) * y s
 
@@ -245,19 +271,19 @@ def weightConj (w : WeightPair) : WeightPair := (starRingEnd ℂ w.1, starRingEn
 
 /-- On the tree's principal family `(½+ia, ½+ib)` (spin `h - h̄ = i(a-b)`, imaginary), plain
 complex conjugation **is** the shadow. -/
-theorem weightConj_principal (a b : ℝ) :
+theorem splitClass_weightConj_eq_shadow (a b : ℝ) :
     weightConj (principalWeights a b) = shadow (principalWeights a b) := by
   apply Prod.ext <;> simp [weightConj, shadow, principalWeights, Complex.ext_iff] <;> ring_nf
 
 /-- There, `parity ∘ conj` sends `(a, b)` to `(-b, -a)`. -/
-theorem parity_weightConj_principal (a b : ℝ) :
+theorem splitClass_parity_weightConj (a b : ℝ) :
     parity (weightConj (principalWeights a b)) = principalWeights (-b) (-a) := by
   apply Prod.ext <;> simp [weightConj, parity, principalWeights, Complex.ext_iff]
 
 /-- On the tree's principal family, `parity ∘ conj` is the shadow iff the spin is zero. -/
-theorem parity_weightConj_principal_eq_shadow_iff (a b : ℝ) :
+theorem splitClass_parity_weightConj_eq_shadow_iff (a b : ℝ) :
     parity (weightConj (principalWeights a b)) = shadow (principalWeights a b) ↔ a = b := by
-  rw [parity_weightConj_principal, shadow_principal]
+  rw [splitClass_parity_weightConj, shadow_principal]
   constructor
   · intro h
     have := congrArg (fun w => w.1.im) h
@@ -266,32 +292,37 @@ theorem parity_weightConj_principal_eq_shadow_iff (a b : ℝ) :
   · rintro rfl
     rfl
 
-/-- A real-spin family: `Δ = h + h̄ = 1 + iν`, `J = h - h̄` real. -/
-noncomputable def realSpinWeights (ν J : ℝ) : WeightPair :=
+/-- Split class: the parity leg is the extra factor, `parity ∘ K = shadow ∘ parity`. -/
+theorem splitClass_parity_weightConj_eq_shadow_parity (a b : ℝ) :
+    parity (weightConj (principalWeights a b)) = shadow (parity (principalWeights a b)) := by
+  rw [splitClass_weightConj_eq_shadow, parity_shadow_commute]
+
+/-- Lorentzian class: a real-spin family: `Δ = h + h̄ = 1 + iν`, `J = h - h̄` real. -/
+noncomputable def lorentzWeights (ν J : ℝ) : WeightPair :=
   (⟨(1 + J) / 2, ν / 2⟩, ⟨(1 - J) / 2, ν / 2⟩)
 
-theorem realSpinWeights_delta_spin (ν J : ℝ) :
-    (realSpinWeights ν J).1 + (realSpinWeights ν J).2 = 1 + Complex.I * ν ∧
-      (realSpinWeights ν J).1 - (realSpinWeights ν J).2 = J := by
-  constructor <;> apply Complex.ext <;> simp [realSpinWeights] <;> ring
+theorem lorentzWeights_delta_spin (ν J : ℝ) :
+    (lorentzWeights ν J).1 + (lorentzWeights ν J).2 = 1 + Complex.I * ν ∧
+      (lorentzWeights ν J).1 - (lorentzWeights ν J).2 = J := by
+  constructor <;> apply Complex.ext <;> simp [lorentzWeights] <;> ring
 
 /-- On a real-spin family, `parity ∘ conj` **is** the shadow. -/
-theorem parity_weightConj_realSpin (ν J : ℝ) :
-    parity (weightConj (realSpinWeights ν J)) = shadow (realSpinWeights ν J) := by
+theorem lorentzClass_parity_weightConj_eq_shadow (ν J : ℝ) :
+    parity (weightConj (lorentzWeights ν J)) = shadow (lorentzWeights ν J) := by
   apply Prod.ext <;> apply Complex.ext <;>
-    simp [weightConj, parity, shadow, realSpinWeights] <;> ring
+    simp [weightConj, parity, shadow, lorentzWeights] <;> ring
 
 /-- There, plain conjugation is the shadow iff the spin is zero. -/
-theorem weightConj_realSpin_eq_shadow_iff (ν J : ℝ) :
-    weightConj (realSpinWeights ν J) = shadow (realSpinWeights ν J) ↔ J = 0 := by
+theorem lorentzClass_weightConj_eq_shadow_iff (ν J : ℝ) :
+    weightConj (lorentzWeights ν J) = shadow (lorentzWeights ν J) ↔ J = 0 := by
   constructor
   · intro h
     have := congrArg (fun w => w.1.re) h
-    simp [weightConj, shadow, realSpinWeights] at this
+    simp [weightConj, shadow, lorentzWeights] at this
     linarith
   · rintro rfl
     apply Prod.ext <;> apply Complex.ext <;>
-      simp [weightConj, shadow, realSpinWeights] <;> ring
+      simp [weightConj, shadow, lorentzWeights] <;> ring
 
 /-- **Finite layer, packaged.** `danielT` and the contact factor exchange are the same
 conjugate-after-swap pattern; contact `E` is conjugate-linear for `J1`; and the weight
@@ -302,9 +333,9 @@ theorem googly_t_finite_layer (ψ φ : Carrier) (u : ContactVector) (a b ν J : 
     toZ (exchangeHalves u) = sheetExchange (starRingEnd ℂ) (toZ u) ∧
     toZ (relativeJ u) = Complex.I • toZ u ∧
     weightConj (principalWeights a b) = shadow (principalWeights a b) ∧
-    parity (weightConj (realSpinWeights ν J)) = shadow (realSpinWeights ν J) :=
+    parity (weightConj (lorentzWeights ν J)) = shadow (lorentzWeights ν J) :=
   ⟨danielT_eq_pattern ψ, danielT_antiunitary_from_pattern ψ φ, toZ_exchangeHalves u,
-   toZ_relativeJ u, weightConj_principal a b, parity_weightConj_realSpin ν J⟩
+   toZ_relativeJ u, splitClass_weightConj_eq_shadow a b, lorentzClass_parity_weightConj_eq_shadow ν J⟩
 
 end GppGooglySheetExchange
 
@@ -318,8 +349,10 @@ end GppGooglySheetExchange
 #print axioms GppGooglySheetExchange.toZ_exchange_relativeJ
 #print axioms GppGooglySheetExchange.toZ_injective
 #print axioms GppGooglySheetExchange.contact_exchange_is_slot_restriction
-#print axioms GppGooglySheetExchange.weightConj_principal
-#print axioms GppGooglySheetExchange.parity_weightConj_principal_eq_shadow_iff
-#print axioms GppGooglySheetExchange.parity_weightConj_realSpin
-#print axioms GppGooglySheetExchange.weightConj_realSpin_eq_shadow_iff
+#print axioms GppGooglySheetExchange.splitClass_weightConj_eq_shadow
+#print axioms GppGooglySheetExchange.splitClass_parity_weightConj_eq_shadow_iff
+#print axioms GppGooglySheetExchange.splitClass_parity_weightConj_eq_shadow_parity
+#print axioms GppGooglySheetExchange.danielT_slot_fixed_sheet_swapped
+#print axioms GppGooglySheetExchange.lorentzClass_parity_weightConj_eq_shadow
+#print axioms GppGooglySheetExchange.lorentzClass_weightConj_eq_shadow_iff
 #print axioms GppGooglySheetExchange.googly_t_finite_layer
