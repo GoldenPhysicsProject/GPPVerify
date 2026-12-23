@@ -10,11 +10,12 @@ import GppVerify.RiemannHypothesis.BoxedScattSummary
 # Summary: the stabilized time delay is the Weil form on a real test function
 
 For a real test function `f` (`C^∞`, compact support) vanishing outside `[−L/2, L/2]`, `g = f ⋆ f̃`
-(`autocorr f`) and `M ≥ ⌊e^L⌋`, in `L²(ℝ)` with `f_L2 = schw hf`:
+(`autocorr f`) and `M` with no prime in `(M, e^L)` (`GppWeilPrimeForm.NoPrimeGap M L`; this holds for
+`M ≥ ⌊e^L⌋`, and also at the endpoint `p = e^L`), in `L²(ℝ)` with `f_L2 = schw hf`:
 
 1. `arch_form`: `f_L2` has a partner `k` with `HasArch f_L2 k` (`H_arch f = F⁻¹(ρ̄(2π·) 𝓕f)`), and
    `⟪f, H_arch f⟫ = archimedeanTerm g`.
-2. `prime_form`: `⟪f, P_M^{lag} f⟫ = primeSide g`, the sum over `n ≤ M` of
+2. `prime_form`: `⟪f, P_M^{lag} f⟫ = primeSide g`, the sum over prime powers of
    `Λ(n)/√n (g(log n) + g(−log n))`.
 3. `arch_sub_prime`: `⟪f, H_arch f⟫ − ⟪f, P_M^{lag} f⟫ = Σ_ρ m(ρ) ĝ(ρ) − 2 f̂(1) f̂(0)`, via the
    explicit formula of the tree; on `PoleKilled f` it is the zero sum `Σ_ρ m(ρ) ĝ(ρ)`.
@@ -46,13 +47,13 @@ theorem arch_form {f : ℝ → ℝ} (hf : IsTestFunction f) :
   exists_hasArch hf
 
 theorem prime_form {f : ℝ → ℝ} (hf : IsTestFunction f) {L : ℝ}
-    (hsupp : ∀ y : ℝ, L / 2 < |y| → f y = 0) {M : ℕ} (hM : ⌊Real.exp L⌋₊ ≤ M) :
+    (hsupp : ∀ y : ℝ, L / 2 < |y| → f y = 0) {M : ℕ} (hM : GppWeilPrimeForm.NoPrimeGap M L) :
     inner ℂ ((schw hf).toLp 2) (PM M ((schw hf).toLp 2)) =
       ((GppWeilLadder.primeSide (autocorr f) : ℝ) : ℂ) :=
   GppWeilPrimeForm.inner_PM_eq_primeSide hf hsupp hM
 
 theorem arch_sub_prime {f : ℝ → ℝ} (hf : IsTestFunction f) {L : ℝ}
-    (hsupp : ∀ y : ℝ, L / 2 < |y| → f y = 0) {M : ℕ} (hM : ⌊Real.exp L⌋₊ ≤ M) {k : L2R}
+    (hsupp : ∀ y : ℝ, L / 2 < |y| → f y = 0) {M : ℕ} (hM : GppWeilPrimeForm.NoPrimeGap M L) {k : L2R}
     (hk : HasArch ((schw hf).toLp 2) k) :
     inner ℂ ((schw hf).toLp 2) k - inner ℂ ((schw hf).toLp 2) (PM M ((schw hf).toLp 2)) =
       (∑' ρ : nontrivialZeros, (zeroMult ρ : ℂ) * spectralTransform (autocorr f) ρ) -
@@ -60,7 +61,7 @@ theorem arch_sub_prime {f : ℝ → ℝ} (hf : IsTestFunction f) {L : ℝ}
   GppScattWeil.inner_arch_sub_PM_zeroSum hf hsupp hM hk
 
 theorem time_delay {f : ℝ → ℝ} (hf : IsTestFunction f) {L : ℝ}
-    (hsupp : ∀ y : ℝ, L / 2 < |y| → f y = 0) {M : ℕ} (hM : ⌊Real.exp L⌋₊ ≤ M) {k : L2R}
+    (hsupp : ∀ y : ℝ, L / 2 < |y| → f y = 0) {M : ℕ} (hM : GppWeilPrimeForm.NoPrimeGap M L) {k : L2R}
     (hk : HasArch ((schw hf).toLp 2) k) :
     HasPos (Sarch (GppScattProduct.SM M ((schw hf).toLp 2)))
         (Sarch (GppScattProduct.SM M (GppScattWeil.posVec hf + k - PM M ((schw hf).toLp 2)))) ∧
@@ -72,7 +73,7 @@ theorem time_delay {f : ℝ → ℝ} (hf : IsTestFunction f) {L : ℝ}
   GppScattWeil.timeDelay_eq_zeroSum hf hsupp hM hk
 
 theorem time_delay_poleKilled {f : ℝ → ℝ} (hf : IsTestFunction f) {L : ℝ}
-    (hsupp : ∀ y : ℝ, L / 2 < |y| → f y = 0) {M : ℕ} (hM : ⌊Real.exp L⌋₊ ≤ M) {k : L2R}
+    (hsupp : ∀ y : ℝ, L / 2 < |y| → f y = 0) {M : ℕ} (hM : GppWeilPrimeForm.NoPrimeGap M L) {k : L2R}
     (hk : HasArch ((schw hf).toLp 2) k) (hpk : GppPacketPairing.PoleKilled f) :
     HasPos (Sarch (GppScattProduct.SM M ((schw hf).toLp 2)))
         (Sarch (GppScattProduct.SM M (GppScattWeil.posVec hf + k - PM M ((schw hf).toLp 2)))) ∧
