@@ -3043,3 +3043,4 @@ import GppVerify.RiemannHypothesis.AdelicStackFinite
 import GppVerify.RiemannHypothesis.HaarDecimationStackFinite
 import GppVerify.RiemannHypothesis.QlagStackFinite
 import GppVerify.RiemannHypothesis.ArrowReversalStackFinite
+import GppVerify.RiemannHypothesis.HeatTraceStackFinite
