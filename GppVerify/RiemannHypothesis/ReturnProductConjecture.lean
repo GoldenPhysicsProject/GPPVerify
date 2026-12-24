@@ -6384,3 +6384,41 @@ end GppAbelLowerBound
 
 #print axioms GppAbelLowerBound.slope_sum_eq_abel
 #print axioms GppAbelLowerBound.slope_ge_of_integral_bound
+
+namespace GppPrimePowerExcess
+
+theorem separation_of_excess_log_sq {m : ℕ} {a c K E : ℝ}
+    (hlambda : 4 * c * Real.sqrt m * (Real.log m - 2) - E ≤
+      ∑ p ∈ GppConcreteSeparation.primeRealSet m,
+        GppCentreSeparation.slopeCoeff p + K * (Real.log m) ^ 2)
+    (hmain : a * Real.sqrt m * Real.log m ≤
+      4 * c * Real.sqrt m * (Real.log m - 2) - E -
+        K * (Real.log m) ^ 2) (σ : ℝ) :
+    a * Real.sqrt m * Real.log m * |σ - 1 / 2| ≤
+      |GppCentreSeparation.primeDifference
+        (GppConcreteSeparation.primeRealSet m) σ| := by
+  apply GppSlopeAsymptotic.separation_of_slope_ge _ σ
+  linarith
+
+theorem log_sq_div_sqrt_log_tendsto_zero :
+    Filter.Tendsto (fun x : ℝ => (Real.log x) ^ 2 /
+      (Real.sqrt x * Real.log x)) Filter.atTop (nhds 0) := by
+  have h : (fun x : ℝ => (Real.log x) ^ 2 /
+      (Real.sqrt x * Real.log x)) =ᶠ[Filter.atTop]
+      fun x : ℝ => Real.log x / Real.sqrt x := by
+    filter_upwards [Filter.eventually_gt_atTop 1] with x hx
+    field_simp
+    ring
+  rw [Filter.Tendsto.congr' h]
+  have hratio := GppThresholdEventual.tendsto_ratio_zero
+  have h2 : Filter.Tendsto (fun x : ℝ => 2 / Real.sqrt x)
+      Filter.atTop (nhds 0) := by
+    apply Filter.Tendsto.const_div_atTop
+    exact Real.tendsto_sqrt_atTop
+  have := hratio.sub h2
+  simpa using this
+
+end GppPrimePowerExcess
+
+#print axioms GppPrimePowerExcess.separation_of_excess_log_sq
+#print axioms GppPrimePowerExcess.log_sq_div_sqrt_log_tendsto_zero
