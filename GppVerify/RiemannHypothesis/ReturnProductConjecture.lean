@@ -13299,3 +13299,35 @@ theorem mertens_sum_le {m : ℕ} (hm : 2 ≤ m) :
 end GppMertensExplicitUpper
 
 #print axioms GppMertensExplicitUpper.mertens_sum_le
+
+namespace GppSlopeExplicitUpper
+
+theorem slope_sum_le {m : ℕ} (hm : 2 ≤ m) :
+    ∑ p ∈ Nat.primesLE m, 4 * (Real.log p) ^ 2 / p ≤
+      2 * m * (Real.log m) ^ 2 := by
+  have hlogm : (0 : ℝ) ≤ Real.log m :=
+    Real.log_nonneg (by exact_mod_cast hm.trans' (by norm_num))
+  calc ∑ p ∈ Nat.primesLE m, 4 * (Real.log p) ^ 2 / p
+      ≤ ∑ _p ∈ Nat.primesLE m, 2 * (Real.log m) ^ 2 := by
+        apply Finset.sum_le_sum
+        intro p hp
+        have hp2 : 2 ≤ p := Nat.two_le_of_mem_primesLE hp
+        have hlogp : Real.log p ≤ Real.log m :=
+          Real.log_le_log
+            (by exact_mod_cast hp2.trans' (by norm_num))
+            (by exact_mod_cast Nat.le_of_mem_primesLE hp)
+        have hlogp0 : (0 : ℝ) ≤ Real.log p :=
+          Real.log_nonneg
+            (by exact_mod_cast hp2.trans' (by norm_num))
+        rw [div_le_iff₀ (by positivity : (0 : ℝ) < p)]
+        nlinarith [sq_nonneg (Real.log m - Real.log p)]
+    _ = (Nat.primesLE m).card * (2 * (Real.log m) ^ 2) := by
+        rw [Finset.sum_const, nsmul_eq_mul]
+    _ ≤ 2 * m * (Real.log m) ^ 2 := by
+        have hcard : ((Nat.primesLE m).card : ℝ) ≤ m := by
+          exact_mod_cast GppPrimeCountExplicit.prime_count_le m
+        nlinarith [sq_nonneg (Real.log m)]
+
+end GppSlopeExplicitUpper
+
+#print axioms GppSlopeExplicitUpper.slope_sum_le
