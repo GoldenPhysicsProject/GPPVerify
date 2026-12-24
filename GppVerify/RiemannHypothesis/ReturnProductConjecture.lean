@@ -12499,3 +12499,51 @@ theorem exists_euler_product_bound {a : ℝ} (ha : 1 < a) :
 end GppEulerProductBound
 
 #print axioms GppEulerProductBound.exists_euler_product_bound
+
+namespace GppEulerProductTendsto
+
+open Filter Topology
+
+theorem exists_euler_product_tendsto {a : ℝ} (ha : 1 < a) :
+    ∃ L : ℝ,
+      Tendsto (fun m : ℕ =>
+        ∏ p ∈ Nat.primesLE m, (1 - 1 / (p : ℝ) ^ a)⁻¹)
+        atTop (nhds L) ∧
+      ∀ m : ℕ,
+        (∏ p ∈ Nat.primesLE m, (1 - 1 / (p : ℝ) ^ a)⁻¹) ≤ L := by
+  obtain ⟨K, hK⟩ :=
+    GppEulerProductBound.exists_euler_product_bound ha
+  have hmono : Monotone (fun m : ℕ =>
+      ∏ p ∈ Nat.primesLE m, (1 - 1 / (p : ℝ) ^ a)⁻¹) := by
+    intro m n hmn
+    apply Finset.prod_le_prod_of_subset_of_one_le'
+      (Nat.primesLE_mono hmn)
+    intro p hp _
+    have hp2 : 2 ≤ p := Nat.two_le_of_mem_primesLE hp
+    have hpa : (2 : ℝ) ≤ (p : ℝ) ^ a := by
+      calc (2 : ℝ) = (2 : ℝ) ^ (1 : ℝ) := by
+            rw [Real.rpow_one]
+        _ ≤ (2 : ℝ) ^ a :=
+            Real.rpow_le_rpow_of_exponent_le (by norm_num) ha.le
+        _ ≤ (p : ℝ) ^ a :=
+            Real.rpow_le_rpow (by norm_num)
+              (by exact_mod_cast hp2) (by linarith)
+    have hx0 : (0 : ℝ) < 1 / (p : ℝ) ^ a := by positivity
+    have hx : 1 / (p : ℝ) ^ a ≤ 1 / 2 :=
+      one_div_le_one_div_of_le (by norm_num) hpa
+    have h1 : (1 : ℝ) ≤ 1 / (1 - 1 / (p : ℝ) ^ a) :=
+      (one_le_div (by linarith)).mpr (by linarith)
+    simpa [one_div] using h1
+  have hbdd : BddAbove (Set.range (fun m : ℕ =>
+      ∏ p ∈ Nat.primesLE m, (1 - 1 / (p : ℝ) ^ a)⁻¹)) := by
+    refine ⟨K, ?_⟩
+    rintro _ ⟨m, rfl⟩
+    exact hK m
+  refine ⟨⨆ m : ℕ,
+      ∏ p ∈ Nat.primesLE m, (1 - 1 / (p : ℝ) ^ a)⁻¹,
+    tendsto_atTop_ciSup hmono hbdd, fun m => ?_⟩
+  exact le_ciSup hbdd m
+
+end GppEulerProductTendsto
+
+#print axioms GppEulerProductTendsto.exists_euler_product_tendsto
