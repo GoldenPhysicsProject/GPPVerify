@@ -12830,3 +12830,44 @@ theorem interval_reciprocal_ge {m : ℕ} (hm : m ≠ 0) :
 end GppBertrandIntervalReciprocal
 
 #print axioms GppBertrandIntervalReciprocal.interval_reciprocal_ge
+
+namespace GppBertrandIntervalMertens
+
+theorem interval_mertens_ge {m : ℕ} (hm : 2 ≤ m) :
+    Real.log m / (2 * m) ≤
+      ∑ p ∈ Nat.primesLE (2 * m) \ Nat.primesLE m,
+        Real.log p / p := by
+  obtain ⟨p, hpprime, hpm, hp2m⟩ :=
+    Nat.exists_prime_lt_and_le_two_mul m (by omega)
+  have hpmem : p ∈ Nat.primesLE (2 * m) \ Nat.primesLE m := by
+    rw [Finset.mem_sdiff, Nat.mem_primesLE, Nat.mem_primesLE]
+    exact ⟨⟨hp2m, hpprime⟩, fun h => by omega⟩
+  have hlogm : (0 : ℝ) ≤ Real.log m :=
+    Real.log_nonneg (by exact_mod_cast hm.trans' (by norm_num))
+  have hlogle : Real.log m ≤ Real.log p := by
+    apply Real.log_le_log (by positivity)
+    exact_mod_cast hpm.le
+  have hrec : (1 : ℝ) / (2 * m) ≤ 1 / (p : ℝ) := by
+    apply one_div_le_one_div_of_le (by positivity)
+    have h : (p : ℝ) ≤ ((2 * m : ℕ) : ℝ) := by
+      exact_mod_cast hp2m
+    push_cast at h
+    linarith
+  calc Real.log m / (2 * m)
+      = Real.log m * (1 / (2 * (m : ℝ))) := by ring
+    _ ≤ Real.log p * (1 / (p : ℝ)) :=
+        mul_le_mul hlogle hrec (by positivity) hlogm
+    _ = Real.log p / p := by ring
+    _ ≤ ∑ q ∈ Nat.primesLE (2 * m) \ Nat.primesLE m,
+          Real.log q / q := by
+        apply Finset.single_le_sum _ hpmem
+        intro q hq
+        have hq2 : 2 ≤ q :=
+          Nat.two_le_of_mem_primesLE (Finset.mem_sdiff.mp hq).1
+        have hlogq : (0 : ℝ) ≤ Real.log q :=
+          Real.log_nonneg (by exact_mod_cast hq2.trans' (by norm_num))
+        exact div_nonneg hlogq (by positivity)
+
+end GppBertrandIntervalMertens
+
+#print axioms GppBertrandIntervalMertens.interval_mertens_ge
