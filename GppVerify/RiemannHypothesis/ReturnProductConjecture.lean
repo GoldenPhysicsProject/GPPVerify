@@ -11160,3 +11160,21 @@ theorem exists_summable_window :
 end GppPrimeSummableWindow
 
 #print axioms GppPrimeSummableWindow.exists_summable_window
+
+namespace GppMertensExcessBound
+
+theorem exists_excess_bound :
+    ∃ K : ℝ, ∀ m : ℕ,
+      (∑ k ∈ Finset.Icc 2
+          ⌊Real.log m / Real.log 2⌋₊,
+        ∑ p ∈ (Finset.Ioc 0
+            ⌊(m : ℝ) ^ ((1 : ℝ) / k)⌋₊).filter Nat.Prime,
+          Real.log p / (p : ℝ) ^ k) ≤ K := by
+  obtain ⟨K, hK⟩ :=
+    GppMertensExcessSummable.exists_prime_sum_bound
+  exact ⟨K, fun m =>
+    le_trans GppMertensExcessPrimeSum.excess_le_prime_sum (hK m)⟩
+
+end GppMertensExcessBound
+
+#print axioms GppMertensExcessBound.exists_excess_bound
