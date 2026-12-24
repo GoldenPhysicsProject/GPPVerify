@@ -522,3 +522,56 @@ end GppCutoffGrowth
 
 #print axioms GppCutoffGrowth.cutoff_centre_positive
 #print axioms GppCutoffGrowth.cutoff_growth_not_uniform
+
+namespace GppPeakAssembly
+
+theorem coeff_antitoneOn :
+    AntitoneOn GppPrimeCoefficients.primeCoeff (Set.Ici (Real.exp 2)) := by
+  intro x hx y hy hxy
+  by_cases h : x = y
+  · rw [h]
+  · have hlt : x < y := lt_of_le_of_ne hxy h
+    have hxpos : 0 < x := by
+      have : 0 < Real.exp 2 := Real.exp_pos 2
+      linarith [hx]
+    have hlogx : 2 ≤ Real.log x := by
+      have hmono := Real.log_le_log (Real.exp_pos 2) hx
+      rwa [Real.log_exp] at hmono
+    have hratio := GppPeakTail.log_ratio_lt hlogx hlt hxpos
+    have hxcoeff : 0 < GppPrimeCoefficients.primeCoeff x :=
+      GppPrimeCoefficients.primeCoeff_pos (by
+        have h1 : (1:ℝ) < Real.exp 2 := by
+          rw [Real.one_lt_exp_iff]
+          norm_num
+        linarith [hx])
+    have hycoeff : 0 < GppPrimeCoefficients.primeCoeff y :=
+      GppPrimeCoefficients.primeCoeff_pos (by
+        have h1 : (1:ℝ) < Real.exp 2 := by
+          rw [Real.one_lt_exp_iff]
+          norm_num
+        linarith [hy])
+    rw [← sq_le_sq₀ hycoeff.le hxcoeff.le]
+    rw [GppPrimeCoeffPeak.coeff_sq (by linarith [hxpos, hlt]),
+      GppPrimeCoeffPeak.coeff_sq hxpos]
+    have hlogypos : 0 < Real.log y := by
+      have : 0 < Real.log x := by linarith
+      have := Real.log_lt_log hxpos hlt
+      linarith
+    have hsq : (Real.log y)^2 <
+        (Real.log x)^2 * (y / x) := by
+      have hsqrtpos : 0 < Real.sqrt (y / x) := by
+        apply Real.sqrt_pos.2
+        positivity
+      have h := mul_lt_mul'' hratio hratio
+        (Real.log_pos (by
+          have h1 : (1:ℝ) < Real.exp 2 := by
+            rw [Real.one_lt_exp_iff]
+            norm_num
+          linarith [hy])) (by linarith [hlogx])
+      rwa [Real.mul_self_sqrt (by positivity)] at h
+    rw [div_le_div_iff₀ (by linarith [hxpos, hlt]) hxpos]
+    nlinarith [hsq, hxpos]
+
+end GppPeakAssembly
+
+#print axioms GppPeakAssembly.coeff_antitoneOn
