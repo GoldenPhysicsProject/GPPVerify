@@ -5284,3 +5284,107 @@ end GppThresholdLimit
 
 #print axioms GppThresholdLimit.threshold_step
 #print axioms GppThresholdLimit.concrete_separation_of_base
+
+open Filter Topology Asymptotics
+
+namespace GppThresholdEventual
+
+theorem tendsto_ratio_zero :
+    Tendsto (fun n : ℝ => (Real.log n + 2) / Real.sqrt n)
+      atTop (𝓝 0) := by
+  have hlog : Tendsto (fun n : ℝ => Real.log n / Real.sqrt n)
+      atTop (𝓝 0) := by
+    have hcomp := Real.isLittleO_log_id_atTop.tendsto_div_nhds_zero.comp
+      Real.tendsto_sqrt_atTop
+    have heq : (fun n : ℝ => Real.log n / Real.sqrt n) =ᶠ[atTop]
+        fun n : ℝ => 2 * (Real.log (Real.sqrt n) / Real.sqrt n) := by
+      filter_upwards [eventually_gt_atTop 0] with n hn
+      rw [Real.log_sqrt hn.le]
+      field_simp
+      ring
+    exact Tendsto.congr' heq (by simpa using hcomp.const_mul 2)
+  have htwo : Tendsto (fun n : ℝ => 2 / Real.sqrt n)
+      atTop (𝓝 0) :=
+    tendsto_const_nhds.div_atTop Real.tendsto_sqrt_atTop
+  have hsum := hlog.add htwo
+  simp only [add_zero] at hsum
+  refine hsum.congr' ?_
+  filter_upwards [eventually_gt_atTop 0] with n hn
+  field_simp
+  ring
+
+theorem exists_separation {c : ℝ} (hc0 : 0 ≤ c)
+    (hc : c < Real.log 2) :
+    ∃ N0 : ℕ, ∀ k : ℕ, ∀ σ : ℝ,
+      2 * Real.log 2 * c * Real.sqrt (N0 + k) * |σ - 1 / 2| ≤
+        |GppCentreSeparation.primeDifference
+          (GppConcreteSeparation.primeRealSet (N0 + k)) σ| := by
+  set ε := Real.log 2 - c with hεdef
+  have hε : 0 < ε := by linarith
+  have hratio_eventually :
+      ∀ᶠ n : ℝ in atTop, (Real.log n + 2) / Real.sqrt n < ε / 3 :=
+    tendsto_ratio_zero.eventually (gt_mem_nhds (by linarith))
+  obtain ⟨R, hR⟩ := eventually_atTop.1 hratio_eventually
+  obtain ⟨N0, hN0R, hN08, hN0ε⟩ :
+      ∃ N0 : ℕ, R ≤ N0 ∧ 8 ≤ N0 ∧ 3 / ε ≤ N0 := by
+    obtain ⟨N0, hN0⟩ := exists_nat_gt (max R (max 8 (3 / ε)))
+    exact ⟨N0, le_trans (le_max_left _ _) hN0.le,
+      by exact_mod_cast le_trans (le_max_of_le_right (le_max_left _ _)) hN0.le,
+      le_trans (le_max_of_le_right (le_max_right _ _)) hN0.le⟩
+  refine ⟨N0, fun k σ => ?_⟩
+  apply GppThresholdLimit.concrete_separation_of_base hc0 hN08 _ _ _ k σ
+  · -- base threshold at N0
+    have hn : (8 : ℝ) ≤ N0 := by exact_mod_cast hN08
+    have hnpos : (0 : ℝ) < N0 := by linarith
+    have hratio := hR N0 hN0R
+    have hsqrtpos : 0 < Real.sqrt (N0 : ℝ) :=
+      Real.sqrt_pos.2 hnpos
+    have hlogn1 : Real.log (N0 + 1 : ℝ) ≤ Real.log N0 + 1 := by
+      have heq : Real.log (N0 + 1 : ℝ) =
+          Real.log N0 + Real.log ((N0 + 1) / N0 : ℝ) := by
+        rw [← Real.log_mul (by positivity) (by positivity)]
+        congr 1
+        field_simp
+      have hle := Real.log_le_sub_one_of_pos
+        (show (0 : ℝ) < (N0 + 1) / N0 by positivity)
+      rw [heq]
+      have hfrac : (N0 + 1 : ℝ) / N0 - 1 = 1 / N0 := by
+        field_simp
+      have h1 : (1 : ℝ) / N0 ≤ 1 := by
+        apply one_div_le_one_div_of_le (by norm_num)
+        exact_mod_cast hN08
+      linarith
+    have hsqrt_le : Real.sqrt (N0 : ℝ) ≤ N0 := by
+      rw [Real.sqrt_le_left hnpos.le]
+      nlinarith
+    have hratio' : Real.log N0 + 2 < ε / 3 * Real.sqrt N0 := by
+      rwa [div_lt_iff₀ hsqrtpos] at hratio
+    nlinarith [hratio', hlogn1, hsqrt_le, hsqrtpos, hε,
+      Real.sqrt_nonneg (N0 : ℝ)]
+  · intro n hn
+    exact (hR n (le_trans hN0R hn)).le
+  · intro n hn
+    have hn8 : (8 : ℝ) ≤ n := by
+      have h8 : (8 : ℝ) ≤ N0 := by exact_mod_cast hN08
+      linarith
+    have hnpos : (0 : ℝ) < n := by linarith
+    have hsqrt1 : (1 : ℝ) ≤ Real.sqrt n := by
+      rw [Real.one_le_sqrt]
+      linarith
+    have hsmall1 : 1 / (n + 1) ≤ ε / 3 := by
+      rw [div_le_iff₀ (by linarith : (0 : ℝ) < n + 1)]
+      have h3 : (3 : ℝ) / ε ≤ n := le_trans hN0ε hn
+      have hε' : (0 : ℝ) < ε / 3 := by linarith
+      rw [div_le_iff₀ hε] at h3
+      nlinarith
+    have hsmall2 : 1 / (n * Real.sqrt n) ≤ ε / 3 := by
+      have hle : 1 / (n * Real.sqrt n) ≤ 1 / (n + 1) := by
+        apply one_div_le_one_div_of_le (by linarith)
+        nlinarith [hsqrt1, hnpos]
+      linarith
+    linarith
+
+end GppThresholdEventual
+
+#print axioms GppThresholdEventual.tendsto_ratio_zero
+#print axioms GppThresholdEventual.exists_separation
