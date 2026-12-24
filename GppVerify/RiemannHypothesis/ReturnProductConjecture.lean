@@ -1590,3 +1590,176 @@ end GppThresholdFifth
 
 #print axioms GppThresholdFifth.threshold_746_killed
 #print axioms GppThresholdFifth.threshold_747
+
+namespace GppThresholdFifthAll
+
+theorem ratio_bound {n : ℝ} (hn : 747 ≤ n) :
+    (Real.log n + 2) / Real.sqrt n ≤ 34 / 100 := by
+  have hlog747 : Real.log 747 < (6.61608 : ℝ) := by
+    have heq : Real.log 747 =
+        Real.log 750 - Real.log (750 / 747 : ℝ) := by
+      rw [← Real.log_div (by norm_num) (by norm_num)]
+      norm_num
+    have hratio : (1 : ℝ) - (750 / 747 : ℝ)⁻¹ ≤
+        Real.log (750 / 747 : ℝ) :=
+      Real.one_sub_inv_le_log_of_pos (by norm_num)
+    rw [heq]
+    have h750 := GppThresholdFifth.log750_upper
+    norm_num at hratio ⊢
+    linarith
+  have hsqrt747 : (27.33 : ℝ) < Real.sqrt 747 := by
+    rw [Real.lt_sqrt (by norm_num)]
+    norm_num
+  have hbase : (Real.log 747 + 2) / Real.sqrt 747 ≤ 34 / 100 := by
+    rw [div_le_iff₀ (Real.sqrt_pos.2 (by norm_num))]
+    nlinarith
+  rcases eq_or_lt_of_le hn with rfl | hlt
+  · exact hbase
+  · have hshift := GppPeakTail.log_ratio_lt
+      (x := Real.exp 2 * 747) (y := Real.exp 2 * n)
+      (by
+        rw [Real.log_mul (Real.exp_ne_zero 2) (by norm_num),
+          Real.log_exp]
+        have hlog : 0 < Real.log 747 := Real.log_pos (by norm_num)
+        linarith)
+      (by apply mul_lt_mul_of_pos_left hlt (Real.exp_pos 2))
+      (by positivity)
+    rw [Real.log_mul (Real.exp_ne_zero 2) (by linarith),
+      Real.log_mul (Real.exp_ne_zero 2) (by norm_num),
+      Real.log_exp] at hshift
+    have hdiv : Real.exp 2 * n / (Real.exp 2 * 747) = n / 747 := by
+      field_simp
+    rw [hdiv, Real.sqrt_div (by linarith)] at hshift
+    have hsqrtn : 0 < Real.sqrt n := Real.sqrt_pos.2 (by linarith)
+    have hsqrtpos : 0 < Real.sqrt 747 :=
+      Real.sqrt_pos.2 (by norm_num)
+    rw [div_le_iff₀ hsqrtn]
+    rw [div_le_iff₀ hsqrtpos] at hbase
+    field_simp at hshift
+    nlinarith [hshift, hbase, hsqrtn, hsqrtpos]
+
+theorem threshold_step {n : ℝ} (hn : 747 ≤ n)
+    (hthreshold : Real.log (n + 1) +
+        2 * Real.sqrt n * Real.log n ≤
+        (Real.log 2 - 1 / 5) * n) :
+    Real.log (n + 2) +
+        2 * Real.sqrt (n + 1) * Real.log (n + 1) ≤
+        (Real.log 2 - 1 / 5) * (n + 1) := by
+  have hn0 : (0 : ℝ) < n := by linarith
+  have hsqrt : 0 < Real.sqrt n := Real.sqrt_pos.2 hn0
+  have hratio := ratio_bound hn
+  have hloginc : Real.log (n + 2) ≤
+      Real.log (n + 1) + 1 / (n + 1) := by
+    have heq : Real.log (n + 2) =
+        Real.log (n + 1) + Real.log ((n + 2) / (n + 1)) := by
+      rw [← Real.log_mul (by linarith) (by positivity)]
+      congr 1
+      field_simp
+      ring
+    have hle := Real.log_le_sub_one_of_pos
+      (show (0 : ℝ) < (n + 2) / (n + 1) by positivity)
+    rw [heq]
+    have hfrac : (n + 2) / (n + 1) - 1 = 1 / (n + 1) := by
+      field_simp
+      ring
+    linarith
+  have hlogn1 : Real.log (n + 1) ≤ Real.log n + 1 / n := by
+    have heq : Real.log (n + 1) =
+        Real.log n + Real.log ((n + 1) / n) := by
+      rw [← Real.log_mul (by linarith) (by positivity)]
+      congr 1
+      field_simp
+    have hle := Real.log_le_sub_one_of_pos
+      (show (0 : ℝ) < (n + 1) / n by positivity)
+    rw [heq]
+    have hfrac : (n + 1) / n - 1 = 1 / n := by field_simp
+    linarith
+  have hsqrtn1 : Real.sqrt (n + 1) ≤
+      Real.sqrt n + 1 / (2 * Real.sqrt n) := by
+    rw [Real.sqrt_le_left (by positivity)]
+    have hsq : (Real.sqrt n + 1 / (2 * Real.sqrt n))^2 =
+        n + 1 + 1 / (4 * n) := by
+      field_simp
+      rw [Real.sq_sqrt hn0.le]
+      ring
+    rw [hsq]
+    positivity
+  have hprod : Real.sqrt (n + 1) * Real.log (n + 1) ≤
+      (Real.sqrt n + 1 / (2 * Real.sqrt n)) *
+        (Real.log n + 1 / n) :=
+    mul_le_mul hsqrtn1 hlogn1 (by positivity) (by positivity)
+  have hexpand :
+      (Real.sqrt n + 1 / (2 * Real.sqrt n)) *
+          (Real.log n + 1 / n) =
+        Real.sqrt n * Real.log n +
+          (Real.log n + 2) / (2 * Real.sqrt n) +
+          1 / (2 * n * Real.sqrt n) := by
+    field_simp
+    rw [Real.sq_sqrt hn0.le]
+    ring
+  have hsmall1 : 1 / (n + 1) ≤ 1 / 748 := by
+    apply one_div_le_one_div_of_le (by norm_num)
+    linarith
+  have hsqrt27 : (27 : ℝ) ≤ Real.sqrt n := by
+    rw [Real.le_sqrt (by norm_num) hn0.le]
+    nlinarith
+  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000 := by
+    apply one_div_le_one_div_of_le (by norm_num)
+    nlinarith [hn, hsqrt27, hsqrt]
+  have ha : (0.493 : ℝ) < Real.log 2 - 1 / 5 := by
+    have h2 := Real.log_two_gt_d9
+    linarith
+  rw [hexpand] at hprod
+  linarith
+
+theorem threshold_all (k : ℕ) :
+    Real.log (747 + k + 1) +
+        2 * Real.sqrt (747 + k) * Real.log (747 + k) ≤
+        (Real.log 2 - 1 / 5) * (747 + k) := by
+  induction k with
+  | zero =>
+      norm_num
+      exact GppThresholdFifth.threshold_747
+  | succ k ih =>
+      have hstep := threshold_step (n := 747 + k)
+        (by positivity) ih
+      push_cast at hstep ⊢
+      convert hstep using 2 <;> ring
+
+theorem concrete_separation (k : ℕ) (σ : ℝ) :
+    2 * Real.log 2 * (1 / 5) * Real.sqrt (747 + k) *
+        |σ - 1 / 2| ≤
+      |GppCentreSeparation.primeDifference
+        (GppConcreteSeparation.primeRealSet (747 + k)) σ| := by
+  have hs : ∀ p ∈ GppConcreteSeparation.primeRealSet (747 + k),
+      2 ≤ p ∧ p ≤ (747 + k : ℕ) := by
+    intro p hp
+    unfold GppConcreteSeparation.primeRealSet at hp
+    obtain ⟨q, hq, rfl⟩ := Finset.mem_image.1 hp
+    constructor
+    · exact_mod_cast Nat.two_le_of_mem_primesLE hq
+    · exact_mod_cast Nat.le_of_mem_primesLE hq
+  have hsum : ∑ p ∈ GppConcreteSeparation.primeRealSet (747 + k),
+        Real.log p = Chebyshev.theta (747 + k) := by
+    unfold GppConcreteSeparation.primeRealSet
+    rw [Finset.sum_image]
+    · exact (Chebyshev.theta_eq_sum_primesLE_log (747 + k)).symm
+    · intro a _ b _ hab
+      exact_mod_cast hab
+  have hθ : (1 / 5 : ℝ) * (747 + k) ≤
+      ∑ p ∈ GppConcreteSeparation.primeRealSet (747 + k),
+        Real.log p := by
+    rw [hsum]
+    have hcheb := Chebyshev.theta_ge (747 + k)
+    have hthreshold := threshold_all k
+    push_cast at hcheb hthreshold ⊢
+    linarith
+  have hslope := GppSharpSeparation.slope_sum_ge_two
+    hs (by positivity) hθ
+  exact GppSeparationAssembly.abs_separation
+    (fun p hp => by linarith [(hs p hp).1]) hslope (by positivity)
+
+end GppThresholdFifthAll
+
+#print axioms GppThresholdFifthAll.threshold_all
+#print axioms GppThresholdFifthAll.concrete_separation
