@@ -9379,3 +9379,28 @@ theorem prime_count_two_mul_gt {m : ℕ} (hm : m ≠ 0) :
 end GppBertrandCount
 
 #print axioms GppBertrandCount.prime_count_two_mul_gt
+
+namespace GppBertrandTheta
+
+theorem theta_lt_theta_two_mul {m : ℕ} (hm : m ≠ 0) :
+    Chebyshev.theta m < Chebyshev.theta (2 * m) := by
+  obtain ⟨p, hpprime, hpm, hp2m⟩ :=
+    Nat.exists_prime_lt_and_le_two_mul m hm
+  rw [Chebyshev.theta_eq_sum_primesLE_log,
+    Chebyshev.theta_eq_sum_primesLE_log]
+  apply Finset.sum_lt_sum_of_subset _ _ _ _
+  · intro q hq
+    rw [Nat.mem_primesLE] at hq ⊢
+    exact ⟨le_trans hq.1 (by omega), hq.2⟩
+  · rw [Nat.mem_primesLE]
+    exact ⟨hp2m, hpprime⟩
+  · rw [Nat.mem_primesLE]
+    omega
+  · exact Real.log_pos (by exact_mod_cast hpprime.one_lt)
+  · intro q hq _
+    exact Real.log_nonneg (by
+      exact_mod_cast (Nat.mem_primesLE.1 hq).2.one_lt.le)
+
+end GppBertrandTheta
+
+#print axioms GppBertrandTheta.theta_lt_theta_two_mul
