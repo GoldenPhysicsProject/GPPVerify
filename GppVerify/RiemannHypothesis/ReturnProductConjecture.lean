@@ -13331,3 +13331,27 @@ theorem slope_sum_le {m : ℕ} (hm : 2 ≤ m) :
 end GppSlopeExplicitUpper
 
 #print axioms GppSlopeExplicitUpper.slope_sum_le
+
+namespace GppExplicitWindowSix
+
+open ArithmeticFunction
+
+theorem explicit_window_six {m : ℕ} (hm : 2 ≤ m) :
+    (Nat.primesLE m).card ≤ m ∧
+    ∑ p ∈ Nat.primesLE m, Real.log p ≤ m * Real.log m ∧
+    ∑ d ∈ Finset.Ioc 0 m, Λ d ≤ m * Real.log m ∧
+    ∑ p ∈ Nat.primesLE m, (1 : ℝ) / p ≤ m / 2 ∧
+    ∑ p ∈ Nat.primesLE m, Real.log p / p ≤
+      m * Real.log m / 2 ∧
+    ∑ p ∈ Nat.primesLE m, 4 * (Real.log p) ^ 2 / p ≤
+      2 * m * (Real.log m) ^ 2 :=
+  ⟨GppPrimeCountExplicit.prime_count_le m,
+    GppThetaExplicitUpper.theta_le_card_mul_log hm,
+    GppLambdaExplicitUpper.lambda_sum_le m,
+    GppReciprocalExplicitUpper.reciprocal_sum_le m,
+    GppMertensExplicitUpper.mertens_sum_le hm,
+    GppSlopeExplicitUpper.slope_sum_le hm⟩
+
+end GppExplicitWindowSix
+
+#print axioms GppExplicitWindowSix.explicit_window_six
