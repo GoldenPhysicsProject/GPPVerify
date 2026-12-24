@@ -9721,3 +9721,25 @@ theorem bertrand_power {m : ℕ} (hm : m ≠ 0) (k : ℕ) :
 end GppBertrandPower
 
 #print axioms GppBertrandPower.bertrand_power
+
+namespace GppThetaTendsto
+
+open Filter Topology
+
+theorem theta_tendsto_atTop :
+    Tendsto (fun m : ℕ => Chebyshev.theta m)
+      atTop atTop := by
+  obtain ⟨N₀, hN₀⟩ := GppThetaConcrete.theta_half_three_half
+  apply tendsto_atTop_mono' atTop _ _
+  · filter_upwards [eventually_ge_atTop N₀] with m hm
+    obtain ⟨k, hk⟩ : ∃ k : ℕ, m = N₀ + k :=
+      ⟨m - N₀, by omega⟩
+    obtain ⟨hlow, -⟩ := hN₀ k
+    rw [← hk] at hlow
+    exact hlow
+  · exact tendsto_natCast_atTop_atTop.atTop_div_const
+      (by norm_num : (0 : ℝ) < 2)
+
+end GppThetaTendsto
+
+#print axioms GppThetaTendsto.theta_tendsto_atTop
