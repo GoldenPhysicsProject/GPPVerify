@@ -11260,3 +11260,21 @@ theorem exists_mertens_sandwich :
 end GppMertensSandwich
 
 #print axioms GppMertensSandwich.exists_mertens_sandwich
+
+namespace GppMertensDifferencePrimeLambda
+
+open ArithmeticFunction
+
+theorem exists_difference_bound :
+    ∃ K : ℝ, ∀ m : ℕ, 2 ≤ m →
+      |(∑ d ∈ Finset.Ioc 0 m, Λ d / d) -
+        ∑ p ∈ Nat.primesLE m, Real.log p / p| ≤ K := by
+  obtain ⟨K, hK⟩ := GppMertensSandwich.exists_mertens_sandwich
+  refine ⟨|K|, fun m hm => ?_⟩
+  obtain ⟨hlow, hup⟩ := hK m hm
+  rw [abs_le]
+  constructor <;> linarith [le_abs_self K, neg_abs_le K]
+
+end GppMertensDifferencePrimeLambda
+
+#print axioms GppMertensDifferencePrimeLambda.exists_difference_bound
