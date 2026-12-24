@@ -11652,3 +11652,60 @@ theorem exists_summable_window_three :
 end GppPrimeSummableWindowThree
 
 #print axioms GppPrimeSummableWindowThree.exists_summable_window_three
+
+namespace GppPrimeLogSquaredBound
+
+theorem exists_log_squared_bound :
+    ∃ K : ℝ, ∀ m : ℕ,
+      ∑ p ∈ Nat.primesLE m, (Real.log p) ^ 2 / p ^ 2 ≤ K := by
+  obtain ⟨K, hK⟩ := GppPrimeThreeHalfBound.exists_three_half_bound
+  refine ⟨16 * |K|, fun m => ?_⟩
+  calc ∑ p ∈ Nat.primesLE m, (Real.log p) ^ 2 / p ^ 2
+      ≤ ∑ p ∈ Nat.primesLE m,
+          16 * (1 / Real.sqrt (p ^ 3)) := by
+        apply Finset.sum_le_sum
+        intro p hp
+        have hp2 : 2 ≤ p := Nat.two_le_of_mem_primesLE hp
+        have hppos : (0 : ℝ) < p := by exact_mod_cast (by omega : 0 < p)
+        have hlognn : 0 ≤ Real.log p := by
+          apply Real.log_nonneg
+          exact_mod_cast hp2.trans' (by norm_num)
+        have hlog := GppSummableHigherPower.log_le_four_rpow_quarter hppos
+        have hquarter : ((p : ℝ) ^ (1 / 4 : ℝ)) ^ 2 = Real.sqrt p := by
+          rw [← Real.rpow_natCast, ← Real.rpow_mul hppos.le,
+            Real.sqrt_eq_rpow]
+          norm_num
+        have hlogsq : (Real.log p) ^ 2 ≤ 16 * Real.sqrt p := by
+          have h := pow_le_pow_left₀ hlognn hlog 2
+          rw [mul_pow, hquarter] at h
+          nlinarith
+        have hsqrt3 : Real.sqrt ((p ^ 3 : ℕ) : ℝ) =
+            p * Real.sqrt p := by
+          rw [Nat.cast_pow, show (p : ℝ) ^ 3 = p ^ 2 * p by ring,
+            Real.sqrt_mul (by positivity), Real.sqrt_sq hppos.le]
+        rw [hsqrt3, div_le_iff₀ (by positivity : (0:ℝ) < p ^ 2)]
+        have hmul : (Real.log p) ^ 2 ≤
+            16 * (1 / (p * Real.sqrt p)) * p ^ 2 := by
+          rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity :
+            (0:ℝ) < p * Real.sqrt p)]
+          have h1 : (Real.log p) ^ 2 * (p * Real.sqrt p) ≤
+              (16 * Real.sqrt p) * (p * Real.sqrt p) :=
+            mul_le_mul_of_nonneg_right hlogsq (by positivity)
+          have hs : Real.sqrt p * Real.sqrt p = p :=
+            Real.mul_self_sqrt hppos.le
+          have h2 : (16 * Real.sqrt p) * (p * Real.sqrt p) =
+              16 * p ^ 2 := by
+            calc (16 * Real.sqrt p) * (p * Real.sqrt p)
+                = 16 * p * (Real.sqrt p * Real.sqrt p) := by ring
+              _ = 16 * p ^ 2 := by rw [hs]; ring
+          linarith
+        exact hmul
+    _ = 16 * ∑ p ∈ Nat.primesLE m, 1 / Real.sqrt (p ^ 3) := by
+        rw [Finset.mul_sum]
+    _ ≤ 16 * |K| := by
+        have h := hK m
+        nlinarith [le_abs_self K]
+
+end GppPrimeLogSquaredBound
+
+#print axioms GppPrimeLogSquaredBound.exists_log_squared_bound
