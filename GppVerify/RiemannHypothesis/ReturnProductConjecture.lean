@@ -8623,3 +8623,18 @@ theorem tendsto_lambda_ratio_of_pntPsi
 end GppLambdaPsiRatio
 
 #print axioms GppLambdaPsiRatio.tendsto_lambda_ratio_of_pntPsi
+
+namespace GppChebyshevCoefficient
+
+theorem separation_all_lt_four_log_two {a : ℝ}
+    (ha : a < 4 * Real.log 2) :
+    ∃ N₀ : ℕ, ∀ k : ℕ, ∀ σ : ℝ,
+      a * Real.sqrt (N₀ + k) * Real.log (N₀ + k) *
+          |σ - 1 / 2| ≤
+        |GppCentreSeparation.primeDifference
+          (GppConcreteSeparation.primeRealSet (N₀ + k)) σ| := by
+  exact GppAbelSeparation.exists_separation ha
+
+end GppChebyshevCoefficient
+
+#print axioms GppChebyshevCoefficient.separation_all_lt_four_log_two
