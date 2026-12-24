@@ -8581,3 +8581,26 @@ theorem separation_of_pntTheta
 end GppLambdaSeparation
 
 #print axioms GppLambdaSeparation.separation_of_pntTheta
+
+namespace GppLambdaSandwich
+
+open ArithmeticFunction
+
+theorem exists_sandwich :
+    ∃ K : ℝ, ∀ m : ℕ, 2 ≤ m →
+      (∑ p ∈ Nat.primesLE m,
+          GppCentreSeparation.slopeCoeff p) ≤
+        ∑ d ∈ Finset.Ioc 0 m,
+          Λ d * (2 * Real.log d / Real.sqrt d) ∧
+      (∑ d ∈ Finset.Ioc 0 m,
+          Λ d * (2 * Real.log d / Real.sqrt d)) ≤
+        (∑ p ∈ Nat.primesLE m,
+          GppCentreSeparation.slopeCoeff p) +
+          K * (Real.log m) ^ 2 := by
+  obtain ⟨K, hK⟩ := GppLambdaExcessAssembly.lambda_sum_le
+  exact ⟨K, fun m hm =>
+    ⟨GppLambdaLower.prime_slope_le_lambda_sum hm, hK m hm⟩⟩
+
+end GppLambdaSandwich
+
+#print axioms GppLambdaSandwich.exists_sandwich
