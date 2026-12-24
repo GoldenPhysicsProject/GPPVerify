@@ -9743,3 +9743,25 @@ theorem theta_tendsto_atTop :
 end GppThetaTendsto
 
 #print axioms GppThetaTendsto.theta_tendsto_atTop
+
+namespace GppPsiTendsto
+
+open Filter Topology
+
+theorem psi_tendsto_atTop :
+    Tendsto (fun m : ℕ => Chebyshev.psi m)
+      atTop atTop := by
+  obtain ⟨N₀, hN₀⟩ := GppPsiConcrete.psi_quarter_two
+  apply tendsto_atTop_mono' atTop _ _
+  · filter_upwards [eventually_ge_atTop N₀] with m hm
+    obtain ⟨k, hk⟩ : ∃ k : ℕ, m = N₀ + k :=
+      ⟨m - N₀, by omega⟩
+    obtain ⟨hlow, -⟩ := hN₀ k
+    rw [← hk] at hlow
+    exact hlow
+  · exact tendsto_natCast_atTop_atTop.atTop_div_const
+      (by norm_num : (0 : ℝ) < 4)
+
+end GppPsiTendsto
+
+#print axioms GppPsiTendsto.psi_tendsto_atTop
