@@ -429,3 +429,14 @@ theorem additive_bound_rational_step {C : ℝ → ℝ} {K δ : ℝ}
 end GppAdditiveRational
 
 #print axioms GppAdditiveRational.additive_bound_rational_step
+
+namespace GppPrimeTwoStrictAnti
+
+theorem term_two_strictAnti :
+    StrictAnti (fun σ : ℝ =>
+      Real.log 2 / (2:ℝ) ^ σ - Real.log 2 / (2:ℝ) ^ (1 - σ)) :=
+  GppPrimeStrictAnti.term_strictAnti (by norm_num)
+
+end GppPrimeTwoStrictAnti
+
+#print axioms GppPrimeTwoStrictAnti.term_two_strictAnti
