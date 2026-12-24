@@ -163,3 +163,37 @@ end GppCountertermExactness
 
 #print axioms GppCountertermExactness.pole_residue_not_bound
 #print axioms GppCountertermExactness.cpt_odd_counterterm_zero
+
+namespace GppPrimeCoefficients
+
+noncomputable def primeCoeff (p : ℝ) : ℝ :=
+  2 * Real.log p / Real.sqrt p
+
+theorem primeCoeff_pos {p : ℝ} (hp : 1 < p) :
+    0 < primeCoeff p := by
+  unfold primeCoeff
+  positivity
+
+theorem primeCoeff_two_ne_three :
+    primeCoeff 2 ≠ primeCoeff 3 := by
+  intro h
+  unfold primeCoeff at h
+  have hlog : Real.log 2 < Real.log 3 :=
+    Real.log_lt_log (by norm_num) (by norm_num)
+  have hsqrt : Real.sqrt 2 < Real.sqrt 3 :=
+    Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  have hpos2 : (0:ℝ) < Real.sqrt 2 := by positivity
+  have hpos3 : (0:ℝ) < Real.sqrt 3 := by positivity
+  field_simp at h
+  nlinarith [Real.log_pos (show (1:ℝ) < 2 by norm_num)]
+
+theorem window_terms_distinct {a2 a3 : ℝ}
+    (h2 : a2 = primeCoeff 2) (h3 : a3 = primeCoeff 3) :
+    a2 ≠ a3 := by
+  rw [h2, h3]
+  exact primeCoeff_two_ne_three
+
+end GppPrimeCoefficients
+
+#print axioms GppPrimeCoefficients.primeCoeff_pos
+#print axioms GppPrimeCoefficients.window_terms_distinct
