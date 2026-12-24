@@ -664,3 +664,32 @@ theorem threshold_10000 :
 end GppThresholdNumeric
 
 #print axioms GppThresholdNumeric.threshold_10000
+
+namespace GppSlopeGrowth
+
+theorem slope_growth {s : Finset ℝ} {N : ℝ}
+    (hs : ∀ p ∈ s, 2 ≤ p ∧ p ≤ N) :
+    Real.log 2 * ((∑ p ∈ s, Real.log p) / Real.sqrt N) ≤
+      ∑ p ∈ s, (Real.log p)^2 / Real.sqrt p := by
+  rw [Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro p hp
+  obtain ⟨hp2, hpN⟩ := hs p hp
+  have hlog2 : Real.log 2 ≤ Real.log p :=
+    Real.log_le_log (by norm_num) hp2
+  have hlogp : 0 < Real.log p := Real.log_pos (by linarith)
+  have hsqrt : Real.sqrt p ≤ Real.sqrt N := Real.sqrt_le_sqrt hpN
+  have h1 : Real.log 2 * (Real.log p / Real.sqrt N) ≤
+      Real.log p * (Real.log p / Real.sqrt N) := by
+    apply mul_le_mul_of_nonneg_right hlog2
+    positivity
+  have h2 : Real.log p * (Real.log p / Real.sqrt N) ≤
+      (Real.log p)^2 / Real.sqrt p := by
+    rw [pow_two]
+    apply div_le_div_of_nonneg_left (by positivity)
+      (Real.sqrt_pos.2 (by linarith)) hsqrt
+  linarith
+
+end GppSlopeGrowth
+
+#print axioms GppSlopeGrowth.slope_growth
