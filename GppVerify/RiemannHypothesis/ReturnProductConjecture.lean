@@ -7759,3 +7759,32 @@ theorem lambda_sum_le_of_reindex {m : ℕ} (hm : 2 ≤ m)
 end GppLambdaSum
 
 #print axioms GppLambdaSum.lambda_sum_le_of_reindex
+
+namespace GppPNTPsiRoute
+
+open Filter Topology ArithmeticFunction
+
+def PNTPsi : Prop :=
+  Tendsto
+    (fun x : ℝ =>
+      (∑ d ∈ Finset.Ioc 0 ⌊x⌋₊, Λ d) / x)
+    atTop (𝓝 1)
+
+theorem pntTheta_of_psi_diff
+    (hpsi : PNTPsi)
+    (hdiff : Tendsto
+      (fun x : ℝ =>
+        ((∑ d ∈ Finset.Ioc 0 ⌊x⌋₊, Λ d) -
+          Chebyshev.theta x) / x)
+      atTop (𝓝 0)) :
+    GppPNTInput.PNTTheta := by
+  have hsub := hpsi.sub hdiff
+  simp only [sub_zero] at hsub
+  refine hsub.congr' ?_
+  filter_upwards [eventually_gt_atTop 0] with x hx
+  field_simp
+  ring
+
+end GppPNTPsiRoute
+
+#print axioms GppPNTPsiRoute.pntTheta_of_psi_diff
