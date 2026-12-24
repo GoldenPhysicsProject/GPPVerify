@@ -6694,3 +6694,42 @@ theorem integral_split_le {A m c E : ℝ}
 end GppAbelIntegralSplit
 
 #print axioms GppAbelIntegralSplit.integral_split_le
+
+namespace GppAbelCoefficient
+
+open MeasureTheory
+
+theorem slope_ge_of_theta {m : ℕ} {A c E : ℝ}
+    (hApos : 0 < A) (h2A : 2 ≤ A) (hAm : A ≤ m)
+    (hAexp : Real.exp 2 ≤ A) (hm : 1 ≤ m)
+    (htheta : ∀ t : ℝ, A ≤ t → c * t ≤ Chebyshev.theta t)
+    (hint1 : IntegrableOn
+      (fun t => deriv GppPartialSummation.slopeWeight t *
+        Chebyshev.theta t) (Set.Ioc 2 A))
+    (hint2 : IntegrableOn
+      (fun t => |deriv GppPartialSummation.slopeWeight t| *
+        (Real.log 4 * t)) (Set.Ioc 2 A))
+    (hint3 : IntegrableOn
+      (fun t => deriv GppPartialSummation.slopeWeight t *
+        Chebyshev.theta t) (Set.Ioc A m))
+    (hint4 : IntegrableOn
+      (fun t => deriv GppPartialSummation.slopeWeight t * (c * t))
+      (Set.Ioc A m))
+    (hconst : ∫ t in Set.Ioc (2 : ℝ) A,
+        |deriv GppPartialSummation.slopeWeight t| *
+          (Real.log 4 * t) ≤ E) :
+    4 * c * Real.sqrt m * (Real.log m - 2) +
+        c * (A * GppPartialSummation.slopeWeight A -
+          4 * Real.sqrt A * (Real.log A - 2)) - E ≤
+      ∑ p ∈ GppConcreteSeparation.primeRealSet m,
+        GppCentreSeparation.slopeCoeff p := by
+  apply GppAbelMainTerm.slope_ge_of_split_bounds
+  · exact GppAbelIntegrand.boundary_ge hm
+      (htheta m (by exact_mod_cast hAm))
+  · exact GppAbelIntegralSplit.integral_split_le h2A hAm hAexp
+      htheta hint1 hint2 hint3 hint4 hconst
+  · exact GppAbelFTC.integral_t_mul_deriv hApos hAm
+
+end GppAbelCoefficient
+
+#print axioms GppAbelCoefficient.slope_ge_of_theta
