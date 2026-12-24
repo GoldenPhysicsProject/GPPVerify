@@ -1488,3 +1488,105 @@ theorem concrete_separation_two (k : ℕ) (σ : ℝ) :
 end GppSharpSeparation
 
 #print axioms GppSharpSeparation.concrete_separation_two
+
+namespace GppThresholdFifth
+
+theorem log750_lower : (6.62007 : ℝ) < Real.log 750 := by
+  have hdecomp : Real.log 750 =
+      Real.log 2 + Real.log 3 + 3 * Real.log 5 := by
+    rw [show (750 : ℝ) = 2 * 3 * 5^3 by norm_num,
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_pow]
+    push_cast
+    ring
+  rw [hdecomp]
+  have h2 := Real.log_two_gt_d9
+  have h3 := Real.log_three_gt_d9
+  have h5 := Real.log_five_gt_d9
+  linarith
+
+theorem log750_upper : Real.log 750 < (6.62008 : ℝ) := by
+  have hdecomp : Real.log 750 =
+      Real.log 2 + Real.log 3 + 3 * Real.log 5 := by
+    rw [show (750 : ℝ) = 2 * 3 * 5^3 by norm_num,
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_pow]
+    push_cast
+    ring
+  rw [hdecomp]
+  have h2 := Real.log_two_lt_d9
+  have h3 := Real.log_three_lt_d9
+  have h5 := Real.log_five_lt_d9
+  linarith
+
+theorem threshold_746_killed :
+    ¬ Real.log 747 + 2 * Real.sqrt 746 * Real.log 746 ≤
+      (Real.log 2 - 1 / 5) * 746 := by
+  intro h
+  have hlog746 : (6.61471 : ℝ) < Real.log 746 := by
+    have heq : Real.log 746 =
+        Real.log 750 - Real.log (750 / 746 : ℝ) := by
+      rw [← Real.log_div (by norm_num) (by norm_num)]
+      norm_num
+    have hratio : Real.log (750 / 746 : ℝ) ≤ 4 / 746 := by
+      have hle := Real.log_le_sub_one_of_pos
+        (show (0 : ℝ) < 750 / 746 by norm_num)
+      norm_num at hle ⊢
+      linarith
+    rw [heq]
+    have h750 := log750_lower
+    linarith
+  have hlog747 : Real.log 746 < Real.log 747 :=
+    Real.log_lt_log (by norm_num) (by norm_num)
+  have hsqrt : (27.313 : ℝ) < Real.sqrt 746 := by
+    rw [Real.lt_sqrt (by norm_num)]
+    norm_num
+  have hprod : (27.313 : ℝ) * 6.61471 <
+      Real.sqrt 746 * Real.log 746 :=
+    mul_lt_mul'' hsqrt hlog746 (by norm_num) (by positivity)
+  have hlog2 := Real.log_two_lt_d9
+  linarith
+
+theorem threshold_747 :
+    Real.log 748 + 2 * Real.sqrt 747 * Real.log 747 ≤
+      (Real.log 2 - 1 / 5) * 747 := by
+  have hlog747 : Real.log 747 < (6.61608 : ℝ) := by
+    have heq : Real.log 747 =
+        Real.log 750 - Real.log (750 / 747 : ℝ) := by
+      rw [← Real.log_div (by norm_num) (by norm_num)]
+      norm_num
+    have hratio : (1 : ℝ) - (750 / 747 : ℝ)⁻¹ ≤
+        Real.log (750 / 747 : ℝ) :=
+      Real.one_sub_inv_le_log_of_pos (by norm_num)
+    rw [heq]
+    have h750 := log750_upper
+    norm_num at hratio ⊢
+    linarith
+  have hlog748 : Real.log 748 < (6.61741 : ℝ) := by
+    have heq : Real.log 748 =
+        Real.log 750 - Real.log (750 / 748 : ℝ) := by
+      rw [← Real.log_div (by norm_num) (by norm_num)]
+      norm_num
+    have hratio : (1 : ℝ) - (750 / 748 : ℝ)⁻¹ ≤
+        Real.log (750 / 748 : ℝ) :=
+      Real.one_sub_inv_le_log_of_pos (by norm_num)
+    rw [heq]
+    have h750 := log750_upper
+    norm_num at hratio ⊢
+    linarith
+  have hsqrt : Real.sqrt 747 < (27.331 : ℝ) := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  have hprod : Real.sqrt 747 * Real.log 747 <
+      27.331 * 6.61608 :=
+    mul_lt_mul'' hsqrt hlog747 (by norm_num)
+      (Real.log_pos (by norm_num)).le
+  have hlog2 := Real.log_two_gt_d9
+  linarith
+
+end GppThresholdFifth
+
+#print axioms GppThresholdFifth.threshold_746_killed
+#print axioms GppThresholdFifth.threshold_747
