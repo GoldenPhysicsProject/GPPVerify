@@ -3155,6 +3155,7 @@ import GppVerify.RiemannHypothesis.LaxPhillipsStackFinite
 import GppVerify.RiemannHypothesis.FiniteWindowStackFinite
 import GppVerify.RiemannHypothesis.BeurlingStackFinite
 import GppVerify.RiemannHypothesis.ThetaKernelStackFinite
+import GppVerify.RiemannHypothesis.SchurStackFinite
 import GppVerify.StandardModel.GooglySheetExchange
 import GppVerify.RiemannHypothesis.WeilPrimeFormWithheld
 import GppVerify.CelestialHolography.CptFixesGoogly
