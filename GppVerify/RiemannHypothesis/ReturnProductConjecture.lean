@@ -12677,3 +12677,24 @@ theorem euler_log_diverges {a : ℝ} (ha0 : 0 < a) (ha : a ≤ 1) :
 end GppEulerLogDiverges
 
 #print axioms GppEulerLogDiverges.euler_log_diverges
+
+namespace GppEulerLogThreshold
+
+open Filter Topology
+
+theorem euler_log_threshold {a : ℝ} (ha0 : 0 < a) :
+    (1 < a → ∃ L : ℝ,
+      Tendsto (fun m : ℕ =>
+        Real.log (∏ p ∈ Nat.primesLE m,
+          (1 - 1 / (p : ℝ) ^ a)⁻¹))
+        atTop (nhds L)) ∧
+    (a ≤ 1 → Tendsto (fun m : ℕ =>
+        Real.log (∏ p ∈ Nat.primesLE m,
+          (1 - 1 / (p : ℝ) ^ a)⁻¹))
+        atTop atTop) :=
+  ⟨fun ha => GppEulerLogTendsto.exists_euler_log_tendsto ha,
+    fun ha => GppEulerLogDiverges.euler_log_diverges ha0 ha⟩
+
+end GppEulerLogThreshold
+
+#print axioms GppEulerLogThreshold.euler_log_threshold
