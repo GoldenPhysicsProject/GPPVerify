@@ -11839,3 +11839,19 @@ theorem exists_summable_window_six :
 end GppPrimeSummableWindowSix
 
 #print axioms GppPrimeSummableWindowSix.exists_summable_window_six
+
+namespace GppPrimeRpowBound
+
+theorem exists_rpow_bound {a : ℝ} (ha : 1 < a) :
+    ∃ K : ℝ, ∀ m : ℕ,
+      ∑ p ∈ Nat.primesLE m, 1 / (p : ℝ) ^ a ≤ K := by
+  have hsumm : Summable fun n : ℕ => 1 / (n : ℝ) ^ a := by
+    have h := summable_nat_rpow_inv.2 ha
+    simpa [div_eq_mul_inv, Real.rpow_neg (by linarith : (0:ℝ) ≤ a)]
+      using h
+  refine ⟨∑' n : ℕ, 1 / (n : ℝ) ^ a, fun m => ?_⟩
+  exact hsumm.sum_le_tsum _ (fun n _ => by positivity)
+
+end GppPrimeRpowBound
+
+#print axioms GppPrimeRpowBound.exists_rpow_bound
