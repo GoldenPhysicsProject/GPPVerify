@@ -7896,3 +7896,26 @@ theorem diff_le_of_reindex
 end GppPsiThetaBound
 
 #print axioms GppPsiThetaBound.diff_le_of_reindex
+
+namespace GppLambdaSupport
+
+open ArithmeticFunction
+
+theorem term_eq_zero_of_not_prime_pow {d : ℕ}
+    (h : ¬ IsPrimePow d) :
+    Λ d * (2 * Real.log d / Real.sqrt d) = 0 := by
+  rw [ArithmeticFunction.vonMangoldt_eq_zero_iff.2 h]
+  ring
+
+theorem exists_prime_pow_of_term_ne_zero {d : ℕ}
+    (h : Λ d * (2 * Real.log d / Real.sqrt d) ≠ 0) :
+    ∃ p k : ℕ, p.Prime ∧ 0 < k ∧ d = p ^ k := by
+  have hΛ : Λ d ≠ 0 := fun h0 => h (by rw [h0]; ring)
+  obtain ⟨p, k, hp, hk, hd⟩ :=
+    ArithmeticFunction.vonMangoldt_ne_zero_iff.1 hΛ
+  exact ⟨p, k, hp, hk, hd.symm⟩
+
+end GppLambdaSupport
+
+#print axioms GppLambdaSupport.term_eq_zero_of_not_prime_pow
+#print axioms GppLambdaSupport.exists_prime_pow_of_term_ne_zero
