@@ -9187,3 +9187,65 @@ theorem theta_half_three_half :
 end GppThetaConcrete
 
 #print axioms GppThetaConcrete.theta_half_three_half
+
+namespace GppPsiConcrete
+
+open Filter Topology ArithmeticFunction
+
+theorem psi_quarter_two :
+    ∃ N₀ : ℕ, ∀ k : ℕ,
+      (1 / 4 : ℝ) * (N₀ + k) ≤ Chebyshev.psi (N₀ + k) ∧
+      Chebyshev.psi (N₀ + k) ≤ 2 * (N₀ + k) := by
+  obtain ⟨N₁, hN₁⟩ := GppThetaConcrete.theta_half_three_half
+  have hev : ∀ᶠ x : ℝ in atTop,
+      |((∑ d ∈ Finset.Ioc 0 ⌊x⌋₊, Λ d) -
+        Chebyshev.theta x) / x| < 1 / 4 :=
+    GppPsiThetaDischarge.tendsto_diff_div.eventually
+      (gt_mem_nhds (by norm_num))
+  obtain ⟨R, hR⟩ := Filter.eventually_atTop.1 hev
+  obtain ⟨N₂, hN₂⟩ := exists_nat_gt (max R 1)
+  refine ⟨max N₁ N₂, ?_⟩
+  intro k
+  set m := max N₁ N₂ + k with hmdef
+  obtain ⟨k₁, hk₁⟩ : ∃ k₁ : ℕ, m = N₁ + k₁ :=
+    ⟨m - N₁, by omega⟩
+  obtain ⟨hlow, hup⟩ := hN₁ k₁
+  rw [← hk₁] at hlow hup
+  have hmR : R ≤ m := by
+    have h1 : R ≤ N₂ := le_trans (le_max_left _ _)
+      hN₂.le
+    have h2 : (N₂ : ℝ) ≤ m := by
+      exact_mod_cast le_trans (le_max_right _ _)
+        (Nat.le_add_right _ _)
+    linarith
+  have hmpos : (0 : ℝ) < m := by
+    have h1 : (1 : ℝ) < N₂ := lt_of_le_of_lt
+      (le_max_right _ _) hN₂
+    have h2 : (N₂ : ℝ) ≤ m := by
+      exact_mod_cast le_trans (le_max_right _ _)
+        (Nat.le_add_right _ _)
+    linarith
+  have hdiff := hR m hmR
+  have hpsi : Chebyshev.psi m =
+      ∑ d ∈ Finset.Ioc 0 ⌊(m : ℝ)⌋₊, Λ d := rfl
+  have hfloor : ⌊(m : ℝ)⌋₊ = m := Nat.floor_natCast m
+  rw [hfloor] at hdiff
+  have hbound : |Chebyshev.psi m - Chebyshev.theta m| <
+      (1 / 4 : ℝ) * m := by
+    have h1 : |(Chebyshev.psi m - Chebyshev.theta m) / m| <
+        1 / 4 := by
+      simpa [hpsi] using hdiff
+    rw [abs_div] at h1
+    have h2 : |(m : ℝ)| = m := abs_of_pos hmpos
+    rw [h2] at h1
+    exact (div_lt_iff₀ hmpos).1 h1
+  have hge : -(1 / 4 : ℝ) * m <
+      Chebyshev.psi m - Chebyshev.theta m :=
+    neg_lt_of_abs_lt hbound
+  have hle : Chebyshev.psi m - Chebyshev.theta m <
+      (1 / 4 : ℝ) * m := lt_of_abs_lt hbound
+  constructor <;> linarith
+
+end GppPsiConcrete
+
+#print axioms GppPsiConcrete.psi_quarter_two
