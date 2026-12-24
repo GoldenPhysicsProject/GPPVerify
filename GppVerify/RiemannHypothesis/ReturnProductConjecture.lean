@@ -10695,3 +10695,54 @@ theorem product_le_double_sum {m : ℕ} :
 end GppMertensExcessProductBound
 
 #print axioms GppMertensExcessProductBound.product_le_double_sum
+
+namespace GppMertensGeometricBound
+
+theorem inner_sum_le {p N : ℕ} (hp : p.Prime) :
+    (∑ k ∈ Finset.Icc 2 N, Real.log p / (p : ℝ) ^ k) ≤
+      Real.log p / (p * (p - 1 : ℝ)) := by
+  have hp2 : (2 : ℝ) ≤ p := by exact_mod_cast hp.two_le
+  have hppos : (0 : ℝ) < p := by linarith
+  have hlogp : 0 ≤ Real.log p :=
+    Real.log_nonneg (by exact_mod_cast hp.one_le)
+  by_cases hN : N < 2
+  · have hempty : Finset.Icc 2 N = ∅ := by
+      rw [Finset.Icc_eq_empty_iff]
+      omega
+    rw [hempty]
+    simp
+    positivity
+  · push_neg at hN
+    have hformula :
+        (∑ k ∈ Finset.Icc 2 N, Real.log p / (p : ℝ) ^ k) =
+          (Real.log p / (p * (p - 1 : ℝ))) *
+            (1 - (p : ℝ) ^ (-(N : ℤ) + 1)) := by
+      induction N, hN using Nat.le_induction with
+      | base =>
+          norm_num
+          field_simp
+          ring
+      | succ N hN ih =>
+          rw [← Finset.sum_Icc_succ_top hN, ih]
+          field_simp
+          ring_nf
+          rw [zpow_add₀ (by positivity)]
+          field_simp
+          ring
+    rw [hformula]
+    have hboundnn :
+        0 ≤ Real.log p / (p * (p - 1 : ℝ)) := by positivity
+    have hfactor :
+        1 - (p : ℝ) ^ (-(N : ℤ) + 1) ≤ 1 := by
+      have : 0 ≤ (p : ℝ) ^ (-(N : ℤ) + 1) := by positivity
+      linarith
+    calc
+      (Real.log p / (p * (p - 1 : ℝ))) *
+          (1 - (p : ℝ) ^ (-(N : ℤ) + 1)) ≤
+        (Real.log p / (p * (p - 1 : ℝ))) * 1 :=
+        mul_le_mul_of_nonneg_left hfactor hboundnn
+      _ = Real.log p / (p * (p - 1 : ℝ)) := mul_one _
+
+end GppMertensGeometricBound
+
+#print axioms GppMertensGeometricBound.inner_sum_le
