@@ -9118,3 +9118,19 @@ theorem separation_two :
 end GppSeparationConcrete
 
 #print axioms GppSeparationConcrete.separation_two
+
+namespace GppSlopeConcrete
+
+theorem slope_upper_six :
+    ∃ N₀ : ℕ, ∀ k : ℕ,
+      ∑ p ∈ GppConcreteSeparation.primeRealSet (N₀ + k),
+          GppCentreSeparation.slopeCoeff p ≤
+        6 * Real.sqrt (N₀ + k) * Real.log (N₀ + k) := by
+  apply GppChebyshevSlopeUpper.slope_upper
+  have h := Real.log_two_lt_d9
+  norm_num at h ⊢
+  linarith
+
+end GppSlopeConcrete
+
+#print axioms GppSlopeConcrete.slope_upper_six
