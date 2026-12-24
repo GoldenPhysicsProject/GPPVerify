@@ -10422,3 +10422,40 @@ theorem prime_mertens_ratio_window :
 end GppPrimeMertensRatioWindow
 
 #print axioms GppPrimeMertensRatioWindow.prime_mertens_ratio_window
+
+namespace GppMertensPairReindex
+
+open ArithmeticFunction
+
+theorem sum_eq_pair_sum {m : ℕ} :
+    ∑ d ∈ Finset.Ioc 0 m, Λ d / d =
+      ∑ k ∈ Finset.Icc 1
+          ⌊Real.log m / Real.log 2⌋₊,
+        ∑ p ∈ (Finset.Ioc 0
+            ⌊(m : ℝ) ^ ((1 : ℝ) / k)⌋₊).filter Nat.Prime,
+          Real.log p / (p : ℝ) ^ k := by
+  have hfilter :
+      ∑ d ∈ Finset.Ioc 0 m, Λ d / d =
+        ∑ d ∈ (Finset.Ioc 0 m).filter IsPrimePow,
+          Λ d / d := by
+    rw [Finset.sum_filter_of_ne]
+    intro d _ hne
+    by_contra h
+    exact hne (by
+      rw [ArithmeticFunction.vonMangoldt_eq_zero_iff] at h
+      simp [h])
+  rw [hfilter]
+  rw [Chebyshev.sum_PrimePow_eq_sum_sum
+    (fun d => Λ d / d) (Nat.cast_nonneg m)]
+  apply Finset.sum_congr rfl
+  intro k hk
+  apply Finset.sum_congr rfl
+  intro p hp
+  have hpprime : p.Prime := (Finset.mem_filter.1 hp).2
+  have hkpos : 0 < k := (Finset.mem_Icc.1 hk).1
+  rw [ArithmeticFunction.vonMangoldt_apply_pow hpprime hkpos]
+  simp
+
+end GppMertensPairReindex
+
+#print axioms GppMertensPairReindex.sum_eq_pair_sum
