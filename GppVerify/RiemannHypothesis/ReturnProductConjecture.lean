@@ -715,3 +715,33 @@ theorem complex_shift_re {σ : ℂ} {L θ : ℝ} (hL : L ≠ 0)
 end GppComplexShift
 
 #print axioms GppComplexShift.complex_shift_re
+
+namespace GppThresholdHundred
+
+theorem threshold_100_killed :
+    ¬ Real.log 101 + 2 * Real.sqrt 100 * Real.log 100 ≤
+      (Real.log 2 - 1 / 10) * 100 := by
+  intro h
+  have hsqrt : Real.sqrt 100 = 10 := by
+    rw [show (100 : ℝ) = 10^2 by norm_num, Real.sqrt_sq (by norm_num)]
+  have hlog100 : (4.58 : ℝ) < Real.log 100 := by
+    have h100 : Real.log 100 = 2 * (Real.log 2 + Real.log 5) := by
+      rw [show (100 : ℝ) = (2 * 5)^2 by norm_num, Real.log_pow,
+        Real.log_mul (by norm_num) (by norm_num)]
+      push_cast
+      ring
+    rw [h100]
+    have h2 := Real.log_two_gt_d9
+    have h5 := Real.log_five_gt_d9
+    linarith
+  have hlog101 : Real.log 100 < Real.log 101 :=
+    Real.log_lt_log (by norm_num) (by norm_num)
+  have hlog2 : Real.log 2 < (0.7 : ℝ) := by
+    have h2 := Real.log_two_lt_d9
+    linarith
+  rw [hsqrt] at h
+  linarith
+
+end GppThresholdHundred
+
+#print axioms GppThresholdHundred.threshold_100_killed
