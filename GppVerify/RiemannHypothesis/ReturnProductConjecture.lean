@@ -8896,3 +8896,104 @@ theorem lambda_upper {b : ℝ} (hb : 8 * Real.log 2 < b) :
 end GppLambdaChebyshevUpper
 
 #print axioms GppLambdaChebyshevUpper.lambda_upper
+
+namespace GppLambdaChebyshevLower
+
+open ArithmeticFunction
+
+theorem lambda_lower {a : ℝ} (ha : a < 4 * Real.log 2) :
+    ∃ N₀ : ℕ, ∀ k : ℕ,
+      a * Real.sqrt (N₀ + k) * Real.log (N₀ + k) ≤
+        ∑ d ∈ Finset.Ioc 0 (N₀ + k),
+          Λ d * (2 * Real.log d / Real.sqrt d) := by
+  obtain ⟨c, hac, hclog⟩ :
+      ∃ c : ℝ, a / 4 < c ∧ c < Real.log 2 := by
+    obtain ⟨c, h1, h2⟩ := exists_between
+      (show a / 4 < Real.log 2 by linarith)
+    exact ⟨c, h1, h2⟩
+  obtain ⟨A, E, hA⟩ :=
+    GppAbelEventual.exists_slope_eventually hclog
+  have hgap : 0 < 4 * c - a := by linarith
+  refine ⟨⌈max (max A 2)
+      (Real.exp ((8 * c + |E| + 1) / (4 * c - a)))⌉₊, ?_⟩
+  intro k
+  set m := ⌈max (max A 2)
+      (Real.exp ((8 * c + |E| + 1) / (4 * c - a)))⌉₊ + k with hmdef
+  have hmA : A ≤ m := by
+    calc A ≤ max (max A 2)
+          (Real.exp ((8 * c + |E| + 1) / (4 * c - a))) :=
+        le_trans (le_max_left A 2) (le_max_left _ _)
+      _ ≤ ⌈max (max A 2)
+            (Real.exp ((8 * c + |E| + 1) / (4 * c - a)))⌉₊ :=
+        Nat.le_ceil _
+      _ ≤ m := Nat.le_add_right _ _
+  have hm2 : 2 ≤ m := by
+    have h1 : (2 : ℝ) ≤ max (max A 2)
+        (Real.exp ((8 * c + |E| + 1) / (4 * c - a))) :=
+      le_trans (le_max_right A 2) (le_max_left _ _)
+    have h2 : max (max A 2)
+        (Real.exp ((8 * c + |E| + 1) / (4 * c - a))) ≤ m := by
+      calc max (max A 2)
+            (Real.exp ((8 * c + |E| + 1) / (4 * c - a)))
+          ≤ ⌈max (max A 2)
+              (Real.exp ((8 * c + |E| + 1) / (4 * c - a)))⌉₊ :=
+            Nat.le_ceil _
+        _ ≤ m := Nat.le_add_right _ _
+    exact_mod_cast le_trans h1 h2
+  have hlog : (8 * c + |E| + 1) / (4 * c - a) ≤
+      Real.log m := by
+    have h1 : Real.exp ((8 * c + |E| + 1) / (4 * c - a)) ≤ m := by
+      calc Real.exp ((8 * c + |E| + 1) / (4 * c - a))
+          ≤ max (max A 2)
+              (Real.exp ((8 * c + |E| + 1) / (4 * c - a))) :=
+            le_max_right _ _
+        _ ≤ ⌈max (max A 2)
+              (Real.exp ((8 * c + |E| + 1) / (4 * c - a)))⌉₊ :=
+            Nat.le_ceil _
+        _ ≤ m := Nat.le_add_right _ _
+    have h2 := Real.log_le_log (Real.exp_pos _) h1
+    rwa [Real.log_exp] at h2
+  have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast le_trans (by norm_num) hm2
+  have hsqrt : 1 ≤ Real.sqrt m := by
+    rw [Real.one_le_sqrt]
+    exact hm1
+  have hlogpos : 0 ≤ Real.log m := Real.log_nonneg hm1
+  have hmain := hA m hmA
+  have hlambda := GppLambdaLower.prime_slope_le_lambda_sum hm2
+  have hprime_eq :
+      ∑ p ∈ GppConcreteSeparation.primeRealSet m,
+          GppCentreSeparation.slopeCoeff p =
+        ∑ p ∈ Nat.primesLE m,
+          GppCentreSeparation.slopeCoeff p := by
+    unfold GppConcreteSeparation.primeRealSet
+    rw [Finset.sum_image]
+    intro x _ y _ hxy
+    exact_mod_cast hxy
+  have hbound : a * Real.sqrt m * Real.log m ≤
+      4 * c * Real.sqrt m * (Real.log m - 2) - E := by
+    have h1 : 8 * c + |E| + 1 ≤
+        (4 * c - a) * Real.log m := by
+      rw [div_le_iff₀ hgap] at hlog
+      linarith
+    have h2 : (4 * c - a) * Real.log m ≤
+        (4 * c - a) * Real.sqrt m * Real.log m := by
+      have h3 : 0 ≤ (4 * c - a) * Real.log m :=
+        mul_nonneg hgap.le hlogpos
+      nlinarith [h3, hsqrt]
+    have h3 : E ≤ |E| := le_abs_self E
+    have h4 : 8 * c * Real.sqrt m ≤
+        8 * c + (4 * c - a) * Real.sqrt m * Real.log m := by
+      nlinarith [h1, h2, h3, hsqrt, hlogpos]
+    nlinarith [h1, h2, h3, h4]
+  calc a * Real.sqrt m * Real.log m
+      ≤ 4 * c * Real.sqrt m * (Real.log m - 2) - E := hbound
+    _ ≤ ∑ p ∈ GppConcreteSeparation.primeRealSet m,
+          GppCentreSeparation.slopeCoeff p := hmain
+    _ = ∑ p ∈ Nat.primesLE m,
+          GppCentreSeparation.slopeCoeff p := hprime_eq
+    _ ≤ ∑ d ∈ Finset.Ioc 0 m,
+          Λ d * (2 * Real.log d / Real.sqrt d) := hlambda
+
+end GppLambdaChebyshevLower
+
+#print axioms GppLambdaChebyshevLower.lambda_lower
