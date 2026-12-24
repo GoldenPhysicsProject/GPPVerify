@@ -7574,3 +7574,95 @@ end GppPNTInput
 
 #print axioms GppPNTInput.separation_of_pntTheta
 #print axioms GppPNTInput.slope_upper_of_pntTheta
+
+namespace GppSlopeRatio
+
+open Filter Topology
+
+theorem tendsto_slope_ratio_of_pntTheta
+    (h : GppPNTInput.PNTTheta) :
+    Tendsto
+      (fun m : ℕ =>
+        (∑ p ∈ GppConcreteSeparation.primeRealSet m,
+          GppCentreSeparation.slopeCoeff p) /
+          (Real.sqrt m * Real.log m))
+      atTop (𝓝 4) := by
+  rw [Metric.tendsto_atTop]
+  intro ε hε
+  obtain ⟨N₁, hN₁⟩ := GppPNTInput.separation_of_pntTheta h
+    (a := 4 - ε) (by linarith)
+  obtain ⟨N₂, hN₂⟩ := GppPNTInput.slope_upper_of_pntTheta h
+    (a := 4 + ε) (by linarith)
+  refine ⟨max (max N₁ N₂) 3, ?_⟩
+  intro m hm
+  have hm1 : N₁ ≤ m :=
+    le_trans (le_trans (le_max_left N₁ N₂) (le_max_left _ _)) hm
+  have hm2 : N₂ ≤ m :=
+    le_trans (le_trans (le_max_right N₁ N₂) (le_max_left _ _)) hm
+  have hm3 : 3 ≤ m := le_trans (le_max_right _ _) hm
+  obtain ⟨k₁, hk₁⟩ : ∃ k : ℕ, m = N₁ + k :=
+    ⟨m - N₁, by omega⟩
+  obtain ⟨k₂, hk₂⟩ : ∃ k : ℕ, m = N₂ + k :=
+    ⟨m - N₂, by omega⟩
+  have hlower : (4 - ε) * Real.sqrt m * Real.log m ≤
+      ∑ p ∈ GppConcreteSeparation.primeRealSet m,
+        GppCentreSeparation.slopeCoeff p := by
+    have hsep := hN₁ k₁ 0
+    rw [← hk₁] at hsep
+    have hF : |GppCentreSeparation.primeDifference
+          (GppConcreteSeparation.primeRealSet m) 0| ≤
+        (∑ p ∈ GppConcreteSeparation.primeRealSet m,
+          GppCentreSeparation.slopeCoeff p) * (1 / 2) := by
+      have hge := GppCentreSeparation.primeDifference_ge
+        (s := GppConcreteSeparation.primeRealSet m) (σ := 0)
+        (by norm_num)
+      have hle : GppCentreSeparation.primeDifference
+            (GppConcreteSeparation.primeRealSet m) 0 ≤
+          (∑ p ∈ GppConcreteSeparation.primeRealSet m,
+            GppCentreSeparation.slopeCoeff p) * (1 / 2) := by
+        have hterm : ∀ p ∈ GppConcreteSeparation.primeRealSet m,
+            Real.log p * (Real.exp (-(0:ℝ) * Real.log p) -
+              Real.exp (-(1 - 0) * Real.log p)) ≤
+            GppCentreSeparation.slopeCoeff p * (1 / 2) := by
+          intro p hp
+          have hp1 : 1 < p := by
+            obtain ⟨q, hq, rfl⟩ := Finset.mem_image.1 hp
+            have hqprime := (Nat.mem_primesLE.1 hq).2
+            exact_mod_cast hqprime.one_lt
+          have hpos : 0 ≤ GppCentreSeparation.slopeCoeff p := by
+            unfold GppCentreSeparation.slopeCoeff
+            positivity
+          have hlog : 0 ≤ Real.log p := Real.log_nonneg hp1.le
+          have hexp : Real.exp (-(1 - (0:ℝ)) * Real.log p) ≤ 1 := by
+            apply Real.exp_le_one_iff.2
+            nlinarith
+          nlinarith [hpos, hlog, hexp,
+            Real.exp_pos (-(0:ℝ) * Real.log p)]
+        calc GppCentreSeparation.primeDifference
+              (GppConcreteSeparation.primeRealSet m) 0
+            ≤ ∑ p ∈ GppConcreteSeparation.primeRealSet m,
+                GppCentreSeparation.slopeCoeff p * (1 / 2) :=
+              Finset.sum_le_sum hterm
+          _ = (∑ p ∈ GppConcreteSeparation.primeRealSet m,
+                GppCentreSeparation.slopeCoeff p) * (1 / 2) := by
+              rw [Finset.sum_mul]
+      rw [abs_le]
+      constructor
+      · linarith [hge]
+      · exact hle
+    nlinarith [hsep, hF]
+  have hupper : ∑ p ∈ GppConcreteSeparation.primeRealSet m,
+        GppCentreSeparation.slopeCoeff p ≤
+      (4 + ε) * Real.sqrt m * Real.log m := by
+    have h := hN₂ k₂
+    rwa [← hk₂] at h
+  have hden : 0 < Real.sqrt (m : ℝ) * Real.log m := by
+    apply mul_pos (Real.sqrt_pos.2 (by exact_mod_cast hm3))
+    exact Real.log_pos (by exact_mod_cast hm3)
+  rw [Real.dist_eq, abs_lt]
+  constructor <;> rw [div_sub' _ _ _ hden.ne'] <;>
+    rw [div_lt_iff₀ hden] <;> nlinarith [hlower, hupper, hden]
+
+end GppSlopeRatio
+
+#print axioms GppSlopeRatio.tendsto_slope_ratio_of_pntTheta
