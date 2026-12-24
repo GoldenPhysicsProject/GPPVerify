@@ -6188,3 +6188,47 @@ end GppPartialSummation
 
 #print axioms GppPartialSummation.slopeWeight_antitoneOn
 #print axioms GppPartialSummation.separation_of_lambda_excess
+
+namespace GppAbelTheta
+
+theorem slopeWeight_deriv {x : ℝ} (hx : 0 < x) :
+    deriv GppPartialSummation.slopeWeight x =
+      (2 - Real.log x) / (x * Real.sqrt x) := by
+  unfold GppPartialSummation.slopeWeight
+  have hlog : HasDerivAt (fun t : ℝ => 2 * Real.log t)
+      (2 / x) x := by
+    simpa using (Real.hasDerivAt_log (ne_of_gt hx)).const_mul 2
+  have hsqrt : HasDerivAt Real.sqrt (1 / (2 * Real.sqrt x)) x :=
+    Real.hasDerivAt_sqrt (ne_of_gt hx)
+  have hdiv := hlog.div hsqrt (Real.sqrt_ne_zero'.2 hx)
+  rw [hdiv.deriv]
+  field_simp
+  rw [Real.sq_sqrt hx.le]
+  ring
+
+theorem slopeWeight_deriv_nonpos {x : ℝ}
+    (hx : Real.exp 2 ≤ x) :
+    deriv GppPartialSummation.slopeWeight x ≤ 0 := by
+  have hxpos : 0 < x := lt_of_lt_of_le (Real.exp_pos 2) hx
+  rw [slopeWeight_deriv hxpos]
+  apply div_nonpos_of_nonpos_of_nonneg _ (by positivity)
+  have hlog : 2 ≤ Real.log x := by
+    rw [Real.le_log_iff_exp_le hxpos]
+    exact hx
+  linarith
+
+theorem slope_ge_of_abel {m : ℕ} {c a E : ℝ}
+    (habel : c * (4 * Real.sqrt m * (Real.log m - 2)) - E ≤
+      ∑ p ∈ GppConcreteSeparation.primeRealSet m,
+        GppCentreSeparation.slopeCoeff p)
+    (ha : a * Real.sqrt m * Real.log m ≤
+      c * (4 * Real.sqrt m * (Real.log m - 2)) - E) (σ : ℝ) :
+    a * Real.sqrt m * Real.log m * |σ - 1 / 2| ≤
+      |GppCentreSeparation.primeDifference
+        (GppConcreteSeparation.primeRealSet m) σ| :=
+  GppSlopeAsymptotic.separation_of_slope_ge (le_trans ha habel) σ
+
+end GppAbelTheta
+
+#print axioms GppAbelTheta.slopeWeight_deriv
+#print axioms GppAbelTheta.slope_ge_of_abel
