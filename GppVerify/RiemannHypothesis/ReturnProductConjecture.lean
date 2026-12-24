@@ -8794,3 +8794,105 @@ theorem coefficient_window {a b : ℝ}
 end GppChebyshevWindow
 
 #print axioms GppChebyshevWindow.coefficient_window
+
+namespace GppLambdaChebyshevUpper
+
+open ArithmeticFunction
+
+theorem lambda_upper {b : ℝ} (hb : 8 * Real.log 2 < b) :
+    ∃ N₀ : ℕ, ∀ k : ℕ,
+      (∑ d ∈ Finset.Ioc 0 (N₀ + k),
+          Λ d * (2 * Real.log d / Real.sqrt d)) ≤
+        b * Real.sqrt (N₀ + k) * Real.log (N₀ + k) := by
+  obtain ⟨c, hc1, hcb⟩ :
+      ∃ c : ℝ, 8 * Real.log 2 < c ∧ c < b := by
+    obtain ⟨c, h1, h2⟩ := exists_between hb
+    exact ⟨c, h1, h2⟩
+  obtain ⟨N₁, hN₁⟩ :=
+    GppChebyshevSlopeUpper.slope_upper hc1
+  obtain ⟨K, hK⟩ := GppLambdaSandwich.exists_sandwich
+  have hgap : 0 < b - c := by linarith
+  refine ⟨max N₁
+      ⌈Real.exp ((|K| + 1) / (b - c))⌉₊, ?_⟩
+  intro k
+  set m := max N₁
+      ⌈Real.exp ((|K| + 1) / (b - c))⌉₊ + k with hmdef
+  have hmN₁ : N₁ ≤ m :=
+    le_trans (Nat.le_add_right _ _)
+      (Nat.add_le_add_right (le_max_left _ _) k)
+  obtain ⟨k₁, hk₁⟩ : ∃ k₁ : ℕ, m = N₁ + k₁ :=
+    ⟨m - N₁, by omega⟩
+  have hslope :
+      ∑ p ∈ GppConcreteSeparation.primeRealSet m,
+          GppCentreSeparation.slopeCoeff p ≤
+        c * Real.sqrt m * Real.log m := by
+    rw [hk₁]
+    exact hN₁ k₁
+  have hprime_eq :
+      ∑ p ∈ GppConcreteSeparation.primeRealSet m,
+          GppCentreSeparation.slopeCoeff p =
+        ∑ p ∈ Nat.primesLE m,
+          GppCentreSeparation.slopeCoeff p := by
+    unfold GppConcreteSeparation.primeRealSet
+    rw [Finset.sum_image]
+    intro x _ y _ hxy
+    exact_mod_cast hxy
+  have hm2 : 2 ≤ m := by
+    have h1 : (1 : ℝ) < Real.exp ((|K| + 1) / (b - c)) := by
+      apply Real.one_lt_exp_iff.2
+      positivity
+    have h2 : 2 ≤ ⌈Real.exp ((|K| + 1) / (b - c))⌉₊ := by
+      rw [Nat.le_ceil_iff]
+      norm_num
+      linarith
+    calc 2 ≤ ⌈Real.exp ((|K| + 1) / (b - c))⌉₊ := h2
+      _ ≤ max N₁ ⌈Real.exp ((|K| + 1) / (b - c))⌉₊ :=
+        le_max_right _ _
+      _ ≤ m := Nat.le_add_right _ _
+  have hlambda := (hK m hm2).2
+  have hlog : (|K| + 1) / (b - c) ≤ Real.log m := by
+    have h1 : Real.exp ((|K| + 1) / (b - c)) ≤ m := by
+      calc Real.exp ((|K| + 1) / (b - c))
+          ≤ ⌈Real.exp ((|K| + 1) / (b - c))⌉₊ :=
+            Nat.le_ceil _
+        _ ≤ max N₁ ⌈Real.exp ((|K| + 1) / (b - c))⌉₊ :=
+            le_max_right _ _
+        _ ≤ m := Nat.le_add_right _ _
+    have h2 := Real.log_le_log (Real.exp_pos _) h1
+    rwa [Real.log_exp] at h2
+  have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast le_trans (by norm_num) hm2
+  have hsqrt : 1 ≤ Real.sqrt m := by
+    rw [Real.one_le_sqrt]
+    exact hm1
+  have hlogpos : 0 ≤ Real.log m := Real.log_nonneg hm1
+  have hKbound : K * (Real.log m) ^ 2 ≤
+      (b - c) * Real.sqrt m * Real.log m := by
+    have h1 : |K| + 1 ≤ (b - c) * Real.log m := by
+      rw [div_le_iff₀ hgap] at hlog
+      linarith
+    have h2 : K * Real.log m ≤ (b - c) * Real.sqrt m := by
+      have h3 : K ≤ |K| := le_abs_self K
+      have h4 : (b - c) ≤ (b - c) * Real.sqrt m := by
+        nlinarith [hgap, hsqrt]
+      nlinarith [h1, h3, h4, hlogpos]
+    have h5 : K * (Real.log m) ^ 2 =
+        (K * Real.log m) * Real.log m := by ring
+    rw [h5]
+    have h6 : (b - c) * Real.sqrt m * Real.log m =
+        ((b - c) * Real.sqrt m) * Real.log m := by ring
+    rw [h6]
+    exact mul_le_mul_of_nonneg_right h2 hlogpos
+  calc (∑ d ∈ Finset.Ioc 0 m,
+          Λ d * (2 * Real.log d / Real.sqrt d))
+      ≤ (∑ p ∈ Nat.primesLE m,
+            GppCentreSeparation.slopeCoeff p) +
+          K * (Real.log m) ^ 2 := hlambda
+    _ ≤ c * Real.sqrt m * Real.log m +
+          (b - c) * Real.sqrt m * Real.log m := by
+        rw [← hprime_eq]
+        linarith [hslope, hKbound]
+    _ = b * Real.sqrt m * Real.log m := by ring
+
+end GppLambdaChebyshevUpper
+
+#print axioms GppLambdaChebyshevUpper.lambda_upper
