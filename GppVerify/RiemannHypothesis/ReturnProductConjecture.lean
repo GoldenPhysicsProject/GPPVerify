@@ -9627,3 +9627,29 @@ theorem concrete_ratio_window :
 end GppConcreteRatioWindow
 
 #print axioms GppConcreteRatioWindow.concrete_ratio_window
+
+namespace GppBertrandWindow
+
+open ArithmeticFunction
+
+theorem bertrand_window {m : ℕ} (hm : m ≠ 0) :
+    (Nat.primesLE m).card < (Nat.primesLE (2 * m)).card ∧
+    Chebyshev.theta m < Chebyshev.theta (2 * m) ∧
+    Chebyshev.psi m < Chebyshev.psi (2 * m) ∧
+    (∑ p ∈ Nat.primesLE m,
+      2 * Real.log p / Real.sqrt p) <
+    (∑ p ∈ Nat.primesLE (2 * m),
+      2 * Real.log p / Real.sqrt p) ∧
+    (∑ d ∈ Finset.Ioc 0 m,
+      Λ d * (2 * Real.log d / Real.sqrt d)) <
+    ∑ d ∈ Finset.Ioc 0 (2 * m),
+      Λ d * (2 * Real.log d / Real.sqrt d) :=
+  ⟨GppBertrandCount.prime_count_two_mul_gt hm,
+   GppBertrandTheta.theta_lt_theta_two_mul hm,
+   GppBertrandPsi.psi_lt_psi_two_mul hm,
+   GppBertrandSlope.slope_lt_slope_two_mul hm,
+   GppBertrandLambda.lambda_sum_lt_two_mul hm⟩
+
+end GppBertrandWindow
+
+#print axioms GppBertrandWindow.bertrand_window
