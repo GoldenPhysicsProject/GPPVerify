@@ -10908,3 +10908,26 @@ theorem exists_difference_bound :
 end GppPrimeMertensDifference
 
 #print axioms GppPrimeMertensDifference.exists_difference_bound
+
+namespace GppPrimeMertensWindow
+
+open Filter Topology
+
+theorem prime_mertens_window :
+    Tendsto (fun m : ℕ =>
+      (∑ p ∈ Nat.primesLE m, Real.log p / p) /
+        Real.log m)
+        atTop (𝓝 1) ∧
+    Tendsto (fun m : ℕ =>
+      ∑ p ∈ Nat.primesLE m, Real.log p / p)
+        atTop atTop ∧
+    ∃ K : ℝ, ∀ᶠ m : ℕ in atTop,
+      |(∑ p ∈ Nat.primesLE m, Real.log p / p) -
+          Real.log m| ≤ K :=
+  ⟨GppPrimeMertensRatio.prime_mertens_ratio_tendsto_one,
+   GppPrimeMertensTendsto.prime_mertens_tendsto_atTop,
+   GppPrimeMertensDifference.exists_difference_bound⟩
+
+end GppPrimeMertensWindow
+
+#print axioms GppPrimeMertensWindow.prime_mertens_window
