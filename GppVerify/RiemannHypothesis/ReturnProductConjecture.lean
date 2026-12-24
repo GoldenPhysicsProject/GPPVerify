@@ -12323,3 +12323,30 @@ theorem prime_zeta_interval_small {a : ℝ} (ha : 1 < a)
 end GppPrimeZetaInterval
 
 #print axioms GppPrimeZetaInterval.prime_zeta_interval_small
+
+namespace GppPrimeZetaDiverges
+
+open Filter Topology
+
+theorem prime_zeta_diverges {a : ℝ} (ha : a ≤ 1) :
+    Tendsto (fun m : ℕ =>
+      ∑ p ∈ Nat.primesLE m, 1 / (p : ℝ) ^ a)
+      atTop atTop := by
+  apply tendsto_atTop_mono' atTop
+    (f₁ := fun m : ℕ => ∑ p ∈ Nat.primesLE m, (1 : ℝ) / p)
+  · filter_upwards with m
+    apply Finset.sum_le_sum
+    intro p hp
+    have hp2 : 2 ≤ p := Nat.two_le_of_mem_primesLE hp
+    have hp1 : (1 : ℝ) ≤ p := by
+      exact_mod_cast hp2.trans' (by norm_num)
+    have hpa : (p : ℝ) ^ a ≤ p := by
+      have h := Real.rpow_le_rpow_of_exponent_le hp1 ha
+      rwa [Real.rpow_one] at h
+    have hpapos : (0 : ℝ) < (p : ℝ) ^ a := by positivity
+    exact one_div_le_one_div_of_le hpapos hpa
+  · exact GppPrimeReciprocalTendsto.prime_reciprocal_tendsto_atTop
+
+end GppPrimeZetaDiverges
+
+#print axioms GppPrimeZetaDiverges.prime_zeta_diverges
