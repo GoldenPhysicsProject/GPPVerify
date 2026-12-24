@@ -9249,3 +9249,47 @@ theorem psi_quarter_two :
 end GppPsiConcrete
 
 #print axioms GppPsiConcrete.psi_quarter_two
+
+namespace GppPrimeCountConcrete
+
+theorem prime_count_lower :
+    ∃ N₀ : ℕ, ∀ k : ℕ,
+      (N₀ + k : ℝ) / (2 * Real.log (N₀ + k)) ≤
+        (Nat.primesLE (N₀ + k)).card := by
+  obtain ⟨N₀, hN₀⟩ := GppThetaConcrete.theta_half_three_half
+  refine ⟨max N₀ 2, ?_⟩
+  intro k
+  set m := max N₀ 2 + k with hmdef
+  obtain ⟨k₁, hk₁⟩ : ∃ k₁ : ℕ, m = N₀ + k₁ :=
+    ⟨m - N₀, by omega⟩
+  obtain ⟨hlow, -⟩ := hN₀ k₁
+  rw [← hk₁] at hlow
+  have hm2 : 2 ≤ m := by omega
+  have hlogpos : 0 < Real.log m := by
+    apply Real.log_pos
+    exact_mod_cast lt_of_lt_of_le (by norm_num) hm2
+  have htheta_le :
+      Chebyshev.theta m ≤
+        (Nat.primesLE m).card * Real.log m := by
+    rw [Chebyshev.theta_eq_sum_primesLE_log]
+    calc ∑ p ∈ Nat.primesLE m, Real.log p
+        ≤ ∑ _p ∈ Nat.primesLE m, Real.log m := by
+          apply Finset.sum_le_sum
+          intro p hp
+          apply Real.log_le_log
+            (by exact_mod_cast (Nat.mem_primesLE.1 hp).2.pos)
+          exact_mod_cast Nat.le_of_mem_primesLE hp
+      _ = (Nat.primesLE m).card * Real.log m := by
+          rw [Finset.sum_const, nsmul_eq_mul]
+  have hmain : (m : ℝ) / 2 ≤
+      (Nat.primesLE m).card * Real.log m := by
+    linarith
+  rw [div_le_iff₀ (by positivity : (0:ℝ) < 2 * Real.log m)]
+  calc (m : ℝ)
+      ≤ 2 * ((Nat.primesLE m).card * Real.log m) := by
+        linarith
+    _ = (Nat.primesLE m).card * (2 * Real.log m) := by ring
+
+end GppPrimeCountConcrete
+
+#print axioms GppPrimeCountConcrete.prime_count_lower
