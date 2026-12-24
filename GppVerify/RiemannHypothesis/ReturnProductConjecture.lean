@@ -12957,3 +12957,52 @@ theorem dyadic_reciprocal_lower (k : ℕ) :
 end GppDyadicReciprocalLower
 
 #print axioms GppDyadicReciprocalLower.dyadic_reciprocal_lower
+
+namespace GppDyadicThetaLower
+
+theorem dyadic_theta_lower (k : ℕ) :
+    (k : ℝ) * (k - 1) / 2 * Real.log 2 ≤
+      ∑ p ∈ Nat.primesLE (2 ^ k), Real.log p := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+      by_cases hk : k = 0
+      · subst hk
+        simp [Nat.primesLE]
+        exact Real.log_nonneg (by norm_num)
+      · have hk1 : 1 ≤ k := Nat.one_le_iff_ne_zero.mpr hk
+        have hsplit :
+            ∑ p ∈ Nat.primesLE (2 ^ (k + 1)), Real.log p =
+              (∑ p ∈ Nat.primesLE (2 ^ k), Real.log p) +
+                ∑ p ∈ Nat.primesLE (2 ^ (k + 1)) \
+                    Nat.primesLE (2 ^ k), Real.log p := by
+          rw [← Finset.sum_sdiff]
+          apply Nat.primesLE_mono
+          exact Nat.pow_le_pow_right (by norm_num) (by omega)
+        have hinterval :
+            Real.log (2 ^ k : ℕ) ≤
+              ∑ p ∈ Nat.primesLE (2 * 2 ^ k) \
+                  Nat.primesLE (2 ^ k), Real.log p :=
+          GppBertrandIntervalTheta.interval_theta_ge (by
+            calc (2 : ℕ) = 2 ^ 1 := rfl
+              _ ≤ 2 ^ k :=
+                  Nat.pow_le_pow_right (by norm_num) hk1)
+        have hpow : 2 ^ (k + 1) = 2 * 2 ^ k := by ring
+        rw [hsplit, hpow]
+        have hlog : Real.log ((2 ^ k : ℕ) : ℝ) =
+            k * Real.log 2 := by
+          push_cast
+          rw [Real.log_pow]
+        rw [hlog] at hinterval
+        have hgoal : ((k + 1 : ℕ) : ℝ) * ((k + 1 : ℕ) - 1) / 2 *
+              Real.log 2 =
+            (k : ℝ) * (k - 1) / 2 * Real.log 2 +
+              k * Real.log 2 := by
+          push_cast
+          ring
+        rw [hgoal]
+        exact add_le_add ih hinterval
+
+end GppDyadicThetaLower
+
+#print axioms GppDyadicThetaLower.dyadic_theta_lower
