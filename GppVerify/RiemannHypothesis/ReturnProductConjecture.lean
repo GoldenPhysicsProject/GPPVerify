@@ -242,3 +242,27 @@ end GppCountertermSlope
 
 #print axioms GppCountertermSlope.linear_counterterm_unbounded
 #print axioms GppCountertermSlope.bounded_additive_counterterm_zero
+
+namespace GppPrimeDifference
+
+theorem prime_difference_centre_zero {s : Finset ℝ} :
+    (∑ p ∈ s, Real.log p / p ^ (1/2 : ℝ)) -
+    (∑ p ∈ s, Real.log p / p ^ (1 - (1/2 : ℝ))) = 0 := by
+  norm_num
+
+theorem prime_slope_negative {s : Finset ℝ}
+    (hs : ∀ p ∈ s, 1 < p) (hne : s.Nonempty) :
+    (∑ p ∈ s, -2 * (Real.log p)^2 / Real.sqrt p) < 0 := by
+  apply Finset.sum_neg
+  · intro p hp
+    have hlog : 0 < Real.log p := Real.log_pos (hs p hp)
+    have hsqrt : 0 < Real.sqrt p := by
+      apply Real.sqrt_pos.2
+      linarith [hs p hp]
+    positivity
+  · exact hne
+
+end GppPrimeDifference
+
+#print axioms GppPrimeDifference.prime_difference_centre_zero
+#print axioms GppPrimeDifference.prime_slope_negative
