@@ -931,3 +931,119 @@ theorem exp_eq_one_iff_re_and_phase {σ C : ℂ} {L : ℝ} (hL : L ≠ 0) :
 end GppPhaseCongruence
 
 #print axioms GppPhaseCongruence.exp_eq_one_iff_re_and_phase
+
+namespace GppCentreSeparation
+
+noncomputable def slopeCoeff (p : ℝ) : ℝ :=
+  2 * (Real.log p)^2 / Real.sqrt p
+
+noncomputable def primeDifference (s : Finset ℝ) (σ : ℝ) : ℝ :=
+  ∑ p ∈ s, Real.log p *
+    (Real.exp (-σ * Real.log p) - Real.exp (-(1 - σ) * Real.log p))
+
+theorem term_eq {p σ : ℝ} (hp : 1 < p) :
+    Real.log p *
+        (Real.exp (-σ * Real.log p) -
+          Real.exp (-(1 - σ) * Real.log p)) =
+      -(2 * Real.log p / Real.sqrt p) *
+        Real.sinh ((σ - 1 / 2) * Real.log p) := by
+  have hsqrt : Real.sqrt p = Real.exp (Real.log p / 2) := by
+    rw [Real.sqrt_eq_rpow, Real.rpow_def_of_pos (by linarith)]
+    congr 1
+    ring
+  have h1 : Real.exp (-σ * Real.log p) =
+      Real.exp (-Real.log p / 2) *
+        Real.exp (-(σ - 1 / 2) * Real.log p) := by
+    rw [← Real.exp_add]
+    congr 1
+    ring
+  have h2 : Real.exp (-(1 - σ) * Real.log p) =
+      Real.exp (-Real.log p / 2) *
+        Real.exp ((σ - 1 / 2) * Real.log p) := by
+    rw [← Real.exp_add]
+    congr 1
+    ring
+  rw [h1, h2, hsqrt, Real.sinh_eq, Real.exp_neg]
+  field_simp
+  ring
+
+theorem term_le_of_half_le {p σ : ℝ} (hp : 1 < p)
+    (hσ : 1 / 2 ≤ σ) :
+    Real.log p *
+        (Real.exp (-σ * Real.log p) -
+          Real.exp (-(1 - σ) * Real.log p)) ≤
+      -slopeCoeff p * (σ - 1 / 2) := by
+  rw [term_eq hp]
+  have ha : 0 < Real.log p := Real.log_pos hp
+  have hcoeff : 0 < 2 * Real.log p / Real.sqrt p := by
+    positivity
+  have hsinh : (σ - 1 / 2) * Real.log p ≤
+      Real.sinh ((σ - 1 / 2) * Real.log p) :=
+    (Real.self_le_sinh_iff).2 (by positivity)
+  calc -(2 * Real.log p / Real.sqrt p) *
+        Real.sinh ((σ - 1 / 2) * Real.log p)
+      ≤ -(2 * Real.log p / Real.sqrt p) *
+          ((σ - 1 / 2) * Real.log p) :=
+        mul_le_mul_of_nonpos_left hsinh (by linarith)
+    _ = -slopeCoeff p * (σ - 1 / 2) := by
+        unfold slopeCoeff
+        ring
+
+theorem term_ge_of_le_half {p σ : ℝ} (hp : 1 < p)
+    (hσ : σ ≤ 1 / 2) :
+    slopeCoeff p * (1 / 2 - σ) ≤
+      Real.log p *
+        (Real.exp (-σ * Real.log p) -
+          Real.exp (-(1 - σ) * Real.log p)) := by
+  rw [term_eq hp]
+  have ha : 0 < Real.log p := Real.log_pos hp
+  have hcoeff : 0 < 2 * Real.log p / Real.sqrt p := by
+    positivity
+  have hsinh : Real.sinh ((σ - 1 / 2) * Real.log p) ≤
+      (σ - 1 / 2) * Real.log p :=
+    (Real.sinh_le_self_iff).2 (by
+      apply mul_nonpos_of_nonpos_of_nonneg <;> linarith)
+  calc slopeCoeff p * (1 / 2 - σ)
+      = -(2 * Real.log p / Real.sqrt p) *
+          ((σ - 1 / 2) * Real.log p) := by
+        unfold slopeCoeff
+        ring
+    _ ≤ -(2 * Real.log p / Real.sqrt p) *
+          Real.sinh ((σ - 1 / 2) * Real.log p) :=
+        mul_le_mul_of_nonpos_left hsinh (by linarith)
+
+theorem primeDifference_le {s : Finset ℝ} {σ : ℝ}
+    (hs : ∀ p ∈ s, 1 < p) (hσ : 1 / 2 ≤ σ) :
+    primeDifference s σ ≤
+      -(∑ p ∈ s, slopeCoeff p) * (σ - 1 / 2) := by
+  unfold primeDifference
+  calc (∑ p ∈ s, Real.log p *
+        (Real.exp (-σ * Real.log p) -
+          Real.exp (-(1 - σ) * Real.log p)))
+      ≤ ∑ p ∈ s, -slopeCoeff p * (σ - 1 / 2) :=
+        Finset.sum_le_sum fun p hp =>
+          term_le_of_half_le (hs p hp) hσ
+    _ = -(∑ p ∈ s, slopeCoeff p) * (σ - 1 / 2) := by
+        rw [← Finset.sum_mul]
+        apply Finset.sum_congr rfl
+        intro p _
+        ring
+
+theorem primeDifference_ge {s : Finset ℝ} {σ : ℝ}
+    (hs : ∀ p ∈ s, 1 < p) (hσ : σ ≤ 1 / 2) :
+    (∑ p ∈ s, slopeCoeff p) * (1 / 2 - σ) ≤
+      primeDifference s σ := by
+  unfold primeDifference
+  calc (∑ p ∈ s, slopeCoeff p) * (1 / 2 - σ)
+      = ∑ p ∈ s, slopeCoeff p * (1 / 2 - σ) := by
+        rw [Finset.sum_mul]
+    _ ≤ ∑ p ∈ s, Real.log p *
+          (Real.exp (-σ * Real.log p) -
+            Real.exp (-(1 - σ) * Real.log p)) :=
+        Finset.sum_le_sum fun p hp =>
+          term_ge_of_le_half (hs p hp) hσ
+
+end GppCentreSeparation
+
+#print axioms GppCentreSeparation.primeDifference_le
+#print axioms GppCentreSeparation.primeDifference_ge
