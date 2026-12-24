@@ -10660,3 +10660,38 @@ theorem excess_le_product {m : ℕ} :
 end GppMertensExcessInjection
 
 #print axioms GppMertensExcessInjection.excess_le_product
+
+namespace GppMertensExcessProductBound
+
+theorem product_le_double_sum {m : ℕ} :
+    (∑ pk ∈ (Nat.primesLE m ×ˢ Finset.Icc 2
+          ⌊Real.log m / Real.log 2⌋₊).filter
+            (fun pk => pk.1 ^ pk.2 ≤ m),
+        Real.log pk.1 / (pk.1 : ℝ) ^ pk.2) ≤
+      ∑ p ∈ Nat.primesLE m,
+        ∑ k ∈ Finset.Icc 2
+            ⌊Real.log m / Real.log 2⌋₊,
+          Real.log p / (p : ℝ) ^ k := by
+  calc
+    _ ≤ ∑ pk ∈ Nat.primesLE m ×ˢ Finset.Icc 2
+            ⌊Real.log m / Real.log 2⌋₊,
+          Real.log pk.1 / (pk.1 : ℝ) ^ pk.2 := by
+        apply Finset.sum_le_sum_of_subset_of_nonneg
+        · exact Finset.filter_subset _ _
+        · intro pk hpk _
+          have hpprime : pk.1.Prime :=
+            (Nat.mem_primesLE.1 (Finset.mem_product.1 hpk).1).2
+          have hlogp : 0 ≤ Real.log pk.1 :=
+            Real.log_nonneg (by exact_mod_cast hpprime.one_le)
+          positivity
+        · intro pk _
+          rfl
+    _ = ∑ p ∈ Nat.primesLE m,
+          ∑ k ∈ Finset.Icc 2
+              ⌊Real.log m / Real.log 2⌋₊,
+            Real.log p / (p : ℝ) ^ k := by
+        rw [Finset.sum_product]
+
+end GppMertensExcessProductBound
+
+#print axioms GppMertensExcessProductBound.product_le_double_sum
