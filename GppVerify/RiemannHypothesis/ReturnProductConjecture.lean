@@ -11751,3 +11751,57 @@ theorem exists_five_quarter_bound :
 end GppPrimeFiveQuarterBound
 
 #print axioms GppPrimeFiveQuarterBound.exists_five_quarter_bound
+
+namespace GppPrimeLogCubedBound
+
+theorem exists_log_cubed_bound :
+    ∃ K : ℝ, ∀ m : ℕ,
+      ∑ p ∈ Nat.primesLE m, (Real.log p) ^ 3 / p ^ 2 ≤ K := by
+  obtain ⟨K, hK⟩ := GppPrimeFiveQuarterBound.exists_five_quarter_bound
+  refine ⟨64 * |K|, fun m => ?_⟩
+  calc ∑ p ∈ Nat.primesLE m, (Real.log p) ^ 3 / p ^ 2
+      ≤ ∑ p ∈ Nat.primesLE m,
+          64 * (1 / (p : ℝ) ^ (5 / 4 : ℝ)) := by
+        apply Finset.sum_le_sum
+        intro p hp
+        have hp2 : 2 ≤ p := Nat.two_le_of_mem_primesLE hp
+        have hppos : (0 : ℝ) < p := by exact_mod_cast (by omega : 0 < p)
+        have hlognn : 0 ≤ Real.log p := by
+          apply Real.log_nonneg
+          exact_mod_cast hp2.trans' (by norm_num)
+        have hlog := GppSummableHigherPower.log_le_four_rpow_quarter hppos
+        have hquarter : ((p : ℝ) ^ (1 / 4 : ℝ)) ^ 3 =
+            (p : ℝ) ^ (3 / 4 : ℝ) := by
+          rw [← Real.rpow_natCast, ← Real.rpow_mul hppos.le]
+          norm_num
+        have hlogcube : (Real.log p) ^ 3 ≤
+            64 * (p : ℝ) ^ (3 / 4 : ℝ) := by
+          have h := pow_le_pow_left₀ hlognn hlog 3
+          rw [mul_pow, hquarter] at h
+          nlinarith
+        rw [div_le_iff₀ (by positivity : (0:ℝ) < p ^ 2)]
+        have hmul : (Real.log p) ^ 3 ≤
+            64 * (1 / (p : ℝ) ^ (5 / 4 : ℝ)) * p ^ 2 := by
+          rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity :
+            (0:ℝ) < (p : ℝ) ^ (5 / 4 : ℝ))]
+          have h1 : (Real.log p) ^ 3 * (p : ℝ) ^ (5 / 4 : ℝ) ≤
+              (64 * (p : ℝ) ^ (3 / 4 : ℝ)) *
+                (p : ℝ) ^ (5 / 4 : ℝ) :=
+            mul_le_mul_of_nonneg_right hlogcube (by positivity)
+          have h2 : (64 * (p : ℝ) ^ (3 / 4 : ℝ)) *
+                (p : ℝ) ^ (5 / 4 : ℝ) = 64 * p ^ 2 := by
+            rw [mul_assoc, ← Real.rpow_add hppos,
+              show (3 / 4 + 5 / 4 : ℝ) = 2 by norm_num,
+              Real.rpow_two]
+          linarith
+        exact hmul
+    _ = 64 * ∑ p ∈ Nat.primesLE m,
+          1 / (p : ℝ) ^ (5 / 4 : ℝ) := by
+        rw [Finset.mul_sum]
+    _ ≤ 64 * |K| := by
+        have h := hK m
+        nlinarith [le_abs_self K]
+
+end GppPrimeLogCubedBound
+
+#print axioms GppPrimeLogCubedBound.exists_log_cubed_bound
