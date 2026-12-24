@@ -11178,3 +11178,32 @@ theorem exists_excess_bound :
 end GppMertensExcessBound
 
 #print axioms GppMertensExcessBound.exists_excess_bound
+
+namespace GppMertensExcessWindow
+
+theorem exists_excess_window :
+    ∃ K : ℝ, ∀ m : ℕ,
+      0 ≤ (∑ k ∈ Finset.Icc 2
+          ⌊Real.log m / Real.log 2⌋₊,
+        ∑ p ∈ (Finset.Ioc 0
+            ⌊(m : ℝ) ^ ((1 : ℝ) / k)⌋₊).filter Nat.Prime,
+          Real.log p / (p : ℝ) ^ k) ∧
+      (∑ k ∈ Finset.Icc 2
+          ⌊Real.log m / Real.log 2⌋₊,
+        ∑ p ∈ (Finset.Ioc 0
+            ⌊(m : ℝ) ^ ((1 : ℝ) / k)⌋₊).filter Nat.Prime,
+          Real.log p / (p : ℝ) ^ k) ≤ K := by
+  obtain ⟨K, hK⟩ := GppMertensExcessBound.exists_excess_bound
+  refine ⟨K, fun m => ⟨?_, hK m⟩⟩
+  apply Finset.sum_nonneg
+  intro k _
+  apply Finset.sum_nonneg
+  intro p hp
+  have hpprime : p.Prime := (Finset.mem_filter.1 hp).2
+  exact div_nonneg
+    (Real.log_nonneg (by exact_mod_cast hpprime.one_le))
+    (by positivity)
+
+end GppMertensExcessWindow
+
+#print axioms GppMertensExcessWindow.exists_excess_window
