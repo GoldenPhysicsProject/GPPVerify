@@ -5388,3 +5388,93 @@ end GppThresholdEventual
 
 #print axioms GppThresholdEventual.tendsto_ratio_zero
 #print axioms GppThresholdEventual.exists_separation
+
+namespace GppSlopeInterval
+
+theorem slope_sum_ge_of_interval {s t : Finset ℝ} {m L d : ℝ}
+    (ht : t ⊆ s) (hm : 0 < m)
+    (hlog : ∀ p ∈ t, L ≤ Real.log p)
+    (hp : ∀ p ∈ t, p ≤ m)
+    (hpos : ∀ p ∈ s, 0 ≤ GppCentreSeparation.slopeCoeff p)
+    (hsum : d * m ≤ ∑ p ∈ t, Real.log p) :
+    2 * L * d * Real.sqrt m ≤
+      ∑ p ∈ s, GppCentreSeparation.slopeCoeff p := by
+  have hsub : ∑ p ∈ t, GppCentreSeparation.slopeCoeff p ≤
+      ∑ p ∈ s, GppCentreSeparation.slopeCoeff p :=
+    Finset.sum_le_sum_of_subset_of_nonneg ht
+      (fun p hp _ => hpos p hp)
+  have hterm : ∀ p ∈ t,
+      2 * L / Real.sqrt m * Real.log p ≤
+        GppCentreSeparation.slopeCoeff p := by
+    intro p hp
+    unfold GppCentreSeparation.slopeCoeff
+    have hsqrtpos : 0 < Real.sqrt m := Real.sqrt_pos.2 hm
+    have hsqrtp : Real.sqrt p ≤ Real.sqrt m :=
+      Real.sqrt_le_sqrt (hp p hp)
+    have hlogp : 0 ≤ Real.log p := by
+      have := hlog p hp
+      linarith [Real.log_pos (show (1:ℝ) < 2 by norm_num)]
+    by_cases hL : 0 ≤ L
+    · rw [div_mul_eq_mul_div, div_le_div_iff₀ hsqrtpos
+        (Real.sqrt_pos.2 (by
+          by_contra hcon
+          push_neg at hcon
+          have : Real.log p ≤ 0 :=
+            Real.log_nonpos (by linarith) hcon
+          linarith))]
+      nlinarith [hlog p hp, hsqrtp, hlogp, hL,
+        Real.sqrt_nonneg p, Real.sqrt_nonneg m]
+    · have hleft : 2 * L / Real.sqrt m * Real.log p ≤ 0 := by
+        apply mul_nonpos_of_nonpos_of_nonneg _ hlogp
+        apply div_nonpos_of_nonpos_of_nonneg _ hsqrtpos.le
+        linarith
+      have hright : 0 ≤ 2 * (Real.log p)^2 / Real.sqrt p := by
+        positivity
+      linarith
+  have hsumt : 2 * L / Real.sqrt m * (d * m) ≤
+      ∑ p ∈ t, GppCentreSeparation.slopeCoeff p := by
+    calc 2 * L / Real.sqrt m * (d * m)
+        ≤ 2 * L / Real.sqrt m * ∑ p ∈ t, Real.log p := by
+          by_cases hL : 0 ≤ L
+          · gcongr
+          · have hsumpos : 0 ≤ ∑ p ∈ t, Real.log p :=
+              Finset.sum_nonneg (fun p hp => by
+                have := hlog p hp
+                linarith [Real.log_pos (show (1:ℝ) < 2 by norm_num)])
+            nlinarith [hsum, hsumpos, Real.sqrt_pos.2 hm]
+      _ = ∑ p ∈ t, 2 * L / Real.sqrt m * Real.log p := by
+          rw [Finset.mul_sum]
+      _ ≤ ∑ p ∈ t, GppCentreSeparation.slopeCoeff p :=
+          Finset.sum_le_sum hterm
+  have heq : 2 * L / Real.sqrt m * (d * m) =
+      2 * L * d * Real.sqrt m := by
+    field_simp
+    rw [Real.sq_sqrt hm.le]
+    ring
+  linarith
+
+theorem separation_of_interval {s t : Finset ℝ} {m L d K : ℝ}
+    (ht : t ⊆ s) (hm : 0 < m)
+    (hlog : ∀ p ∈ t, L ≤ Real.log p)
+    (hp : ∀ p ∈ t, p ≤ m)
+    (hs : ∀ p ∈ s, 2 ≤ p)
+    (hsum : d * m ≤ ∑ p ∈ t, Real.log p)
+    (hK : K ≤ 2 * L * d) (σ : ℝ) :
+    K * Real.sqrt m * |σ - 1 / 2| ≤
+      |GppCentreSeparation.primeDifference s σ| := by
+  have hpos : ∀ p ∈ s, 0 ≤ GppCentreSeparation.slopeCoeff p := by
+    intro p hp
+    unfold GppCentreSeparation.slopeCoeff
+    positivity
+  have hslope := slope_sum_ge_of_interval ht hm hlog hp hpos hsum
+  apply GppSeparationAssembly.abs_separation hs _ _
+  · calc K * Real.sqrt m ≤ 2 * L * d * Real.sqrt m := by
+          gcongr
+          exact Real.sqrt_nonneg m
+      _ ≤ ∑ p ∈ s, GppCentreSeparation.slopeCoeff p := hslope
+  · positivity
+
+end GppSlopeInterval
+
+#print axioms GppSlopeInterval.slope_sum_ge_of_interval
+#print axioms GppSlopeInterval.separation_of_interval
