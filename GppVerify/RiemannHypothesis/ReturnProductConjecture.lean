@@ -8069,3 +8069,26 @@ theorem pntTheta_of_pntPsi
 end GppPNTPsiTheta
 
 #print axioms GppPNTPsiTheta.pntTheta_of_pntPsi
+
+namespace GppLambdaPairReindex
+
+open ArithmeticFunction
+
+theorem sum_eq_pair_sum {m : ℕ} :
+    ∑ d ∈ Finset.Ioc 0 m,
+        Λ d * (2 * Real.log d / Real.sqrt d) =
+      ∑ k ∈ Finset.Icc 1
+          ⌊Real.log m / Real.log 2⌋₊,
+        ∑ p ∈ (Finset.Ioc 0
+            ⌊(m : ℝ) ^ ((1 : ℝ) / k)⌋₊).filter Nat.Prime,
+          Λ (p ^ k) *
+            (2 * Real.log (p ^ k) /
+              Real.sqrt (p ^ k)) := by
+  rw [GppLambdaFinset.sum_eq_prime_pow_filter]
+  exact Chebyshev.sum_PrimePow_eq_sum_sum
+    (fun d => Λ d * (2 * Real.log d / Real.sqrt d))
+    (Nat.cast_nonneg m)
+
+end GppLambdaPairReindex
+
+#print axioms GppLambdaPairReindex.sum_eq_pair_sum
