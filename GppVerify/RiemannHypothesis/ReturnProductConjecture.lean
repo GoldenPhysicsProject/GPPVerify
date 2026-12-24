@@ -7693,3 +7693,40 @@ theorem exists_total_bound :
 end GppTotalExcess
 
 #print axioms GppTotalExcess.exists_total_bound
+
+namespace GppLambdaIdentification
+
+open ArithmeticFunction
+
+theorem lambda_term_prime_pow {p k : ℕ}
+    (hp : p.Prime) (hk : 0 < k) :
+    Λ (p ^ k) * (2 * Real.log (p ^ k) / Real.sqrt (p ^ k)) =
+      2 * k * (Real.log p) ^ 2 / Real.sqrt (p ^ k) := by
+  rw [ArithmeticFunction.vonMangoldt_apply_pow hk.ne',
+    ArithmeticFunction.vonMangoldt_apply_prime hp]
+  rw [Nat.cast_pow, Real.log_pow]
+  field_simp
+  ring
+
+theorem lambda_term_prime {p : ℕ} (hp : p.Prime) :
+    Λ p * (2 * Real.log p / Real.sqrt p) =
+      GppCentreSeparation.slopeCoeff p := by
+  rw [ArithmeticFunction.vonMangoldt_apply_prime hp]
+  unfold GppCentreSeparation.slopeCoeff
+  field_simp
+  ring
+
+theorem lambda_term_square {p : ℕ} (hp : p.Prime) :
+    Λ (p ^ 2) * (2 * Real.log (p ^ 2) / Real.sqrt (p ^ 2)) =
+      4 * (Real.log p) ^ 2 / p := by
+  rw [lambda_term_prime_pow hp (by norm_num)]
+  have hppos : (0 : ℝ) < p := by exact_mod_cast hp.pos
+  rw [Nat.cast_pow, Real.sqrt_sq hppos.le]
+  field_simp
+  ring
+
+end GppLambdaIdentification
+
+#print axioms GppLambdaIdentification.lambda_term_prime_pow
+#print axioms GppLambdaIdentification.lambda_term_prime
+#print axioms GppLambdaIdentification.lambda_term_square
