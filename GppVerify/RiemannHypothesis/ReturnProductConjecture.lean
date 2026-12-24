@@ -745,3 +745,75 @@ theorem threshold_100_killed :
 end GppThresholdHundred
 
 #print axioms GppThresholdHundred.threshold_100_killed
+
+namespace GppAdditiveFinal
+
+theorem additive_interval_bound_linear {C : ℝ → ℝ} {K δ : ℝ}
+    (hδ : 0 < δ)
+    (hadd : ∀ a b, C (a + b) = C a + C b)
+    (hbound : ∀ x, |x| ≤ δ → |C x| ≤ K) :
+    ∀ x, C x = x * C 1 := by
+  have hC0 : C 0 = 0 := by
+    have h := hadd 0 0
+    simp at h
+    linarith
+  have hK0 : 0 ≤ K := by
+    have h := hbound 0 (by simp [hδ.le])
+    rwa [hC0, abs_zero] at h
+  intro x
+  apply GppAdditiveChain.eq_of_forall_epsilon
+  intro ε hε
+  obtain ⟨n, hn⟩ := exists_nat_gt ((K + 1) / ε)
+  have hnR : (0 : ℝ) < n := by
+    have hpos : 0 < (K + 1) / ε := by positivity
+    exact hpos.trans hn
+  set η := min (δ / n) (ε / (|C 1| + 1)) with hηdef
+  have hη : 0 < η := by
+    rw [hηdef]
+    apply lt_min
+    · positivity
+    · positivity
+  obtain ⟨q, hq1, hq2⟩ := exists_rat_btwn (show x - η < x + η by linarith)
+  have hdiff : |x - q| < η := by
+    rw [abs_lt]
+    constructor <;> linarith
+  have hdiffδ : |x - q| ≤ δ / n :=
+    le_of_lt (lt_of_lt_of_le hdiff (min_le_left _ _))
+  have hndiff : |(n : ℝ) * (x - q)| ≤ δ := by
+    rw [abs_mul, abs_of_nonneg hnR.le]
+    have h := (le_div_iff₀ hnR).1 hdiffδ
+    nlinarith
+  have hboundn := hbound ((n : ℝ) * (x - q)) hndiff
+  rw [GppAdditiveRational.additive_nat_mul hadd n (x - q), abs_mul,
+    abs_of_nonneg hnR.le] at hboundn
+  have hCdiff_le : |C (x - q)| ≤ K / n := by
+    rw [le_div_iff₀ hnR]
+    linarith
+  have hKdiv : K / n < ε := by
+    rw [div_lt_iff₀ hnR]
+    have hK1 : K + 1 < n * ε := (div_lt_iff₀ hε).1 hn
+    nlinarith
+  have hclose : |C (x - q)| < ε := lt_of_le_of_lt hCdiff_le hKdiv
+  have hdiffε : |x - q| < ε / (|C 1| + 1) :=
+    lt_of_lt_of_le hdiff (min_le_right _ _)
+  have hqclose : |(x - q) * C 1| < ε := by
+    calc |(x - q) * C 1| = |x - q| * |C 1| := abs_mul _ _
+      _ ≤ |x - q| * (|C 1| + 1) := by
+        apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
+        linarith [abs_nonneg (C 1)]
+      _ < ε / (|C 1| + 1) * (|C 1| + 1) := by
+        apply mul_lt_mul_of_pos_right hdiffε
+        positivity
+      _ = ε := div_mul_cancel₀ ε (by positivity)
+  have hq : C (q : ℝ) = q * C 1 := by
+    let f : ℝ →+ ℝ :=
+      { toFun := C
+        map_zero' := hC0
+        map_add' := hadd }
+    have h := map_rat_smul f q (1 : ℝ)
+    simpa [f] using h
+  exact GppAdditiveLinear.additive_epsilon_step hadd hq hclose hqclose
+
+end GppAdditiveFinal
+
+#print axioms GppAdditiveFinal.additive_interval_bound_linear
