@@ -1047,3 +1047,52 @@ end GppCentreSeparation
 
 #print axioms GppCentreSeparation.primeDifference_le
 #print axioms GppCentreSeparation.primeDifference_ge
+
+namespace GppThreshold442
+
+theorem threshold_442_killed :
+    ¬ Real.log 443 + 2 * Real.sqrt 442 * Real.log 442 ≤
+      (Real.log 2 - 1 / 10) * 442 := by
+  intro h
+  have hlog450 : (6.10924 : ℝ) < Real.log 450 := by
+    have hdecomp : Real.log 450 =
+        Real.log 2 + 2 * Real.log 3 + 2 * Real.log 5 := by
+      rw [show (450 : ℝ) = 2 * 3^2 * 5^2 by norm_num,
+        Real.log_mul (by norm_num) (by norm_num),
+        Real.log_mul (by norm_num) (by norm_num),
+        Real.log_pow, Real.log_pow]
+      push_cast
+      ring
+    rw [hdecomp]
+    have h2 := Real.log_two_gt_d9
+    have h3 := Real.log_three_gt_d9
+    have h5 := Real.log_five_gt_d9
+    linarith
+  have hratio : Real.log (450 / 442 : ℝ) ≤ 8 / 442 := by
+    have hle := Real.log_le_sub_one_of_pos
+      (show (0 : ℝ) < 450 / 442 by norm_num)
+    norm_num at hle ⊢
+    linarith
+  have hlog442 : (6.09114 : ℝ) < Real.log 442 := by
+    have heq : Real.log 442 =
+        Real.log 450 - Real.log (450 / 442 : ℝ) := by
+      rw [← Real.log_div (by norm_num) (by norm_num)]
+      norm_num
+    rw [heq]
+    linarith
+  have hlog443 : Real.log 442 < Real.log 443 :=
+    Real.log_lt_log (by norm_num) (by norm_num)
+  have hsqrt : (21.023 : ℝ) < Real.sqrt 442 := by
+    rw [Real.lt_sqrt (by norm_num)]
+    norm_num
+  have hprod : (21.023 : ℝ) * 6.09114 <
+      Real.sqrt 442 * Real.log 442 :=
+    mul_lt_mul'' hsqrt hlog442 (by norm_num) (by positivity)
+  have hlog2 : Real.log 2 < (0.6931471808 : ℝ) := by
+    have h2 := Real.log_two_lt_d9
+    linarith
+  linarith
+
+end GppThreshold442
+
+#print axioms GppThreshold442.threshold_442_killed
