@@ -6036,3 +6036,116 @@ end GppAlphaCoefficient
 
 #print axioms GppAlphaCoefficient.interval_divisor_log_sum_ge_of_theta
 #print axioms GppAlphaCoefficient.separation_divisor_of_theta
+
+namespace GppThetaEventual
+
+theorem theta_eventually {c : ℝ} (hc : c < Real.log 2) :
+    ∃ N0 : ℕ, ∀ k : ℕ, c * (N0 + k) ≤ Chebyshev.theta (N0 + k) := by
+  set ε := Real.log 2 - c with hεdef
+  have hε : 0 < ε := by linarith
+  have hratio_eventually :
+      ∀ᶠ n : ℝ in atTop, (Real.log n + 2) / Real.sqrt n < ε / 3 :=
+    GppThresholdEventual.tendsto_ratio_zero.eventually
+      (gt_mem_nhds (by linarith))
+  obtain ⟨R, hR⟩ := Filter.eventually_atTop.1 hratio_eventually
+  obtain ⟨N0, hN0R, hN08⟩ :
+      ∃ N0 : ℕ, R ≤ N0 ∧ 8 ≤ N0 := by
+    obtain ⟨N0, hN0⟩ := exists_nat_gt (max R 8)
+    exact ⟨N0, le_trans (le_max_left _ _) hN0.le,
+      by exact_mod_cast le_trans (le_max_right _ _) hN0.le⟩
+  refine ⟨N0, fun k => ?_⟩
+  set m := N0 + k with hmdef
+  have hm8 : (8 : ℝ) ≤ m := by
+    have h8 : (8 : ℝ) ≤ N0 := by exact_mod_cast hN08
+    have : (N0 : ℝ) ≤ m := by exact_mod_cast Nat.le_add_right _ _
+    linarith
+  have hmpos : (0 : ℝ) < m := by linarith
+  have hratio := hR m (le_trans hN0R (by exact_mod_cast Nat.le_add_right _ _))
+  have hsqrtpos : 0 < Real.sqrt (m : ℝ) := Real.sqrt_pos.2 hmpos
+  have hlogm1 : Real.log (m + 1 : ℝ) ≤ Real.log m + 1 := by
+    have heq : Real.log (m + 1 : ℝ) =
+        Real.log m + Real.log ((m + 1) / m : ℝ) := by
+      rw [← Real.log_mul (by positivity) (by positivity)]
+      congr 1
+      field_simp
+    have hle := Real.log_le_sub_one_of_pos
+      (show (0 : ℝ) < (m + 1) / m by positivity)
+    rw [heq]
+    have hfrac : (m + 1 : ℝ) / m - 1 = 1 / m := by field_simp
+    have h1 : (1 : ℝ) / m ≤ 1 := by
+      apply one_div_le_one_div_of_le (by norm_num)
+      linarith
+    linarith
+  have hsqrt_le : Real.sqrt (m : ℝ) ≤ m := by
+    rw [Real.sqrt_le_left hmpos.le]
+    nlinarith
+  have hratio' : Real.log m + 2 < ε / 3 * Real.sqrt m := by
+    rwa [div_lt_iff₀ hsqrtpos] at hratio
+  have hthreshold : Real.log (m + 1) +
+      2 * Real.sqrt m * Real.log m ≤ (Real.log 2 - c) * m := by
+    nlinarith [hratio', hlogm1, hsqrt_le, hsqrtpos, hε,
+      Real.sqrt_nonneg (m : ℝ)]
+  have hcheb := Chebyshev.theta_ge m
+  push_cast at hcheb hthreshold ⊢
+  linarith
+
+theorem exists_alpha_coefficient {a : ℝ} (ha : a < 2 * Real.log 2) :
+    ∃ D N0 : ℕ, 0 < D ∧ ∀ k : ℕ, ∀ σ : ℝ,
+      a * (Real.log (N0 + k) - Real.log D) *
+          Real.sqrt (N0 + k) * |σ - 1 / 2| ≤
+        |GppCentreSeparation.primeDifference
+          (GppConcreteSeparation.primeRealSet (N0 + k)) σ| := by
+  set c := (a / 2 + Real.log 2) / 2 with hcdef
+  have hc : c < Real.log 2 := by linarith [Real.log_pos (show (1:ℝ) < 2 by norm_num)]
+  have hac : a < 2 * c := by linarith
+  obtain ⟨Nθ, hθ⟩ := theta_eventually hc
+  have hgap : 0 < 2 * c - a := by linarith
+  obtain ⟨D, hD⟩ := exists_nat_gt (2 * Real.log 4 / (2 * c - a))
+  have hDpos : 0 < D := by
+    by_contra hcon
+    push_neg at hcon
+    interval_cases D
+    simp at hD
+    have hlog4 : 0 < Real.log 4 := Real.log_pos (by norm_num)
+    positivity
+  have hcoeff : a ≤ 2 * (c - Real.log 4 / D) := by
+    have hDpos' : (0 : ℝ) < D := by exact_mod_cast hDpos
+    rw [div_lt_iff₀ hgap] at hD
+    rw [le_sub_iff_add_le, div_le_iff₀ hDpos']
+    nlinarith [hD, Real.log_pos (show (1:ℝ) < 4 by norm_num)]
+  refine ⟨D, max Nθ D, hDpos, fun k σ => ?_⟩
+  set m := max Nθ D + k with hmdef
+  have hmpos : 0 < m := by
+    have : 0 < max Nθ D := lt_of_lt_of_le hDpos (le_max_right _ _)
+    omega
+  have hmD : D ≤ m :=
+    le_trans (le_max_right _ _) (Nat.le_add_right _ _)
+  have htheta : c * m ≤ Chebyshev.theta m := by
+    obtain ⟨j, hj⟩ : ∃ j, m = Nθ + j :=
+      ⟨m - Nθ, by
+        have : Nθ ≤ m :=
+          le_trans (le_max_left _ _) (Nat.le_add_right _ _)
+        omega⟩
+    rw [hj]
+    exact hθ j
+  have hlogdiff : 0 ≤ Real.log m - Real.log D := by
+    have hDpos' : (0 : ℝ) < D := by exact_mod_cast hDpos
+    have hle : Real.log D ≤ Real.log m :=
+      Real.log_le_log hDpos' (by exact_mod_cast hmD)
+    linarith
+  have hsep := GppAlphaCoefficient.separation_divisor_of_theta
+    hmpos hDpos htheta σ
+  have hmul : a * (Real.log m - Real.log D) * Real.sqrt m *
+        |σ - 1 / 2| ≤
+      2 * (c - Real.log 4 / D) *
+        (Real.log m - Real.log D) * Real.sqrt m *
+        |σ - 1 / 2| := by
+    gcongr
+    · positivity
+    · exact hlogdiff
+  exact le_trans hmul hsep
+
+end GppThetaEventual
+
+#print axioms GppThetaEventual.theta_eventually
+#print axioms GppThetaEventual.exists_alpha_coefficient
