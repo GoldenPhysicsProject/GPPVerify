@@ -611,3 +611,21 @@ theorem termwise_growth {s : Finset ℝ} {N : ℝ}
 end GppChebyshevGrowth
 
 #print axioms GppChebyshevGrowth.termwise_growth
+
+namespace GppCentreBolder
+
+theorem centre_unique_zero {F : ℝ → ℝ}
+    (hanti : StrictAnti F) (hcentre : F (1 / 2) = 0)
+    {σ : ℝ} (hσ : F σ = 0) : σ = 1 / 2 := by
+  by_contra hne
+  rcases lt_or_gt_of_ne hne with h | h
+  · have := hanti h
+    rw [hcentre, hσ] at this
+    exact lt_irrefl 0 this
+  · have := hanti h
+    rw [hcentre, hσ] at this
+    exact lt_irrefl 0 this
+
+end GppCentreBolder
+
+#print axioms GppCentreBolder.centre_unique_zero
