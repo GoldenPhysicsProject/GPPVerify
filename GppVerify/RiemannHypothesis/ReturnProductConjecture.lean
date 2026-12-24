@@ -7666,3 +7666,30 @@ theorem tendsto_slope_ratio_of_pntTheta
 end GppSlopeRatio
 
 #print axioms GppSlopeRatio.tendsto_slope_ratio_of_pntTheta
+
+namespace GppTotalExcess
+
+theorem exists_total_bound :
+    ∃ K : ℝ, ∀ m : ℕ, 2 ≤ m →
+      (∑ p ∈ Nat.primesLE m, 4 * (Real.log p) ^ 2 / p) +
+        (∑ pk ∈ (Nat.primesLE m ×ˢ Finset.Icc 3
+            ⌊Real.log m / Real.log 2⌋₊).filter
+              (fun pk => pk.1 ^ pk.2 ≤ m),
+          2 * pk.2 * (Real.log pk.1) ^ 2 /
+            Real.sqrt (pk.1 ^ pk.2)) ≤
+        K * (Real.log m) ^ 2 := by
+  obtain ⟨K₀, hK₀⟩ := GppMultiplicityExcess.exists_excess_bound
+  refine ⟨K₀ + 4 * (1 + (Real.log 4 + 4)) + 1, ?_⟩
+  intro m hm
+  have hsquare := GppMertensExcess.square_excess_le
+    (m := m) (by omega)
+  have hhigher := hK₀ m hm
+  have hlogm : 0 < Real.log (m : ℝ) :=
+    Real.log_pos (by exact_mod_cast hm)
+  have hlog4 : 0 ≤ Real.log 4 := Real.log_nonneg (by norm_num)
+  nlinarith [hsquare, hhigher, hlogm, hlog4,
+    sq_nonneg (Real.log m - 1)]
+
+end GppTotalExcess
+
+#print axioms GppTotalExcess.exists_total_bound
