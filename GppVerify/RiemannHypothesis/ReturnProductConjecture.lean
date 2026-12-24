@@ -13181,3 +13181,28 @@ theorem prime_count_le (m : ℕ) :
 end GppPrimeCountExplicit
 
 #print axioms GppPrimeCountExplicit.prime_count_le
+
+namespace GppThetaExplicitUpper
+
+theorem theta_le_card_mul_log {m : ℕ} (hm : 2 ≤ m) :
+    ∑ p ∈ Nat.primesLE m, Real.log p ≤
+      m * Real.log m := by
+  have hlogm : (0 : ℝ) ≤ Real.log m :=
+    Real.log_nonneg (by exact_mod_cast hm.trans' (by norm_num))
+  calc ∑ p ∈ Nat.primesLE m, Real.log p
+      ≤ ∑ _p ∈ Nat.primesLE m, Real.log m := by
+        apply Finset.sum_le_sum
+        intro p hp
+        exact Real.log_le_log
+          (by exact_mod_cast
+            (Nat.two_le_of_mem_primesLE hp).trans' (by norm_num))
+          (by exact_mod_cast Nat.le_of_mem_primesLE hp)
+    _ = (Nat.primesLE m).card * Real.log m := by
+        rw [Finset.sum_const, nsmul_eq_mul]
+    _ ≤ m * Real.log m := by
+        apply mul_le_mul_of_nonneg_right _ hlogm
+        exact_mod_cast GppPrimeCountExplicit.prime_count_le m
+
+end GppThetaExplicitUpper
+
+#print axioms GppThetaExplicitUpper.theta_le_card_mul_log
