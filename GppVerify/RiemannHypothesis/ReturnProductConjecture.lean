@@ -12803,3 +12803,30 @@ theorem euler_square_product_le_exp_two (m : ℕ) :
 end GppEulerSquareExplicit
 
 #print axioms GppEulerSquareExplicit.euler_square_product_le_exp_two
+
+namespace GppBertrandIntervalReciprocal
+
+theorem interval_reciprocal_ge {m : ℕ} (hm : m ≠ 0) :
+    (1 : ℝ) / (2 * m) ≤
+      ∑ p ∈ Nat.primesLE (2 * m) \ Nat.primesLE m, (1 : ℝ) / p := by
+  obtain ⟨p, hpprime, hpm, hp2m⟩ :=
+    Nat.exists_prime_lt_and_le_two_mul m hm
+  have hpmem : p ∈ Nat.primesLE (2 * m) \ Nat.primesLE m := by
+    rw [Finset.mem_sdiff, Nat.mem_primesLE, Nat.mem_primesLE]
+    exact ⟨⟨hp2m, hpprime⟩, fun h => by omega⟩
+  calc (1 : ℝ) / (2 * m) ≤ 1 / (p : ℝ) := by
+        apply one_div_le_one_div_of_le (by positivity)
+        have : (p : ℝ) ≤ 2 * m := by
+          have h : (p : ℝ) ≤ ((2 * m : ℕ) : ℝ) := by
+            exact_mod_cast hp2m
+          push_cast at h
+          linarith
+        linarith
+    _ ≤ ∑ q ∈ Nat.primesLE (2 * m) \ Nat.primesLE m,
+          (1 : ℝ) / q :=
+        Finset.single_le_sum
+          (fun q _ => by positivity) hpmem
+
+end GppBertrandIntervalReciprocal
+
+#print axioms GppBertrandIntervalReciprocal.interval_reciprocal_ge
