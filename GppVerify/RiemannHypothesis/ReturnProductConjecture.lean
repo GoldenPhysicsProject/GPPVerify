@@ -9828,3 +9828,61 @@ theorem lambda_sum_tendsto_atTop :
 end GppLambdaTendsto
 
 #print axioms GppLambdaTendsto.lambda_sum_tendsto_atTop
+
+namespace GppSlopeTendsto
+
+open Filter Topology ArithmeticFunction
+
+theorem slope_tendsto_atTop :
+    Tendsto (fun m : ℕ =>
+      ∑ p ∈ Nat.primesLE m,
+        GppCentreSeparation.slopeCoeff p)
+      atTop atTop := by
+  obtain ⟨K, hK⟩ := GppLambdaSandwich.exists_sandwich
+  obtain ⟨N₀, hN₀⟩ := GppLambdaSumConcrete.lambda_sum_two_six
+  have hexcess := GppLambdaRatioDischarge.excess_ratio_tendsto_zero
+  have hsmall : ∀ᶠ m : ℕ in atTop,
+      |K| * ((Real.log m) ^ 2 /
+        (Real.sqrt m * Real.log m)) ≤ 1 := by
+    have h := (tendsto_const_nhds.mul hexcess)
+    have hlim : Tendsto
+        (fun m : ℕ => |K| * ((Real.log m) ^ 2 /
+          (Real.sqrt m * Real.log m)))
+        atTop (𝓝 0) := by simpa using h
+    exact hlim.eventually (eventually_le_nhds one_pos)
+  apply tendsto_atTop_mono' atTop _ _
+  · filter_upwards [eventually_ge_atTop (max N₀ 3), hsmall]
+      with m hm hsm
+    obtain ⟨k, hk⟩ : ∃ k : ℕ, m = N₀ + k :=
+      ⟨m - N₀, by omega⟩
+    obtain ⟨hlow, -⟩ := hN₀ k
+    rw [← hk] at hlow
+    obtain ⟨-, hup⟩ := hK m (by omega)
+    have hpos : 0 < Real.sqrt m * Real.log m := by
+      apply mul_pos (Real.sqrt_pos.2 (by exact_mod_cast (by omega : 0 < m)))
+      apply Real.log_pos
+      exact_mod_cast (by omega : 1 < m)
+    have hKle : K * (Real.log m) ^ 2 ≤
+        Real.sqrt m * Real.log m := by
+      have h1 : K * (Real.log m) ^ 2 ≤
+          |K| * (Real.log m) ^ 2 :=
+        mul_le_mul_of_nonneg_right (le_abs_self K) (sq_nonneg _)
+      have h2 : |K| * (Real.log m) ^ 2 ≤
+          Real.sqrt m * Real.log m := by
+        have := mul_le_mul_of_nonneg_right hsm hpos.le
+        rwa [one_mul, mul_div_cancel₀ _ hpos.ne'] at this
+      exact le_trans h1 h2
+    linarith
+  · have hsqrt : Tendsto
+        (fun m : ℕ => Real.sqrt m) atTop atTop :=
+      Real.tendsto_sqrt_atTop.comp
+        tendsto_natCast_atTop_atTop
+    have hlog : Tendsto
+        (fun m : ℕ => Real.log m) atTop atTop :=
+      Real.tendsto_log_atTop.comp
+        tendsto_natCast_atTop_atTop
+    exact hsqrt.atTop_mul_atTop hlog
+
+end GppSlopeTendsto
+
+#print axioms GppSlopeTendsto.slope_tendsto_atTop
