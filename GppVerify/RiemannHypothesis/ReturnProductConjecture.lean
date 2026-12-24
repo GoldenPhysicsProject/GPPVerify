@@ -335,3 +335,53 @@ theorem term_strictAnti {p : ℝ} (hp : 1 < p) :
 end GppPrimeStrictAnti
 
 #print axioms GppPrimeStrictAnti.term_strictAnti
+
+namespace GppPrimeCoeffEleven
+
+theorem log_eleven_lt : Real.log 11 < 2.42 := by
+  have h : Real.log (11^2 : ℝ) < Real.log (5^3 : ℝ) := by
+    apply Real.log_lt_log (by norm_num)
+    norm_num
+  rw [Real.log_pow, Real.log_pow] at h
+  have h5 : Real.log 5 < 1.61 := by
+    have := Real.log_five_lt_d9
+    norm_num at this ⊢
+    linarith
+  push_cast at h
+  linarith
+
+theorem log_seven_gt : (1.93 : ℝ) < Real.log 7 := by
+  have h : Real.log (2^4 * 3 : ℝ) < Real.log (7^2 : ℝ) := by
+    apply Real.log_lt_log (by norm_num)
+    norm_num
+  rw [Real.log_mul (by norm_num) (by norm_num), Real.log_pow,
+    Real.log_pow] at h
+  have h2 : (0.69 : ℝ) < Real.log 2 := by
+    have := Real.log_two_gt_d9
+    norm_num at this ⊢
+    linarith
+  have h3 : (1.09 : ℝ) < Real.log 3 := by
+    have := Real.log_three_gt_d9
+    norm_num at this ⊢
+    linarith
+  push_cast at h
+  linarith
+
+theorem coeff_eleven_lt_seven :
+    GppPrimeCoefficients.primeCoeff 11 <
+      GppPrimeCoefficients.primeCoeff 7 := by
+  have h11pos : 0 < GppPrimeCoefficients.primeCoeff 11 :=
+    GppPrimeCoefficients.primeCoeff_pos (by norm_num)
+  have h7pos : 0 < GppPrimeCoefficients.primeCoeff 7 :=
+    GppPrimeCoefficients.primeCoeff_pos (by norm_num)
+  rw [← sq_lt_sq₀ h11pos.le h7pos.le]
+  rw [GppPrimeCoeffPeak.coeff_sq (by norm_num),
+    GppPrimeCoeffPeak.coeff_sq (by norm_num)]
+  have h11 := log_eleven_lt
+  have h7 := log_seven_gt
+  have h11pos' : 0 < Real.log 11 := Real.log_pos (by norm_num)
+  nlinarith
+
+end GppPrimeCoeffEleven
+
+#print axioms GppPrimeCoeffEleven.coeff_eleven_lt_seven
