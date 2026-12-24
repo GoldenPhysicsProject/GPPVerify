@@ -9683,3 +9683,41 @@ theorem bertrand_quadruple {m : ℕ} (hm : m ≠ 0) :
 end GppBertrandQuadruple
 
 #print axioms GppBertrandQuadruple.bertrand_quadruple
+
+namespace GppBertrandPower
+
+open ArithmeticFunction
+
+theorem bertrand_power {m : ℕ} (hm : m ≠ 0) (k : ℕ) :
+    (Nat.primesLE m).card <
+      (Nat.primesLE (2 ^ (k + 1) * m)).card ∧
+    Chebyshev.theta m < Chebyshev.theta (2 ^ (k + 1) * m) ∧
+    Chebyshev.psi m < Chebyshev.psi (2 ^ (k + 1) * m) ∧
+    (∑ p ∈ Nat.primesLE m,
+      2 * Real.log p / Real.sqrt p) <
+    (∑ p ∈ Nat.primesLE (2 ^ (k + 1) * m),
+      2 * Real.log p / Real.sqrt p) ∧
+    (∑ d ∈ Finset.Ioc 0 m,
+      Λ d * (2 * Real.log d / Real.sqrt d)) <
+    ∑ d ∈ Finset.Ioc 0 (2 ^ (k + 1) * m),
+      Λ d * (2 * Real.log d / Real.sqrt d) := by
+  induction k with
+  | zero =>
+      simpa using GppBertrandWindow.bertrand_window hm
+  | succ k ih =>
+      have hstep := GppBertrandWindow.bertrand_window
+        (m := 2 ^ (k + 1) * m) (by simp [hm])
+      have hpow : 2 * (2 ^ (k + 1) * m) =
+          2 ^ (k + 1 + 1) * m := by
+        rw [pow_succ]
+        ring
+      rw [hpow] at hstep
+      exact ⟨lt_trans ih.1 hstep.1,
+        lt_trans ih.2.1 hstep.2.1,
+        lt_trans ih.2.2.1 hstep.2.2.1,
+        lt_trans ih.2.2.2.1 hstep.2.2.2.1,
+        lt_trans ih.2.2.2.2 hstep.2.2.2.2⟩
+
+end GppBertrandPower
+
+#print axioms GppBertrandPower.bertrand_power
