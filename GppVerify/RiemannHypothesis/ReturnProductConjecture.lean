@@ -9404,3 +9404,32 @@ theorem theta_lt_theta_two_mul {m : ℕ} (hm : m ≠ 0) :
 end GppBertrandTheta
 
 #print axioms GppBertrandTheta.theta_lt_theta_two_mul
+
+namespace GppBertrandPsi
+
+open ArithmeticFunction
+
+theorem psi_lt_psi_two_mul {m : ℕ} (hm : m ≠ 0) :
+    Chebyshev.psi m < Chebyshev.psi (2 * m) := by
+  obtain ⟨p, hpprime, hpm, hp2m⟩ :=
+    Nat.exists_prime_lt_and_le_two_mul m hm
+  have hfloor_m : ⌊(m : ℝ)⌋₊ = m := Nat.floor_natCast m
+  have hfloor_2m : ⌊((2 * m : ℕ) : ℝ)⌋₊ = 2 * m := by
+    exact Nat.floor_natCast _
+  rw [Chebyshev.psi, Chebyshev.psi, hfloor_m, hfloor_2m]
+  apply Finset.sum_lt_sum_of_subset _ _ _ _
+  · intro q hq
+    rw [Finset.mem_Ioc] at hq ⊢
+    omega
+  · rw [Finset.mem_Ioc]
+    omega
+  · rw [Finset.mem_Ioc]
+    omega
+  · rw [ArithmeticFunction.vonMangoldt_apply_prime hpprime]
+    exact Real.log_pos (by exact_mod_cast hpprime.one_lt)
+  · intro q _ _
+    exact ArithmeticFunction.vonMangoldt_nonneg
+
+end GppBertrandPsi
+
+#print axioms GppBertrandPsi.psi_lt_psi_two_mul
