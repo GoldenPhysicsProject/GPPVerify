@@ -1265,7 +1265,7 @@ theorem threshold_step_of_ratio {n : ℝ} (hn : 443 ≤ n)
   have hsqrt21 : (21 : ℝ) ≤ Real.sqrt n := by
     rw [Real.le_sqrt (by norm_num) hn0.le]
     nlinarith
-  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000 := by
+  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000000 := by
     apply one_div_le_one_div_of_le (by norm_num)
     nlinarith [hn, hsqrt21, hsqrt]
   have ha : (0.593 : ℝ) < Real.log 2 - 1 / 10 := by
@@ -1591,6 +1591,41 @@ end GppThresholdFifth
 #print axioms GppThresholdFifth.threshold_746_killed
 #print axioms GppThresholdFifth.threshold_747
 
+namespace GppRatioAntitone
+
+theorem ratio_le_of_le {N0 n a : ℝ} (hN0 : 8 ≤ N0) (hn : N0 ≤ n)
+    (hdatum : (Real.log N0 + 2) / Real.sqrt N0 ≤ a) :
+    (Real.log n + 2) / Real.sqrt n ≤ a := by
+  have hN0pos : 0 < N0 := by linarith
+  have hnpos : 0 < n := by linarith
+  have hexp2 : Real.exp 2 ≤ N0 := by
+    have h1 : Real.exp 1 < 2.7182818286 := Real.exp_one_lt_d9
+    have h2 : Real.exp 2 = Real.exp 1 ^ 2 := by
+      rw [← Real.exp_nat_mul]
+      norm_num
+    nlinarith [Real.exp_pos 1]
+  have hcoeff := GppPeakAssembly.coeff_antitoneOn hexp2
+    (le_trans hexp2 hn) hn
+  have hsqrt : Real.sqrt N0 ≤ Real.sqrt n :=
+    Real.sqrt_le_sqrt hn
+  have hsqrtpos : 0 < Real.sqrt N0 := Real.sqrt_pos.2 hN0pos
+  have hsqrtposn : 0 < Real.sqrt n := Real.sqrt_pos.2 hnpos
+  have hdecomp : ∀ x : ℝ, x ≠ 0 →
+      (Real.log x + 2) / Real.sqrt x =
+        GppPrimeCoefficients.primeCoeff x / 2 + 2 / Real.sqrt x := by
+    intro x hx
+    unfold GppPrimeCoefficients.primeCoeff
+    field_simp
+    ring
+  rw [hdecomp n (ne_of_gt hnpos)]
+  have hdatum' := hdatum
+  rw [hdecomp N0 (ne_of_gt hN0pos)] at hdatum'
+  have h2sqrt : 2 / Real.sqrt n ≤ 2 / Real.sqrt N0 :=
+    by gcongr
+  linarith
+
+end GppRatioAntitone
+
 namespace GppThresholdFifthAll
 
 theorem ratio_bound {n : ℝ} (hn : 747 ≤ n) :
@@ -1703,7 +1738,7 @@ theorem threshold_step {n : ℝ} (hn : 747 ≤ n)
   have hsqrt27 : (27 : ℝ) ≤ Real.sqrt n := by
     rw [Real.le_sqrt (by norm_num) hn0.le]
     nlinarith
-  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000 := by
+  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000000 := by
     apply one_div_le_one_div_of_le (by norm_num)
     nlinarith [hn, hsqrt27, hsqrt]
   have ha : (0.493 : ℝ) < Real.log 2 - 1 / 5 := by
@@ -1871,8 +1906,29 @@ end GppThresholdThreeTenths
 namespace GppThresholdThreeTenthsAll
 
 theorem ratio_bound {n : ℝ} (hn : 1393 ≤ n) :
-    (Real.log n + 2) / Real.sqrt n ≤ 34 / 100 :=
-  GppThresholdThreeTenthsAll.ratio_bound (by linarith)
+    (Real.log n + 2) / Real.sqrt n ≤ 34 / 100 := by
+  apply GppRatioAntitone.ratio_le_of_le (by norm_num) hn
+  have hlog : Real.log 1393 < 7.27240 + 0.03 := by
+    have hanchor := GppThresholdThreeTenths.log1440_upper
+    have hdiff : Real.log 1393 ≤ Real.log 1440 + 0.03 := by
+      by_cases hle : (1393 : ℝ) ≤ 1440
+      · have := Real.log_le_log (by norm_num) hle
+        linarith
+      · have heq : Real.log 1393 =
+            Real.log 1440 + Real.log (1393 / 1440 : ℝ) := by
+          rw [← Real.log_mul (by norm_num) (by norm_num)]
+          norm_num
+        have hle2 := Real.log_le_sub_one_of_pos
+          (show (0 : ℝ) < 1393 / 1440 by norm_num)
+        rw [heq]
+        norm_num at hle2 ⊢
+        linarith
+    linarith
+  have hsqrt : (37 : ℝ) ≤ Real.sqrt 1393 := by
+    rw [Real.le_sqrt (by norm_num) (by norm_num)]
+    norm_num
+  rw [div_le_iff₀ (Real.sqrt_pos.2 (by norm_num))]
+  nlinarith [hlog, hsqrt]
 
 theorem threshold_step {n : ℝ} (hn : 1393 ≤ n)
     (hthreshold : Real.log (n + 1) +
@@ -1939,7 +1995,7 @@ theorem threshold_step {n : ℝ} (hn : 1393 ≤ n)
   have hsqrt37 : (37 : ℝ) ≤ Real.sqrt n := by
     rw [Real.le_sqrt (by norm_num) hn0.le]
     nlinarith
-  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000 := by
+  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000000 := by
     apply one_div_le_one_div_of_le (by norm_num)
     nlinarith [hn, hsqrt37, hsqrt]
   have ha : (0.393 : ℝ) < Real.log 2 - 3 / 10 := by
@@ -1955,7 +2011,7 @@ theorem threshold_all (k : ℕ) :
   induction k with
   | zero =>
       norm_num
-      exact GppThresholdFifth.threshold_1393
+      exact GppThresholdThreeTenths.threshold_1393
   | succ k ih =>
       have hstep := threshold_step (n := 1393 + k)
         (by positivity) ih
@@ -2099,8 +2155,29 @@ end GppThresholdTwoFifths
 namespace GppThresholdTwoFifthsAll
 
 theorem ratio_bound {n : ℝ} (hn : 3051 ≤ n) :
-    (Real.log n + 2) / Real.sqrt n ≤ 34 / 100 :=
-  GppThresholdTwoFifthsAll.ratio_bound (by linarith)
+    (Real.log n + 2) / Real.sqrt n ≤ 29 / 100 := by
+  apply GppRatioAntitone.ratio_le_of_le (by norm_num) hn
+  have hlog : Real.log 3051 < 8.03009 + 0.03 := by
+    have hanchor := GppThresholdTwoFifths.log3072_upper
+    have hdiff : Real.log 3051 ≤ Real.log 3072 + 0.03 := by
+      by_cases hle : (3051 : ℝ) ≤ 3072
+      · have := Real.log_le_log (by norm_num) hle
+        linarith
+      · have heq : Real.log 3051 =
+            Real.log 3072 + Real.log (3051 / 3072 : ℝ) := by
+          rw [← Real.log_mul (by norm_num) (by norm_num)]
+          norm_num
+        have hle2 := Real.log_le_sub_one_of_pos
+          (show (0 : ℝ) < 3051 / 3072 by norm_num)
+        rw [heq]
+        norm_num at hle2 ⊢
+        linarith
+    linarith
+  have hsqrt : (55 : ℝ) ≤ Real.sqrt 3051 := by
+    rw [Real.le_sqrt (by norm_num) (by norm_num)]
+    norm_num
+  rw [div_le_iff₀ (Real.sqrt_pos.2 (by norm_num))]
+  nlinarith [hlog, hsqrt]
 
 theorem threshold_step {n : ℝ} (hn : 3051 ≤ n)
     (hthreshold : Real.log (n + 1) +
@@ -2167,7 +2244,7 @@ theorem threshold_step {n : ℝ} (hn : 3051 ≤ n)
   have hsqrt55 : (55 : ℝ) ≤ Real.sqrt n := by
     rw [Real.le_sqrt (by norm_num) hn0.le]
     nlinarith
-  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000 := by
+  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000000 := by
     apply one_div_le_one_div_of_le (by norm_num)
     nlinarith [hn, hsqrt55, hsqrt]
   have ha : (0.293 : ℝ) < Real.log 2 - 2 / 5 := by
@@ -2183,7 +2260,7 @@ theorem threshold_all (k : ℕ) :
   induction k with
   | zero =>
       norm_num
-      exact GppThresholdFifth.threshold_3051
+      exact GppThresholdTwoFifths.threshold_3051
   | succ k ih =>
       have hstep := threshold_step (n := 3051 + k)
         (by positivity) ih
@@ -2336,8 +2413,29 @@ end GppThresholdHalf
 namespace GppThresholdHalfAll
 
 theorem ratio_bound {n : ℝ} (hn : 8978 ≤ n) :
-    (Real.log n + 2) / Real.sqrt n ≤ 34 / 100 :=
-  GppThresholdHalfAll.ratio_bound (by linarith)
+    (Real.log n + 2) / Real.sqrt n ≤ 19 / 100 := by
+  apply GppRatioAntitone.ratio_le_of_le (by norm_num) hn
+  have hlog : Real.log 8978 < 9.10497986 + 0.03 := by
+    have hanchor := GppThresholdHalf.log9000_upper
+    have hdiff : Real.log 8978 ≤ Real.log 9000 + 0.03 := by
+      by_cases hle : (8978 : ℝ) ≤ 9000
+      · have := Real.log_le_log (by norm_num) hle
+        linarith
+      · have heq : Real.log 8978 =
+            Real.log 9000 + Real.log (8978 / 9000 : ℝ) := by
+          rw [← Real.log_mul (by norm_num) (by norm_num)]
+          norm_num
+        have hle2 := Real.log_le_sub_one_of_pos
+          (show (0 : ℝ) < 8978 / 9000 by norm_num)
+        rw [heq]
+        norm_num at hle2 ⊢
+        linarith
+    linarith
+  have hsqrt : (94 : ℝ) ≤ Real.sqrt 8978 := by
+    rw [Real.le_sqrt (by norm_num) (by norm_num)]
+    norm_num
+  rw [div_le_iff₀ (Real.sqrt_pos.2 (by norm_num))]
+  nlinarith [hlog, hsqrt]
 
 theorem threshold_step {n : ℝ} (hn : 8978 ≤ n)
     (hthreshold : Real.log (n + 1) +
@@ -2404,7 +2502,7 @@ theorem threshold_step {n : ℝ} (hn : 8978 ≤ n)
   have hsqrt94 : (94 : ℝ) ≤ Real.sqrt n := by
     rw [Real.le_sqrt (by norm_num) hn0.le]
     nlinarith
-  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000 := by
+  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000000 := by
     apply one_div_le_one_div_of_le (by norm_num)
     nlinarith [hn, hsqrt94, hsqrt]
   have ha : (0.193 : ℝ) < Real.log 2 - 1 / 2 := by
@@ -2420,7 +2518,7 @@ theorem threshold_all (k : ℕ) :
   induction k with
   | zero =>
       norm_num
-      exact GppThresholdFifth.threshold_8978
+      exact GppThresholdHalf.threshold_8978
   | succ k ih =>
       have hstep := threshold_step (n := 8978 + k)
         (by positivity) ih
@@ -2573,8 +2671,29 @@ end GppThresholdElevenTwentieths
 namespace GppThresholdElevenTwentiethsAll
 
 theorem ratio_bound {n : ℝ} (hn : 19107 ≤ n) :
-    (Real.log n + 2) / Real.sqrt n ≤ 34 / 100 :=
-  GppThresholdElevenTwentiethsAll.ratio_bound (by linarith)
+    (Real.log n + 2) / Real.sqrt n ≤ 14 / 100 := by
+  apply GppRatioAntitone.ratio_le_of_le (by norm_num) hn
+  have hlog : Real.log 19107 < 9.86266556 + 0.03 := by
+    have hanchor := GppThresholdElevenTwentieths.log19200_upper
+    have hdiff : Real.log 19107 ≤ Real.log 19200 + 0.03 := by
+      by_cases hle : (19107 : ℝ) ≤ 19200
+      · have := Real.log_le_log (by norm_num) hle
+        linarith
+      · have heq : Real.log 19107 =
+            Real.log 19200 + Real.log (19107 / 19200 : ℝ) := by
+          rw [← Real.log_mul (by norm_num) (by norm_num)]
+          norm_num
+        have hle2 := Real.log_le_sub_one_of_pos
+          (show (0 : ℝ) < 19107 / 19200 by norm_num)
+        rw [heq]
+        norm_num at hle2 ⊢
+        linarith
+    linarith
+  have hsqrt : (138 : ℝ) ≤ Real.sqrt 19107 := by
+    rw [Real.le_sqrt (by norm_num) (by norm_num)]
+    norm_num
+  rw [div_le_iff₀ (Real.sqrt_pos.2 (by norm_num))]
+  nlinarith [hlog, hsqrt]
 
 theorem threshold_step {n : ℝ} (hn : 19107 ≤ n)
     (hthreshold : Real.log (n + 1) +
@@ -2641,7 +2760,7 @@ theorem threshold_step {n : ℝ} (hn : 19107 ≤ n)
   have hsqrt138 : (138 : ℝ) ≤ Real.sqrt n := by
     rw [Real.le_sqrt (by norm_num) hn0.le]
     nlinarith
-  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000 := by
+  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000000 := by
     apply one_div_le_one_div_of_le (by norm_num)
     nlinarith [hn, hsqrt138, hsqrt]
   have ha : (0.143 : ℝ) < Real.log 2 - 11 / 20 := by
@@ -2657,7 +2776,7 @@ theorem threshold_all (k : ℕ) :
   induction k with
   | zero =>
       norm_num
-      exact GppThresholdFifth.threshold_19107
+      exact GppThresholdElevenTwentieths.threshold_19107
   | succ k ih =>
       have hstep := threshold_step (n := 19107 + k)
         (by positivity) ih
@@ -2666,7 +2785,7 @@ theorem threshold_all (k : ℕ) :
 
 theorem concrete_separation (k : ℕ) (σ : ℝ) :
     2 * Real.log 2 * (11 / 20) * Real.sqrt (19107 + k) *
-        |σ - 11 / 20| ≤
+        |σ - 1 / 2| ≤
       |GppCentreSeparation.primeDifference
         (GppConcreteSeparation.primeRealSet (19107 + k)) σ| := by
   have hs : ∀ p ∈ GppConcreteSeparation.primeRealSet (19107 + k),
@@ -2806,8 +2925,29 @@ end GppThresholdThreeFifths
 namespace GppThresholdThreeFifthsAll
 
 theorem ratio_bound {n : ℝ} (hn : 55196 ≤ n) :
-    (Real.log n + 2) / Real.sqrt n ≤ 34 / 100 :=
-  GppThresholdThreeFifthsAll.ratio_bound (by linarith)
+    (Real.log n + 2) / Real.sqrt n ≤ 9 / 100 := by
+  apply GppRatioAntitone.ratio_le_of_le (by norm_num) hn
+  have hlog : Real.log 55196 < 10.92045586 + 0.03 := by
+    have hanchor := GppThresholdThreeFifths.log55296_upper
+    have hdiff : Real.log 55196 ≤ Real.log 55296 + 0.03 := by
+      by_cases hle : (55196 : ℝ) ≤ 55296
+      · have := Real.log_le_log (by norm_num) hle
+        linarith
+      · have heq : Real.log 55196 =
+            Real.log 55296 + Real.log (55196 / 55296 : ℝ) := by
+          rw [← Real.log_mul (by norm_num) (by norm_num)]
+          norm_num
+        have hle2 := Real.log_le_sub_one_of_pos
+          (show (0 : ℝ) < 55196 / 55296 by norm_num)
+        rw [heq]
+        norm_num at hle2 ⊢
+        linarith
+    linarith
+  have hsqrt : (234 : ℝ) ≤ Real.sqrt 55196 := by
+    rw [Real.le_sqrt (by norm_num) (by norm_num)]
+    norm_num
+  rw [div_le_iff₀ (Real.sqrt_pos.2 (by norm_num))]
+  nlinarith [hlog, hsqrt]
 
 theorem threshold_step {n : ℝ} (hn : 55196 ≤ n)
     (hthreshold : Real.log (n + 1) +
@@ -2874,7 +3014,7 @@ theorem threshold_step {n : ℝ} (hn : 55196 ≤ n)
   have hsqrt234 : (234 : ℝ) ≤ Real.sqrt n := by
     rw [Real.le_sqrt (by norm_num) hn0.le]
     nlinarith
-  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000 := by
+  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000000 := by
     apply one_div_le_one_div_of_le (by norm_num)
     nlinarith [hn, hsqrt234, hsqrt]
   have ha : (0.093 : ℝ) < Real.log 2 - 3 / 5 := by
@@ -2890,7 +3030,7 @@ theorem threshold_all (k : ℕ) :
   induction k with
   | zero =>
       norm_num
-      exact GppThresholdFifth.threshold_55196
+      exact GppThresholdThreeFifths.threshold_55196
   | succ k ih =>
       have hstep := threshold_step (n := 55196 + k)
         (by positivity) ih
@@ -2899,7 +3039,7 @@ theorem threshold_all (k : ℕ) :
 
 theorem concrete_separation (k : ℕ) (σ : ℝ) :
     2 * Real.log 2 * (3 / 5) * Real.sqrt (55196 + k) *
-        |σ - 3 / 5| ≤
+        |σ - 1 / 2| ≤
       |GppCentreSeparation.primeDifference
         (GppConcreteSeparation.primeRealSet (55196 + k)) σ| := by
   have hs : ∀ p ∈ GppConcreteSeparation.primeRealSet (55196 + k),
@@ -3045,8 +3185,29 @@ end GppThresholdThirteenTwentieths
 namespace GppThresholdThirteenTwentiethsAll
 
 theorem ratio_bound {n : ℝ} (hn : 350870 ≤ n) :
-    (Real.log n + 2) / Real.sqrt n ≤ 34 / 100 :=
-  GppThresholdThirteenTwentiethsAll.ratio_bound (by linarith)
+    (Real.log n + 2) / Real.sqrt n ≤ 4 / 100 := by
+  apply GppRatioAntitone.ratio_le_of_le (by norm_num) hn
+  have hlog : Real.log 350870 < 12.76545984 + 0.03 := by
+    have hanchor := GppThresholdThirteenTwentieths.log349920_upper
+    have hdiff : Real.log 350870 ≤ Real.log 349920 + 0.03 := by
+      by_cases hle : (350870 : ℝ) ≤ 349920
+      · have := Real.log_le_log (by norm_num) hle
+        linarith
+      · have heq : Real.log 350870 =
+            Real.log 349920 + Real.log (350870 / 349920 : ℝ) := by
+          rw [← Real.log_mul (by norm_num) (by norm_num)]
+          norm_num
+        have hle2 := Real.log_le_sub_one_of_pos
+          (show (0 : ℝ) < 350870 / 349920 by norm_num)
+        rw [heq]
+        norm_num at hle2 ⊢
+        linarith
+    linarith
+  have hsqrt : (592 : ℝ) ≤ Real.sqrt 350870 := by
+    rw [Real.le_sqrt (by norm_num) (by norm_num)]
+    norm_num
+  rw [div_le_iff₀ (Real.sqrt_pos.2 (by norm_num))]
+  nlinarith [hlog, hsqrt]
 
 theorem threshold_step {n : ℝ} (hn : 350870 ≤ n)
     (hthreshold : Real.log (n + 1) +
@@ -3113,7 +3274,7 @@ theorem threshold_step {n : ℝ} (hn : 350870 ≤ n)
   have hsqrt592 : (592 : ℝ) ≤ Real.sqrt n := by
     rw [Real.le_sqrt (by norm_num) hn0.le]
     nlinarith
-  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000 := by
+  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000000 := by
     apply one_div_le_one_div_of_le (by norm_num)
     nlinarith [hn, hsqrt592, hsqrt]
   have ha : (0.043 : ℝ) < Real.log 2 - 13 / 20 := by
@@ -3129,7 +3290,7 @@ theorem threshold_all (k : ℕ) :
   induction k with
   | zero =>
       norm_num
-      exact GppThresholdFifth.threshold_350870
+      exact GppThresholdThirteenTwentieths.threshold_350870
   | succ k ih =>
       have hstep := threshold_step (n := 350870 + k)
         (by positivity) ih
@@ -3138,7 +3299,7 @@ theorem threshold_all (k : ℕ) :
 
 theorem concrete_separation (k : ℕ) (σ : ℝ) :
     2 * Real.log 2 * (13 / 20) * Real.sqrt (350870 + k) *
-        |σ - 13 / 20| ≤
+        |σ - 1 / 2| ≤
       |GppCentreSeparation.primeDifference
         (GppConcreteSeparation.primeRealSet (350870 + k)) σ| := by
   have hs : ∀ p ∈ GppConcreteSeparation.primeRealSet (350870 + k),
@@ -3281,8 +3442,29 @@ end GppThresholdTwoThirds
 namespace GppThresholdTwoThirdsAll
 
 theorem ratio_bound {n : ℝ} (hn : 1105733 ≤ n) :
-    (Real.log n + 2) / Real.sqrt n ≤ 34 / 100 :=
-  GppThresholdTwoThirdsAll.ratio_bound (by linarith)
+    (Real.log n + 2) / Real.sqrt n ≤ 25 / 1000 := by
+  apply GppRatioAntitone.ratio_le_of_le (by norm_num) hn
+  have hlog : Real.log 1105733 < 13.91618813 + 0.03 := by
+    have hanchor := GppThresholdTwoThirds.log1105920_upper
+    have hdiff : Real.log 1105733 ≤ Real.log 1105920 + 0.03 := by
+      by_cases hle : (1105733 : ℝ) ≤ 1105920
+      · have := Real.log_le_log (by norm_num) hle
+        linarith
+      · have heq : Real.log 1105733 =
+            Real.log 1105920 + Real.log (1105733 / 1105920 : ℝ) := by
+          rw [← Real.log_mul (by norm_num) (by norm_num)]
+          norm_num
+        have hle2 := Real.log_le_sub_one_of_pos
+          (show (0 : ℝ) < 1105733 / 1105920 by norm_num)
+        rw [heq]
+        norm_num at hle2 ⊢
+        linarith
+    linarith
+  have hsqrt : (1051 : ℝ) ≤ Real.sqrt 1105733 := by
+    rw [Real.le_sqrt (by norm_num) (by norm_num)]
+    norm_num
+  rw [div_le_iff₀ (Real.sqrt_pos.2 (by norm_num))]
+  nlinarith [hlog, hsqrt]
 
 theorem threshold_step {n : ℝ} (hn : 1105733 ≤ n)
     (hthreshold : Real.log (n + 1) +
@@ -3349,7 +3531,7 @@ theorem threshold_step {n : ℝ} (hn : 1105733 ≤ n)
   have hsqrt1051 : (1051 : ℝ) ≤ Real.sqrt n := by
     rw [Real.le_sqrt (by norm_num) hn0.le]
     nlinarith
-  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000 := by
+  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000000 := by
     apply one_div_le_one_div_of_le (by norm_num)
     nlinarith [hn, hsqrt1051, hsqrt]
   have ha : (0.026 : ℝ) < Real.log 2 - 2 / 3 := by
@@ -3365,7 +3547,7 @@ theorem threshold_all (k : ℕ) :
   induction k with
   | zero =>
       norm_num
-      exact GppThresholdFifth.threshold_1105733
+      exact GppThresholdTwoThirds.threshold_1105733
   | succ k ih =>
       have hstep := threshold_step (n := 1105733 + k)
         (by positivity) ih
@@ -3374,7 +3556,7 @@ theorem threshold_all (k : ℕ) :
 
 theorem concrete_separation (k : ℕ) (σ : ℝ) :
     2 * Real.log 2 * (2 / 3) * Real.sqrt (1105733 + k) *
-        |σ - 2 / 3| ≤
+        |σ - 1 / 2| ≤
       |GppCentreSeparation.primeDifference
         (GppConcreteSeparation.primeRealSet (1105733 + k)) σ| := by
   have hs : ∀ p ∈ GppConcreteSeparation.primeRealSet (1105733 + k),
@@ -3520,8 +3702,29 @@ end GppThresholdSixtySevenHundredths
 namespace GppThresholdSixtySevenHundredthsAll
 
 theorem ratio_bound {n : ℝ} (hn : 1512853 ≤ n) :
-    (Real.log n + 2) / Real.sqrt n ≤ 34 / 100 :=
-  GppThresholdSixtySevenHundredthsAll.ratio_bound (by linarith)
+    (Real.log n + 2) / Real.sqrt n ≤ 22 / 1000 := by
+  apply GppRatioAntitone.ratio_le_of_le (by norm_num) hn
+  have hlog : Real.log 1512853 < 14.23339819 + 0.03 := by
+    have hanchor := GppThresholdSixtySevenHundredths.log1518750_upper
+    have hdiff : Real.log 1512853 ≤ Real.log 1518750 + 0.03 := by
+      by_cases hle : (1512853 : ℝ) ≤ 1518750
+      · have := Real.log_le_log (by norm_num) hle
+        linarith
+      · have heq : Real.log 1512853 =
+            Real.log 1518750 + Real.log (1512853 / 1518750 : ℝ) := by
+          rw [← Real.log_mul (by norm_num) (by norm_num)]
+          norm_num
+        have hle2 := Real.log_le_sub_one_of_pos
+          (show (0 : ℝ) < 1512853 / 1518750 by norm_num)
+        rw [heq]
+        norm_num at hle2 ⊢
+        linarith
+    linarith
+  have hsqrt : (1229 : ℝ) ≤ Real.sqrt 1512853 := by
+    rw [Real.le_sqrt (by norm_num) (by norm_num)]
+    norm_num
+  rw [div_le_iff₀ (Real.sqrt_pos.2 (by norm_num))]
+  nlinarith [hlog, hsqrt]
 
 theorem threshold_step {n : ℝ} (hn : 1512853 ≤ n)
     (hthreshold : Real.log (n + 1) +
@@ -3588,7 +3791,7 @@ theorem threshold_step {n : ℝ} (hn : 1512853 ≤ n)
   have hsqrt1229 : (1229 : ℝ) ≤ Real.sqrt n := by
     rw [Real.le_sqrt (by norm_num) hn0.le]
     nlinarith
-  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000 := by
+  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000000 := by
     apply one_div_le_one_div_of_le (by norm_num)
     nlinarith [hn, hsqrt1229, hsqrt]
   have ha : (0.023 : ℝ) < Real.log 2 - 67 / 100 := by
@@ -3604,7 +3807,7 @@ theorem threshold_all (k : ℕ) :
   induction k with
   | zero =>
       norm_num
-      exact GppThresholdFifth.threshold_1512853
+      exact GppThresholdSixtySevenHundredths.threshold_1512853
   | succ k ih =>
       have hstep := threshold_step (n := 1512853 + k)
         (by positivity) ih
@@ -3613,7 +3816,7 @@ theorem threshold_all (k : ℕ) :
 
 theorem concrete_separation (k : ℕ) (σ : ℝ) :
     2 * Real.log 2 * (67 / 100) * Real.sqrt (1512853 + k) *
-        |σ - 67 / 100| ≤
+        |σ - 1 / 2| ≤
       |GppCentreSeparation.primeDifference
         (GppConcreteSeparation.primeRealSet (1512853 + k)) σ| := by
   have hs : ∀ p ∈ GppConcreteSeparation.primeRealSet (1512853 + k),
@@ -3759,8 +3962,29 @@ end GppThresholdTwentySevenFortieths
 namespace GppThresholdTwentySevenFortiethsAll
 
 theorem ratio_bound {n : ℝ} (hn : 2659915 ≤ n) :
-    (Real.log n + 2) / Real.sqrt n ≤ 34 / 100 :=
-  GppThresholdTwentySevenFortiethsAll.ratio_bound (by linarith)
+    (Real.log n + 2) / Real.sqrt n ≤ 17 / 1000 := by
+  apply GppRatioAntitone.ratio_le_of_le (by norm_num) hn
+  have hlog : Real.log 2659915 < 14.76794034 + 0.03 := by
+    have hanchor := GppThresholdTwentySevenFortieths.log2592000_upper
+    have hdiff : Real.log 2659915 ≤ Real.log 2592000 + 0.03 := by
+      by_cases hle : (2659915 : ℝ) ≤ 2592000
+      · have := Real.log_le_log (by norm_num) hle
+        linarith
+      · have heq : Real.log 2659915 =
+            Real.log 2592000 + Real.log (2659915 / 2592000 : ℝ) := by
+          rw [← Real.log_mul (by norm_num) (by norm_num)]
+          norm_num
+        have hle2 := Real.log_le_sub_one_of_pos
+          (show (0 : ℝ) < 2659915 / 2592000 by norm_num)
+        rw [heq]
+        norm_num at hle2 ⊢
+        linarith
+    linarith
+  have hsqrt : (1630 : ℝ) ≤ Real.sqrt 2659915 := by
+    rw [Real.le_sqrt (by norm_num) (by norm_num)]
+    norm_num
+  rw [div_le_iff₀ (Real.sqrt_pos.2 (by norm_num))]
+  nlinarith [hlog, hsqrt]
 
 theorem threshold_step {n : ℝ} (hn : 2659915 ≤ n)
     (hthreshold : Real.log (n + 1) +
@@ -3827,7 +4051,7 @@ theorem threshold_step {n : ℝ} (hn : 2659915 ≤ n)
   have hsqrt1630 : (1630 : ℝ) ≤ Real.sqrt n := by
     rw [Real.le_sqrt (by norm_num) hn0.le]
     nlinarith
-  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000 := by
+  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000000 := by
     apply one_div_le_one_div_of_le (by norm_num)
     nlinarith [hn, hsqrt1630, hsqrt]
   have ha : (0.018 : ℝ) < Real.log 2 - 27 / 40 := by
@@ -3843,7 +4067,7 @@ theorem threshold_all (k : ℕ) :
   induction k with
   | zero =>
       norm_num
-      exact GppThresholdFifth.threshold_2659915
+      exact GppThresholdTwentySevenFortieths.threshold_2659915
   | succ k ih =>
       have hstep := threshold_step (n := 2659915 + k)
         (by positivity) ih
@@ -3852,7 +4076,7 @@ theorem threshold_all (k : ℕ) :
 
 theorem concrete_separation (k : ℕ) (σ : ℝ) :
     2 * Real.log 2 * (27 / 40) * Real.sqrt (2659915 + k) *
-        |σ - 27 / 40| ≤
+        |σ - 1 / 2| ≤
       |GppCentreSeparation.primeDifference
         (GppConcreteSeparation.primeRealSet (2659915 + k)) σ| := by
   have hs : ∀ p ∈ GppConcreteSeparation.primeRealSet (2659915 + k),
@@ -3998,8 +4222,29 @@ end GppThresholdSixtyEightHundredths
 namespace GppThresholdSixtyEightHundredthsAll
 
 theorem ratio_bound {n : ℝ} (hn : 5588116 ≤ n) :
-    (Real.log n + 2) / Real.sqrt n ≤ 34 / 100 :=
-  GppThresholdSixtyEightHundredthsAll.ratio_bound (by linarith)
+    (Real.log n + 2) / Real.sqrt n ≤ 12 / 1000 := by
+  apply GppRatioAntitone.ratio_le_of_le (by norm_num) hn
+  have hlog : Real.log 5588116 < 15.53804856 + 0.03 := by
+    have hanchor := GppThresholdSixtyEightHundredths.log5598720_upper
+    have hdiff : Real.log 5588116 ≤ Real.log 5598720 + 0.03 := by
+      by_cases hle : (5588116 : ℝ) ≤ 5598720
+      · have := Real.log_le_log (by norm_num) hle
+        linarith
+      · have heq : Real.log 5588116 =
+            Real.log 5598720 + Real.log (5588116 / 5598720 : ℝ) := by
+          rw [← Real.log_mul (by norm_num) (by norm_num)]
+          norm_num
+        have hle2 := Real.log_le_sub_one_of_pos
+          (show (0 : ℝ) < 5588116 / 5598720 by norm_num)
+        rw [heq]
+        norm_num at hle2 ⊢
+        linarith
+    linarith
+  have hsqrt : (2363 : ℝ) ≤ Real.sqrt 5588116 := by
+    rw [Real.le_sqrt (by norm_num) (by norm_num)]
+    norm_num
+  rw [div_le_iff₀ (Real.sqrt_pos.2 (by norm_num))]
+  nlinarith [hlog, hsqrt]
 
 theorem threshold_step {n : ℝ} (hn : 5588116 ≤ n)
     (hthreshold : Real.log (n + 1) +
@@ -4066,7 +4311,7 @@ theorem threshold_step {n : ℝ} (hn : 5588116 ≤ n)
   have hsqrt2363 : (2363 : ℝ) ≤ Real.sqrt n := by
     rw [Real.le_sqrt (by norm_num) hn0.le]
     nlinarith
-  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000 := by
+  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000000 := by
     apply one_div_le_one_div_of_le (by norm_num)
     nlinarith [hn, hsqrt2363, hsqrt]
   have ha : (0.013 : ℝ) < Real.log 2 - 68 / 100 := by
@@ -4082,7 +4327,7 @@ theorem threshold_all (k : ℕ) :
   induction k with
   | zero =>
       norm_num
-      exact GppThresholdFifth.threshold_5588116
+      exact GppThresholdSixtyEightHundredths.threshold_5588116
   | succ k ih =>
       have hstep := threshold_step (n := 5588116 + k)
         (by positivity) ih
@@ -4091,7 +4336,7 @@ theorem threshold_all (k : ℕ) :
 
 theorem concrete_separation (k : ℕ) (σ : ℝ) :
     2 * Real.log 2 * (68 / 100) * Real.sqrt (5588116 + k) *
-        |σ - 68 / 100| ≤
+        |σ - 1 / 2| ≤
       |GppCentreSeparation.primeDifference
         (GppConcreteSeparation.primeRealSet (5588116 + k)) σ| := by
   have hs : ∀ p ∈ GppConcreteSeparation.primeRealSet (5588116 + k),
@@ -4237,8 +4482,29 @@ end GppThresholdOneHundredThirtySevenTwoHundredths
 namespace GppThresholdOneHundredThirtySevenTwoHundredthsAll
 
 theorem ratio_bound {n : ℝ} (hn : 16668023 ≤ n) :
-    (Real.log n + 2) / Real.sqrt n ≤ 34 / 100 :=
-  GppThresholdOneHundredThirtySevenTwoHundredthsAll.ratio_bound (by linarith)
+    (Real.log n + 2) / Real.sqrt n ≤ 7 / 1000 := by
+  apply GppRatioAntitone.ratio_le_of_le (by norm_num) hn
+  have hlog : Real.log 16668023 < 16.63666085 + 0.03 := by
+    have hanchor := GppThresholdOneHundredThirtySevenTwoHundredths.log16796160_upper
+    have hdiff : Real.log 16668023 ≤ Real.log 16796160 + 0.03 := by
+      by_cases hle : (16668023 : ℝ) ≤ 16796160
+      · have := Real.log_le_log (by norm_num) hle
+        linarith
+      · have heq : Real.log 16668023 =
+            Real.log 16796160 + Real.log (16668023 / 16796160 : ℝ) := by
+          rw [← Real.log_mul (by norm_num) (by norm_num)]
+          norm_num
+        have hle2 := Real.log_le_sub_one_of_pos
+          (show (0 : ℝ) < 16668023 / 16796160 by norm_num)
+        rw [heq]
+        norm_num at hle2 ⊢
+        linarith
+    linarith
+  have hsqrt : (4082 : ℝ) ≤ Real.sqrt 16668023 := by
+    rw [Real.le_sqrt (by norm_num) (by norm_num)]
+    norm_num
+  rw [div_le_iff₀ (Real.sqrt_pos.2 (by norm_num))]
+  nlinarith [hlog, hsqrt]
 
 theorem threshold_step {n : ℝ} (hn : 16668023 ≤ n)
     (hthreshold : Real.log (n + 1) +
@@ -4305,7 +4571,7 @@ theorem threshold_step {n : ℝ} (hn : 16668023 ≤ n)
   have hsqrt4082 : (4082 : ℝ) ≤ Real.sqrt n := by
     rw [Real.le_sqrt (by norm_num) hn0.le]
     nlinarith
-  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000 := by
+  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000000 := by
     apply one_div_le_one_div_of_le (by norm_num)
     nlinarith [hn, hsqrt4082, hsqrt]
   have ha : (0.008 : ℝ) < Real.log 2 - 137 / 200 := by
@@ -4321,7 +4587,7 @@ theorem threshold_all (k : ℕ) :
   induction k with
   | zero =>
       norm_num
-      exact GppThresholdFifth.threshold_16668023
+      exact GppThresholdOneHundredThirtySevenTwoHundredths.threshold_16668023
   | succ k ih =>
       have hstep := threshold_step (n := 16668023 + k)
         (by positivity) ih
@@ -4330,7 +4596,7 @@ theorem threshold_all (k : ℕ) :
 
 theorem concrete_separation (k : ℕ) (σ : ℝ) :
     2 * Real.log 2 * (137 / 200) * Real.sqrt (16668023 + k) *
-        |σ - 137 / 200| ≤
+        |σ - 1 / 2| ≤
       |GppCentreSeparation.primeDifference
         (GppConcreteSeparation.primeRealSet (16668023 + k)) σ| := by
   have hs : ∀ p ∈ GppConcreteSeparation.primeRealSet (16668023 + k),
@@ -4475,8 +4741,29 @@ end GppThresholdSixtyNineHundredths
 namespace GppThresholdSixtyNineHundredthsAll
 
 theorem ratio_bound {n : ℝ} (hn : 142350080 ≤ n) :
-    (Real.log n + 2) / Real.sqrt n ≤ 34 / 100 :=
-  GppThresholdSixtyNineHundredthsAll.ratio_bound (by linarith)
+    (Real.log n + 2) / Real.sqrt n ≤ 25 / 10000 := by
+  apply GppRatioAntitone.ratio_le_of_le (by norm_num) hn
+  have hlog : Real.log 142350080 < 18.76934691 + 0.03 := by
+    have hanchor := GppThresholdSixtyNineHundredths.log141717600_upper
+    have hdiff : Real.log 142350080 ≤ Real.log 141717600 + 0.03 := by
+      by_cases hle : (142350080 : ℝ) ≤ 141717600
+      · have := Real.log_le_log (by norm_num) hle
+        linarith
+      · have heq : Real.log 142350080 =
+            Real.log 141717600 + Real.log (142350080 / 141717600 : ℝ) := by
+          rw [← Real.log_mul (by norm_num) (by norm_num)]
+          norm_num
+        have hle2 := Real.log_le_sub_one_of_pos
+          (show (0 : ℝ) < 142350080 / 141717600 by norm_num)
+        rw [heq]
+        norm_num at hle2 ⊢
+        linarith
+    linarith
+  have hsqrt : (11931 : ℝ) ≤ Real.sqrt 142350080 := by
+    rw [Real.le_sqrt (by norm_num) (by norm_num)]
+    norm_num
+  rw [div_le_iff₀ (Real.sqrt_pos.2 (by norm_num))]
+  nlinarith [hlog, hsqrt]
 
 theorem threshold_step {n : ℝ} (hn : 142350080 ≤ n)
     (hthreshold : Real.log (n + 1) +
@@ -4543,7 +4830,7 @@ theorem threshold_step {n : ℝ} (hn : 142350080 ≤ n)
   have hsqrt11931 : (11931 : ℝ) ≤ Real.sqrt n := by
     rw [Real.le_sqrt (by norm_num) hn0.le]
     nlinarith
-  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000 := by
+  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000000 := by
     apply one_div_le_one_div_of_le (by norm_num)
     nlinarith [hn, hsqrt11931, hsqrt]
   have ha : (0.003 : ℝ) < Real.log 2 - 69 / 100 := by
@@ -4559,7 +4846,7 @@ theorem threshold_all (k : ℕ) :
   induction k with
   | zero =>
       norm_num
-      exact GppThresholdFifth.threshold_142350080
+      exact GppThresholdSixtyNineHundredths.threshold_142350080
   | succ k ih =>
       have hstep := threshold_step (n := 142350080 + k)
         (by positivity) ih
@@ -4568,7 +4855,7 @@ theorem threshold_all (k : ℕ) :
 
 theorem concrete_separation (k : ℕ) (σ : ℝ) :
     2 * Real.log 2 * (69 / 100) * Real.sqrt (142350080 + k) *
-        |σ - 69 / 100| ≤
+        |σ - 1 / 2| ≤
       |GppCentreSeparation.primeDifference
         (GppConcreteSeparation.primeRealSet (142350080 + k)) σ| := by
   have hs : ∀ p ∈ GppConcreteSeparation.primeRealSet (142350080 + k),
