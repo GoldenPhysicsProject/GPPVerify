@@ -5824,3 +5824,54 @@ end GppThetaIntervalDivisor
 
 #print axioms GppThetaIntervalDivisor.interval_divisor_log_sum_ge
 #print axioms GppThetaIntervalDivisor.separation_divisor
+
+namespace GppCoefficientLimit
+
+theorem exists_coefficient {a : ℝ} (ha : a < 69 / 50) :
+    ∃ D N0 : ℕ, 0 < D ∧ ∀ k : ℕ, ∀ σ : ℝ,
+      a * (Real.log (N0 + k) - Real.log D) *
+          Real.sqrt (N0 + k) * |σ - 1 / 2| ≤
+        |GppCentreSeparation.primeDifference
+          (GppConcreteSeparation.primeRealSet (N0 + k)) σ| := by
+  have hgap : 0 < 69 / 50 - a := by linarith
+  obtain ⟨D, hD⟩ := exists_nat_gt
+    (2 * Real.log 4 / (69 / 50 - a))
+  have hDpos : 0 < D := by
+    by_contra hcon
+    push_neg at hcon
+    interval_cases D
+    simp at hD
+    have hlog4 : 0 < Real.log 4 :=
+      Real.log_pos (by norm_num)
+    positivity
+  have hcoeff : a ≤ 2 * (69 / 100 - Real.log 4 / D) := by
+    have hDpos' : (0 : ℝ) < D := by exact_mod_cast hDpos
+    rw [div_lt_iff₀ hgap] at hD
+    rw [le_sub_iff_add_le]
+    rw [div_le_iff₀ hDpos']
+    nlinarith [hD, Real.log_pos (show (1:ℝ) < 4 by norm_num)]
+  refine ⟨D, max 142350080 D, hDpos, fun k σ => ?_⟩
+  set m := max 142350080 D + k with hmdef
+  have hm : 142350080 ≤ m :=
+    le_trans (le_max_left _ _) (Nat.le_add_right _ _)
+  have hmD : D ≤ m :=
+    le_trans (le_max_right _ _) (Nat.le_add_right _ _)
+  have hlogdiff : 0 ≤ Real.log m - Real.log D := by
+    have hDpos' : (0 : ℝ) < D := by exact_mod_cast hDpos
+    have hle : Real.log D ≤ Real.log m :=
+      Real.log_le_log hDpos' (by exact_mod_cast hmD)
+    linarith
+  have hsep := GppThetaIntervalDivisor.separation_divisor hm hDpos σ
+  have hmul : a * (Real.log m - Real.log D) * Real.sqrt m *
+        |σ - 1 / 2| ≤
+      2 * (69 / 100 - Real.log 4 / D) *
+        (Real.log m - Real.log D) * Real.sqrt m *
+        |σ - 1 / 2| := by
+    gcongr
+    · positivity
+    · exact hlogdiff
+  exact le_trans hmul hsep
+
+end GppCoefficientLimit
+
+#print axioms GppCoefficientLimit.exists_coefficient
