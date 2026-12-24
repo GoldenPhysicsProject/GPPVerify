@@ -575,3 +575,27 @@ theorem coeff_antitoneOn :
 end GppPeakAssembly
 
 #print axioms GppPeakAssembly.coeff_antitoneOn
+
+namespace GppAdditiveChain
+
+theorem eq_of_forall_epsilon {C : ℝ → ℝ} {x : ℝ}
+    (h : ∀ ε > 0, |C x - x * C 1| < 2 * ε) :
+    C x = x * C 1 := by
+  by_contra hne
+  have hpos : 0 < |C x - x * C 1| := by
+    apply abs_pos.2
+    exact sub_ne_zero.2 hne
+  have := h (|C x - x * C 1| / 3) (by positivity)
+  linarith
+
+theorem additive_interval_chain_statement {C : ℝ → ℝ} {K δ : ℝ}
+    (hadd : ∀ a b, C (a + b) = C a + C b)
+    (hbound : ∀ x, |x| ≤ δ → |C x| ≤ K)
+    (hε : ∀ x, ∀ ε > 0, |C x - x * C 1| < 2 * ε) :
+    ∀ x, C x = x * C 1 := by
+  intro x
+  exact eq_of_forall_epsilon (hε x)
+
+end GppAdditiveChain
+
+#print axioms GppAdditiveChain.additive_interval_chain_statement
