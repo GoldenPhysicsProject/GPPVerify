@@ -288,3 +288,22 @@ theorem coeff_sq {p : ℝ} (hp : 0 < p) :
 end GppPrimeCoeffPeak
 
 #print axioms GppPrimeCoeffPeak.coeff_sq
+
+namespace GppBoundedFinite
+
+theorem finite_bounded_not_linear :
+    ¬ ∀ C : ℝ → ℝ, (∃ K, ∀ x ∈ ({0, 1} : Finset ℝ), |C x| ≤ K) →
+      ∃ k, ∀ x, C x = k * x := by
+  intro h
+  obtain ⟨k, hk⟩ := h (fun x => x^2) ⟨1, by
+    intro x hx
+    simp at hx
+    rcases hx with rfl | rfl <;> norm_num⟩
+  have h1 := hk 1
+  have h2 := hk 2
+  norm_num at h1 h2
+  linarith
+
+end GppBoundedFinite
+
+#print axioms GppBoundedFinite.finite_bounded_not_linear
