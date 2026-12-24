@@ -10110,3 +10110,22 @@ theorem lambda_div_slope_tendsto_one :
 end GppLambdaSlopeRatio
 
 #print axioms GppLambdaSlopeRatio.lambda_div_slope_tendsto_one
+
+namespace GppSlopeLambdaRatio
+
+open Filter Topology ArithmeticFunction
+
+theorem slope_div_lambda_tendsto_one :
+    Tendsto (fun m : ℕ =>
+      (∑ p ∈ Nat.primesLE m,
+        GppCentreSeparation.slopeCoeff p) /
+      ∑ d ∈ Finset.Ioc 0 m,
+        Λ d * (2 * Real.log d / Real.sqrt d))
+      atTop (𝓝 1) := by
+  have h := GppLambdaSlopeRatio.lambda_div_slope_tendsto_one.inv₀
+    (by norm_num : (1 : ℝ) ≠ 0)
+  simpa [div_eq_mul_inv, mul_comm] using h
+
+end GppSlopeLambdaRatio
+
+#print axioms GppSlopeLambdaRatio.slope_div_lambda_tendsto_one
