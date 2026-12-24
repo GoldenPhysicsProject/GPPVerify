@@ -693,3 +693,25 @@ theorem slope_growth {s : Finset ℝ} {N : ℝ}
 end GppSlopeGrowth
 
 #print axioms GppSlopeGrowth.slope_growth
+
+namespace GppComplexShift
+
+theorem complex_shift_re {σ : ℂ} {L θ : ℝ} (hL : L ≠ 0)
+    (h : ‖Complex.exp (((1 - 2 * (σ - θ)) * L : ℂ))‖ = 1) :
+    σ.re = 1 / 2 + θ := by
+  rw [Complex.norm_exp] at h
+  have hre : (((1 - 2 * (σ - θ)) * L : ℂ)).re =
+      (1 - 2 * (σ.re - θ)) * L := by
+    simp [Complex.mul_re]
+    ring
+  rw [hre] at h
+  have : (1 - 2 * (σ.re - θ)) * L = 0 := by
+    have h2 := Real.exp_eq_one_iff.1 h
+    exact h2
+  rcases mul_eq_zero.1 this with h1 | h1
+  · linarith
+  · exact absurd h1 hL
+
+end GppComplexShift
+
+#print axioms GppComplexShift.complex_shift_re
