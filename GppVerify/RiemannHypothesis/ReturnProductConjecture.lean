@@ -2701,3 +2701,104 @@ end GppThresholdElevenTwentiethsAll
 
 #print axioms GppThresholdElevenTwentiethsAll.threshold_all
 #print axioms GppThresholdElevenTwentiethsAll.concrete_separation
+
+namespace GppThresholdThreeFifths
+
+theorem log55296_lower : (10.92045585 : ℝ) < Real.log 55296 := by
+  have hdecomp : Real.log 55296 =
+      11 * Real.log 2 + 3 * Real.log 3 := by
+    rw [show (55296 : ℝ) = 2^11 * 3^3 by norm_num,
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_pow, Real.log_pow]
+    push_cast
+    ring
+  rw [hdecomp]
+  have h2 := Real.log_two_gt_d9
+  have h3 := Real.log_three_gt_d9
+  linarith
+
+theorem log55296_upper : Real.log 55296 < (10.92045586 : ℝ) := by
+  have hdecomp : Real.log 55296 =
+      11 * Real.log 2 + 3 * Real.log 3 := by
+    rw [show (55296 : ℝ) = 2^11 * 3^3 by norm_num,
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_pow, Real.log_pow]
+    push_cast
+    ring
+  rw [hdecomp]
+  have h2 := Real.log_two_lt_d9
+  have h3 := Real.log_three_lt_d9
+  linarith
+
+theorem threshold_55195_killed :
+    ¬ Real.log 55196 + 2 * Real.sqrt 55195 * Real.log 55195 ≤
+      (Real.log 2 - 3 / 5) * 55195 := by
+  intro h
+  have hlog55195 : (10.91862597 : ℝ) < Real.log 55195 := by
+    have heq : Real.log 55195 =
+        Real.log 55296 - Real.log (55296 / 55195 : ℝ) := by
+      rw [← Real.log_div (by norm_num) (by norm_num)]
+      norm_num
+    have hratio : Real.log (55296 / 55195 : ℝ) ≤ 101 / 55195 := by
+      have hle := Real.log_le_sub_one_of_pos
+        (show (0 : ℝ) < 55296 / 55195 by norm_num)
+      norm_num at hle ⊢
+      linarith
+    rw [heq]
+    have h55296 := log55296_lower
+    linarith
+  have hlog55196 : Real.log 55195 < Real.log 55196 :=
+    Real.log_lt_log (by norm_num) (by norm_num)
+  have hsqrt : (234.93616 : ℝ) < Real.sqrt 55195 := by
+    rw [Real.lt_sqrt (by norm_num)]
+    norm_num
+  have hprod : (234.93616 : ℝ) * 10.91862597 <
+      Real.sqrt 55195 * Real.log 55195 :=
+    mul_lt_mul'' hsqrt hlog55195 (by norm_num) (by positivity)
+  have hlog2 := Real.log_two_lt_d9
+  linarith
+
+theorem threshold_55196 :
+    Real.log 55197 + 2 * Real.sqrt 55196 * Real.log 55196 ≤
+      (Real.log 2 - 3 / 5) * 55196 := by
+  have hratio : (0.00181008 : ℝ) <
+      Real.log (55296 / 55196 : ℝ) := by
+    rw [Real.lt_log_iff_exp_lt (by norm_num)]
+    have hbound := Real.exp_bound' (x := 0.00181008)
+      (by norm_num) (by norm_num) (n := 3) (by norm_num)
+    norm_num [Finset.sum_range_succ] at hbound ⊢
+    linarith
+  have hlog55196 : Real.log 55196 < (10.91864578 : ℝ) := by
+    have heq : Real.log 55196 =
+        Real.log 55296 - Real.log (55296 / 55196 : ℝ) := by
+      rw [← Real.log_div (by norm_num) (by norm_num)]
+      norm_num
+    rw [heq]
+    have h55296 := log55296_upper
+    linarith
+  have hlog55197 : Real.log 55197 < (10.91866390 : ℝ) := by
+    have hinc : Real.log 55197 ≤ Real.log 55196 + 1 / 55196 := by
+      have heq : Real.log 55197 =
+          Real.log 55196 + Real.log (55197 / 55196 : ℝ) := by
+        rw [← Real.log_mul (by norm_num) (by norm_num)]
+        norm_num
+      have hle := Real.log_le_sub_one_of_pos
+        (show (0 : ℝ) < 55197 / 55196 by norm_num)
+      rw [heq]
+      norm_num at hle ⊢
+      linarith
+    linarith
+  have hsqrt : Real.sqrt 55196 < (234.93829 : ℝ) := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  have hprod : Real.sqrt 55196 * Real.log 55196 <
+      234.93829 * 10.91864578 :=
+    mul_lt_mul'' hsqrt hlog55196 (by norm_num)
+      (Real.log_pos (by norm_num)).le
+  have hlog2 := Real.log_two_gt_d9
+  linarith
+
+end GppThresholdThreeFifths
+
+#print axioms GppThresholdThreeFifths.threshold_55195_killed
+#print axioms GppThresholdThreeFifths.threshold_55196
