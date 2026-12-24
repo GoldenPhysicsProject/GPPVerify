@@ -1096,3 +1096,52 @@ theorem threshold_442_killed :
 end GppThreshold442
 
 #print axioms GppThreshold442.threshold_442_killed
+
+namespace GppSeparationAssembly
+
+theorem mirror_separation {s : Finset ℝ} {σ c N : ℝ}
+    (hs : ∀ p ∈ s, 1 < p) (hσ : σ ≤ 1 / 2)
+    (hslope : Real.log 2 * c * Real.sqrt N ≤
+      ∑ p ∈ s, GppCentreSeparation.slopeCoeff p) :
+    Real.log 2 * c * Real.sqrt N * (1 / 2 - σ) ≤
+      GppCentreSeparation.primeDifference s σ := by
+  have hsep := GppCentreSeparation.primeDifference_ge hs hσ
+  have hnonneg : 0 ≤ 1 / 2 - σ := by linarith
+  have hmul := mul_le_mul_of_nonneg_right hslope hnonneg
+  linarith
+
+theorem abs_separation {s : Finset ℝ} {σ K : ℝ}
+    (hs : ∀ p ∈ s, 1 < p)
+    (hK : K ≤ ∑ p ∈ s, GppCentreSeparation.slopeCoeff p)
+    (hK0 : 0 ≤ K) :
+    K * |σ - 1 / 2| ≤
+      |GppCentreSeparation.primeDifference s σ| := by
+  rcases le_or_lt (1 / 2) σ with hσ | hσ
+  · have hsep := GppCentreSeparation.primeDifference_le hs hσ
+    have hmul := mul_le_mul_of_nonneg_right hK (by linarith : (0:ℝ) ≤ σ - 1 / 2)
+    rw [abs_of_nonneg (by linarith : (0:ℝ) ≤ σ - 1 / 2)]
+    rw [abs_of_nonpos (by
+      have hsum_nonneg : 0 ≤ ∑ p ∈ s, GppCentreSeparation.slopeCoeff p := by
+        apply Finset.sum_nonneg
+        intro p hp
+        unfold GppCentreSeparation.slopeCoeff
+        positivity
+      nlinarith)]
+    linarith
+  · have hσ' : σ ≤ 1 / 2 := hσ.le
+    have hsep := GppCentreSeparation.primeDifference_ge hs hσ'
+    have hmul := mul_le_mul_of_nonneg_right hK (by linarith : (0:ℝ) ≤ 1 / 2 - σ)
+    rw [abs_of_nonpos (by linarith : σ - 1 / 2 ≤ 0)]
+    rw [abs_of_nonneg (by
+      have hsum_nonneg : 0 ≤ ∑ p ∈ s, GppCentreSeparation.slopeCoeff p := by
+        apply Finset.sum_nonneg
+        intro p hp
+        unfold GppCentreSeparation.slopeCoeff
+        positivity
+      nlinarith)]
+    linarith
+
+end GppSeparationAssembly
+
+#print axioms GppSeparationAssembly.mirror_separation
+#print axioms GppSeparationAssembly.abs_separation
