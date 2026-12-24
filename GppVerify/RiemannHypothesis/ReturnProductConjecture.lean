@@ -8604,3 +8604,22 @@ theorem exists_sandwich :
 end GppLambdaSandwich
 
 #print axioms GppLambdaSandwich.exists_sandwich
+
+namespace GppLambdaPsiRatio
+
+open Filter Topology ArithmeticFunction
+
+theorem tendsto_lambda_ratio_of_pntPsi
+    (h : GppPNTPsiRoute.PNTPsi) :
+    Tendsto
+      (fun m : ℕ =>
+        (∑ d ∈ Finset.Ioc 0 m,
+          Λ d * (2 * Real.log d / Real.sqrt d)) /
+          (Real.sqrt m * Real.log m))
+      atTop (𝓝 4) :=
+  GppLambdaRatioDischarge.tendsto_lambda_ratio_of_pntTheta
+    (GppPNTPsiTheta.pntTheta_of_pntPsi h)
+
+end GppLambdaPsiRatio
+
+#print axioms GppLambdaPsiRatio.tendsto_lambda_ratio_of_pntPsi
