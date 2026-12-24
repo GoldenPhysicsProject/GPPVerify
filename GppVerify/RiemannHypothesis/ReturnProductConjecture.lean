@@ -10187,3 +10187,79 @@ theorem pntTheta_iff_pntPsi :
 end GppPNTThetaPsiIff
 
 #print axioms GppPNTThetaPsiIff.pntTheta_iff_pntPsi
+
+namespace GppSlopeLambdaRatioFourIff
+
+open Filter Topology ArithmeticFunction
+
+theorem slope_ratio_four_iff_lambda_ratio_four :
+    Tendsto (fun m : ℕ =>
+      (∑ p ∈ Nat.primesLE m,
+        GppCentreSeparation.slopeCoeff p) /
+        (Real.sqrt m * Real.log m))
+        atTop (𝓝 4) ↔
+    Tendsto (fun m : ℕ =>
+      (∑ d ∈ Finset.Ioc 0 m,
+        Λ d * (2 * Real.log d / Real.sqrt d)) /
+        (Real.sqrt m * Real.log m))
+        atTop (𝓝 4) := by
+  constructor
+  · intro hslope
+    have hprod :=
+      GppLambdaSlopeRatio.lambda_div_slope_tendsto_one.mul hslope
+    have heq : (fun m : ℕ =>
+          (∑ d ∈ Finset.Ioc 0 m,
+            Λ d * (2 * Real.log d / Real.sqrt d)) /
+            (Real.sqrt m * Real.log m)) =ᶠ[atTop]
+        fun m : ℕ =>
+          ((∑ d ∈ Finset.Ioc 0 m,
+            Λ d * (2 * Real.log d / Real.sqrt d)) /
+            ∑ p ∈ Nat.primesLE m,
+              GppCentreSeparation.slopeCoeff p) *
+          ((∑ p ∈ Nat.primesLE m,
+              GppCentreSeparation.slopeCoeff p) /
+            (Real.sqrt m * Real.log m)) := by
+      filter_upwards
+        [GppSlopeTendsto.slope_tendsto_atTop.eventually
+          (eventually_gt_atTop 0),
+         eventually_ge_atTop 2] with m hm hm2
+      have hsqrtlog : Real.sqrt m * Real.log m ≠ 0 := by
+        apply mul_ne_zero
+        · exact Real.sqrt_ne_zero'.2
+            (by exact_mod_cast (by omega : 0 < m))
+        · exact ne_of_gt (Real.log_pos
+            (by exact_mod_cast (by omega : 1 < m)))
+      field_simp
+    exact (by simpa using hprod).congr' heq.symm
+  · intro hlambda
+    have hprod :=
+      GppSlopeLambdaRatio.slope_div_lambda_tendsto_one.mul hlambda
+    have heq : (fun m : ℕ =>
+          (∑ p ∈ Nat.primesLE m,
+            GppCentreSeparation.slopeCoeff p) /
+            (Real.sqrt m * Real.log m)) =ᶠ[atTop]
+        fun m : ℕ =>
+          ((∑ p ∈ Nat.primesLE m,
+              GppCentreSeparation.slopeCoeff p) /
+            ∑ d ∈ Finset.Ioc 0 m,
+              Λ d * (2 * Real.log d / Real.sqrt d)) *
+          ((∑ d ∈ Finset.Ioc 0 m,
+              Λ d * (2 * Real.log d / Real.sqrt d)) /
+            (Real.sqrt m * Real.log m)) := by
+      filter_upwards
+        [GppLambdaTendsto.lambda_sum_tendsto_atTop.eventually
+          (eventually_gt_atTop 0),
+         eventually_ge_atTop 2] with m hm hm2
+      have hsqrtlog : Real.sqrt m * Real.log m ≠ 0 := by
+        apply mul_ne_zero
+        · exact Real.sqrt_ne_zero'.2
+            (by exact_mod_cast (by omega : 0 < m))
+        · exact ne_of_gt (Real.log_pos
+            (by exact_mod_cast (by omega : 1 < m)))
+      field_simp
+    exact (by simpa using hprod).congr' heq.symm
+
+end GppSlopeLambdaRatioFourIff
+
+#print axioms
+  GppSlopeLambdaRatioFourIff.slope_ratio_four_iff_lambda_ratio_four
