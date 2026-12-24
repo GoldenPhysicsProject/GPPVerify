@@ -39,7 +39,6 @@ theorem counterterm_escape (θ L : ℝ) :
   · exact Or.inr hL
   · left
     field_simp
-    ring
 
 end GppCountertermBoundConjectureFinite
 
