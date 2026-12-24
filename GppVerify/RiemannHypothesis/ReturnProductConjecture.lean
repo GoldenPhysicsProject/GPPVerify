@@ -7290,3 +7290,61 @@ end GppSlopeUpper
 
 #print axioms GppSlopeUpper.integral_ge_of_theta_le
 #print axioms GppSlopeUpper.slope_le_of_theta_upper
+
+namespace GppPNTForm
+
+open Filter Topology
+
+theorem tendsto_theta_div_iff :
+    Tendsto (fun x : ℝ => Chebyshev.theta x / x) atTop (𝓝 1) ↔
+      (∀ c : ℝ, c < 1 →
+        ∃ A : ℝ, ∀ x : ℝ, A ≤ x → c * x ≤ Chebyshev.theta x) ∧
+      ∀ c : ℝ, 1 < c →
+        ∃ A : ℝ, ∀ x : ℝ, A ≤ x → Chebyshev.theta x ≤ c * x := by
+  constructor
+  · intro h
+    constructor
+    · intro c hc
+      have hev := h.eventually (eventually_gt_nhds hc)
+      obtain ⟨A, hA⟩ := eventually_atTop.1 hev
+      refine ⟨max A 1, ?_⟩
+      intro x hx
+      have hxA : A ≤ x := le_trans (le_max_left A 1) hx
+      have hxpos : 0 < x := by linarith [le_max_right A 1]
+      have hdiv := hA x hxA
+      rw [lt_div_iff₀ hxpos] at hdiv
+      linarith
+    · intro c hc
+      have hev := h.eventually (eventually_lt_nhds hc)
+      obtain ⟨A, hA⟩ := eventually_atTop.1 hev
+      refine ⟨max A 1, ?_⟩
+      intro x hx
+      have hxA : A ≤ x := le_trans (le_max_left A 1) hx
+      have hxpos : 0 < x := by linarith [le_max_right A 1]
+      have hdiv := hA x hxA
+      rw [div_lt_iff₀ hxpos] at hdiv
+      linarith
+  · rintro ⟨hlower, hupper⟩
+    rw [Metric.tendsto_atTop]
+    intro ε hε
+    obtain ⟨A₁, hA₁⟩ := hlower (1 - ε) (by linarith)
+    obtain ⟨A₂, hA₂⟩ := hupper (1 + ε) (by linarith)
+    refine ⟨max (max A₁ A₂) 1, ?_⟩
+    intro x hx
+    have hx1 : A₁ ≤ x :=
+      le_trans (le_trans (le_max_left A₁ A₂) (le_max_left _ _)) hx
+    have hx2 : A₂ ≤ x :=
+      le_trans (le_trans (le_max_right A₁ A₂) (le_max_left _ _)) hx
+    have hxpos : 0 < x := by
+      have : (1 : ℝ) ≤ x :=
+        le_trans (le_max_right _ _) hx
+      linarith
+    have hlow := hA₁ x hx1
+    have hup := hA₂ x hx2
+    rw [Real.dist_eq, abs_lt]
+    constructor <;> rw [div_sub' _ _ _ hxpos.ne'] <;>
+      rw [div_lt_iff₀ hxpos] <;> nlinarith
+
+end GppPNTForm
+
+#print axioms GppPNTForm.tendsto_theta_div_iff
