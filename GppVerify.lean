@@ -3235,3 +3235,4 @@ import GppVerify.RiemannHypothesis.BertrandWindowConjectureFinite
 import GppVerify.RiemannHypothesis.BertrandQuadrupleConjectureFinite
 import GppVerify.RiemannHypothesis.BertrandPowerConjectureFinite
 import GppVerify.RiemannHypothesis.ThetaTendstoConjectureFinite
+import GppVerify.RiemannHypothesis.PsiTendstoConjectureFinite
