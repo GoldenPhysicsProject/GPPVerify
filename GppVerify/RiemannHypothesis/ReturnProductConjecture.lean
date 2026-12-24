@@ -8566,3 +8566,18 @@ end GppLambdaRatioDischarge
 
 #print axioms GppLambdaRatioDischarge.excess_ratio_tendsto_zero
 #print axioms GppLambdaRatioDischarge.tendsto_lambda_ratio_of_pntTheta
+
+namespace GppLambdaSeparation
+
+theorem separation_of_pntTheta
+    (h : GppPNTInput.PNTTheta) {a : ℝ} (ha : a < 4) :
+    ∃ N₀ : ℕ, ∀ k : ℕ, ∀ σ : ℝ,
+      a * Real.sqrt (N₀ + k) * Real.log (N₀ + k) *
+          |σ - 1 / 2| ≤
+        |GppCentreSeparation.primeDifference
+          (GppConcreteSeparation.primeRealSet (N₀ + k)) σ| :=
+  GppPNTInput.separation_of_pntTheta h ha
+
+end GppLambdaSeparation
+
+#print axioms GppLambdaSeparation.separation_of_pntTheta
