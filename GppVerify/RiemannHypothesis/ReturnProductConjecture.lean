@@ -266,3 +266,16 @@ end GppPrimeDifference
 
 #print axioms GppPrimeDifference.prime_difference_centre_zero
 #print axioms GppPrimeDifference.prime_slope_negative
+
+namespace GppPrimeCoeffPeak
+
+theorem coeff_sq {p : ℝ} (hp : 0 < p) :
+    (GppPrimeCoefficients.primeCoeff p)^2 =
+      4 * (Real.log p)^2 / p := by
+  unfold GppPrimeCoefficients.primeCoeff
+  rw [div_pow, Real.sq_sqrt hp.le]
+  ring
+
+end GppPrimeCoeffPeak
+
+#print axioms GppPrimeCoeffPeak.coeff_sq
