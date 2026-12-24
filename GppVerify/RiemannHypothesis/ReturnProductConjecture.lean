@@ -12371,3 +12371,48 @@ theorem prime_zeta_threshold (a : ℝ) :
 end GppPrimeZetaThreshold
 
 #print axioms GppPrimeZetaThreshold.prime_zeta_threshold
+
+namespace GppPrimeLogPowerDiverges
+
+open Filter Topology
+
+theorem log_power_diverges (k : ℕ) {a : ℝ} (ha : a ≤ 1) :
+    Tendsto (fun m : ℕ =>
+      ∑ p ∈ Nat.primesLE m, (Real.log p) ^ k / (p : ℝ) ^ a)
+      atTop atTop := by
+  have hlog2 : (0 : ℝ) < Real.log 2 :=
+    Real.log_pos (by norm_num)
+  apply tendsto_atTop_mono' atTop
+    (f₁ := fun m : ℕ =>
+      (Real.log 2) ^ k *
+        ∑ p ∈ Nat.primesLE m, (1 : ℝ) / p)
+  · filter_upwards with m
+    rw [Finset.mul_sum]
+    apply Finset.sum_le_sum
+    intro p hp
+    have hp2 : 2 ≤ p := Nat.two_le_of_mem_primesLE hp
+    have hp1 : (1 : ℝ) ≤ p := by
+      exact_mod_cast hp2.trans' (by norm_num)
+    have hlogle : Real.log 2 ≤ Real.log p := by
+      apply Real.log_le_log (by norm_num)
+      exact_mod_cast hp2
+    have hpa : (p : ℝ) ^ a ≤ p := by
+      have h := Real.rpow_le_rpow_of_exponent_le hp1 ha
+      rwa [Real.rpow_one] at h
+    have hpapos : (0 : ℝ) < (p : ℝ) ^ a := by positivity
+    have hrec : (1 : ℝ) / p ≤ 1 / (p : ℝ) ^ a :=
+      one_div_le_one_div_of_le hpapos hpa
+    have hpow : (Real.log 2) ^ k ≤ (Real.log p) ^ k :=
+      pow_le_pow_left₀ hlog2.le hlogle k
+    calc (Real.log 2) ^ k * ((1 : ℝ) / p)
+        ≤ (Real.log p) ^ k * (1 / (p : ℝ) ^ a) :=
+          mul_le_mul hpow hrec (by positivity)
+            (pow_nonneg hlog2.le k)
+      _ = (Real.log p) ^ k / (p : ℝ) ^ a := by ring
+  · exact Filter.Tendsto.const_mul_atTop
+      (pow_pos hlog2 k)
+      GppPrimeReciprocalTendsto.prime_reciprocal_tendsto_atTop
+
+end GppPrimeLogPowerDiverges
+
+#print axioms GppPrimeLogPowerDiverges.log_power_diverges
