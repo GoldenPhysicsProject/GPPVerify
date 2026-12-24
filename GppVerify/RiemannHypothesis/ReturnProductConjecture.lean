@@ -7980,3 +7980,53 @@ end GppLambdaFinset
 
 #print axioms GppLambdaFinset.sum_eq_prime_pow_filter
 #print axioms GppLambdaFinset.psi_eq_theta_add_prime_pow_filter
+
+namespace GppPsiThetaPair
+
+open ArithmeticFunction
+
+theorem pair_sum_le {m : ℕ} :
+    ∑ pk ∈ (Nat.primesLE m ×ˢ Finset.Icc 2
+        ⌊Real.log m / Real.log 2⌋₊).filter
+          (fun pk => pk.1 ^ pk.2 ≤ m), Real.log pk.1 ≤
+      (⌊Real.log m / Real.log 2⌋₊ + 1) *
+        Chebyshev.theta m := by
+  rw [Finset.sum_filter]
+  calc (∑ pk ∈ Nat.primesLE m ×ˢ Finset.Icc 2
+          ⌊Real.log m / Real.log 2⌋₊,
+        if pk.1 ^ pk.2 ≤ m then Real.log pk.1 else 0)
+      ≤ ∑ pk ∈ Nat.primesLE m ×ˢ Finset.Icc 2
+          ⌊Real.log m / Real.log 2⌋₊, Real.log pk.1 := by
+        apply Finset.sum_le_sum
+        intro pk hpk
+        split_ifs with h
+        · exact le_rfl
+        · have hp : pk.1.Prime :=
+            (Nat.mem_primesLE.1 (Finset.mem_product.1 hpk).1).2
+          exact Real.log_nonneg (by exact_mod_cast hp.one_lt.le)
+    _ = (Finset.Icc 2 ⌊Real.log m / Real.log 2⌋₊).card *
+          Chebyshev.theta m := by
+        rw [Finset.sum_product_right,
+          Chebyshev.theta_eq_sum_primesLE_log]
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro k _
+        rw [Finset.sum_const, nsmul_eq_mul]
+    _ ≤ (⌊Real.log m / Real.log 2⌋₊ + 1) *
+          Chebyshev.theta m := by
+        have hcard :
+            (Finset.Icc 2 ⌊Real.log m / Real.log 2⌋₊).card ≤
+              ⌊Real.log m / Real.log 2⌋₊ + 1 := by
+          rw [Nat.card_Icc]
+          omega
+        have htheta : 0 ≤ Chebyshev.theta m := by
+          rw [Chebyshev.theta_eq_sum_primesLE_log]
+          apply Finset.sum_nonneg
+          intro p hp
+          have hpprime := (Nat.mem_primesLE.1 hp).2
+          exact Real.log_nonneg (by exact_mod_cast hpprime.one_lt.le)
+        nlinarith [hcard, htheta]
+
+end GppPsiThetaPair
+
+#print axioms GppPsiThetaPair.pair_sum_le
