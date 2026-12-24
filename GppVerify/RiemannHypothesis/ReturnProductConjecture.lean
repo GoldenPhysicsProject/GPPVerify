@@ -5,6 +5,7 @@ Authors: Daniel Toupin (with AI assistance from Touchstone)
 -/
 import Mathlib.Tactic
 import GppVerify.RiemannHypothesis.PrimeReturnNorm
+import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
 # Return product conjecture, finite layer
@@ -215,7 +216,7 @@ theorem linear_counterterm_unbounded {k : ℝ} (hk : k ≠ 0) :
   have h := hK (1 / 2 + (|K| + 1) / |k|)
   have hkpos : 0 < |k| := abs_pos.2 hk
   simp at h
-  rw [abs_mul, abs_div, abs_of_pos (by positivity : (0:ℝ) < |K| + 1),
+  rw [abs_div, abs_of_pos (by positivity : (0:ℝ) < |K| + 1),
     abs_abs] at h
   field_simp at h
   nlinarith [abs_nonneg K]
@@ -230,7 +231,11 @@ theorem bounded_additive_counterterm_zero {C : ℝ → ℝ} {K : ℝ}
   obtain ⟨n, hn⟩ := exists_nat_gt (K / |C x|)
   have hCn : C (n * x) = n * C x := by
     induction n with
-    | zero => simp [hadd 0 0]
+    | zero =>
+      simp
+      have h0 := hadd 0 0
+      simp at h0
+      linarith
     | succ n ih =>
       have : ((n + 1 : ℕ) : ℝ) * x = n * x + x := by
         push_cast; ring
@@ -268,7 +273,9 @@ theorem prime_slope_negative {s : Finset ℝ}
     have hsqrt : 0 < Real.sqrt p := by
       apply Real.sqrt_pos.2
       linarith [hs p hp]
-    positivity
+    apply div_neg_of_neg_of_pos
+    · nlinarith [sq_pos_of_pos hlog]
+    · exact hsqrt
   · exact hne
 
 end GppPrimeDifference
