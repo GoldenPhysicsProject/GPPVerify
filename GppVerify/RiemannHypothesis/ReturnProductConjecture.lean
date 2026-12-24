@@ -10459,3 +10459,55 @@ theorem sum_eq_pair_sum {m : ℕ} :
 end GppMertensPairReindex
 
 #print axioms GppMertensPairReindex.sum_eq_pair_sum
+
+namespace GppMertensPairSplit
+
+open ArithmeticFunction
+
+theorem sum_eq_prime_add_excess {m : ℕ} (hm : 2 ≤ m) :
+    ∑ d ∈ Finset.Ioc 0 m, Λ d / d =
+      (∑ p ∈ Nat.primesLE m, Real.log p / p) +
+      ∑ k ∈ Finset.Icc 2
+          ⌊Real.log m / Real.log 2⌋₊,
+        ∑ p ∈ (Finset.Ioc 0
+            ⌊(m : ℝ) ^ ((1 : ℝ) / k)⌋₊).filter Nat.Prime,
+          Real.log p / (p : ℝ) ^ k := by
+  rw [GppMertensPairReindex.sum_eq_pair_sum]
+  have hN : 1 ≤ ⌊Real.log m / Real.log 2⌋₊ := by
+    rw [Nat.one_le_floor_iff]
+    rw [le_div_iff₀ (Real.log_pos (by norm_num))]
+    have : Real.log 2 ≤ Real.log m := by
+      apply Real.log_le_log (by norm_num)
+      exact_mod_cast hm
+    simpa using this
+  rw [← Finset.sum_Icc_succ_top hN]
+  congr 1
+  · apply Finset.sum_congr
+    · ext p
+      simp only [Finset.mem_filter, Finset.mem_Ioc,
+        Nat.mem_primesLE]
+      constructor
+      · rintro ⟨⟨h0, hm'⟩, hp⟩
+        refine ⟨?_, hp⟩
+        have hfloor : (p : ℝ) ≤ m := by
+          have := Nat.le_of_lt_add_one (Nat.lt_floor_add_one _)
+          simp at this
+          have hp' : (p : ℝ) ≤
+              (m : ℝ) ^ ((1 : ℝ) / 1) := by
+            exact le_trans (by exact_mod_cast hm') this
+          simpa using hp'
+        exact_mod_cast hfloor
+      · rintro ⟨hm', hp⟩
+        refine ⟨⟨hp.pos, ?_⟩, hp⟩
+        apply Nat.le_floor
+        simp
+        exact_mod_cast hm'
+    · intro p _
+      simp
+  · apply Finset.sum_congr rfl
+    intro k _
+    rfl
+
+end GppMertensPairSplit
+
+#print axioms GppMertensPairSplit.sum_eq_prime_add_excess
