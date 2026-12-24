@@ -1426,3 +1426,65 @@ theorem concrete_separation (k : ℕ) (σ : ℝ) :
 end GppConcreteSeparation
 
 #print axioms GppConcreteSeparation.concrete_separation
+
+namespace GppSharpSeparation
+
+theorem slope_sum_ge_two {s : Finset ℝ} {N c : ℝ}
+    (hs : ∀ p ∈ s, 2 ≤ p ∧ p ≤ N) (hN : 0 < N)
+    (hθ : c * N ≤ ∑ p ∈ s, Real.log p) :
+    2 * Real.log 2 * c * Real.sqrt N ≤
+      ∑ p ∈ s, GppCentreSeparation.slopeCoeff p := by
+  have hgrowth := GppSlopeGrowth.slope_growth hs
+  have hsqrt : 0 < Real.sqrt N := Real.sqrt_pos.2 hN
+  have hlog2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hθ' : 2 * Real.log 2 * c * Real.sqrt N ≤
+      2 * (Real.log 2 * ((∑ p ∈ s, Real.log p) / Real.sqrt N)) := by
+    field_simp
+    nlinarith [hθ, hlog2, Real.sqrt_nonneg N,
+      Real.mul_self_sqrt hN.le]
+  calc 2 * Real.log 2 * c * Real.sqrt N
+      ≤ 2 * (Real.log 2 * ((∑ p ∈ s, Real.log p) / Real.sqrt N)) := hθ'
+    _ ≤ 2 * ∑ p ∈ s, (Real.log p)^2 / Real.sqrt p := by
+        linarith [hgrowth]
+    _ = ∑ p ∈ s, GppCentreSeparation.slopeCoeff p := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro p _
+        unfold GppCentreSeparation.slopeCoeff
+        ring
+
+theorem concrete_separation_two (k : ℕ) (σ : ℝ) :
+    2 * Real.log 2 * (1 / 10) * Real.sqrt (443 + k) *
+        |σ - 1 / 2| ≤
+      |GppCentreSeparation.primeDifference
+        (GppConcreteSeparation.primeRealSet (443 + k)) σ| := by
+  have hs : ∀ p ∈ GppConcreteSeparation.primeRealSet (443 + k),
+      2 ≤ p ∧ p ≤ (443 + k : ℕ) := by
+    intro p hp
+    unfold GppConcreteSeparation.primeRealSet at hp
+    obtain ⟨q, hq, rfl⟩ := Finset.mem_image.1 hp
+    constructor
+    · exact_mod_cast Nat.two_le_of_mem_primesLE hq
+    · exact_mod_cast Nat.le_of_mem_primesLE hq
+  have hsum : ∑ p ∈ GppConcreteSeparation.primeRealSet (443 + k),
+        Real.log p = Chebyshev.theta (443 + k) := by
+    unfold GppConcreteSeparation.primeRealSet
+    rw [Finset.sum_image]
+    · exact (Chebyshev.theta_eq_sum_primesLE_log (443 + k)).symm
+    · intro a _ b _ hab
+      exact_mod_cast hab
+  have hθ : (1 / 10 : ℝ) * (443 + k) ≤
+      ∑ p ∈ GppConcreteSeparation.primeRealSet (443 + k),
+        Real.log p := by
+    rw [hsum]
+    have hcheb := Chebyshev.theta_ge (443 + k)
+    have hthreshold := GppThresholdAll.threshold_all k
+    push_cast at hcheb hthreshold ⊢
+    linarith
+  have hslope := slope_sum_ge_two hs (by positivity) hθ
+  exact GppSeparationAssembly.abs_separation
+    (fun p hp => by linarith [(hs p hp).1]) hslope (by positivity)
+
+end GppSharpSeparation
+
+#print axioms GppSharpSeparation.concrete_separation_two
