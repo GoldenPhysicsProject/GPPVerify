@@ -12,8 +12,8 @@ import Mathlib.Tactic
 
 Touchstone N=440 kill, BamBam N=441, Daniel
 2026-12-24: N=441 c=1/10 condition killed tight.
-log 7 lower via 49>48, log 441 = 2 log 3 + 2 log 7
-> 6.089, sqrt 441 = 21, LHS > 261.83,
+log 450 ratio downward, log 441 > 6.088
+corrected Touchstone audit log7 vehicle gap, sqrt 441 = 21, LHS > 261.83,
 RHS < 261.58. Failure log: phase redundant,
 field_simp friction collected; crossing 441-442.
 `s = Δ` regardless; finite form.
@@ -23,7 +23,7 @@ noncomputable section
 
 namespace GppThreshold441ConjectureFinite
 
-theorem log_seven_gt : (1.945 : ℝ) < Real.log 7 := by
+theorem log_seven_gt : (1.935 : ℝ) < Real.log 7 := by
   have h1 : Real.log (48 : ℝ) < Real.log 49 :=
     Real.log_lt_log (by norm_num) (by norm_num)
   have h48 : Real.log (48 : ℝ) = 4 * Real.log 2 + Real.log 3 := by
@@ -39,15 +39,29 @@ theorem log_seven_gt : (1.945 : ℝ) < Real.log 7 := by
   rw [h48, h49] at h1
   linarith [h1, Real.log_two_gt_d9, Real.log_three_gt_d9]
 
-theorem log441_gt : (6.089 : ℝ) < Real.log 441 := by
-  have h : Real.log (441 : ℝ) = 2 * Real.log 3 + 2 * Real.log 7 := by
-    have h2 : (441 : ℝ) = 3 ^ 2 * 7 ^ 2 := by norm_num
+theorem log450_gt : (6.109 : ℝ) < Real.log 450 := by
+  have h : Real.log (450 : ℝ)
+      = Real.log 2 + 2 * Real.log 3 + 2 * Real.log 5 := by
+    have h2 : (450 : ℝ) = 2 * 3 ^ 2 * 5 ^ 2 := by norm_num
     rw [h2, Real.log_mul (by norm_num) (by norm_num),
+      Real.log_mul (by norm_num) (by norm_num),
       Real.log_pow, Real.log_pow]
     push_cast
     ring
   rw [h]
-  linarith [Real.log_three_gt_d9, log_seven_gt]
+  linarith [Real.log_two_gt_d9, Real.log_three_gt_d9,
+    Real.log_five_gt_d9]
+
+theorem log441_gt : (6.088 : ℝ) < Real.log 441 := by
+  have h1 : Real.log (441 : ℝ)
+      = Real.log 450 - Real.log (450 / 441) := by
+    rw [← Real.log_div (by norm_num) (by norm_num)]
+    norm_num
+  have h2 : Real.log (450 / 441 : ℝ) ≤ 9 / 441 := by
+    have h := Real.log_le_sub_one_of_pos
+      (show (0 : ℝ) < 450 / 441 by norm_num)
+    linarith [h]
+  linarith [log450_gt, h1, h2]
 
 theorem threshold_441_kill :
     ¬ Real.log (441 + 1) + 2 * Real.sqrt 441 * Real.log 441
