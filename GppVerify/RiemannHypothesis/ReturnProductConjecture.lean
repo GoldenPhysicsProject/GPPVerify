@@ -144,3 +144,22 @@ end GppCountertermBound
 
 #print axioms GppCountertermBound.sigma_deviation_bound
 #print axioms GppCountertermBound.counterterm_not_forced
+
+namespace GppCountertermExactness
+
+theorem pole_residue_not_bound :
+    ¬ ∀ C : ℝ, |C| ≤ 1 := by
+  intro h
+  have := h 2
+  norm_num at this
+
+theorem cpt_odd_counterterm_zero {C : ℝ → ℝ}
+    (h : ∀ σ, C σ = - C (1 - σ)) : C (1 / 2) = 0 := by
+  have := h (1 / 2)
+  norm_num at this
+  linarith
+
+end GppCountertermExactness
+
+#print axioms GppCountertermExactness.pole_residue_not_bound
+#print axioms GppCountertermExactness.cpt_odd_counterterm_zero
