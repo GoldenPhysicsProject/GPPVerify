@@ -9526,3 +9526,31 @@ theorem theta_ratio_half_three_half :
 end GppThetaRatioConcrete
 
 #print axioms GppThetaRatioConcrete.theta_ratio_half_three_half
+
+namespace GppPsiRatioConcrete
+
+theorem psi_ratio_quarter_two :
+    ∃ N₀ : ℕ, ∀ k : ℕ,
+      (1 / 4 : ℝ) ≤
+        Chebyshev.psi (N₀ + k) / (N₀ + k) ∧
+      Chebyshev.psi (N₀ + k) / (N₀ + k) ≤ 2 := by
+  obtain ⟨N₀, hN₀⟩ := GppPsiConcrete.psi_quarter_two
+  refine ⟨max N₀ 1, ?_⟩
+  intro k
+  set m := max N₀ 1 + k with hmdef
+  obtain ⟨k₁, hk₁⟩ : ∃ k₁ : ℕ, m = N₀ + k₁ :=
+    ⟨m - N₀, by omega⟩
+  obtain ⟨hlow, hup⟩ := hN₀ k₁
+  rw [← hk₁] at hlow hup
+  have hmpos : (0 : ℝ) < m := by
+    have : 0 < m := by omega
+    exact_mod_cast this
+  constructor
+  · rw [le_div_iff₀ hmpos]
+    linarith
+  · rw [div_le_iff₀ hmpos]
+    linarith
+
+end GppPsiRatioConcrete
+
+#print axioms GppPsiRatioConcrete.psi_ratio_quarter_two
