@@ -11207,3 +11207,19 @@ theorem exists_excess_window :
 end GppMertensExcessWindow
 
 #print axioms GppMertensExcessWindow.exists_excess_window
+
+namespace GppPrimeMertensLeLambda
+
+open ArithmeticFunction
+
+theorem prime_le_lambda {m : ℕ} (hm : 2 ≤ m) :
+    ∑ p ∈ Nat.primesLE m, Real.log p / p ≤
+      ∑ d ∈ Finset.Ioc 0 m, Λ d / d := by
+  obtain ⟨K, hK⟩ := GppMertensExcessWindow.exists_excess_window
+  rw [GppMertensPairSplit.sum_eq_prime_add_excess hm]
+  have hexcess := (hK m).1
+  linarith
+
+end GppPrimeMertensLeLambda
+
+#print axioms GppPrimeMertensLeLambda.prime_le_lambda
