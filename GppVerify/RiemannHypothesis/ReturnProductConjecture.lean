@@ -7837,3 +7837,62 @@ theorem tendsto_diff_div_of_bound
 end GppPsiThetaDiff
 
 #print axioms GppPsiThetaDiff.tendsto_diff_div_of_bound
+
+namespace GppPsiThetaBound
+
+open ArithmeticFunction
+
+theorem diff_le_of_reindex
+    (hreindex : ∀ x : ℝ, 2 ≤ x →
+      (∑ d ∈ Finset.Ioc 0 ⌊x⌋₊, Λ d) -
+          Chebyshev.theta x ≤
+        (Real.log x / Real.log 2) *
+          Chebyshev.theta (Real.sqrt x)) :
+    ∃ K : ℝ, ∀ x : ℝ, 2 ≤ x →
+      |(∑ d ∈ Finset.Ioc 0 ⌊x⌋₊, Λ d) -
+        Chebyshev.theta x| ≤
+        K * Real.sqrt x * Real.log x := by
+  refine ⟨Real.log 4 / Real.log 2 + 1, ?_⟩
+  intro x hx
+  have hxpos : 0 < x := by linarith
+  have hlogx : 0 < Real.log x := Real.log_pos (by linarith)
+  have hlog2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have htheta : Chebyshev.theta (Real.sqrt x) ≤
+      Real.log 4 * Real.sqrt x :=
+    Chebyshev.theta_le_log4_mul_x (Real.sqrt_nonneg x)
+  have hupper := hreindex x hx
+  have hnonneg : 0 ≤ (∑ d ∈ Finset.Ioc 0 ⌊x⌋₊, Λ d) -
+      Chebyshev.theta x := by
+    have hsum : Chebyshev.theta x ≤
+        ∑ d ∈ Finset.Ioc 0 ⌊x⌋₊, Λ d := by
+      rw [Chebyshev.theta_eq_sum_primesLE_log]
+      apply Finset.sum_le_sum_of_subset_of_nonneg
+      · intro p hp
+        simp only [Nat.mem_primesLE] at hp
+        simp only [Finset.mem_Ioc]
+        exact ⟨hp.2.pos, hp.1⟩
+      · intro d hd _
+        simp only [Finset.mem_Ioc] at hd
+        positivity
+      · intro p hp
+        simp only [Nat.mem_primesLE] at hp
+        rw [ArithmeticFunction.vonMangoldt_apply_prime hp.2]
+    linarith
+  rw [abs_of_nonneg hnonneg]
+  calc (∑ d ∈ Finset.Ioc 0 ⌊x⌋₊, Λ d) -
+        Chebyshev.theta x
+      ≤ (Real.log x / Real.log 2) *
+          Chebyshev.theta (Real.sqrt x) := hupper
+    _ ≤ (Real.log x / Real.log 2) *
+          (Real.log 4 * Real.sqrt x) := by
+        apply mul_le_mul_of_nonneg_left htheta
+        positivity
+    _ ≤ (Real.log 4 / Real.log 2 + 1) *
+          Real.sqrt x * Real.log x := by
+        have hsqrt : 0 ≤ Real.sqrt x := Real.sqrt_nonneg x
+        field_simp
+        nlinarith [hsqrt, hlogx, hlog2]
+
+end GppPsiThetaBound
+
+#print axioms GppPsiThetaBound.diff_le_of_reindex
