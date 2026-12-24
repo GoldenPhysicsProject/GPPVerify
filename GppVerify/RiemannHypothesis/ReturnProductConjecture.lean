@@ -12620,3 +12620,44 @@ theorem euler_product_threshold {a : ℝ} (ha0 : 0 < a) :
 end GppEulerProductThreshold
 
 #print axioms GppEulerProductThreshold.euler_product_threshold
+
+namespace GppEulerLogTendsto
+
+open Filter Topology
+
+theorem exists_euler_log_tendsto {a : ℝ} (ha : 1 < a) :
+    ∃ L : ℝ,
+      Tendsto (fun m : ℕ =>
+        Real.log (∏ p ∈ Nat.primesLE m,
+          (1 - 1 / (p : ℝ) ^ a)⁻¹))
+        atTop (nhds L) := by
+  obtain ⟨L, hL, hle⟩ :=
+    GppEulerProductTendsto.exists_euler_product_tendsto ha
+  have hLpos : (0 : ℝ) < L := by
+    have h2 := hle 2
+    have hprod : (1 : ℝ) ≤
+        ∏ p ∈ Nat.primesLE 2, (1 - 1 / (p : ℝ) ^ a)⁻¹ := by
+      apply Finset.one_le_prod'
+      intro p hp
+      have hp2 : 2 ≤ p := Nat.two_le_of_mem_primesLE hp
+      have hpa : (2 : ℝ) ≤ (p : ℝ) ^ a := by
+        calc (2 : ℝ) = (2 : ℝ) ^ (1 : ℝ) := by
+              rw [Real.rpow_one]
+          _ ≤ (2 : ℝ) ^ a :=
+              Real.rpow_le_rpow_of_exponent_le (by norm_num) ha.le
+          _ ≤ (p : ℝ) ^ a :=
+              Real.rpow_le_rpow (by norm_num)
+                (by exact_mod_cast hp2) (by linarith)
+      have hx0 : (0 : ℝ) < 1 / (p : ℝ) ^ a := by positivity
+      have hx : 1 / (p : ℝ) ^ a ≤ 1 / 2 :=
+        one_div_le_one_div_of_le (by norm_num) hpa
+      have h1 : (1 : ℝ) ≤ 1 / (1 - 1 / (p : ℝ) ^ a) :=
+        (one_le_div (by linarith)).mpr (by linarith)
+      simpa [one_div] using h1
+    linarith
+  exact ⟨Real.log L,
+    (Real.continuousAt_log hLpos.ne').tendsto.comp hL⟩
+
+end GppEulerLogTendsto
+
+#print axioms GppEulerLogTendsto.exists_euler_log_tendsto
