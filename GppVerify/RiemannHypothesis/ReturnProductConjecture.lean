@@ -11571,3 +11571,21 @@ theorem prime_reciprocal_tendsto_atTop :
 end GppPrimeReciprocalTendsto
 
 #print axioms GppPrimeReciprocalTendsto.prime_reciprocal_tendsto_atTop
+
+namespace GppPrimeReciprocalTendstoWindow
+
+open Filter Topology
+
+theorem prime_reciprocal_tendsto_window :
+    Tendsto (fun m : ℕ =>
+      ∑ p ∈ Nat.primesLE m, (1 : ℝ) / p)
+      atTop atTop ∧
+    ∀ᶠ m : ℕ in atTop,
+      (∑ p ∈ Nat.primesLE m, (1 : ℝ) / p) ≤
+        3 * Real.log m :=
+  ⟨GppPrimeReciprocalTendsto.prime_reciprocal_tendsto_atTop,
+   GppPrimeReciprocalUpper.prime_reciprocal_upper⟩
+
+end GppPrimeReciprocalTendstoWindow
+
+#print axioms GppPrimeReciprocalTendstoWindow.prime_reciprocal_tendsto_window
