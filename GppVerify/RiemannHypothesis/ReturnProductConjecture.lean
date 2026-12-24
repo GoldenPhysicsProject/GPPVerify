@@ -7919,3 +7919,64 @@ end GppLambdaSupport
 
 #print axioms GppLambdaSupport.term_eq_zero_of_not_prime_pow
 #print axioms GppLambdaSupport.exists_prime_pow_of_term_ne_zero
+
+namespace GppLambdaFinset
+
+open ArithmeticFunction
+
+theorem sum_eq_prime_pow_filter {m : ℕ} :
+    ∑ d ∈ Finset.Ioc 0 m,
+        Λ d * (2 * Real.log d / Real.sqrt d) =
+      ∑ d ∈ (Finset.Ioc 0 m).filter IsPrimePow,
+        Λ d * (2 * Real.log d / Real.sqrt d) := by
+  rw [Finset.sum_filter_of_ne]
+  intro d _ hne
+  by_contra h
+  exact hne (GppLambdaSupport.term_eq_zero_of_not_prime_pow h)
+
+theorem psi_eq_theta_add_prime_pow_filter {m : ℕ} :
+    (∑ d ∈ Finset.Ioc 0 m, Λ d) =
+      Chebyshev.theta m +
+        ∑ d ∈ (Finset.Ioc 0 m).filter
+            (fun d => IsPrimePow d ∧ ¬ d.Prime), Λ d := by
+  have hsplit : (Finset.Ioc 0 m).filter IsPrimePow =
+      (Nat.primesLE m) ∪
+        (Finset.Ioc 0 m).filter
+          (fun d => IsPrimePow d ∧ ¬ d.Prime) := by
+    ext d
+    simp only [Finset.mem_filter, Finset.mem_Ioc,
+      Finset.mem_union, Nat.mem_primesLE]
+    constructor
+    · rintro ⟨⟨h0, hm⟩, hpp⟩
+      by_cases hp : d.Prime
+      · exact Or.inl ⟨hm, hp⟩
+      · exact Or.inr ⟨⟨h0, hm⟩, hpp, hp⟩
+    · rintro (⟨hm, hp⟩ | ⟨⟨h0, hm⟩, hpp, -⟩)
+      · exact ⟨⟨hp.pos, hm⟩, hp.isPrimePow⟩
+      · exact ⟨⟨h0, hm⟩, hpp⟩
+  have hdisj : Disjoint (Nat.primesLE m)
+      ((Finset.Ioc 0 m).filter
+        (fun d => IsPrimePow d ∧ ¬ d.Prime)) := by
+    rw [Finset.disjoint_left]
+    intro d hd hd2
+    simp only [Nat.mem_primesLE] at hd
+    simp only [Finset.mem_filter, Finset.mem_Ioc] at hd2
+    exact hd2.2.2 hd.2
+  have hpsi : ∑ d ∈ Finset.Ioc 0 m, Λ d =
+      ∑ d ∈ (Finset.Ioc 0 m).filter IsPrimePow, Λ d := by
+    rw [Finset.sum_filter_of_ne]
+    intro d _ hne
+    by_contra h
+    exact hne ((ArithmeticFunction.vonMangoldt_eq_zero_iff).2 h)
+  rw [hpsi, hsplit, Finset.sum_union hdisj,
+    Chebyshev.theta_eq_sum_primesLE_log]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro p hp
+  simp only [Nat.mem_primesLE] at hp
+  rw [ArithmeticFunction.vonMangoldt_apply_prime hp.2]
+
+end GppLambdaFinset
+
+#print axioms GppLambdaFinset.sum_eq_prime_pow_filter
+#print axioms GppLambdaFinset.psi_eq_theta_add_prime_pow_filter
