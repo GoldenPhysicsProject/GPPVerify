@@ -12275,3 +12275,26 @@ theorem exists_log_power_zeta_tendsto (k : ℕ) {a : ℝ} (ha : 1 < a) :
 end GppPrimeLogPowerZetaTendsto
 
 #print axioms GppPrimeLogPowerZetaTendsto.exists_log_power_zeta_tendsto
+
+namespace GppPrimeZetaTail
+
+theorem exists_prime_zeta_tail {a : ℝ} (ha : 1 < a) :
+    ∃ L : ℝ,
+      Filter.Tendsto
+        (fun m : ℕ => ∑ p ∈ Nat.primesLE m, 1 / (p : ℝ) ^ a)
+        Filter.atTop (nhds L) ∧
+      ∀ ε : ℝ, 0 < ε → ∃ M : ℕ, ∀ m : ℕ, M ≤ m →
+        L - (∑ p ∈ Nat.primesLE m, 1 / (p : ℝ) ^ a) < ε := by
+  obtain ⟨L, hL, hle⟩ :=
+    GppPrimeZetaTendsto.exists_prime_zeta_tendsto ha
+  refine ⟨L, hL, fun ε hε => ?_⟩
+  obtain ⟨M, hM⟩ := Metric.tendsto_atTop.1 hL ε hε
+  refine ⟨M, fun m hm => ?_⟩
+  have hdist := hM m hm
+  rw [Real.dist_eq] at hdist
+  have h1 := abs_lt.1 hdist
+  linarith [hle m]
+
+end GppPrimeZetaTail
+
+#print axioms GppPrimeZetaTail.exists_prime_zeta_tail
