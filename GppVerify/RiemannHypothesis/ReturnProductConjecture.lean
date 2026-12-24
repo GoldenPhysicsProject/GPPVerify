@@ -10348,3 +10348,25 @@ theorem mertens_sub_log_bound :
 end GppMertensDifferenceBound
 
 #print axioms GppMertensDifferenceBound.mertens_sub_log_bound
+
+namespace GppMertensWindow
+
+open Filter Topology ArithmeticFunction
+
+theorem mertens_window :
+    Tendsto (fun m : ℕ =>
+      (∑ d ∈ Finset.Ioc 0 m, Λ d / d) / Real.log m)
+        atTop (𝓝 1) ∧
+    Tendsto (fun m : ℕ =>
+      ∑ d ∈ Finset.Ioc 0 m, Λ d / d)
+        atTop atTop ∧
+    ∀ᶠ m : ℕ in atTop,
+      |(∑ d ∈ Finset.Ioc 0 m, Λ d / d) - Real.log m| ≤
+        Real.log 4 + 4 :=
+  ⟨GppMertensRatio.mertens_div_log_tendsto_one,
+   GppMertensTendsto.mertens_tendsto_atTop,
+   GppMertensDifferenceBound.mertens_sub_log_bound⟩
+
+end GppMertensWindow
+
+#print axioms GppMertensWindow.mertens_window
