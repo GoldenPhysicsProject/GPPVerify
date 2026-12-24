@@ -9591,3 +9591,39 @@ theorem prime_count_ratio :
 end GppPrimeCountRatioConcrete
 
 #print axioms GppPrimeCountRatioConcrete.prime_count_ratio
+
+namespace GppConcreteRatioWindow
+
+theorem concrete_ratio_window :
+    ∃ N₀ : ℕ, ∀ k : ℕ,
+      (1 / 2 : ℝ) ≤ Chebyshev.theta (N₀ + k) / (N₀ + k) ∧
+      Chebyshev.theta (N₀ + k) / (N₀ + k) ≤ 3 / 2 ∧
+      (1 / 4 : ℝ) ≤ Chebyshev.psi (N₀ + k) / (N₀ + k) ∧
+      Chebyshev.psi (N₀ + k) / (N₀ + k) ≤ 2 ∧
+      1 / (2 * Real.log (N₀ + k)) ≤
+        (Nat.primesLE (N₀ + k)).card / (N₀ + k) ∧
+      (Nat.primesLE (N₀ + k)).card / (N₀ + k) ≤ 3 := by
+  obtain ⟨N₁, hN₁⟩ :=
+    GppThetaRatioConcrete.theta_ratio_half_three_half
+  obtain ⟨N₂, hN₂⟩ := GppPsiRatioConcrete.psi_ratio_quarter_two
+  obtain ⟨N₃, hN₃⟩ := GppPrimeCountRatioConcrete.prime_count_ratio
+  refine ⟨max (max N₁ N₂) N₃, ?_⟩
+  intro k
+  set m := max (max N₁ N₂) N₃ + k with hmdef
+  obtain ⟨k₁, hk₁⟩ : ∃ k₁ : ℕ, m = N₁ + k₁ :=
+    ⟨m - N₁, by omega⟩
+  obtain ⟨k₂, hk₂⟩ : ∃ k₂ : ℕ, m = N₂ + k₂ :=
+    ⟨m - N₂, by omega⟩
+  obtain ⟨k₃, hk₃⟩ : ∃ k₃ : ℕ, m = N₃ + k₃ :=
+    ⟨m - N₃, by omega⟩
+  obtain ⟨h1, h2⟩ := hN₁ k₁
+  obtain ⟨h3, h4⟩ := hN₂ k₂
+  obtain ⟨h5, h6⟩ := hN₃ k₃
+  rw [← hk₁] at h1 h2
+  rw [← hk₂] at h3 h4
+  rw [← hk₃] at h5 h6
+  exact ⟨h1, h2, h3, h4, h5, h6⟩
+
+end GppConcreteRatioWindow
+
+#print axioms GppConcreteRatioWindow.concrete_ratio_window
