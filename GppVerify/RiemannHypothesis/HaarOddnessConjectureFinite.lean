@@ -35,8 +35,8 @@ theorem inversion_not_oddness :
     ∃ C : ℝ → ℝ, ¬ ∀ σ : ℝ, C σ = -C (haarInv σ) := by
   refine ⟨fun _ => 1, ?_⟩
   intro h
-  have h0 := h 0
-  simp [haarInv] at h0
+  have h0 : (1 : ℝ) = -1 := h 0
+  norm_num at h0
 
 /-- Counterterm as Haar difference datum. -/
 def countertermDiff (D : ℝ → ℝ) (σ : ℝ) : ℝ :=
@@ -45,7 +45,6 @@ def countertermDiff (D : ℝ → ℝ) (σ : ℝ) : ℝ :=
 theorem countertermDiff_odd (D : ℝ → ℝ) (σ : ℝ) :
     countertermDiff D σ = -countertermDiff D (haarInv σ) := by
   simp [countertermDiff, haarInv]
-  ring
 
 end GppHaarOddnessConjectureFinite
 
