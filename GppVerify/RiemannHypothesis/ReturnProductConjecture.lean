@@ -39,11 +39,11 @@ theorem prod_returnRatio_eq_one_iff {s : Finset ℝ} {σ : ℝ}
     (∏ p ∈ s, returnRatio p σ) = 1 ↔ σ = 1 / 2 := by
   have hprod : (∏ p ∈ s, returnRatio p σ) =
       Real.exp ((1 / 2 - σ) * ∑ p ∈ s, Real.log p) := by
-    rw [Real.exp_mul]
-    simp [returnRatio, Finset.prod_exp]
-    rw [Finset.sum_mul]
+    rw [Finset.mul_sum]
+    rw [Real.exp_sum]
     apply Finset.prod_congr rfl
     intro p _
+    unfold returnRatio
     ring_nf
   rw [hprod, Real.exp_eq_one_iff]
   have hsum : 0 < ∑ p ∈ s, Real.log p := by
