@@ -12917,3 +12917,43 @@ theorem interval_window {m : ℕ} (hm : 2 ≤ m) :
 end GppBertrandIntervalWindow
 
 #print axioms GppBertrandIntervalWindow.interval_window
+
+namespace GppDyadicReciprocalLower
+
+theorem dyadic_reciprocal_lower (k : ℕ) :
+    1 - 1 / (2 : ℝ) ^ k ≤
+      ∑ p ∈ Nat.primesLE (2 ^ k), (1 : ℝ) / p := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+      have hsplit :
+          ∑ p ∈ Nat.primesLE (2 ^ (k + 1)), (1 : ℝ) / p =
+            (∑ p ∈ Nat.primesLE (2 ^ k), (1 : ℝ) / p) +
+              ∑ p ∈ Nat.primesLE (2 ^ (k + 1)) \
+                  Nat.primesLE (2 ^ k), (1 : ℝ) / p := by
+        rw [← Finset.sum_sdiff]
+        apply Nat.primesLE_mono
+        exact Nat.pow_le_pow_right (by norm_num) (by omega)
+      have hinterval :
+          (1 : ℝ) / (2 * 2 ^ k) ≤
+            ∑ p ∈ Nat.primesLE (2 * 2 ^ k) \
+                Nat.primesLE (2 ^ k), (1 : ℝ) / p :=
+        GppBertrandIntervalReciprocal.interval_reciprocal_ge
+          (by positivity)
+      have hpow : 2 ^ (k + 1) = 2 * 2 ^ k := by ring
+      rw [hsplit, hpow] at *
+      have hpos : (0 : ℝ) < (2 : ℝ) ^ k := by positivity
+      have hcast : ((2 * 2 ^ k : ℕ) : ℝ) = 2 * (2 : ℝ) ^ k := by
+        push_cast
+        ring
+      rw [hcast] at hinterval
+      have hgoal : (1 : ℝ) - 1 / (2 : ℝ) ^ (k + 1) =
+          (1 - 1 / (2 : ℝ) ^ k) + 1 / (2 * (2 : ℝ) ^ k) := by
+        field_simp
+        ring
+      rw [hgoal]
+      exact add_le_add ih hinterval
+
+end GppDyadicReciprocalLower
+
+#print axioms GppDyadicReciprocalLower.dyadic_reciprocal_lower
