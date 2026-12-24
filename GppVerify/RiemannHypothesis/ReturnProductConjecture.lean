@@ -12757,3 +12757,49 @@ theorem prime_square_sum_le_one (m : ℕ) :
 end GppPrimeSquareExplicit
 
 #print axioms GppPrimeSquareExplicit.prime_square_sum_le_one
+
+namespace GppEulerSquareExplicit
+
+theorem euler_square_product_le_exp_two (m : ℕ) :
+    ∏ p ∈ Nat.primesLE m, (1 - 1 / (p : ℝ) ^ 2)⁻¹ ≤
+      Real.exp 2 := by
+  calc ∏ p ∈ Nat.primesLE m, (1 - 1 / (p : ℝ) ^ 2)⁻¹
+      ≤ ∏ p ∈ Nat.primesLE m, Real.exp (2 / (p : ℝ) ^ 2) := by
+        apply Finset.prod_le_prod
+        · intro p hp
+          have hp2 : 2 ≤ p := Nat.two_le_of_mem_primesLE hp
+          have hx : 1 / (p : ℝ) ^ 2 ≤ 1 / 4 := by
+            apply one_div_le_one_div_of_le (by norm_num)
+            have : (2 : ℝ) ≤ p := by exact_mod_cast hp2
+            nlinarith
+          exact inv_nonneg.mpr (by linarith)
+        · intro p hp
+          have hp2 : 2 ≤ p := Nat.two_le_of_mem_primesLE hp
+          have hx0 : (0 : ℝ) < 1 / (p : ℝ) ^ 2 := by positivity
+          have hx : 1 / (p : ℝ) ^ 2 ≤ 1 / 2 := by
+            apply one_div_le_one_div_of_le (by norm_num)
+            have : (2 : ℝ) ≤ p := by exact_mod_cast hp2
+            nlinarith
+          rw [show (2 : ℝ) / (p : ℝ) ^ 2 =
+              2 * (1 / (p : ℝ) ^ 2) by ring,
+            inv_le_iff_one_le_mul₀ (Real.exp_pos _)]
+          have hexp := Real.add_one_le_exp (2 * (1 / (p : ℝ) ^ 2))
+          have hmul := mul_le_mul_of_nonneg_right hexp
+            (show (0 : ℝ) ≤ 1 - 1 / (p : ℝ) ^ 2 by linarith)
+          nlinarith
+    _ = Real.exp (∑ p ∈ Nat.primesLE m, 2 / (p : ℝ) ^ 2) := by
+        rw [Real.exp_sum]
+    _ = Real.exp (2 * ∑ p ∈ Nat.primesLE m, 1 / (p : ℝ) ^ 2) := by
+        congr 1
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro p _
+        ring
+    _ ≤ Real.exp 2 := by
+        apply Real.exp_le_exp.mpr
+        have h := GppPrimeSquareExplicit.prime_square_sum_le_one m
+        linarith
+
+end GppEulerSquareExplicit
+
+#print axioms GppEulerSquareExplicit.euler_square_product_le_exp_two
