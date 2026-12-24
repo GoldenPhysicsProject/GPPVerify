@@ -8423,3 +8423,31 @@ end GppLambdaExcessAssembly
 
 #print axioms GppLambdaExcessAssembly.excess_subset
 #print axioms GppLambdaExcessAssembly.lambda_sum_le
+
+namespace GppLambdaLower
+
+open ArithmeticFunction
+
+theorem prime_slope_le_lambda_sum {m : ℕ} (hm : 2 ≤ m) :
+    ∑ p ∈ Nat.primesLE m,
+        GppCentreSeparation.slopeCoeff p ≤
+      ∑ d ∈ Finset.Ioc 0 m,
+        Λ d * (2 * Real.log d / Real.sqrt d) := by
+  rw [GppLambdaPairSplit.sum_eq_prime_add_excess hm]
+  have hexcess :
+      0 ≤ ∑ k ∈ Finset.Icc 2
+            ⌊Real.log m / Real.log 2⌋₊,
+          ∑ p ∈ (Finset.Ioc 0
+              ⌊(m : ℝ) ^ ((1 : ℝ) / k)⌋₊).filter Nat.Prime,
+            2 * k * (Real.log p) ^ 2 /
+              Real.sqrt (p ^ k) := by
+    apply Finset.sum_nonneg
+    intro k _
+    apply Finset.sum_nonneg
+    intro p _
+    positivity
+  linarith
+
+end GppLambdaLower
+
+#print axioms GppLambdaLower.prime_slope_le_lambda_sum
