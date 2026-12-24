@@ -8177,3 +8177,39 @@ theorem sum_eq_prime_add_excess {m : ℕ} (hm : 2 ≤ m) :
 end GppLambdaPairSplit
 
 #print axioms GppLambdaPairSplit.sum_eq_prime_add_excess
+
+namespace GppLambdaExcessBound
+
+open ArithmeticFunction
+
+theorem lambda_sum_le_of_excess_subset
+    (hsubset : ∀ m : ℕ, 2 ≤ m →
+      (∑ k ∈ Finset.Icc 2
+          ⌊Real.log m / Real.log 2⌋₊,
+        ∑ p ∈ (Finset.Ioc 0
+            ⌊(m : ℝ) ^ ((1 : ℝ) / k)⌋₊).filter Nat.Prime,
+          2 * k * (Real.log p) ^ 2 /
+            Real.sqrt (p ^ k)) ≤
+      (∑ p ∈ Nat.primesLE m, 4 * (Real.log p) ^ 2 / p) +
+        (∑ pk ∈ (Nat.primesLE m ×ˢ Finset.Icc 3
+            ⌊Real.log m / Real.log 2⌋₊).filter
+              (fun pk => pk.1 ^ pk.2 ≤ m),
+          2 * pk.2 * (Real.log pk.1) ^ 2 /
+            Real.sqrt (pk.1 ^ pk.2))) :
+    ∃ K : ℝ, ∀ m : ℕ, 2 ≤ m →
+      ∑ d ∈ Finset.Ioc 0 m,
+          Λ d * (2 * Real.log d / Real.sqrt d) ≤
+        (∑ p ∈ Nat.primesLE m,
+          GppCentreSeparation.slopeCoeff p) +
+          K * (Real.log m) ^ 2 := by
+  obtain ⟨K, hK⟩ := GppTotalExcess.exists_total_bound
+  refine ⟨K, ?_⟩
+  intro m hm
+  rw [GppLambdaPairSplit.sum_eq_prime_add_excess hm]
+  have hexcess := hsubset m hm
+  have htotal := hK m hm
+  linarith
+
+end GppLambdaExcessBound
+
+#print axioms GppLambdaExcessBound.lambda_sum_le_of_excess_subset
