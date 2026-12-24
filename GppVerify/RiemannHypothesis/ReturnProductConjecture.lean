@@ -10746,3 +10746,35 @@ theorem inner_sum_le {p N : ℕ} (hp : p.Prime) :
 end GppMertensGeometricBound
 
 #print axioms GppMertensGeometricBound.inner_sum_le
+
+namespace GppMertensExcessPrimeSum
+
+theorem excess_le_prime_sum {m : ℕ} :
+    (∑ k ∈ Finset.Icc 2
+          ⌊Real.log m / Real.log 2⌋₊,
+        ∑ p ∈ (Finset.Ioc 0
+            ⌊(m : ℝ) ^ ((1 : ℝ) / k)⌋₊).filter Nat.Prime,
+          Real.log p / (p : ℝ) ^ k) ≤
+      ∑ p ∈ Nat.primesLE m,
+        Real.log p / (p * (p - 1 : ℝ)) := by
+  calc
+    _ ≤ ∑ pk ∈ (Nat.primesLE m ×ˢ Finset.Icc 2
+            ⌊Real.log m / Real.log 2⌋₊).filter
+              (fun pk => pk.1 ^ pk.2 ≤ m),
+          Real.log pk.1 / (pk.1 : ℝ) ^ pk.2 :=
+        GppMertensExcessInjection.excess_le_product
+    _ ≤ ∑ p ∈ Nat.primesLE m,
+          ∑ k ∈ Finset.Icc 2
+              ⌊Real.log m / Real.log 2⌋₊,
+            Real.log p / (p : ℝ) ^ k :=
+        GppMertensExcessProductBound.product_le_double_sum
+    _ ≤ ∑ p ∈ Nat.primesLE m,
+          Real.log p / (p * (p - 1 : ℝ)) := by
+        apply Finset.sum_le_sum
+        intro p hp
+        exact GppMertensGeometricBound.inner_sum_le
+          (Nat.mem_primesLE.1 hp).2
+
+end GppMertensExcessPrimeSum
+
+#print axioms GppMertensExcessPrimeSum.excess_le_prime_sum
