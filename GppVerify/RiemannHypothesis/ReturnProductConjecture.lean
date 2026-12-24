@@ -10,6 +10,7 @@ import Mathlib.NumberTheory.Chebyshev
 import Mathlib.NumberTheory.AbelSummation
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import GppVerify.NumberTheory.MertensFirst
+import Mathlib.MeasureTheory.Function.Floor
 
 /-!
 # Return product conjecture, finite layer
@@ -6822,3 +6823,77 @@ end GppHigherPrimePower
 
 #print axioms GppHigherPrimePower.term_le_log_mul
 #print axioms GppHigherPrimePower.excess_le_of_sum_bound
+
+namespace GppThetaIntegrable
+
+open MeasureTheory
+
+theorem theta_measurable : Measurable Chebyshev.theta := by
+  have h : Chebyshev.theta =
+      fun t : ℝ => Chebyshev.theta ⌊t⌋₊ := by
+    funext t
+    exact GppThetaRealEventual.theta_eq_floor t
+  rw [h]
+  exact measurable_of_countable.comp Nat.measurable_floor
+
+theorem integrableOn_deriv_mul_theta {a b : ℝ}
+    (ha : 0 < a) :
+    IntegrableOn
+      (fun t => deriv GppPartialSummation.slopeWeight t *
+        Chebyshev.theta t) (Set.Ioc a b) := by
+  have hderiv_cont : ContinuousOn
+      (fun t => deriv GppPartialSummation.slopeWeight t)
+      (Set.Icc a b) := by
+    intro t ht
+    rw [GppAbelTheta.slopeWeight_deriv (by linarith [ht.1])]
+    fun_prop (disch := positivity)
+  have hmajor : IntegrableOn
+      (fun t => |deriv GppPartialSummation.slopeWeight t| *
+        (Real.log 4 * t)) (Set.Ioc a b) := by
+    apply ContinuousOn.integrableOn_Ioc
+    apply ContinuousOn.mul
+    · exact hderiv_cont.abs.mono Set.Ioc_subset_Icc_self
+    · fun_prop
+  apply IntegrableOn.of_bound hmajor
+  · exact ((hderiv_cont.mono Set.Ioc_subset_Icc_self).aestronglyMeasurable
+      measurableSet_Ioc).mul
+      (theta_measurable.aestronglyMeasurable.restrict)
+  · filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
+    rw [Real.norm_eq_abs, abs_mul]
+    have htheta0 : 0 ≤ Chebyshev.theta t := by
+      unfold Chebyshev.theta
+      positivity
+    rw [abs_of_nonneg htheta0]
+    exact mul_le_mul_of_nonneg_left
+      (Chebyshev.theta_le_log4_mul_x (by linarith [ht.1]))
+      (abs_nonneg _)
+
+theorem integrableOn_abs_deriv_mul {a b : ℝ}
+    (ha : 0 < a) :
+    IntegrableOn
+      (fun t => |deriv GppPartialSummation.slopeWeight t| *
+        (Real.log 4 * t)) (Set.Ioc a b) := by
+  apply ContinuousOn.integrableOn_Ioc
+  apply ContinuousOn.mul _ (by fun_prop)
+  apply ContinuousOn.abs
+  intro t ht
+  rw [GppAbelTheta.slopeWeight_deriv (by linarith [ht.1])]
+  fun_prop (disch := positivity)
+
+theorem integrableOn_deriv_mul_linear {a b c : ℝ}
+    (ha : 0 < a) :
+    IntegrableOn
+      (fun t => deriv GppPartialSummation.slopeWeight t * (c * t))
+      (Set.Ioc a b) := by
+  apply ContinuousOn.integrableOn_Ioc
+  apply ContinuousOn.mul _ (by fun_prop)
+  intro t ht
+  rw [GppAbelTheta.slopeWeight_deriv (by linarith [ht.1])]
+  fun_prop (disch := positivity)
+
+end GppThetaIntegrable
+
+#print axioms GppThetaIntegrable.theta_measurable
+#print axioms GppThetaIntegrable.integrableOn_deriv_mul_theta
+#print axioms GppThetaIntegrable.integrableOn_abs_deriv_mul
+#print axioms GppThetaIntegrable.integrableOn_deriv_mul_linear
