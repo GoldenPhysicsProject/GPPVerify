@@ -472,3 +472,28 @@ theorem log_ratio_lt {x y : ℝ} (hx : 2 ≤ Real.log x)
 end GppPeakTail
 
 #print axioms GppPeakTail.log_ratio_lt
+
+namespace GppAdditiveLinear
+
+theorem additive_epsilon_step {C : ℝ → ℝ} {x q ε : ℝ}
+    (hadd : ∀ a b, C (a + b) = C a + C b)
+    (hq : C q = q * C 1)
+    (hclose : |C (x - q)| < ε)
+    (hqclose : |(x - q) * C 1| < ε) :
+    |C x - x * C 1| < 2 * ε := by
+  have hCx : C x = C q + C (x - q) := by
+    have h := hadd q (x - q)
+    rw [add_sub_cancel] at h
+    exact h.symm
+  have heq : C x - x * C 1 = C (x - q) - (x - q) * C 1 := by
+    rw [hCx, hq]
+    ring
+  rw [heq]
+  calc |C (x - q) - (x - q) * C 1|
+      ≤ |C (x - q)| + |(x - q) * C 1| := abs_sub _ _
+    _ < ε + ε := add_lt_add hclose hqclose
+    _ = 2 * ε := by ring
+
+end GppAdditiveLinear
+
+#print axioms GppAdditiveLinear.additive_epsilon_step
