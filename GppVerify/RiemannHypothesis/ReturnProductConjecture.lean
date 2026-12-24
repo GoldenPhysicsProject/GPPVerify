@@ -8262,3 +8262,33 @@ theorem square_sum_le {m : ℕ} :
 end GppLambdaSquareSubset
 
 #print axioms GppLambdaSquareSubset.square_sum_le
+
+namespace GppLambdaHigherSubset
+
+theorem higher_sum_le_of_injection {m : ℕ}
+    (hinj : (∑ k ∈ Finset.Icc 3
+          ⌊Real.log m / Real.log 2⌋₊,
+        ∑ p ∈ (Finset.Ioc 0
+            ⌊(m : ℝ) ^ ((1 : ℝ) / k)⌋₊).filter Nat.Prime,
+          2 * k * (Real.log p) ^ 2 /
+            Real.sqrt (p ^ k)) ≤
+      ∑ pk ∈ (Nat.primesLE m ×ˢ Finset.Icc 3
+          ⌊Real.log m / Real.log 2⌋₊).filter
+            (fun pk => pk.1 ^ pk.2 ≤ m),
+        2 * pk.2 * (Real.log pk.1) ^ 2 /
+          Real.sqrt (pk.1 ^ pk.2)) :
+    (∑ k ∈ Finset.Icc 3
+          ⌊Real.log m / Real.log 2⌋₊,
+        ∑ p ∈ (Finset.Ioc 0
+            ⌊(m : ℝ) ^ ((1 : ℝ) / k)⌋₊).filter Nat.Prime,
+          2 * k * (Real.log p) ^ 2 /
+            Real.sqrt (p ^ k)) ≤
+      ∑ pk ∈ (Nat.primesLE m ×ˢ Finset.Icc 3
+          ⌊Real.log m / Real.log 2⌋₊).filter
+            (fun pk => pk.1 ^ pk.2 ≤ m),
+        2 * pk.2 * (Real.log pk.1) ^ 2 /
+          Real.sqrt (pk.1 ^ pk.2) := hinj
+
+end GppLambdaHigherSubset
+
+#print axioms GppLambdaHigherSubset.higher_sum_le_of_injection
