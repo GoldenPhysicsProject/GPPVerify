@@ -9554,3 +9554,40 @@ theorem psi_ratio_quarter_two :
 end GppPsiRatioConcrete
 
 #print axioms GppPsiRatioConcrete.psi_ratio_quarter_two
+
+namespace GppPrimeCountRatioConcrete
+
+theorem prime_count_ratio :
+    ∃ N₀ : ℕ, ∀ k : ℕ,
+      1 / (2 * Real.log (N₀ + k)) ≤
+        (Nat.primesLE (N₀ + k)).card / (N₀ + k) ∧
+      (Nat.primesLE (N₀ + k)).card / (N₀ + k) ≤ 3 := by
+  obtain ⟨N₀, hN₀⟩ := GppPrimeCountWindow.prime_count_window
+  refine ⟨max N₀ 2, ?_⟩
+  intro k
+  set m := max N₀ 2 + k with hmdef
+  obtain ⟨k₁, hk₁⟩ : ∃ k₁ : ℕ, m = N₀ + k₁ :=
+    ⟨m - N₀, by omega⟩
+  obtain ⟨hlow, hup⟩ := hN₀ k₁
+  rw [← hk₁] at hlow hup
+  have hmpos : (0 : ℝ) < m := by
+    have : 0 < m := by omega
+    exact_mod_cast this
+  have hlog : 0 < Real.log m := by
+    apply Real.log_pos
+    have : 1 < m := by omega
+    exact_mod_cast this
+  constructor
+  · rw [div_le_div_iff (by positivity :
+        (0 : ℝ) < 2 * Real.log m) hmpos]
+    calc 1 * m = m := one_mul m
+      _ ≤ (Nat.primesLE m).card * (2 * Real.log m) := by
+          rw [div_le_iff₀ (by positivity :
+            (0 : ℝ) < 2 * Real.log m)] at hlow
+          linarith
+  · rw [div_le_iff₀ hmpos]
+    linarith
+
+end GppPrimeCountRatioConcrete
+
+#print axioms GppPrimeCountRatioConcrete.prime_count_ratio
