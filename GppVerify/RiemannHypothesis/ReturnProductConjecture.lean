@@ -7788,3 +7788,52 @@ theorem pntTheta_of_psi_diff
 end GppPNTPsiRoute
 
 #print axioms GppPNTPsiRoute.pntTheta_of_psi_diff
+
+namespace GppPsiThetaDiff
+
+open Filter Topology ArithmeticFunction
+
+theorem tendsto_diff_div_of_bound
+    (hbound : ∃ K : ℝ, ∀ x : ℝ, 2 ≤ x →
+      |(∑ d ∈ Finset.Ioc 0 ⌊x⌋₊, Λ d) -
+        Chebyshev.theta x| ≤
+        K * Real.sqrt x * Real.log x) :
+    Tendsto
+      (fun x : ℝ =>
+        ((∑ d ∈ Finset.Ioc 0 ⌊x⌋₊, Λ d) -
+          Chebyshev.theta x) / x)
+      atTop (𝓝 0) := by
+  obtain ⟨K, hK⟩ := hbound
+  apply squeeze_zero_norm'
+  · filter_upwards [eventually_ge_atTop 2] with x hx
+    have hxpos : 0 < x := by linarith
+    rw [Real.norm_eq_abs, abs_div, abs_of_pos hxpos]
+    rw [div_le_iff₀ hxpos]
+    calc |(∑ d ∈ Finset.Ioc 0 ⌊x⌋₊, Λ d) -
+            Chebyshev.theta x|
+        ≤ K * Real.sqrt x * Real.log x := hK x hx
+      _ ≤ |K| * Real.sqrt x * Real.log x := by
+          gcongr
+          · positivity
+          · exact Real.log_nonneg (by linarith)
+          · exact le_abs_self K
+      _ = (|K| * (Real.log x / Real.sqrt x)) * x := by
+          field_simp
+          rw [Real.sqrt_mul_self hxpos.le]
+          ring
+  · have hlog : Tendsto (fun x : ℝ => Real.log x / Real.sqrt x)
+        atTop (𝓝 0) := by
+      have h := Real.isLittleO_log_id_atTop
+      have hsqrt : Tendsto (fun x : ℝ => Real.sqrt x)
+          atTop atTop := Real.tendsto_sqrt_atTop
+      have hcomp := h.comp_tendsto hsqrt
+      have hdiv := hcomp.tendsto_div_nhds_zero
+      refine hdiv.congr' ?_
+      filter_upwards [eventually_gt_atTop 0] with x hx
+      rw [Real.sqrt_eq_rpow]
+      ring_nf
+    simpa using tendsto_const_nhds.mul hlog
+
+end GppPsiThetaDiff
+
+#print axioms GppPsiThetaDiff.tendsto_diff_div_of_bound
