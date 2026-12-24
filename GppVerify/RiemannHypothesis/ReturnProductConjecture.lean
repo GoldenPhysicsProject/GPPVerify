@@ -68,3 +68,27 @@ end GppReturnProduct
 #print axioms GppReturnProduct.returnRatio_shadow_mul
 #print axioms GppReturnProduct.returnRatio_shift_eq_one_iff
 #print axioms GppReturnProduct.prod_returnRatio_eq_one_iff
+
+namespace GppEquatorWeight
+
+def equatorWeight (σ γ : ℝ) : ℝ := σ * (1 - σ) + γ ^ 2
+
+theorem equatorWeight_le (σ γ : ℝ) :
+    equatorWeight σ γ ≤ equatorWeight (1 / 2) γ := by
+  unfold equatorWeight
+  nlinarith [sq_nonneg (σ - 1 / 2)]
+
+theorem equatorWeight_eq_iff (σ γ : ℝ) :
+    equatorWeight σ γ = equatorWeight (1 / 2) γ ↔
+      σ = 1 / 2 := by
+  unfold equatorWeight
+  constructor
+  · intro h
+    nlinarith [sq_nonneg (σ - 1 / 2),
+      sq_pos_of_ne_zero (sub_ne_zero.2 (show σ ≠ 1 / 2 from by
+        intro hs; apply_fun (fun x => x) at hs; exact hs))]
+  · intro h; rw [h]
+
+end GppEquatorWeight
+
+#print axioms GppEquatorWeight.equatorWeight_le
