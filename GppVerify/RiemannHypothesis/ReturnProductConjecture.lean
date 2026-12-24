@@ -191,8 +191,7 @@ theorem primeCoeff_two_ne_three :
     norm_num at this ⊢
     linarith
   have h3 : (1.09 : ℝ) < Real.log 3 := by
-    have := Real.log_three_gt_d9
-    norm_num at this ⊢
+    have h := Real.log_three_gt_d9
     linarith
   have h2pos : 0 < Real.log 2 := Real.log_pos (by norm_num)
   nlinarith
@@ -215,11 +214,11 @@ theorem linear_counterterm_unbounded {k : ℝ} (hk : k ≠ 0) :
   rintro ⟨K, hK⟩
   have h := hK (1 / 2 + (|K| + 1) / |k|)
   have hkpos : 0 < |k| := abs_pos.2 hk
-  simp at h
-  rw [abs_div, abs_of_pos (by positivity : (0:ℝ) < |K| + 1),
-    abs_abs] at h
-  field_simp at h
-  nlinarith [abs_nonneg K]
+  have h2 : |k| * ((|K| + 1) / |k|) ≤ K := by
+    simpa [abs_mul] using h
+  rw [mul_div_cancel₀ _ (ne_of_gt hkpos)] at h2
+  have := le_abs_self K
+  linarith
 
 theorem bounded_additive_counterterm_zero {C : ℝ → ℝ} {K : ℝ}
     (hbound : ∀ x, |C x| ≤ K)
@@ -232,9 +231,8 @@ theorem bounded_additive_counterterm_zero {C : ℝ → ℝ} {K : ℝ}
   have hCn : C (n * x) = n * C x := by
     induction n with
     | zero =>
-      simp
       have h0 := hadd 0 0
-      simp at h0
+      simp at h0 ⊢
       linarith
     | succ n ih =>
       have : ((n + 1 : ℕ) : ℝ) * x = n * x + x := by
@@ -322,7 +320,7 @@ theorem term_strictAnti {p : ℝ} (hp : 1 < p) :
       Real.log p / p ^ σ - Real.log p / p ^ (1 - σ)) := by
   intro a b hab
   have hlog : 0 < Real.log p := Real.log_pos hp
-  have h1 : p ^ b < p ^ a := by
+  have h1 : p ^ a < p ^ b := by
     apply Real.rpow_lt_rpow_of_exponent_lt hp
     linarith
   have h2 : p ^ (1 - b) < p ^ (1 - a) := by
@@ -334,7 +332,7 @@ theorem term_strictAnti {p : ℝ} (hp : 1 < p) :
   have hp1a : 0 < p ^ (1 - a) := Real.rpow_pos_of_pos hppos _
   have hp1b : 0 < p ^ (1 - b) := Real.rpow_pos_of_pos hppos _
   have g1 : Real.log p / p ^ b < Real.log p / p ^ a :=
-    div_lt_div_of_pos_left hlog hpb h1
+    div_lt_div_of_pos_left hlog hpa h1
   have g2 : Real.log p / p ^ (1 - a) < Real.log p / p ^ (1 - b) :=
     div_lt_div_of_pos_left hlog hp1a h2
   linarith
@@ -351,8 +349,7 @@ theorem log_eleven_lt : Real.log 11 < 2.42 := by
     norm_num
   rw [Real.log_pow, Real.log_pow] at h
   have h5 : Real.log 5 < 1.61 := by
-    have := Real.log_five_lt_d9
-    norm_num at this ⊢
+    have h := Real.log_five_lt_d9
     linarith
   push_cast at h
   linarith
@@ -364,12 +361,10 @@ theorem log_seven_gt : (1.93 : ℝ) < Real.log 7 := by
   rw [Real.log_mul (by norm_num) (by norm_num), Real.log_pow,
     Real.log_pow] at h
   have h2 : (0.69 : ℝ) < Real.log 2 := by
-    have := Real.log_two_gt_d9
-    norm_num at this ⊢
+    have h := Real.log_two_gt_d9
     linarith
   have h3 : (1.09 : ℝ) < Real.log 3 := by
-    have := Real.log_three_gt_d9
-    norm_num at this ⊢
+    have h := Real.log_three_gt_d9
     linarith
   push_cast at h
   linarith
@@ -451,16 +446,15 @@ theorem log_ratio_lt {x y : ℝ} (hx : 2 ≤ Real.log x)
     rw [hr, lt_div_iff₀ hxpos]
     linarith
   have hlogy : Real.log y = Real.log x + Real.log r := by
-    rw [hr, Real.log_div (by positivity) (ne_of_gt hxpos)]
+    rw [hr, Real.log_div (ne_of_gt (by linarith : 0 < y)) (ne_of_gt hxpos)]
     ring
   have hsqrt : 1 < Real.sqrt r := by
-    rw [Real.one_lt_sqrt hr1]
-    exact hr1
+    rw [Real.lt_sqrt (by norm_num)]
+    simpa using hr1
   have hlogr : Real.log r < 2 * (Real.sqrt r - 1) := by
     have h1 : Real.log (Real.sqrt r) < Real.sqrt r - 1 := by
-      have h := Real.log_lt_sub_one_of_pos (Real.sqrt_pos.2 (by linarith))
-      have hne : Real.sqrt r ≠ 1 := by linarith
-      exact h hne
+      exact Real.log_lt_sub_one_of_pos (Real.sqrt_pos.2 (by linarith))
+        (by linarith)
     have h2 : Real.log r = 2 * Real.log (Real.sqrt r) := by
       rw [Real.log_sqrt (by linarith)]
       ring
