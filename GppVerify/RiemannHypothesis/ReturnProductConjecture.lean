@@ -10954,3 +10954,28 @@ theorem prime_mertens_ratio_window_sharp :
 end GppPrimeMertensRatioWindowSharp
 
 #print axioms GppPrimeMertensRatioWindowSharp.prime_mertens_ratio_window_sharp
+
+namespace GppPrimeMertensBounds
+
+open Filter Topology
+
+theorem prime_mertens_bounds :
+    ∀ᶠ m : ℕ in atTop,
+      (1 / 2) * Real.log m ≤
+        ∑ p ∈ Nat.primesLE m, Real.log p / p ∧
+      (∑ p ∈ Nat.primesLE m, Real.log p / p) ≤
+        (3 / 2) * Real.log m := by
+  filter_upwards
+    [GppPrimeMertensRatioWindowSharp.prime_mertens_ratio_window_sharp,
+     eventually_ge_atTop 2] with m hm h2m
+  have hlogpos : 0 < Real.log m :=
+    Real.log_pos (by exact_mod_cast (by omega : 1 < m))
+  constructor
+  · have h := mul_le_mul_of_nonneg_right hm.1 hlogpos.le
+    rwa [div_mul_cancel₀ _ (ne_of_gt hlogpos)] at h
+  · have h := mul_le_mul_of_nonneg_right hm.2 hlogpos.le
+    rwa [div_mul_cancel₀ _ (ne_of_gt hlogpos)] at h
+
+end GppPrimeMertensBounds
+
+#print axioms GppPrimeMertensBounds.prime_mertens_bounds
