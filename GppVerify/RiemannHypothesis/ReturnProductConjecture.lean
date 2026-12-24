@@ -12898,3 +12898,22 @@ theorem interval_theta_ge {m : ℕ} (hm : 2 ≤ m) :
 end GppBertrandIntervalTheta
 
 #print axioms GppBertrandIntervalTheta.interval_theta_ge
+
+namespace GppBertrandIntervalWindow
+
+theorem interval_window {m : ℕ} (hm : 2 ≤ m) :
+    (1 : ℝ) / (2 * m) ≤
+      ∑ p ∈ Nat.primesLE (2 * m) \ Nat.primesLE m, (1 : ℝ) / p ∧
+    Real.log m / (2 * m) ≤
+      ∑ p ∈ Nat.primesLE (2 * m) \ Nat.primesLE m,
+        Real.log p / p ∧
+    Real.log m ≤
+      ∑ p ∈ Nat.primesLE (2 * m) \ Nat.primesLE m,
+        Real.log p :=
+  ⟨GppBertrandIntervalReciprocal.interval_reciprocal_ge (by omega),
+    GppBertrandIntervalMertens.interval_mertens_ge hm,
+    GppBertrandIntervalTheta.interval_theta_ge hm⟩
+
+end GppBertrandIntervalWindow
+
+#print axioms GppBertrandIntervalWindow.interval_window
