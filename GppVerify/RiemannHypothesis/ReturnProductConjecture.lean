@@ -8653,3 +8653,124 @@ end GppChebyshevUpper
 
 #print axioms GppChebyshevUpper.theta_le_log_four_mul
 #print axioms GppChebyshevUpper.log_four_eq
+
+namespace GppChebyshevSlopeUpper
+
+theorem slope_upper {a : ℝ} (ha : 8 * Real.log 2 < a) :
+    ∃ N₀ : ℕ, ∀ k : ℕ,
+      ∑ p ∈ GppConcreteSeparation.primeRealSet (N₀ + k),
+          GppCentreSeparation.slopeCoeff p ≤
+        a * Real.sqrt (N₀ + k) * Real.log (N₀ + k) := by
+  obtain ⟨c, hc1, hac⟩ :
+      ∃ c : ℝ, Real.log 4 < c ∧ 4 * c < a := by
+    obtain ⟨c, h1, h2⟩ := exists_between
+      (show Real.log 4 < a / 4 by
+        rw [GppChebyshevUpper.log_four_eq]; linarith)
+    exact ⟨c, h1, by linarith⟩
+  set A := max (Real.exp 2) 2 with hAdef
+  set E := ∫ t in Set.Ioc (2 : ℝ) A,
+      deriv GppPartialSummation.slopeWeight t *
+        Chebyshev.theta t with hEdef
+  have hA2 : 2 ≤ A := le_max_right _ _
+  have hAexp : Real.exp 2 ≤ A := le_max_left _ _
+  have hApos : 0 < A := by linarith
+  have hslope : ∀ m : ℕ, A ≤ m →
+      ∑ p ∈ GppConcreteSeparation.primeRealSet m,
+          GppCentreSeparation.slopeCoeff p ≤
+        4 * c * Real.sqrt m * (Real.log m - 2) +
+          (c * (A * GppPartialSummation.slopeWeight A -
+            4 * Real.sqrt A * (Real.log A - 2)) - E) :=
+    fun m hm => GppSlopeUpper.slope_le_of_theta_upper
+      hApos hA2 hm hAexp
+      (by
+        by_contra h1
+        interval_cases m
+        norm_num at hm
+        linarith)
+      (fun t ht => le_trans
+        (GppChebyshevUpper.theta_le_log_four_mul
+          (le_trans hApos.le ht))
+        (mul_le_mul_of_nonneg_right hc1.le
+          (le_trans hApos.le ht)))
+      le_rfl
+  set C := c * (A * GppPartialSummation.slopeWeight A -
+    4 * Real.sqrt A * (Real.log A - 2)) - E with hCdef
+  have hgap : 0 < a - 4 * c := by linarith
+  refine ⟨⌈max (max A 1)
+      (Real.exp ((|C| + 1) / (a - 4 * c)))⌉₊, ?_⟩
+  intro k
+  set m := ⌈max (max A 1)
+      (Real.exp ((|C| + 1) / (a - 4 * c)))⌉₊ + k with hmdef
+  have hmA : A ≤ m := by
+    calc A ≤ max (max A 1)
+          (Real.exp ((|C| + 1) / (a - 4 * c))) :=
+        le_trans (le_max_left A 1) (le_max_left _ _)
+      _ ≤ ⌈max (max A 1)
+            (Real.exp ((|C| + 1) / (a - 4 * c)))⌉₊ :=
+        Nat.le_ceil _
+      _ ≤ m := Nat.le_add_right _ _
+  have hm1 : (1 : ℝ) ≤ m := by
+    have h1 : (1 : ℝ) ≤ max (max A 1)
+        (Real.exp ((|C| + 1) / (a - 4 * c))) :=
+      le_trans (le_max_right A 1) (le_max_left _ _)
+    have h2 : max (max A 1)
+        (Real.exp ((|C| + 1) / (a - 4 * c))) ≤ m := by
+      calc max (max A 1)
+            (Real.exp ((|C| + 1) / (a - 4 * c)))
+          ≤ ⌈max (max A 1)
+              (Real.exp ((|C| + 1) / (a - 4 * c)))⌉₊ :=
+            Nat.le_ceil _
+        _ ≤ m := Nat.le_add_right _ _
+    exact le_trans h1 h2
+  have hlog : (|C| + 1) / (a - 4 * c) ≤ Real.log m := by
+    have h1 : Real.exp ((|C| + 1) / (a - 4 * c)) ≤ m := by
+      calc Real.exp ((|C| + 1) / (a - 4 * c))
+          ≤ max (max A 1)
+              (Real.exp ((|C| + 1) / (a - 4 * c))) :=
+            le_max_right _ _
+        _ ≤ ⌈max (max A 1)
+              (Real.exp ((|C| + 1) / (a - 4 * c)))⌉₊ :=
+            Nat.le_ceil _
+        _ ≤ m := Nat.le_add_right _ _
+    have h2 := Real.log_le_log (Real.exp_pos _) h1
+    rwa [Real.log_exp] at h2
+  have hsqrt : 1 ≤ Real.sqrt m := by
+    rw [Real.one_le_sqrt]
+    exact hm1
+  have hlogpos : 0 ≤ Real.log m := Real.log_nonneg hm1
+  have hCbound : C ≤ (a - 4 * c) *
+      Real.sqrt m * Real.log m := by
+    have h1 : |C| + 1 ≤
+        (a - 4 * c) * Real.log m := by
+      rw [div_le_iff₀ hgap] at hlog
+      linarith
+    have h2 : (a - 4 * c) * Real.log m ≤
+        (a - 4 * c) * Real.sqrt m * Real.log m := by
+      have h3 : (a - 4 * c) * Real.log m ≥ 0 :=
+        mul_nonneg hgap.le hlogpos
+      nlinarith [h3, hsqrt]
+    have h4 : C ≤ |C| := le_abs_self C
+    linarith
+  have hmain := hslope m hmA
+  have hcoef : 4 * c * Real.sqrt m * (Real.log m - 2) ≤
+      4 * c * Real.sqrt m * Real.log m := by
+    have hcpos : 0 < c :=
+      lt_trans (Real.log_pos (by norm_num)) hc1
+    have h1 : 0 ≤ 4 * c * Real.sqrt m :=
+      mul_nonneg (mul_nonneg (by norm_num) hcpos.le)
+        (Real.sqrt_nonneg _)
+    nlinarith [h1]
+  dsimp [C] at hCbound
+  calc ∑ p ∈ GppConcreteSeparation.primeRealSet m,
+          GppCentreSeparation.slopeCoeff p
+      ≤ 4 * c * Real.sqrt m * (Real.log m - 2) +
+          (c * (A * GppPartialSummation.slopeWeight A -
+            4 * Real.sqrt A * (Real.log A - 2)) - E) := hmain
+    _ ≤ 4 * c * Real.sqrt m * Real.log m +
+          (a - 4 * c) * Real.sqrt m * Real.log m := by
+        linarith [hcoef, hCbound]
+    _ = a * Real.sqrt m * Real.log m := by ring
+
+end GppChebyshevSlopeUpper
+
+#print axioms GppChebyshevSlopeUpper.slope_upper
