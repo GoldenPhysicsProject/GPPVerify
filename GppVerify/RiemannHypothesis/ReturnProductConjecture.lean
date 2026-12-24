@@ -13136,3 +13136,29 @@ theorem dyadic_lambda_lower (k : ℕ) :
 end GppDyadicLambdaLower
 
 #print axioms GppDyadicLambdaLower.dyadic_lambda_lower
+
+namespace GppDyadicWindowFive
+
+open ArithmeticFunction
+
+theorem dyadic_window_five (k : ℕ) :
+    1 - 1 / (2 : ℝ) ^ k ≤
+      ∑ p ∈ Nat.primesLE (2 ^ k), (1 : ℝ) / p ∧
+    (k : ℝ) * (k - 1) / 2 * Real.log 2 ≤
+      ∑ p ∈ Nat.primesLE (2 ^ k), Real.log p ∧
+    Real.log 2 * (1 - (k + 1 : ℝ) / 2 ^ k) ≤
+      ∑ p ∈ Nat.primesLE (2 ^ k), Real.log p / p ∧
+    4 * Real.log 2 *
+        (Real.log 2 * (1 - (k + 1 : ℝ) / 2 ^ k)) ≤
+      ∑ p ∈ Nat.primesLE (2 ^ k), 4 * (Real.log p) ^ 2 / p ∧
+    (k : ℝ) * (k - 1) / 2 * Real.log 2 ≤
+      ∑ d ∈ Finset.Ioc 0 (2 ^ k), Λ d :=
+  ⟨GppDyadicReciprocalLower.dyadic_reciprocal_lower k,
+    GppDyadicThetaLower.dyadic_theta_lower k,
+    GppDyadicMertensLower.dyadic_mertens_lower k,
+    GppDyadicSlopeLower.dyadic_slope_lower k,
+    GppDyadicLambdaLower.dyadic_lambda_lower k⟩
+
+end GppDyadicWindowFive
+
+#print axioms GppDyadicWindowFive.dyadic_window_five
