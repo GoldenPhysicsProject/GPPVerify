@@ -9498,3 +9498,31 @@ theorem lambda_sum_lt_two_mul {m : ℕ} (hm : m ≠ 0) :
 end GppBertrandLambda
 
 #print axioms GppBertrandLambda.lambda_sum_lt_two_mul
+
+namespace GppThetaRatioConcrete
+
+theorem theta_ratio_half_three_half :
+    ∃ N₀ : ℕ, ∀ k : ℕ,
+      (1 / 2 : ℝ) ≤
+        Chebyshev.theta (N₀ + k) / (N₀ + k) ∧
+      Chebyshev.theta (N₀ + k) / (N₀ + k) ≤ 3 / 2 := by
+  obtain ⟨N₀, hN₀⟩ := GppThetaConcrete.theta_half_three_half
+  refine ⟨max N₀ 1, ?_⟩
+  intro k
+  set m := max N₀ 1 + k with hmdef
+  obtain ⟨k₁, hk₁⟩ : ∃ k₁ : ℕ, m = N₀ + k₁ :=
+    ⟨m - N₀, by omega⟩
+  obtain ⟨hlow, hup⟩ := hN₀ k₁
+  rw [← hk₁] at hlow hup
+  have hmpos : (0 : ℝ) < m := by
+    have : 0 < m := by omega
+    exact_mod_cast this
+  constructor
+  · rw [le_div_iff₀ hmpos]
+    linarith
+  · rw [div_le_iff₀ hmpos]
+    linarith
+
+end GppThetaRatioConcrete
+
+#print axioms GppThetaRatioConcrete.theta_ratio_half_three_half
