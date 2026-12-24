@@ -7459,3 +7459,118 @@ end GppMultiplicityExcess
 
 #print axioms GppMultiplicityExcess.multiplicity_le
 #print axioms GppMultiplicityExcess.exists_excess_bound
+
+namespace GppPNTInput
+
+open Filter Topology
+
+def PNTTheta : Prop :=
+  Tendsto (fun x : ℝ => Chebyshev.theta x / x) atTop (𝓝 1)
+
+theorem separation_of_pntTheta (h : PNTTheta)
+    {a : ℝ} (ha : a < 4) :
+    ∃ N₀ : ℕ, ∀ k : ℕ, ∀ σ : ℝ,
+      a * Real.sqrt (N₀ + k) * Real.log (N₀ + k) *
+          |σ - 1 / 2| ≤
+        |GppCentreSeparation.primeDifference
+          (GppConcreteSeparation.primeRealSet (N₀ + k)) σ| :=
+  GppPNTSeparation.separation_of_pnt
+    (GppPNTForm.tendsto_theta_div_iff.1 h).1 ha
+
+theorem slope_upper_of_pntTheta (h : PNTTheta)
+    {a : ℝ} (ha : 4 < a) :
+    ∃ N₀ : ℕ, ∀ k : ℕ,
+      ∑ p ∈ GppConcreteSeparation.primeRealSet (N₀ + k),
+          GppCentreSeparation.slopeCoeff p ≤
+        a * Real.sqrt (N₀ + k) * Real.log (N₀ + k) := by
+  obtain ⟨c, hc1, hac⟩ : ∃ c : ℝ, 1 < c ∧ 4 * c < a := by
+    obtain ⟨c, h1, h2⟩ := exists_between (show (1:ℝ) < a / 4 by linarith)
+    exact ⟨c, h1, by linarith⟩
+  obtain ⟨A₀, hA₀⟩ :=
+    (GppPNTForm.tendsto_theta_div_iff.1 h).2 c hc1
+  set A := max (max A₀ (Real.exp 2)) 2 with hAdef
+  set E := ∫ t in Set.Ioc (2 : ℝ) A,
+      deriv GppPartialSummation.slopeWeight t *
+        Chebyshev.theta t with hEdef
+  have hA2 : 2 ≤ A := le_max_right _ _
+  have hAexp : Real.exp 2 ≤ A :=
+    le_trans (le_max_right A₀ _) (le_max_left _ _)
+  have hApos : 0 < A := by linarith
+  have hslope : ∀ m : ℕ, A ≤ m →
+      ∑ p ∈ GppConcreteSeparation.primeRealSet m,
+          GppCentreSeparation.slopeCoeff p ≤
+        4 * c * Real.sqrt m * (Real.log m - 2) +
+          (c * (A * GppPartialSummation.slopeWeight A -
+            4 * Real.sqrt A * (Real.log A - 2)) - E) :=
+    fun m hm => GppSlopeUpper.slope_le_of_theta_upper
+      hApos hA2 hm hAexp
+      (by
+        by_contra h1
+        interval_cases m
+        norm_num at hm
+        linarith)
+      (fun t ht => hA₀ t (le_trans
+        (le_trans (le_max_left A₀ _) (le_max_left _ _)) ht))
+      le_rfl
+  set C := c * (A * GppPartialSummation.slopeWeight A -
+      4 * Real.sqrt A * (Real.log A - 2)) - E with hCdef
+  have hgap : 0 < a - 4 * c := by linarith
+  refine ⟨⌈max (max A 1)
+      (Real.exp ((8 * c + |C| + 1) / (a - 4 * c)))⌉₊, ?_⟩
+  intro k
+  set m := ⌈max (max A 1)
+      (Real.exp ((8 * c + |C| + 1) / (a - 4 * c)))⌉₊ + k with hmdef
+  have hmA : A ≤ m := by
+    calc A ≤ max (max A 1)
+          (Real.exp ((8 * c + |C| + 1) / (a - 4 * c))) :=
+        le_trans (le_max_left A 1) (le_max_left _ _)
+      _ ≤ ⌈max (max A 1)
+            (Real.exp ((8 * c + |C| + 1) / (a - 4 * c)))⌉₊ :=
+          Nat.le_ceil _
+      _ ≤ m := by
+          rw [hmdef]
+          exact_mod_cast Nat.le_add_right _ _
+  have hm1 : (1 : ℝ) ≤ m := by
+    calc (1 : ℝ) ≤ max (max A 1)
+          (Real.exp ((8 * c + |C| + 1) / (a - 4 * c))) :=
+        le_trans (le_max_right A 1) (le_max_left _ _)
+      _ ≤ ⌈max (max A 1)
+            (Real.exp ((8 * c + |C| + 1) / (a - 4 * c)))⌉₊ :=
+          Nat.le_ceil _
+      _ ≤ m := by
+          rw [hmdef]
+          exact_mod_cast Nat.le_add_right _ _
+  have hmexp : Real.exp ((8 * c + |C| + 1) / (a - 4 * c)) ≤ m := by
+    calc Real.exp ((8 * c + |C| + 1) / (a - 4 * c))
+        ≤ max (max A 1)
+            (Real.exp ((8 * c + |C| + 1) / (a - 4 * c))) :=
+          le_max_right _ _
+      _ ≤ ⌈max (max A 1)
+            (Real.exp ((8 * c + |C| + 1) / (a - 4 * c)))⌉₊ :=
+          Nat.le_ceil _
+      _ ≤ m := by
+          rw [hmdef]
+          exact_mod_cast Nat.le_add_right _ _
+  have hlogm : (8 * c + |C| + 1) / (a - 4 * c) ≤ Real.log m := by
+    rw [← Real.log_exp ((8 * c + |C| + 1) / (a - 4 * c))]
+    exact Real.log_le_log (Real.exp_pos _) hmexp
+  have hsqrt : 1 ≤ Real.sqrt (m : ℝ) := by
+    rw [Real.one_le_sqrt]
+    exact hm1
+  have hmain : 4 * c * Real.sqrt m * (Real.log m - 2) + C ≤
+      a * Real.sqrt m * Real.log m := by
+    have hgaplog : 8 * c + |C| + 1 ≤
+        (a - 4 * c) * Real.log m := by
+      rw [div_le_iff₀ hgap] at hlogm
+      linarith
+    have hC : C ≤ |C| * Real.sqrt m := by
+      calc C ≤ |C| := le_abs_self C
+        _ ≤ |C| * Real.sqrt m :=
+            le_mul_of_one_le_right (abs_nonneg C) hsqrt
+    nlinarith [hgaplog, hC, hsqrt]
+  exact le_trans (hslope m hmA) hmain
+
+end GppPNTInput
+
+#print axioms GppPNTInput.separation_of_pntTheta
+#print axioms GppPNTInput.slope_upper_of_pntTheta
