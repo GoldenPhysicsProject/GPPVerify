@@ -11855,3 +11855,77 @@ theorem exists_rpow_bound {a : ℝ} (ha : 1 < a) :
 end GppPrimeRpowBound
 
 #print axioms GppPrimeRpowBound.exists_rpow_bound
+
+namespace GppPrimeLogSquaredThreeHalfBound
+
+theorem log_le_eight_rpow_eighth {x : ℝ} (hx : 0 < x) :
+    Real.log x ≤ 8 * x ^ (1 / 8 : ℝ) := by
+  have h := Real.log_le_sub_one_of_pos
+    (show 0 < x ^ (1 / 8 : ℝ) by positivity)
+  have hlog : Real.log (x ^ (1 / 8 : ℝ)) = Real.log x / 8 := by
+    rw [Real.log_rpow hx]
+    ring
+  rw [hlog] at h
+  linarith
+
+theorem exists_log_squared_three_half_bound :
+    ∃ K : ℝ, ∀ m : ℕ,
+      ∑ p ∈ Nat.primesLE m,
+        (Real.log p) ^ 2 / Real.sqrt (p ^ 3) ≤ K := by
+  obtain ⟨K, hK⟩ := GppPrimeFiveQuarterBound.exists_five_quarter_bound
+  refine ⟨64 * |K|, fun m => ?_⟩
+  calc ∑ p ∈ Nat.primesLE m,
+        (Real.log p) ^ 2 / Real.sqrt (p ^ 3)
+      ≤ ∑ p ∈ Nat.primesLE m,
+          64 * (1 / (p : ℝ) ^ (5 / 4 : ℝ)) := by
+        apply Finset.sum_le_sum
+        intro p hp
+        have hp2 : 2 ≤ p := Nat.two_le_of_mem_primesLE hp
+        have hppos : (0 : ℝ) < p := by exact_mod_cast (by omega : 0 < p)
+        have hlognn : 0 ≤ Real.log p := by
+          apply Real.log_nonneg
+          exact_mod_cast hp2.trans' (by norm_num)
+        have hlog := log_le_eight_rpow_eighth hppos
+        have heighth : ((p : ℝ) ^ (1 / 8 : ℝ)) ^ 2 =
+            (p : ℝ) ^ (1 / 4 : ℝ) := by
+          rw [← Real.rpow_natCast, ← Real.rpow_mul hppos.le]
+          norm_num
+        have hlogsq : (Real.log p) ^ 2 ≤
+            64 * (p : ℝ) ^ (1 / 4 : ℝ) := by
+          have h := pow_le_pow_left₀ hlognn hlog 2
+          rw [mul_pow, heighth] at h
+          nlinarith
+        have hsqrt : Real.sqrt ((p : ℝ) ^ 3) =
+            (p : ℝ) ^ (3 / 2 : ℝ) := by
+          rw [Real.sqrt_eq_rpow, ← Real.rpow_natCast,
+            ← Real.rpow_mul hppos.le]
+          norm_num
+        rw [show ((p ^ 3 : ℕ) : ℝ) = (p : ℝ) ^ 3 by norm_cast,
+          div_le_iff₀ (by positivity :
+          (0:ℝ) < Real.sqrt ((p : ℝ) ^ 3)), hsqrt]
+        have hmul : (Real.log p) ^ 2 ≤
+            64 * (1 / (p : ℝ) ^ (5 / 4 : ℝ)) *
+              (p : ℝ) ^ (3 / 2 : ℝ) := by
+          rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity :
+            (0:ℝ) < (p : ℝ) ^ (5 / 4 : ℝ))]
+          have h1 : (Real.log p) ^ 2 * (p : ℝ) ^ (5 / 4 : ℝ) ≤
+              (64 * (p : ℝ) ^ (1 / 4 : ℝ)) *
+                (p : ℝ) ^ (5 / 4 : ℝ) :=
+            mul_le_mul_of_nonneg_right hlogsq (by positivity)
+          have h2 : (64 * (p : ℝ) ^ (1 / 4 : ℝ)) *
+                (p : ℝ) ^ (5 / 4 : ℝ) =
+              64 * (p : ℝ) ^ (3 / 2 : ℝ) := by
+            rw [mul_assoc, ← Real.rpow_add hppos]
+            norm_num
+          linarith
+        exact hmul
+    _ = 64 * ∑ p ∈ Nat.primesLE m,
+          1 / (p : ℝ) ^ (5 / 4 : ℝ) := by
+        rw [Finset.mul_sum]
+    _ ≤ 64 * |K| := by
+        have h := hK m
+        nlinarith [le_abs_self K]
+
+end GppPrimeLogSquaredThreeHalfBound
+
+#print axioms GppPrimeLogSquaredThreeHalfBound.exists_log_squared_three_half_bound
