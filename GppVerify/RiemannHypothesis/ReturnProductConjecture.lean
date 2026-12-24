@@ -9915,3 +9915,67 @@ theorem tendsto_window :
 end GppTendstoWindow
 
 #print axioms GppTendstoWindow.tendsto_window
+
+namespace GppPsiThetaRatio
+
+open Filter Topology ArithmeticFunction
+
+theorem psi_div_theta_tendsto_one :
+    Tendsto (fun m : ℕ =>
+      Chebyshev.psi m / Chebyshev.theta m)
+      atTop (𝓝 1) := by
+  have hdiff : Tendsto
+      (fun m : ℕ =>
+        (Chebyshev.psi m - Chebyshev.theta m) /
+          Chebyshev.theta m)
+      atTop (𝓝 0) := by
+    apply squeeze_zero_norm _ _
+    · obtain ⟨N₀, hN₀⟩ := GppThetaConcrete.theta_half_three_half
+      filter_upwards [eventually_ge_atTop (max N₀ 2)]
+          with m hm
+      obtain ⟨k, hk⟩ : ∃ k : ℕ, m = N₀ + k :=
+        ⟨m - N₀, by omega⟩
+      obtain ⟨hlow, -⟩ := hN₀ k
+      rw [← hk] at hlow
+      have hmpos : (0 : ℝ) < m := by
+        exact_mod_cast (by omega : 0 < m)
+      have htheta : 0 < Chebyshev.theta m := by linarith
+      rw [Real.norm_eq_abs, abs_div, abs_of_pos htheta]
+      rw [div_le_iff₀ htheta]
+      calc |Chebyshev.psi m - Chebyshev.theta m|
+          ≤ 2 * |(Chebyshev.psi m - Chebyshev.theta m) / m| *
+              Chebyshev.theta m := by
+            rw [abs_div, abs_of_pos hmpos, div_mul_eq_mul_div,
+              le_div_iff₀ hmpos]
+            nlinarith [hlow, abs_nonneg
+              (Chebyshev.psi m - Chebyshev.theta m)]
+    · have h := GppPsiThetaDischarge.tendsto_diff_div.comp
+        tendsto_natCast_atTop_atTop
+      simp only [Nat.floor_natCast] at h
+      simpa [Chebyshev.psi] using
+        (h.abs.const_mul 2)
+  have heq : (fun m : ℕ =>
+        Chebyshev.psi m / Chebyshev.theta m) =ᶠ[atTop]
+      fun m : ℕ => 1 +
+        (Chebyshev.psi m - Chebyshev.theta m) /
+          Chebyshev.theta m := by
+    filter_upwards [eventually_ge_atTop 2] with m hm
+    have htheta : Chebyshev.theta m ≠ 0 := by
+      have h := GppBertrandTheta.theta_lt_theta_two_mul
+        (m := 1) (by norm_num)
+      have hmono : Chebyshev.theta 2 ≤ Chebyshev.theta m := by
+        rw [Chebyshev.theta_eq_sum_primesLE_log,
+          Chebyshev.theta_eq_sum_primesLE_log]
+        apply Finset.sum_le_sum_of_subset_of_nonneg
+          (Nat.primesLE_mono hm)
+        intro p _ _
+        exact Real.log_nonneg (by positivity)
+      simp at h
+      exact ne_of_gt (lt_of_lt_of_le h hmono)
+    field_simp
+    ring
+  exact (tendsto_const_nhds.add hdiff).congr' heq.symm
+
+end GppPsiThetaRatio
+
+#print axioms GppPsiThetaRatio.psi_div_theta_tendsto_one
