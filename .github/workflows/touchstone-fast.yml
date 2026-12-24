@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: polarization gauge cocycle
+      # Front: prime-3 coefficient forcing (locality past log 3)
       MODULES: >-
-        GppVerify.RiemannHypothesis.PrimeReturnNorm
+        GppVerify.RiemannHypothesis.ECorrPrimeThreeCoefficientForcing
 
     steps:
       - uses: actions/checkout@v4
