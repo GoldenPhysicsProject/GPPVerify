@@ -6776,3 +6776,49 @@ end GppThetaRealEventual
 
 #print axioms GppThetaRealEventual.theta_eq_floor
 #print axioms GppThetaRealEventual.exists_theta_real_eventually
+
+namespace GppHigherPrimePower
+
+theorem term_le_log_mul {p k m : ℕ}
+    (hp : p.Prime) (hk : 3 ≤ k) (hpm : p ^ k ≤ m) :
+    2 * k * (Real.log p) ^ 2 / Real.sqrt (p ^ k) ≤
+      2 * Real.log m * (Real.log p / Real.sqrt (p ^ 3)) := by
+  have hppos : (0 : ℝ) < p := by exact_mod_cast hp.pos
+  have hlogp : 0 ≤ Real.log (p : ℝ) :=
+    Real.log_nonneg (by exact_mod_cast hp.one_lt.le)
+  have hklog : k * Real.log p ≤ Real.log m := by
+    have h : Real.log ((p ^ k : ℕ) : ℝ) ≤ Real.log m :=
+      Real.log_le_log (by positivity) (by exact_mod_cast hpm)
+    rwa [Nat.cast_pow, Real.log_pow] at h
+  have hsqrt : Real.sqrt ((p ^ 3 : ℕ) : ℝ) ≤
+      Real.sqrt ((p ^ k : ℕ) : ℝ) := by
+    apply Real.sqrt_le_sqrt
+    exact_mod_cast Nat.pow_le_pow_right hp.pos hk
+  have hsqrtpos : 0 < Real.sqrt ((p ^ 3 : ℕ) : ℝ) := by positivity
+  rw [div_le_iff₀ (by positivity : (0:ℝ) < Real.sqrt ((p ^ k : ℕ) : ℝ))]
+  have h1 : 2 * k * (Real.log p) ^ 2 ≤
+      2 * Real.log m * Real.log p := by nlinarith [hklog, hlogp]
+  have h2 : (2 * Real.log m * (Real.log p /
+        Real.sqrt ((p ^ 3 : ℕ) : ℝ))) *
+        Real.sqrt ((p ^ k : ℕ) : ℝ) ≥
+      2 * Real.log m * Real.log p := by
+    by_cases hlogm : Real.log (m : ℝ) ≤ 0
+    · nlinarith [hlogp, hsqrtpos, Real.sqrt_nonneg ((p ^ k : ℕ) : ℝ)]
+    · have hlogmpos : 0 < Real.log (m : ℝ) := lt_of_not_ge hlogm
+      rw [ge_iff_le, div_mul_eq_mul_div, le_div_iff₀ hsqrtpos]
+      nlinarith [mul_le_mul_of_nonneg_left hsqrt
+        (mul_nonneg hlogmpos.le hlogp)]
+  linarith
+
+theorem excess_le_of_sum_bound {m : ℕ} {K excess : ℝ}
+    (hsquare : excess ≤
+      4 * Real.log m * (Real.log m + (Real.log 4 + 4)) +
+        K * Real.log m) :
+    excess ≤ (4 * (Real.log m + (Real.log 4 + 4)) + K) *
+      Real.log m := by
+  nlinarith
+
+end GppHigherPrimePower
+
+#print axioms GppHigherPrimePower.term_le_log_mul
+#print axioms GppHigherPrimePower.excess_le_of_sum_bound
