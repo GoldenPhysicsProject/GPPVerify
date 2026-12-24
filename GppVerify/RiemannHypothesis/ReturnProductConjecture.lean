@@ -11014,3 +11014,39 @@ theorem prime_reciprocal_lower :
 end GppPrimeReciprocalLower
 
 #print axioms GppPrimeReciprocalLower.prime_reciprocal_lower
+
+namespace GppPrimeReciprocalUpper
+
+open Filter Topology
+
+theorem prime_reciprocal_upper :
+    ∀ᶠ m : ℕ in atTop,
+      (∑ p ∈ Nat.primesLE m, (1 : ℝ) / p) ≤
+        3 * Real.log m := by
+  filter_upwards
+    [GppPrimeMertensBounds.prime_mertens_bounds] with m hm
+  have hlog2 : (1 : ℝ) / 2 ≤ Real.log 2 := by
+    have h := Real.log_two_gt_d9
+    norm_num at h ⊢
+    linarith
+  have hterm : ∀ p ∈ Nat.primesLE m,
+      (1 : ℝ) / p ≤ 2 * (Real.log p / p) := by
+    intro p hp
+    have hpprime : p.Prime := (Nat.mem_primesLE.1 hp).2
+    have hppos : (0 : ℝ) < p := by exact_mod_cast hpprime.pos
+    have hlogp : Real.log 2 ≤ Real.log p :=
+      Real.log_le_log (by norm_num)
+        (by exact_mod_cast hpprime.two_le)
+    rw [show 2 * (Real.log p / p) = (2 * Real.log p) / p by ring,
+      div_le_div_iff_of_pos_right hppos]
+    linarith
+  have hsum :
+      (∑ p ∈ Nat.primesLE m, (1 : ℝ) / p) ≤
+        2 * ∑ p ∈ Nat.primesLE m, Real.log p / p := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_le_sum hterm
+  linarith [hm.2]
+
+end GppPrimeReciprocalUpper
+
+#print axioms GppPrimeReciprocalUpper.prime_reciprocal_upper
