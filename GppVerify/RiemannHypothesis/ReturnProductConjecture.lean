@@ -8,6 +8,7 @@ import GppVerify.RiemannHypothesis.PrimeReturnNorm
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.NumberTheory.Chebyshev
 import Mathlib.NumberTheory.AbelSummation
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # Return product conjecture, finite layer
@@ -6511,3 +6512,60 @@ end GppAbelMainTerm
 
 #print axioms GppAbelMainTerm.main_term_algebra
 #print axioms GppAbelMainTerm.slope_ge_of_split_bounds
+
+namespace GppAbelFTC
+
+open MeasureTheory intervalIntegral
+
+theorem integral_t_mul_deriv {A m : ℝ} (hA : 0 < A) (hm : A ≤ m) :
+    ∫ t in Set.Ioc A m,
+        deriv GppPartialSummation.slopeWeight t * t =
+      m * GppPartialSummation.slopeWeight m -
+        A * GppPartialSummation.slopeWeight A -
+        (4 * Real.sqrt m * (Real.log m - 2) -
+          4 * Real.sqrt A * (Real.log A - 2)) := by
+  rw [← intervalIntegral.integral_of_le hm]
+  have hderiv : ∀ t ∈ Set.uIcc A m,
+      HasDerivAt (fun x : ℝ => x * GppPartialSummation.slopeWeight x -
+        4 * Real.sqrt x * (Real.log x - 2))
+        (deriv GppPartialSummation.slopeWeight t * t) t := by
+    intro t ht
+    have htpos : 0 < t := by
+      have hmem : t ∈ Set.Icc A m := by
+        rwa [Set.uIcc_of_le hm] at ht
+      linarith [hmem.1]
+    have hw : HasDerivAt GppPartialSummation.slopeWeight
+        (deriv GppPartialSummation.slopeWeight t) t :=
+      (GppAbelIdentification.slopeWeight_differentiable htpos).hasDerivAt
+    have hprod := (hasDerivAt_id t).mul hw
+    have hanti : HasDerivAt
+        (fun x : ℝ => 4 * Real.sqrt x * (Real.log x - 2))
+        (GppPartialSummation.slopeWeight t) t := by
+      have h := GppSlopeAsymptotic.antiderivative_deriv htpos
+      unfold GppPartialSummation.slopeWeight
+      rw [← h]
+      exact (by
+        fun_prop (disch := positivity) :
+        DifferentiableAt ℝ
+          (fun x : ℝ => 4 * Real.sqrt x * (Real.log x - 2)) t).hasDerivAt
+    have hsub := hprod.sub hanti
+    convert hsub using 1
+    simp only [id_eq]
+    ring
+  have hint : IntervalIntegrable
+      (fun t => deriv GppPartialSummation.slopeWeight t * t)
+      volume A m := by
+    apply ContinuousOn.intervalIntegrable
+    intro t ht
+    have htpos : 0 < t := by
+      have hmem : t ∈ Set.Icc A m := by
+        rwa [Set.uIcc_of_le hm] at ht
+      linarith [hmem.1]
+    rw [GppAbelTheta.slopeWeight_deriv htpos]
+    fun_prop (disch := positivity)
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hint]
+  ring
+
+end GppAbelFTC
+
+#print axioms GppAbelFTC.integral_t_mul_deriv
