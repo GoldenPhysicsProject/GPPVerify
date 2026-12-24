@@ -6945,3 +6945,81 @@ theorem exists_slope_eventually {c : ℝ} (hc : c < Real.log 2) :
 end GppAbelEventual
 
 #print axioms GppAbelEventual.exists_slope_eventually
+
+namespace GppAbelSeparation
+
+theorem exists_separation {a : ℝ} (ha : a < 4 * Real.log 2) :
+    ∃ N₀ : ℕ, ∀ k : ℕ, ∀ σ : ℝ,
+      a * Real.sqrt (N₀ + k) * Real.log (N₀ + k) *
+          |σ - 1 / 2| ≤
+        |GppCentreSeparation.primeDifference
+          (GppConcreteSeparation.primeRealSet (N₀ + k)) σ| := by
+  obtain ⟨c, hac, hclog⟩ : ∃ c : ℝ, a / 4 < c ∧ c < Real.log 2 := by
+    obtain ⟨c, h1, h2⟩ := exists_between (show a / 4 < Real.log 2 by linarith)
+    exact ⟨c, h1, h2⟩
+  obtain ⟨A, E, hA⟩ := GppAbelEventual.exists_slope_eventually hclog
+  have hgap : 0 < 4 * c - a := by linarith
+  refine ⟨⌈max (max A 1)
+      (Real.exp ((8 * c + |E| + 1) / (4 * c - a)))⌉₊, ?_⟩
+  intro k σ
+  set m := ⌈max (max A 1)
+      (Real.exp ((8 * c + |E| + 1) / (4 * c - a)))⌉₊ + k with hmdef
+  have hmA : A ≤ m := by
+    have h1 : max (max A 1)
+        (Real.exp ((8 * c + |E| + 1) / (4 * c - a))) ≤ m := by
+      calc max (max A 1)
+            (Real.exp ((8 * c + |E| + 1) / (4 * c - a)))
+          ≤ ⌈max (max A 1)
+              (Real.exp ((8 * c + |E| + 1) / (4 * c - a)))⌉₊ :=
+            Nat.le_ceil _
+        _ ≤ m := by
+            rw [hmdef]
+            exact_mod_cast Nat.le_add_right _ _
+    exact le_trans (le_trans (le_max_left A 1) (le_max_left _ _)) h1
+  have hm1 : (1 : ℝ) ≤ m := by
+    have h1 : max (max A 1)
+        (Real.exp ((8 * c + |E| + 1) / (4 * c - a))) ≤ m := by
+      calc max (max A 1)
+            (Real.exp ((8 * c + |E| + 1) / (4 * c - a)))
+          ≤ ⌈max (max A 1)
+              (Real.exp ((8 * c + |E| + 1) / (4 * c - a)))⌉₊ :=
+            Nat.le_ceil _
+        _ ≤ m := by
+            rw [hmdef]
+            exact_mod_cast Nat.le_add_right _ _
+    exact le_trans (le_trans (le_max_right A 1) (le_max_left _ _)) h1
+  have hmexp : Real.exp ((8 * c + |E| + 1) / (4 * c - a)) ≤ m := by
+    calc Real.exp ((8 * c + |E| + 1) / (4 * c - a))
+        ≤ max (max A 1)
+            (Real.exp ((8 * c + |E| + 1) / (4 * c - a))) :=
+          le_max_right _ _
+      _ ≤ ⌈max (max A 1)
+            (Real.exp ((8 * c + |E| + 1) / (4 * c - a)))⌉₊ :=
+          Nat.le_ceil _
+      _ ≤ m := by
+          rw [hmdef]
+          exact_mod_cast Nat.le_add_right _ _
+  have hlogm : (8 * c + |E| + 1) / (4 * c - a) ≤ Real.log m := by
+    rw [← Real.log_exp ((8 * c + |E| + 1) / (4 * c - a))]
+    exact Real.log_le_log (Real.exp_pos _) hmexp
+  have hsqrt : 1 ≤ Real.sqrt (m : ℝ) := by
+    rw [Real.one_le_sqrt]
+    exact hm1
+  have hmain : a * Real.sqrt m * Real.log m ≤
+      4 * c * Real.sqrt m * (Real.log m - 2) - E := by
+    have hgaplog : 8 * c + |E| + 1 ≤
+        (4 * c - a) * Real.log m := by
+      rw [div_le_iff₀ hgap] at hlogm
+      linarith
+    have hE : E ≤ |E| * Real.sqrt m := by
+      calc E ≤ |E| := le_abs_self E
+        _ ≤ |E| * Real.sqrt m :=
+            le_mul_of_one_le_right (abs_nonneg E) hsqrt
+    nlinarith [hgaplog, hE, hsqrt,
+      mul_nonneg (abs_nonneg E) (sub_nonneg.2 hsqrt)]
+  exact GppSlopeAsymptotic.separation_of_slope_ge
+    (le_trans hmain (hA m hmA)) σ
+
+end GppAbelSeparation
+
+#print axioms GppAbelSeparation.exists_separation
