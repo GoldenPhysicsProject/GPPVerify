@@ -12103,3 +12103,24 @@ theorem exists_log_power_three_half_bound (k : ℕ) :
 end GppPrimeLogPowerThreeHalfBound
 
 #print axioms GppPrimeLogPowerThreeHalfBound.exists_log_power_three_half_bound
+
+namespace GppPrimeLogPowerWindow
+
+theorem exists_log_power_window (k : ℕ) :
+    ∃ K : ℝ, ∀ m : ℕ,
+      (∑ p ∈ Nat.primesLE m, (Real.log p) ^ k / p ^ 2) ≤ K ∧
+      (∑ p ∈ Nat.primesLE m,
+        (Real.log p) ^ k / Real.sqrt (p ^ 3)) ≤ K := by
+  obtain ⟨K₁, hK₁⟩ :=
+    GppPrimeLogPowerBound.exists_log_power_bound k
+  obtain ⟨K₂, hK₂⟩ :=
+    GppPrimeLogPowerThreeHalfBound.exists_log_power_three_half_bound k
+  refine ⟨|K₁| + |K₂|, fun m => ⟨?_, ?_⟩⟩
+  · have h := hK₁ m
+    nlinarith [le_abs_self K₁, abs_nonneg K₂]
+  · have h := hK₂ m
+    nlinarith [le_abs_self K₂, abs_nonneg K₁]
+
+end GppPrimeLogPowerWindow
+
+#print axioms GppPrimeLogPowerWindow.exists_log_power_window
