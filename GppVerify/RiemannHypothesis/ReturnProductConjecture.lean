@@ -6733,3 +6733,46 @@ theorem slope_ge_of_theta {m : ℕ} {A c E : ℝ}
 end GppAbelCoefficient
 
 #print axioms GppAbelCoefficient.slope_ge_of_theta
+
+namespace GppThetaRealEventual
+
+theorem theta_eq_floor (t : ℝ) :
+    Chebyshev.theta t = Chebyshev.theta ⌊t⌋₊ := by
+  unfold Chebyshev.theta
+  rw [Nat.floor_natCast]
+
+theorem exists_theta_real_eventually {c : ℝ} (hc : c < Real.log 2) :
+    ∃ A : ℝ, ∀ t : ℝ, A ≤ t → c * t ≤ Chebyshev.theta t := by
+  obtain ⟨c', hc'c, hc'log⟩ := exists_between hc
+  obtain ⟨N₀, hN₀⟩ := GppThetaEventual.theta_eventually hc'log
+  refine ⟨max (N₀ + 1) ((c' - c)⁻¹ * c'), ?_⟩
+  intro t ht
+  have htN : (N₀ : ℝ) + 1 ≤ t := le_trans (le_max_left _ _) ht
+  have htlarge : ((c' - c)⁻¹ * c') ≤ t :=
+    le_trans (le_max_right _ _) ht
+  have hfloorN : N₀ ≤ ⌊t⌋₊ := by
+    rw [Nat.le_floor_iff (by positivity : (0:ℝ) ≤ t)]
+    linarith
+  obtain ⟨k, hk⟩ : ∃ k : ℕ, ⌊t⌋₊ = N₀ + k :=
+    ⟨⌊t⌋₊ - N₀, by omega⟩
+  have htheta := hN₀ k
+  rw [← hk] at htheta
+  have hfloor : t - 1 ≤ ⌊t⌋₊ := by
+    linarith [Nat.lt_floor_add_one t]
+  have hc'pos : 0 < c' - c := sub_pos.2 hc'c
+  have hct : c * t ≤ c' * (t - 1) := by
+    by_cases hc'0 : c' ≤ 0
+    · have ht0 : 0 ≤ t := by positivity
+      nlinarith [mul_nonpos_of_nonpos_of_nonneg hc'0 ht0]
+    · have hc'pos' : 0 < c' := lt_of_not_ge hc'0
+      have hmul : c' ≤ (c' - c) * t := by
+        have h := mul_le_mul_of_nonneg_left htlarge hc'pos.le
+        rwa [mul_inv_cancel_left₀ hc'pos.ne'] at h
+      nlinarith
+  rw [theta_eq_floor]
+  nlinarith [htheta, hct, hfloor, hc'pos]
+
+end GppThetaRealEventual
+
+#print axioms GppThetaRealEventual.theta_eq_floor
+#print axioms GppThetaRealEventual.exists_theta_real_eventually
