@@ -12439,3 +12439,63 @@ theorem log_power_threshold (k : ℕ) (a : ℝ) :
 end GppPrimeLogPowerThreshold
 
 #print axioms GppPrimeLogPowerThreshold.log_power_threshold
+
+namespace GppEulerProductBound
+
+theorem exists_euler_product_bound {a : ℝ} (ha : 1 < a) :
+    ∃ K : ℝ, ∀ m : ℕ,
+      ∏ p ∈ Nat.primesLE m, (1 - 1 / (p : ℝ) ^ a)⁻¹ ≤ K := by
+  obtain ⟨K, hK⟩ := GppPrimeRpowBound.exists_rpow_bound ha
+  refine ⟨Real.exp (2 * |K|), fun m => ?_⟩
+  calc ∏ p ∈ Nat.primesLE m, (1 - 1 / (p : ℝ) ^ a)⁻¹
+      ≤ ∏ p ∈ Nat.primesLE m, Real.exp (2 / (p : ℝ) ^ a) := by
+        apply Finset.prod_le_prod
+        · intro p hp
+          have hp2 : 2 ≤ p := Nat.two_le_of_mem_primesLE hp
+          have hpa : (2 : ℝ) ≤ (p : ℝ) ^ a := by
+            calc (2 : ℝ) = (2 : ℝ) ^ (1 : ℝ) := by
+                  rw [Real.rpow_one]
+              _ ≤ (2 : ℝ) ^ a :=
+                  Real.rpow_le_rpow_of_exponent_le (by norm_num) ha.le
+              _ ≤ (p : ℝ) ^ a :=
+                  Real.rpow_le_rpow (by norm_num)
+                    (by exact_mod_cast hp2) (by linarith)
+          have hx : 1 / (p : ℝ) ^ a ≤ 1 / 2 :=
+            one_div_le_one_div_of_le (by norm_num) hpa
+          exact inv_nonneg.mpr (by linarith)
+        · intro p hp
+          have hp2 : 2 ≤ p := Nat.two_le_of_mem_primesLE hp
+          have hpa : (2 : ℝ) ≤ (p : ℝ) ^ a := by
+            calc (2 : ℝ) = (2 : ℝ) ^ (1 : ℝ) := by
+                  rw [Real.rpow_one]
+              _ ≤ (2 : ℝ) ^ a :=
+                  Real.rpow_le_rpow_of_exponent_le (by norm_num) ha.le
+              _ ≤ (p : ℝ) ^ a :=
+                  Real.rpow_le_rpow (by norm_num)
+                    (by exact_mod_cast hp2) (by linarith)
+          have hx0 : (0 : ℝ) < 1 / (p : ℝ) ^ a := by positivity
+          have hx : 1 / (p : ℝ) ^ a ≤ 1 / 2 :=
+            one_div_le_one_div_of_le (by norm_num) hpa
+          rw [show (2 : ℝ) / (p : ℝ) ^ a =
+              2 * (1 / (p : ℝ) ^ a) by ring,
+            inv_le_iff_one_le_mul₀ (Real.exp_pos _)]
+          have hexp := Real.add_one_le_exp (2 * (1 / (p : ℝ) ^ a))
+          have hmul := mul_le_mul_of_nonneg_right hexp
+            (show (0 : ℝ) ≤ 1 - 1 / (p : ℝ) ^ a by linarith)
+          nlinarith
+    _ = Real.exp (∑ p ∈ Nat.primesLE m, 2 / (p : ℝ) ^ a) := by
+        rw [Real.exp_sum]
+    _ = Real.exp (2 * ∑ p ∈ Nat.primesLE m, 1 / (p : ℝ) ^ a) := by
+        congr 1
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro p _
+        ring
+    _ ≤ Real.exp (2 * |K|) := by
+        apply Real.exp_le_exp.mpr
+        have h := hK m
+        linarith [le_abs_self K]
+
+end GppEulerProductBound
+
+#print axioms GppEulerProductBound.exists_euler_product_bound
