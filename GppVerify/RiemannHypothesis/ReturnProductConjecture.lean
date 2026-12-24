@@ -10979,3 +10979,38 @@ theorem prime_mertens_bounds :
 end GppPrimeMertensBounds
 
 #print axioms GppPrimeMertensBounds.prime_mertens_bounds
+
+namespace GppPrimeReciprocalLower
+
+open Filter Topology
+
+theorem prime_reciprocal_lower :
+    ∀ᶠ m : ℕ in atTop,
+      1 / 2 ≤ ∑ p ∈ Nat.primesLE m, (1 : ℝ) / p := by
+  filter_upwards
+    [GppPrimeMertensBounds.prime_mertens_bounds,
+     eventually_ge_atTop 2] with m hm h2m
+  have hlogpos : 0 < Real.log m :=
+    Real.log_pos (by exact_mod_cast (by omega : 1 < m))
+  have hterm : ∀ p ∈ Nat.primesLE m,
+      Real.log p / p ≤ Real.log m * (1 / p) := by
+    intro p hp
+    have hpprime : p.Prime := (Nat.mem_primesLE.1 hp).2
+    have hple : p ≤ m := (Nat.mem_primesLE.1 hp).1
+    have hppos : (0 : ℝ) < p := by exact_mod_cast hpprime.pos
+    have hlogle : Real.log p ≤ Real.log m :=
+      Real.log_le_log hppos (by exact_mod_cast hple)
+    rw [mul_one_div, div_le_div_iff_of_pos_right hppos]
+    exact hlogle
+  have hsum :
+      (∑ p ∈ Nat.primesLE m, Real.log p / p) ≤
+        Real.log m * ∑ p ∈ Nat.primesLE m, (1 : ℝ) / p := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_le_sum hterm
+  have h := le_trans hm.1 hsum
+  rw [← div_le_iff₀ hlogpos] at h
+  simpa [mul_div_cancel_left₀ _ (ne_of_gt hlogpos)] using h
+
+end GppPrimeReciprocalLower
+
+#print axioms GppPrimeReciprocalLower.prime_reciprocal_lower
