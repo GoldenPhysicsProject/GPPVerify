@@ -817,3 +817,86 @@ theorem additive_interval_bound_linear {C : ℝ → ℝ} {K δ : ℝ}
 end GppAdditiveFinal
 
 #print axioms GppAdditiveFinal.additive_interval_bound_linear
+
+namespace GppComplexCounterterm
+
+theorem complex_counterterm_re {σ C : ℂ} {L : ℝ} (hL : L ≠ 0)
+    (h : ‖Complex.exp (((1 - 2 * σ) * L + C : ℂ))‖ = 1) :
+    σ.re = 1 / 2 + C.re / (2 * L) := by
+  rw [Complex.norm_exp] at h
+  have hre : (((1 - 2 * σ) * L + C : ℂ)).re =
+      (1 - 2 * σ.re) * L + C.re := by
+    simp [Complex.add_re, Complex.mul_re]
+    ring
+  rw [hre] at h
+  have heq : (1 - 2 * σ.re) * L + C.re = 0 :=
+    Real.exp_eq_one_iff.1 h
+  field_simp
+  linarith
+
+theorem imaginary_counterterm_phase_only :
+    ‖Complex.exp (((1 - 2 * (1 / 2 : ℂ)) * 1 +
+      Real.pi * Complex.I : ℂ))‖ = 1 ∧
+    Complex.exp (((1 - 2 * (1 / 2 : ℂ)) * 1 +
+      Real.pi * Complex.I : ℂ)) ≠ 1 := by
+  constructor
+  · simp [Complex.norm_exp]
+  · intro heq
+    simp only [Complex.ofReal_one, mul_one, one_div, mul_inv_cancel₀,
+      sub_self, zero_mul, zero_add] at heq
+    rw [Complex.exp_pi_mul_I] at heq
+    norm_num at heq
+
+end GppComplexCounterterm
+
+#print axioms GppComplexCounterterm.complex_counterterm_re
+#print axioms GppComplexCounterterm.imaginary_counterterm_phase_only
+
+namespace GppThreshold440
+
+theorem threshold_440_killed :
+    ¬ Real.log 441 + 2 * Real.sqrt 440 * Real.log 440 ≤
+      (Real.log 2 - 1 / 10) * 440 := by
+  intro h
+  have hlog11 : (2.393 : ℝ) < Real.log 11 := by
+    have hcomp : Real.log 120 < Real.log 121 :=
+      Real.log_lt_log (by norm_num) (by norm_num)
+    rw [show (120 : ℝ) = 2^3 * 3 * 5 by norm_num,
+      show (121 : ℝ) = 11^2 by norm_num,
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_pow, Real.log_pow] at hcomp
+    have h2 := Real.log_two_gt_d9
+    have h3 := Real.log_three_gt_d9
+    have h5 := Real.log_five_gt_d9
+    push_cast at hcomp
+    linarith
+  have hlog440 : (6.08 : ℝ) < Real.log 440 := by
+    have hdecomp : Real.log 440 =
+        3 * Real.log 2 + Real.log 5 + Real.log 11 := by
+      rw [show (440 : ℝ) = 2^3 * 5 * 11 by norm_num,
+        Real.log_mul (by norm_num) (by norm_num),
+        Real.log_mul (by norm_num) (by norm_num),
+        Real.log_pow]
+      push_cast
+      ring
+    rw [hdecomp]
+    have h2 := Real.log_two_gt_d9
+    have h5 := Real.log_five_gt_d9
+    linarith
+  have hlog441 : Real.log 440 < Real.log 441 :=
+    Real.log_lt_log (by norm_num) (by norm_num)
+  have hsqrt : (20.97 : ℝ) < Real.sqrt 440 := by
+    rw [Real.lt_sqrt (by norm_num)]
+    norm_num
+  have hprod : (20.97 : ℝ) * 6.08 <
+      Real.sqrt 440 * Real.log 440 :=
+    mul_lt_mul'' hsqrt hlog440 (by norm_num) (by positivity)
+  have hlog2 : Real.log 2 < (0.693148 : ℝ) := by
+    have h2 := Real.log_two_lt_d9
+    linarith
+  linarith
+
+end GppThreshold440
+
+#print axioms GppThreshold440.threshold_440_killed
