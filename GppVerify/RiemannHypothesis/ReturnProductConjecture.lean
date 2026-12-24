@@ -12871,3 +12871,30 @@ theorem interval_mertens_ge {m : ℕ} (hm : 2 ≤ m) :
 end GppBertrandIntervalMertens
 
 #print axioms GppBertrandIntervalMertens.interval_mertens_ge
+
+namespace GppBertrandIntervalTheta
+
+theorem interval_theta_ge {m : ℕ} (hm : 2 ≤ m) :
+    Real.log m ≤
+      ∑ p ∈ Nat.primesLE (2 * m) \ Nat.primesLE m,
+        Real.log p := by
+  obtain ⟨p, hpprime, hpm, hp2m⟩ :=
+    Nat.exists_prime_lt_and_le_two_mul m (by omega)
+  have hpmem : p ∈ Nat.primesLE (2 * m) \ Nat.primesLE m := by
+    rw [Finset.mem_sdiff, Nat.mem_primesLE, Nat.mem_primesLE]
+    exact ⟨⟨hp2m, hpprime⟩, fun h => by omega⟩
+  calc Real.log m ≤ Real.log p := by
+        apply Real.log_le_log (by positivity)
+        exact_mod_cast hpm.le
+    _ ≤ ∑ q ∈ Nat.primesLE (2 * m) \ Nat.primesLE m,
+          Real.log q := by
+        apply Finset.single_le_sum _ hpmem
+        intro q hq
+        have hq2 : 2 ≤ q :=
+          Nat.two_le_of_mem_primesLE (Finset.mem_sdiff.mp hq).1
+        exact Real.log_nonneg
+          (by exact_mod_cast hq2.trans' (by norm_num))
+
+end GppBertrandIntervalTheta
+
+#print axioms GppBertrandIntervalTheta.interval_theta_ge
