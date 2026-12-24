@@ -10311,3 +10311,23 @@ theorem mertens_div_log_tendsto_one :
 end GppMertensRatio
 
 #print axioms GppMertensRatio.mertens_div_log_tendsto_one
+
+namespace GppMertensTendsto
+
+open Filter Topology ArithmeticFunction
+
+theorem mertens_tendsto_atTop :
+    Tendsto (fun m : ℕ =>
+      ∑ d ∈ Finset.Ioc 0 m, Λ d / d)
+      atTop atTop := by
+  apply tendsto_atTop_mono' atTop _ _
+  · filter_upwards [eventually_ge_atTop 1] with m hm
+    exact (GppMertens.mertens_first m hm).1
+  · have hlog : Tendsto (fun m : ℕ => Real.log m)
+        atTop atTop :=
+      Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
+    exact hlog.atTop_add_const (-1)
+
+end GppMertensTendsto
+
+#print axioms GppMertensTendsto.mertens_tendsto_atTop
