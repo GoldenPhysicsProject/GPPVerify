@@ -12298,3 +12298,28 @@ theorem exists_prime_zeta_tail {a : ℝ} (ha : 1 < a) :
 end GppPrimeZetaTail
 
 #print axioms GppPrimeZetaTail.exists_prime_zeta_tail
+
+namespace GppPrimeZetaInterval
+
+theorem prime_zeta_interval_small {a : ℝ} (ha : 1 < a)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ M : ℕ, ∀ m n : ℕ, M ≤ m → m ≤ n →
+      (∑ p ∈ Nat.primesLE n \ Nat.primesLE m,
+        1 / (p : ℝ) ^ a) < ε := by
+  obtain ⟨L, hL, _htail⟩ :=
+    GppPrimeZetaTail.exists_prime_zeta_tail ha
+  obtain ⟨M, hM⟩ := Metric.tendsto_atTop.1 hL (ε / 2) (by linarith)
+  refine ⟨M, fun m n hm hmn => ?_⟩
+  have hsplit := Finset.sum_sdiff
+    (Nat.primesLE_mono hmn)
+    (f := fun p : ℕ => 1 / (p : ℝ) ^ a)
+  have hdistm := hM m hm
+  have hdistn := hM n (hm.trans hmn)
+  rw [Real.dist_eq] at hdistm hdistn
+  have h1 := abs_lt.1 hdistm
+  have h2 := abs_lt.1 hdistn
+  linarith
+
+end GppPrimeZetaInterval
+
+#print axioms GppPrimeZetaInterval.prime_zeta_interval_small
