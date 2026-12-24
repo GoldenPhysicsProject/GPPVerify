@@ -12205,3 +12205,33 @@ theorem exists_log_power_rpow_bound (k : ℕ) {a : ℝ} (ha : 1 < a) :
 end GppPrimeLogPowerRpowBound
 
 #print axioms GppPrimeLogPowerRpowBound.exists_log_power_rpow_bound
+
+namespace GppPrimeZetaTendsto
+
+theorem exists_prime_zeta_tendsto {a : ℝ} (ha : 1 < a) :
+    ∃ L : ℝ,
+      Filter.Tendsto
+        (fun m : ℕ => ∑ p ∈ Nat.primesLE m, 1 / (p : ℝ) ^ a)
+        Filter.atTop (nhds L) ∧
+      ∀ m : ℕ,
+        (∑ p ∈ Nat.primesLE m, 1 / (p : ℝ) ^ a) ≤ L := by
+  obtain ⟨K, hK⟩ := GppPrimeRpowBound.exists_rpow_bound ha
+  have hmono : Monotone
+      (fun m : ℕ => ∑ p ∈ Nat.primesLE m, 1 / (p : ℝ) ^ a) := by
+    intro m n hmn
+    apply Finset.sum_le_sum_of_subset_of_nonneg
+      (Nat.primesLE_mono hmn)
+    intro p _ _
+    positivity
+  have hbdd : BddAbove (Set.range
+      (fun m : ℕ => ∑ p ∈ Nat.primesLE m, 1 / (p : ℝ) ^ a)) := by
+    refine ⟨K, ?_⟩
+    rintro _ ⟨m, rfl⟩
+    exact hK m
+  refine ⟨⨆ m : ℕ, ∑ p ∈ Nat.primesLE m, 1 / (p : ℝ) ^ a,
+    tendsto_atTop_ciSup hmono hbdd, fun m => ?_⟩
+  exact le_ciSup hbdd m
+
+end GppPrimeZetaTendsto
+
+#print axioms GppPrimeZetaTendsto.exists_prime_zeta_tendsto
