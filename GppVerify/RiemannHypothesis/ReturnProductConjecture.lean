@@ -11589,3 +11589,43 @@ theorem prime_reciprocal_tendsto_window :
 end GppPrimeReciprocalTendstoWindow
 
 #print axioms GppPrimeReciprocalTendstoWindow.prime_reciprocal_tendsto_window
+
+namespace GppPrimeThreeHalfBound
+
+theorem exists_three_half_bound :
+    ∃ K : ℝ, ∀ m : ℕ,
+      ∑ p ∈ Nat.primesLE m, 1 / Real.sqrt (p ^ 3) ≤ K := by
+  obtain ⟨K, hK⟩ := GppSummableHigherPower.exists_sum_bound
+  refine ⟨2 * |K|, fun m => ?_⟩
+  calc ∑ p ∈ Nat.primesLE m, 1 / Real.sqrt (p ^ 3)
+      ≤ ∑ p ∈ Nat.primesLE m,
+          2 * (Real.log p / Real.sqrt (p ^ 3)) := by
+        apply Finset.sum_le_sum
+        intro p hp
+        have hp2 : 2 ≤ p := Nat.two_le_of_mem_primesLE hp
+        have hlog : (1 : ℝ) / 2 ≤ Real.log p := by
+          have h2 : Real.log 2 ≤ Real.log p := by
+            apply Real.log_le_log (by norm_num)
+            exact_mod_cast hp2
+          have hhalf : (1 : ℝ) / 2 ≤ Real.log 2 := by
+            have h := Real.log_two_gt_d9
+            norm_num at h ⊢
+            linarith
+          linarith
+        have hsqrt : (0 : ℝ) < Real.sqrt (p ^ 3) := by
+          apply Real.sqrt_pos.2
+          positivity
+        rw [div_le_iff₀ hsqrt]
+        calc (1 : ℝ) ≤ 2 * Real.log p := by linarith
+          _ = 2 * (Real.log p / Real.sqrt (p ^ 3)) *
+              Real.sqrt (p ^ 3) := by field_simp
+    _ = 2 * ∑ p ∈ Nat.primesLE m,
+          Real.log p / Real.sqrt (p ^ 3) := by
+        rw [Finset.mul_sum]
+    _ ≤ 2 * |K| := by
+        have h := hK m
+        nlinarith [le_abs_self K]
+
+end GppPrimeThreeHalfBound
+
+#print axioms GppPrimeThreeHalfBound.exists_three_half_bound
