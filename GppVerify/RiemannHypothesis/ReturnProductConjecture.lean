@@ -172,20 +172,29 @@ noncomputable def primeCoeff (p : ℝ) : ℝ :=
 theorem primeCoeff_pos {p : ℝ} (hp : 1 < p) :
     0 < primeCoeff p := by
   unfold primeCoeff
-  positivity
+  apply div_pos
+  · have := Real.log_pos hp
+    positivity
+  · apply Real.sqrt_pos.2
+    linarith
 
 theorem primeCoeff_two_ne_three :
     primeCoeff 2 ≠ primeCoeff 3 := by
   intro h
-  unfold primeCoeff at h
-  have hlog : Real.log 2 < Real.log 3 :=
-    Real.log_lt_log (by norm_num) (by norm_num)
-  have hsqrt : Real.sqrt 2 < Real.sqrt 3 :=
-    Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
-  have hpos2 : (0:ℝ) < Real.sqrt 2 := by positivity
-  have hpos3 : (0:ℝ) < Real.sqrt 3 := by positivity
-  field_simp at h
-  nlinarith [Real.log_pos (show (1:ℝ) < 2 by norm_num)]
+  have hsq : (primeCoeff 2)^2 = (primeCoeff 3)^2 := by rw [h]
+  unfold primeCoeff at hsq
+  rw [div_pow, div_pow, Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2),
+    Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 3)] at hsq
+  have h2 : Real.log 2 < 0.7 := by
+    have := Real.log_two_lt_d9
+    norm_num at this ⊢
+    linarith
+  have h3 : (1.09 : ℝ) < Real.log 3 := by
+    have := Real.log_three_gt_d9
+    norm_num at this ⊢
+    linarith
+  have h2pos : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  nlinarith
 
 theorem window_terms_distinct {a2 a3 : ℝ}
     (h2 : a2 = primeCoeff 2) (h3 : a3 = primeCoeff 3) :
