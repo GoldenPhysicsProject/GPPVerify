@@ -11545,3 +11545,29 @@ theorem reciprocal_sqrt_iterate (k : ℕ) :
 end GppPrimeReciprocalSqrtIterate
 
 #print axioms GppPrimeReciprocalSqrtIterate.reciprocal_sqrt_iterate
+
+namespace GppPrimeReciprocalTendsto
+
+open Filter Topology
+
+theorem prime_reciprocal_tendsto_atTop :
+    Tendsto (fun m : ℕ =>
+      ∑ p ∈ Nat.primesLE m, (1 : ℝ) / p)
+      atTop atTop := by
+  rw [tendsto_atTop]
+  intro C
+  obtain ⟨k, hk⟩ := exists_nat_gt (4 * C)
+  filter_upwards
+    [GppPrimeReciprocalSqrtIterate.reciprocal_sqrt_iterate k]
+    with m hm
+  have hnonneg :
+      0 ≤ ∑ p ∈ Nat.primesLE (Nat.sqrt^[k] m), (1 : ℝ) / p := by
+    apply Finset.sum_nonneg
+    intro p _
+    positivity
+  have hkC : C ≤ (k : ℝ) / 4 := by linarith
+  linarith
+
+end GppPrimeReciprocalTendsto
+
+#print axioms GppPrimeReciprocalTendsto.prime_reciprocal_tendsto_atTop
