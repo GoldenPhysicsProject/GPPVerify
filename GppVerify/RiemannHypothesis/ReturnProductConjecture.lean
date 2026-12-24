@@ -7348,3 +7348,114 @@ theorem tendsto_theta_div_iff :
 end GppPNTForm
 
 #print axioms GppPNTForm.tendsto_theta_div_iff
+
+namespace GppMultiplicityExcess
+
+theorem multiplicity_le {p k m : ℕ}
+    (hp : p.Prime) (hpm : p ^ k ≤ m) :
+    k ≤ Real.log m / Real.log 2 := by
+  have hlog2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  rw [le_div_iff₀ hlog2]
+  have h1 : k * Real.log 2 ≤ k * Real.log p := by
+    apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg k)
+    exact Real.log_le_log (by norm_num)
+      (by exact_mod_cast hp.two_le)
+  have h2 : k * Real.log p ≤ Real.log m := by
+    have h : Real.log ((p ^ k : ℕ) : ℝ) ≤ Real.log m :=
+      Real.log_le_log (by positivity) (by exact_mod_cast hpm)
+    rwa [Nat.cast_pow, Real.log_pow] at h
+  linarith
+
+theorem exists_excess_bound :
+    ∃ K : ℝ, ∀ m : ℕ, 2 ≤ m →
+      (∑ pk ∈ (Nat.primesLE m ×ˢ Finset.Icc 3
+          ⌊Real.log m / Real.log 2⌋₊).filter
+            (fun pk => pk.1 ^ pk.2 ≤ m),
+        2 * pk.2 * (Real.log pk.1) ^ 2 /
+          Real.sqrt (pk.1 ^ pk.2)) ≤
+        K * (Real.log m) ^ 2 := by
+  obtain ⟨K₀, hK₀⟩ := GppSummableHigherPower.exists_sum_bound
+  refine ⟨2 * K₀ / Real.log 2 + 1, ?_⟩
+  intro m hm
+  have hlogm : 0 < Real.log (m : ℝ) :=
+    Real.log_pos (by exact_mod_cast hm)
+  have hlog2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hterm : ∀ pk ∈ (Nat.primesLE m ×ˢ Finset.Icc 3
+        ⌊Real.log m / Real.log 2⌋₊).filter
+          (fun pk => pk.1 ^ pk.2 ≤ m),
+      2 * pk.2 * (Real.log pk.1) ^ 2 /
+          Real.sqrt (pk.1 ^ pk.2) ≤
+        2 * Real.log m *
+          (Real.log pk.1 / Real.sqrt (pk.1 ^ 3)) :=
+    fun pk hpk => by
+      have hmem := Finset.mem_filter.1 hpk
+      have hp := (Nat.mem_primesLE.1 (Finset.mem_product.1 hmem.1).1).2
+      have hk := (Finset.mem_Icc.1 (Finset.mem_product.1 hmem.1).2).1
+      exact GppHigherPrimePower.term_le_log_mul hp hk hmem.2
+  calc (∑ pk ∈ (Nat.primesLE m ×ˢ Finset.Icc 3
+          ⌊Real.log m / Real.log 2⌋₊).filter
+            (fun pk => pk.1 ^ pk.2 ≤ m),
+        2 * pk.2 * (Real.log pk.1) ^ 2 /
+          Real.sqrt (pk.1 ^ pk.2))
+      ≤ ∑ pk ∈ (Nat.primesLE m ×ˢ Finset.Icc 3
+          ⌊Real.log m / Real.log 2⌋₊).filter
+            (fun pk => pk.1 ^ pk.2 ≤ m),
+          2 * Real.log m *
+            (Real.log pk.1 / Real.sqrt (pk.1 ^ 3)) :=
+        Finset.sum_le_sum hterm
+    _ ≤ (⌊Real.log m / Real.log 2⌋₊ + 1) *
+          (2 * Real.log m * K₀) := by
+        rw [Finset.sum_filter]
+        calc (∑ pk ∈ Nat.primesLE m ×ˢ Finset.Icc 3
+                ⌊Real.log m / Real.log 2⌋₊,
+              if pk.1 ^ pk.2 ≤ m then
+                2 * Real.log m *
+                  (Real.log pk.1 / Real.sqrt (pk.1 ^ 3)) else 0)
+            ≤ ∑ pk ∈ Nat.primesLE m ×ˢ Finset.Icc 3
+                ⌊Real.log m / Real.log 2⌋₊,
+                2 * Real.log m *
+                  (Real.log pk.1 / Real.sqrt (pk.1 ^ 3)) := by
+              apply Finset.sum_le_sum
+              intro pk _
+              split_ifs with h
+              · exact le_rfl
+              · positivity
+          _ = (Finset.Icc 3 ⌊Real.log m / Real.log 2⌋₊).card *
+                (2 * Real.log m *
+                  ∑ p ∈ Nat.primesLE m,
+                    Real.log p / Real.sqrt (p ^ 3)) := by
+              rw [Finset.sum_product_right]
+              rw [Finset.mul_sum]
+              apply Finset.sum_congr rfl
+              intro k _
+              rw [Finset.mul_sum]
+          _ ≤ (⌊Real.log m / Real.log 2⌋₊ + 1) *
+                (2 * Real.log m * K₀) := by
+              have hcard :
+                  (Finset.Icc 3 ⌊Real.log m / Real.log 2⌋₊).card ≤
+                    ⌊Real.log m / Real.log 2⌋₊ + 1 := by
+                rw [Nat.card_Icc]
+                omega
+              have hsum := hK₀ m
+              have hsum0 : 0 ≤ ∑ p ∈ Nat.primesLE m,
+                  Real.log p / Real.sqrt (p ^ 3) := by positivity
+              have hK00 : 0 ≤ K₀ := le_trans hsum0 hsum
+              nlinarith [hcard, hsum, hlogm.le, hK00,
+                Nat.cast_nonneg (α := ℝ)
+                  (Finset.Icc 3 ⌊Real.log m / Real.log 2⌋₊).card]
+    _ ≤ (2 * K₀ / Real.log 2 + 1) * (Real.log m) ^ 2 := by
+        have hfloor : (⌊Real.log m / Real.log 2⌋₊ : ℝ) ≤
+            Real.log m / Real.log 2 :=
+          Nat.floor_le (by positivity)
+        have hK00 : 0 ≤ K₀ := by
+          have hsum := hK₀ m
+          have hsum0 : 0 ≤ ∑ p ∈ Nat.primesLE m,
+              Real.log p / Real.sqrt (p ^ 3) := by positivity
+          exact le_trans hsum0 hsum
+        nlinarith [hfloor, hlogm, hlog2, hK00,
+          sq_nonneg (Real.log m - 1)]
+
+end GppMultiplicityExcess
+
+#print axioms GppMultiplicityExcess.multiplicity_le
+#print axioms GppMultiplicityExcess.exists_excess_bound
