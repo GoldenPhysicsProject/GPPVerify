@@ -6625,3 +6625,72 @@ end GppMertensExcess
 
 #print axioms GppMertensExcess.sum_log_prime_div_le
 #print axioms GppMertensExcess.square_excess_le
+
+namespace GppAbelIntegralSplit
+
+open MeasureTheory
+
+theorem integral_split_le {A m c E : ℝ}
+    (h2A : 2 ≤ A) (hAm : A ≤ m)
+    (hAexp : Real.exp 2 ≤ A)
+    (htheta : ∀ t : ℝ, A ≤ t → c * t ≤ Chebyshev.theta t)
+    (hint1 : IntegrableOn
+      (fun t => deriv GppPartialSummation.slopeWeight t *
+        Chebyshev.theta t) (Set.Ioc 2 A))
+    (hint2 : IntegrableOn
+      (fun t => |deriv GppPartialSummation.slopeWeight t| *
+        (Real.log 4 * t)) (Set.Ioc 2 A))
+    (hint3 : IntegrableOn
+      (fun t => deriv GppPartialSummation.slopeWeight t *
+        Chebyshev.theta t) (Set.Ioc A m))
+    (hint4 : IntegrableOn
+      (fun t => deriv GppPartialSummation.slopeWeight t * (c * t))
+      (Set.Ioc A m))
+    (hconst : ∫ t in Set.Ioc (2 : ℝ) A,
+        |deriv GppPartialSummation.slopeWeight t| *
+          (Real.log 4 * t) ≤ E) :
+    ∫ t in Set.Ioc (2 : ℝ) m,
+        deriv GppPartialSummation.slopeWeight t *
+          Chebyshev.theta t ≤
+      c * ∫ t in Set.Ioc A m,
+          deriv GppPartialSummation.slopeWeight t * t + E := by
+  have hsplit : ∫ t in Set.Ioc (2 : ℝ) m,
+        deriv GppPartialSummation.slopeWeight t *
+          Chebyshev.theta t =
+      (∫ t in Set.Ioc (2 : ℝ) A,
+        deriv GppPartialSummation.slopeWeight t *
+          Chebyshev.theta t) +
+      ∫ t in Set.Ioc A m,
+        deriv GppPartialSummation.slopeWeight t *
+          Chebyshev.theta t := by
+    rw [← integral_Ioc_add_integral_Ioc hint1 hint3 h2A hAm]
+  have hfirst : ∫ t in Set.Ioc (2 : ℝ) A,
+        deriv GppPartialSummation.slopeWeight t *
+          Chebyshev.theta t ≤ E := by
+    refine le_trans ?_ hconst
+    apply integral_mono_ae hint1 hint2
+    filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
+    exact GppAbelIntegrand.integrand_le_upper (by linarith [ht.1])
+  have hsecond : ∫ t in Set.Ioc A m,
+        deriv GppPartialSummation.slopeWeight t *
+          Chebyshev.theta t ≤
+      ∫ t in Set.Ioc A m,
+        deriv GppPartialSummation.slopeWeight t * (c * t) := by
+    apply integral_mono_ae hint3 hint4
+    filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
+    exact GppAbelIntegrand.integrand_le_of_theta_ge
+      (le_trans hAexp ht.1.le) (htheta t ht.1.le)
+  have hfactor : ∫ t in Set.Ioc A m,
+        deriv GppPartialSummation.slopeWeight t * (c * t) =
+      c * ∫ t in Set.Ioc A m,
+        deriv GppPartialSummation.slopeWeight t * t := by
+    rw [← integral_const_mul]
+    apply integral_congr_ae
+    filter_upwards with t
+    ring
+  rw [hsplit]
+  linarith
+
+end GppAbelIntegralSplit
+
+#print axioms GppAbelIntegralSplit.integral_split_le
