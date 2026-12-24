@@ -10263,3 +10263,51 @@ end GppSlopeLambdaRatioFourIff
 
 #print axioms
   GppSlopeLambdaRatioFourIff.slope_ratio_four_iff_lambda_ratio_four
+
+namespace GppMertensRatio
+
+open Filter Topology ArithmeticFunction
+
+theorem mertens_div_log_tendsto_one :
+    Tendsto (fun m : ℕ =>
+      (∑ d ∈ Finset.Ioc 0 m, Λ d / d) / Real.log m)
+      atTop (𝓝 1) := by
+  have hlog : Tendsto (fun m : ℕ => Real.log m)
+      atTop atTop :=
+    Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
+  have hinv : Tendsto (fun m : ℕ => (Real.log m)⁻¹)
+      atTop (𝓝 0) := hlog.inv_tendsto_atTop
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le' _ _ _ _
+  · have h : Tendsto
+        (fun m : ℕ => 1 - (Real.log m)⁻¹)
+        atTop (𝓝 (1 - 0)) :=
+      tendsto_const_nhds.sub hinv
+    simpa using h
+  · have h : Tendsto
+        (fun m : ℕ => 1 + (Real.log 4 + 4) * (Real.log m)⁻¹)
+        atTop (𝓝 (1 + (Real.log 4 + 4) * 0)) :=
+      tendsto_const_nhds.add (tendsto_const_nhds.mul hinv)
+    simpa using h
+  · filter_upwards [eventually_ge_atTop 2] with m hm
+    obtain ⟨hlow, -⟩ := GppMertens.mertens_first m (by omega)
+    have hlogpos : 0 < Real.log m :=
+      Real.log_pos (by exact_mod_cast (by omega : 1 < m))
+    rw [le_div_iff₀ hlogpos]
+    have : (1 - (Real.log m)⁻¹) * Real.log m =
+        Real.log m - 1 := by field_simp; ring
+    rw [this]
+    exact hlow
+  · filter_upwards [eventually_ge_atTop 2] with m hm
+    obtain ⟨-, hup⟩ := GppMertens.mertens_first m (by omega)
+    have hlogpos : 0 < Real.log m :=
+      Real.log_pos (by exact_mod_cast (by omega : 1 < m))
+    rw [div_le_iff₀ hlogpos]
+    have : (1 + (Real.log 4 + 4) * (Real.log m)⁻¹) *
+        Real.log m = Real.log m + (Real.log 4 + 4) := by
+      field_simp; ring
+    rw [this]
+    exact hup
+
+end GppMertensRatio
+
+#print axioms GppMertensRatio.mertens_div_log_tendsto_one
