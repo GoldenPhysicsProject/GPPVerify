@@ -7,6 +7,7 @@ import Mathlib.Tactic
 import GppVerify.RiemannHypothesis.PrimeReturnNorm
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.NumberTheory.Chebyshev
+import Mathlib.NumberTheory.AbelSummation
 
 /-!
 # Return product conjecture, finite layer
@@ -6232,3 +6233,59 @@ end GppAbelTheta
 
 #print axioms GppAbelTheta.slopeWeight_deriv
 #print axioms GppAbelTheta.slope_ge_of_abel
+
+namespace GppAbelIdentification
+
+noncomputable def primeLogCoeff (n : ℕ) : ℝ :=
+  if n.Prime then Real.log n else 0
+
+theorem sum_primeLogCoeff (m : ℕ) :
+    ∑ n ∈ Finset.Icc 0 m, primeLogCoeff n = Chebyshev.theta m := by
+  rw [Chebyshev.theta_eq_sum_primesLE_log]
+  rw [Finset.sum_filter]
+  apply Finset.sum_congr _ _
+  · ext n
+    simp [Nat.mem_primesLE]
+    omega
+  · intro n _
+    unfold primeLogCoeff
+    by_cases hn : n.Prime <;> simp [hn]
+
+theorem slopeWeight_differentiable {x : ℝ} (hx : 0 < x) :
+    DifferentiableAt ℝ GppPartialSummation.slopeWeight x := by
+  unfold GppPartialSummation.slopeWeight
+  fun_prop (disch := positivity)
+
+theorem slope_abel_identity (m : ℕ) :
+    ∑ n ∈ Finset.Icc 0 m,
+        GppPartialSummation.slopeWeight n * primeLogCoeff n =
+      GppPartialSummation.slopeWeight m * Chebyshev.theta m -
+        ∫ t in Set.Ioc (2 : ℝ) m,
+          deriv GppPartialSummation.slopeWeight t *
+            Chebyshev.theta t := by
+  have h := sum_mul_eq_sub_integral_mul₁ primeLogCoeff
+    (by simp [primeLogCoeff]) (by simp [primeLogCoeff]) (m : ℝ)
+    (fun t ht => slopeWeight_differentiable (by
+      have := ht.1
+      linarith))
+    (by
+      apply ContinuousOn.integrableOn_Icc
+      intro t ht
+      rw [GppAbelTheta.slopeWeight_deriv (by
+        have := ht.1
+        linarith : (0:ℝ) < t)]
+      fun_prop (disch := positivity))
+  rw [Nat.floor_natCast, sum_primeLogCoeff] at h
+  rw [h]
+  congr 1
+  apply MeasureTheory.integral_congr_ae
+  filter_upwards [MeasureTheory.ae_restrict_mem
+    measurableSet_Ioc] with t ht
+  congr 1
+  rw [← sum_primeLogCoeff ⌊t⌋₊]
+  rfl
+
+end GppAbelIdentification
+
+#print axioms GppAbelIdentification.sum_primeLogCoeff
+#print axioms GppAbelIdentification.slope_abel_identity
