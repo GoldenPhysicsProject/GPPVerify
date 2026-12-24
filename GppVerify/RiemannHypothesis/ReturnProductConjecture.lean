@@ -13206,3 +13206,25 @@ theorem theta_le_card_mul_log {m : ℕ} (hm : 2 ≤ m) :
 end GppThetaExplicitUpper
 
 #print axioms GppThetaExplicitUpper.theta_le_card_mul_log
+
+namespace GppLambdaExplicitUpper
+
+open ArithmeticFunction
+
+theorem lambda_sum_le (m : ℕ) :
+    ∑ d ∈ Finset.Ioc 0 m, Λ d ≤ m * Real.log m := by
+  calc ∑ d ∈ Finset.Ioc 0 m, Λ d
+      ≤ ∑ _d ∈ Finset.Ioc 0 m, Real.log m := by
+        apply Finset.sum_le_sum
+        intro d hd
+        exact (ArithmeticFunction.vonMangoldt_le_log).trans
+          (Real.log_le_log
+            (by exact_mod_cast (Finset.mem_Ioc.mp hd).1)
+            (by exact_mod_cast (Finset.mem_Ioc.mp hd).2))
+    _ = m * Real.log m := by
+        rw [Finset.sum_const, Nat.card_Ioc, nsmul_eq_mul]
+        simp
+
+end GppLambdaExplicitUpper
+
+#print axioms GppLambdaExplicitUpper.lambda_sum_le
