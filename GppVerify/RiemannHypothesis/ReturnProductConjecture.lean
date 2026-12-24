@@ -8030,3 +8030,30 @@ theorem pair_sum_le {m : ℕ} :
 end GppPsiThetaPair
 
 #print axioms GppPsiThetaPair.pair_sum_le
+
+namespace GppPsiThetaDischarge
+
+open Filter Topology ArithmeticFunction
+
+theorem bound : ∃ K : ℝ, ∀ x : ℝ, 2 ≤ x →
+    |(∑ d ∈ Finset.Ioc 0 ⌊x⌋₊, Λ d) -
+      Chebyshev.theta x| ≤
+      K * Real.sqrt x * Real.log x := by
+  refine ⟨2, ?_⟩
+  intro x hx
+  have h := Chebyshev.abs_psi_sub_theta_le_sqrt_mul_log
+    (x := x) (by linarith)
+  simpa [Chebyshev.psi] using h
+
+theorem tendsto_diff_div :
+    Tendsto
+      (fun x : ℝ =>
+        ((∑ d ∈ Finset.Ioc 0 ⌊x⌋₊, Λ d) -
+          Chebyshev.theta x) / x)
+      atTop (𝓝 0) :=
+  GppPsiThetaDiff.tendsto_diff_div_of_bound bound
+
+end GppPsiThetaDischarge
+
+#print axioms GppPsiThetaDischarge.bound
+#print axioms GppPsiThetaDischarge.tendsto_diff_div
