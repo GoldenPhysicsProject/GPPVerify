@@ -9158,3 +9158,32 @@ theorem lambda_sum_two_six :
 end GppLambdaSumConcrete
 
 #print axioms GppLambdaSumConcrete.lambda_sum_two_six
+
+namespace GppThetaConcrete
+
+theorem theta_half_three_half :
+    ∃ N₀ : ℕ, ∀ k : ℕ,
+      (1 / 2 : ℝ) * (N₀ + k) ≤ Chebyshev.theta (N₀ + k) ∧
+      Chebyshev.theta (N₀ + k) ≤ (3 / 2 : ℝ) * (N₀ + k) := by
+  obtain ⟨N₀, hN₀⟩ := GppThetaEventual.theta_eventually
+    (show (1 / 2 : ℝ) < Real.log 2 by
+      have h := Real.log_two_gt_d9
+      norm_num at h ⊢
+      linarith)
+  refine ⟨N₀, fun k => ⟨hN₀ k, ?_⟩⟩
+  have hup := GppChebyshevUpper.theta_le_log_four_mul
+    (show (0 : ℝ) ≤ N₀ + k by positivity)
+  have hlog : Real.log 4 ≤ 3 / 2 := by
+    rw [GppChebyshevUpper.log_four_eq]
+    have h := Real.log_two_lt_d9
+    norm_num at h ⊢
+    linarith
+  calc Chebyshev.theta (N₀ + k)
+      ≤ Real.log 4 * (N₀ + k) := hup
+    _ ≤ (3 / 2 : ℝ) * (N₀ + k) := by
+        apply mul_le_mul_of_nonneg_right hlog
+        positivity
+
+end GppThetaConcrete
+
+#print axioms GppThetaConcrete.theta_half_three_half
