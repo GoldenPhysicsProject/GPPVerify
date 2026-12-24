@@ -9765,3 +9765,33 @@ theorem psi_tendsto_atTop :
 end GppPsiTendsto
 
 #print axioms GppPsiTendsto.psi_tendsto_atTop
+
+namespace GppPrimeCountTendsto
+
+open Filter Topology
+
+theorem prime_count_pow_ge (k : ℕ) :
+    k ≤ (Nat.primesLE (2 ^ k)).card := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+      have hstep := GppBertrandCount.prime_count_two_mul_gt
+        (m := 2 ^ k) (by positivity)
+      have hpow : 2 * 2 ^ k = 2 ^ (k + 1) := by
+        rw [pow_succ]
+        ring
+      rw [hpow] at hstep
+      omega
+
+theorem prime_count_tendsto_atTop :
+    Tendsto (fun m : ℕ => (Nat.primesLE m).card)
+      atTop atTop := by
+  rw [tendsto_atTop]
+  intro B
+  filter_upwards [eventually_ge_atTop (2 ^ B)] with m hm
+  exact le_trans (prime_count_pow_ge B)
+    (Finset.card_le_card (Nat.primesLE_mono hm))
+
+end GppPrimeCountTendsto
+
+#print axioms GppPrimeCountTendsto.prime_count_tendsto_atTop
