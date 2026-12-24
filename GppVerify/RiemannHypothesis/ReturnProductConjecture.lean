@@ -11107,3 +11107,36 @@ theorem exists_square_reciprocal_bound :
 end GppPrimeSquareReciprocalBound
 
 #print axioms GppPrimeSquareReciprocalBound.exists_square_reciprocal_bound
+
+namespace GppPrimeLogSquareBound
+
+theorem exists_log_square_bound :
+    ∃ K : ℝ, ∀ m : ℕ,
+      ∑ p ∈ Nat.primesLE m, Real.log p / p ^ 2 ≤ K := by
+  obtain ⟨K, hK⟩ :=
+    GppMertensExcessSummable.exists_prime_sum_bound
+  refine ⟨2 * K, fun m => ?_⟩
+  calc
+    ∑ p ∈ Nat.primesLE m, Real.log p / p ^ 2 ≤
+        ∑ p ∈ Nat.primesLE m,
+          2 * (Real.log p / (p * (p - 1 : ℝ))) := by
+      apply Finset.sum_le_sum
+      intro p hp
+      have hpprime : p.Prime := (Nat.mem_primesLE.1 hp).2
+      have hp2 : (2 : ℝ) ≤ p := by exact_mod_cast hpprime.two_le
+      have hppos : (0 : ℝ) < p := by linarith
+      have hlogp : 0 ≤ Real.log p :=
+        Real.log_nonneg (by exact_mod_cast hpprime.one_le)
+      rw [show 2 * (Real.log p / (p * (p - 1 : ℝ))) =
+          (2 * Real.log p) / (p * (p - 1 : ℝ)) by ring]
+      rw [div_le_div_iff₀ (by positivity) (by positivity)]
+      nlinarith [mul_nonneg hlogp hppos.le]
+    _ = 2 * ∑ p ∈ Nat.primesLE m,
+          Real.log p / (p * (p - 1 : ℝ)) := by
+        rw [Finset.mul_sum]
+    _ ≤ 2 * K :=
+        mul_le_mul_of_nonneg_left (hK m) (by norm_num)
+
+end GppPrimeLogSquareBound
+
+#print axioms GppPrimeLogSquareBound.exists_log_square_bound
