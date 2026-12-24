@@ -10161,3 +10161,29 @@ theorem ratio_tendsto_window :
 end GppRatioTendstoWindow
 
 #print axioms GppRatioTendstoWindow.ratio_tendsto_window
+
+namespace GppPNTThetaPsiIff
+
+open Filter Topology ArithmeticFunction
+
+theorem pntTheta_iff_pntPsi :
+    GppPNTInput.PNTTheta ↔ GppPNTPsiRoute.PNTPsi := by
+  constructor
+  · intro htheta
+    have hdiff := GppPsiThetaDischarge.tendsto_diff_div
+    have hsum := htheta.add hdiff
+    have heq : (fun x : ℝ =>
+          (∑ d ∈ Finset.Ioc 0 ⌊x⌋₊, Λ d) / x) =ᶠ[atTop]
+        fun x : ℝ => Chebyshev.theta x / x +
+          ((∑ d ∈ Finset.Ioc 0 ⌊x⌋₊, Λ d) -
+            Chebyshev.theta x) / x := by
+      filter_upwards [eventually_gt_atTop 0] with x hx
+      field_simp
+      ring
+    exact (by simpa using hsum).congr' heq.symm
+  · intro hpsi
+    exact GppPNTPsiTheta.pntTheta_of_pntPsi hpsi
+
+end GppPNTThetaPsiIff
+
+#print axioms GppPNTThetaPsiIff.pntTheta_iff_pntPsi
