@@ -11929,3 +11929,23 @@ theorem exists_log_squared_three_half_bound :
 end GppPrimeLogSquaredThreeHalfBound
 
 #print axioms GppPrimeLogSquaredThreeHalfBound.exists_log_squared_three_half_bound
+
+namespace GppLogRpowBound
+
+theorem log_le_inv_mul_rpow {x ε : ℝ} (hx : 0 < x) (hε : 0 < ε) :
+    Real.log x ≤ ε⁻¹ * x ^ ε := by
+  have h := Real.log_le_sub_one_of_pos
+    (show 0 < x ^ ε by positivity)
+  have hlog : Real.log (x ^ ε) = ε * Real.log x := by
+    rw [Real.log_rpow hx]
+  rw [hlog] at h
+  have h2 : ε * Real.log x ≤ x ^ ε := by linarith
+  have h3 := (le_div_iff₀ hε).2 (by
+    calc Real.log x * ε = ε * Real.log x := by ring
+      _ ≤ x ^ ε := h2)
+  calc Real.log x ≤ x ^ ε / ε := h3
+    _ = ε⁻¹ * x ^ ε := by rw [div_eq_inv_mul, mul_comm]
+
+end GppLogRpowBound
+
+#print axioms GppLogRpowBound.log_le_inv_mul_rpow
