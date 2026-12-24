@@ -7023,3 +7023,55 @@ theorem exists_separation {a : ℝ} (ha : a < 4 * Real.log 2) :
 end GppAbelSeparation
 
 #print axioms GppAbelSeparation.exists_separation
+
+namespace GppSummableHigherPower
+
+theorem log_le_four_rpow_quarter {x : ℝ} (hx : 0 < x) :
+    Real.log x ≤ 4 * x ^ (1 / 4 : ℝ) := by
+  have h := Real.log_le_sub_one_of_pos
+    (show 0 < x ^ (1 / 4 : ℝ) by positivity)
+  have hlog : Real.log (x ^ (1 / 4 : ℝ)) = Real.log x / 4 := by
+    rw [Real.log_rpow hx]
+    ring
+  rw [hlog] at h
+  linarith
+
+theorem term_le {p : ℕ} (hp : p.Prime) :
+    Real.log p / Real.sqrt (p ^ 3) ≤
+      4 / (p : ℝ) ^ (5 / 4 : ℝ) := by
+  have hppos : (0 : ℝ) < p := by exact_mod_cast hp.pos
+  have hsqrt : Real.sqrt ((p ^ 3 : ℕ) : ℝ) =
+      (p : ℝ) ^ (3 / 2 : ℝ) := by
+    rw [Nat.cast_pow, Real.sqrt_eq_rpow, ← Real.rpow_natCast,
+      ← Real.rpow_mul hppos.le]
+    norm_num
+  rw [hsqrt, div_le_div_iff₀ (by positivity) (by positivity)]
+  have hlog := log_le_four_rpow_quarter hppos
+  have hpow : (p : ℝ) ^ (1 / 4 : ℝ) * (p : ℝ) ^ (5 / 4 : ℝ) =
+      (p : ℝ) ^ (3 / 2 : ℝ) := by
+    rw [← Real.rpow_add hppos]
+    norm_num
+  nlinarith [mul_le_mul_of_nonneg_right hlog
+    (Real.rpow_nonneg hppos.le (5 / 4 : ℝ)), hpow]
+
+theorem exists_sum_bound :
+    ∃ K : ℝ, ∀ m : ℕ,
+      ∑ p ∈ Nat.primesLE m, Real.log p / Real.sqrt (p ^ 3) ≤ K := by
+  have hsumm : Summable fun n : ℕ => 4 / (n : ℝ) ^ (5 / 4 : ℝ) := by
+    have h := summable_nat_rpow_inv.2 (show (1:ℝ) < 5 / 4 by norm_num)
+    simpa [div_eq_mul_inv, Real.rpow_neg (by norm_num : (0:ℝ) ≤ 5 / 4)] using
+      h.mul_left 4
+  refine ⟨∑' n : ℕ, 4 / (n : ℝ) ^ (5 / 4 : ℝ), ?_⟩
+  intro m
+  calc ∑ p ∈ Nat.primesLE m, Real.log p / Real.sqrt (p ^ 3)
+      ≤ ∑ p ∈ Nat.primesLE m, 4 / (p : ℝ) ^ (5 / 4 : ℝ) :=
+        Finset.sum_le_sum fun p hp =>
+          term_le (Nat.mem_primesLE.1 hp).2
+    _ ≤ ∑' n : ℕ, 4 / (n : ℝ) ^ (5 / 4 : ℝ) :=
+        hsumm.sum_le_tsum _ (fun n _ => by positivity)
+
+end GppSummableHigherPower
+
+#print axioms GppSummableHigherPower.log_le_four_rpow_quarter
+#print axioms GppSummableHigherPower.term_le
+#print axioms GppSummableHigherPower.exists_sum_bound
