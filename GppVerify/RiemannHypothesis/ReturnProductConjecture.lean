@@ -2227,3 +2227,108 @@ end GppThresholdTwoFifthsAll
 
 #print axioms GppThresholdTwoFifthsAll.threshold_all
 #print axioms GppThresholdTwoFifthsAll.concrete_separation
+
+namespace GppThresholdHalf
+
+theorem log9000_lower : (9.10497985 : ℝ) < Real.log 9000 := by
+  have hdecomp : Real.log 9000 =
+      3 * Real.log 2 + 2 * Real.log 3 + 3 * Real.log 5 := by
+    rw [show (9000 : ℝ) = 2^3 * 3^2 * 5^3 by norm_num,
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_pow, Real.log_pow, Real.log_pow]
+    push_cast
+    ring
+  rw [hdecomp]
+  have h2 := Real.log_two_gt_d9
+  have h3 := Real.log_three_gt_d9
+  have h5 := Real.log_five_gt_d9
+  linarith
+
+theorem log9000_upper : Real.log 9000 < (9.10497986 : ℝ) := by
+  have hdecomp : Real.log 9000 =
+      3 * Real.log 2 + 2 * Real.log 3 + 3 * Real.log 5 := by
+    rw [show (9000 : ℝ) = 2^3 * 3^2 * 5^3 by norm_num,
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_pow, Real.log_pow, Real.log_pow]
+    push_cast
+    ring
+  rw [hdecomp]
+  have h2 := Real.log_two_lt_d9
+  have h3 := Real.log_three_lt_d9
+  have h5 := Real.log_five_lt_d9
+  linarith
+
+theorem threshold_8977_killed :
+    ¬ Real.log 8978 + 2 * Real.sqrt 8977 * Real.log 8977 ≤
+      (Real.log 2 - 1 / 2) * 8977 := by
+  intro h
+  have hlog8977 : (9.10241775 : ℝ) < Real.log 8977 := by
+    have heq : Real.log 8977 =
+        Real.log 9000 - Real.log (9000 / 8977 : ℝ) := by
+      rw [← Real.log_div (by norm_num) (by norm_num)]
+      norm_num
+    have hratio : Real.log (9000 / 8977 : ℝ) ≤ 23 / 8977 := by
+      have hle := Real.log_le_sub_one_of_pos
+        (show (0 : ℝ) < 9000 / 8977 by norm_num)
+      norm_num at hle ⊢
+      linarith
+    rw [heq]
+    have h9000 := log9000_lower
+    linarith
+  have hlog8978 : Real.log 8977 < Real.log 8978 :=
+    Real.log_lt_log (by norm_num) (by norm_num)
+  have hsqrt : (94.747 : ℝ) < Real.sqrt 8977 := by
+    rw [Real.lt_sqrt (by norm_num)]
+    norm_num
+  have hprod : (94.747 : ℝ) * 9.10241775 <
+      Real.sqrt 8977 * Real.log 8977 :=
+    mul_lt_mul'' hsqrt hlog8977 (by norm_num) (by positivity)
+  have hlog2 := Real.log_two_lt_d9
+  linarith
+
+theorem threshold_8978 :
+    Real.log 8979 + 2 * Real.sqrt 8978 * Real.log 8978 ≤
+      (Real.log 2 - 1 / 2) * 8978 := by
+  have hratio : (0.00244743 : ℝ) <
+      Real.log (9000 / 8978 : ℝ) := by
+    rw [Real.lt_log_iff_exp_lt (by norm_num)]
+    have hbound := Real.exp_bound' (x := 0.00244743)
+      (by norm_num) (by norm_num) (n := 3) (by norm_num)
+    norm_num [Finset.sum_range_succ] at hbound ⊢
+    linarith
+  have hlog8978 : Real.log 8978 < (9.10253243 : ℝ) := by
+    have heq : Real.log 8978 =
+        Real.log 9000 - Real.log (9000 / 8978 : ℝ) := by
+      rw [← Real.log_div (by norm_num) (by norm_num)]
+      norm_num
+    rw [heq]
+    have h9000 := log9000_upper
+    linarith
+  have hlog8979 : Real.log 8979 < (9.10264383 : ℝ) := by
+    have hinc : Real.log 8979 ≤ Real.log 8978 + 1 / 8978 := by
+      have heq : Real.log 8979 =
+          Real.log 8978 + Real.log (8979 / 8978 : ℝ) := by
+        rw [← Real.log_mul (by norm_num) (by norm_num)]
+        norm_num
+      have hle := Real.log_le_sub_one_of_pos
+        (show (0 : ℝ) < 8979 / 8978 by norm_num)
+      rw [heq]
+      norm_num at hle ⊢
+      linarith
+    linarith
+  have hsqrt : Real.sqrt 8978 < (94.75231 : ℝ) := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  have hprod : Real.sqrt 8978 * Real.log 8978 <
+      94.75231 * 9.10253243 :=
+    mul_lt_mul'' hsqrt hlog8978 (by norm_num)
+      (Real.log_pos (by norm_num)).le
+  have hlog2 := Real.log_two_gt_d9
+  linarith
+
+end GppThresholdHalf
+
+#print axioms GppThresholdHalf.threshold_8977_killed
+#print axioms GppThresholdHalf.threshold_8978
