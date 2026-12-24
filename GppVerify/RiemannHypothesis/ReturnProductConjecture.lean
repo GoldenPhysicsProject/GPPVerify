@@ -10842,3 +10842,27 @@ theorem prime_mertens_ratio_tendsto_one :
 end GppPrimeMertensRatio
 
 #print axioms GppPrimeMertensRatio.prime_mertens_ratio_tendsto_one
+
+namespace GppPrimeMertensTendsto
+
+open Filter Topology
+
+theorem prime_mertens_tendsto_atTop :
+    Tendsto (fun m : ℕ =>
+      ∑ p ∈ Nat.primesLE m, Real.log p / p)
+      atTop atTop := by
+  have hlog : Tendsto (fun m : ℕ => Real.log m)
+      atTop atTop :=
+    Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
+  have h := Filter.Tendsto.pos_mul_atTop
+    (by norm_num : (0 : ℝ) < 1)
+    GppPrimeMertensRatio.prime_mertens_ratio_tendsto_one hlog
+  apply h.congr'
+  filter_upwards [eventually_ge_atTop 2] with m hm
+  have hlogpos : Real.log m ≠ 0 :=
+    ne_of_gt (Real.log_pos (by exact_mod_cast (by omega : 1 < m)))
+  field_simp
+
+end GppPrimeMertensTendsto
+
+#print axioms GppPrimeMertensTendsto.prime_mertens_tendsto_atTop
