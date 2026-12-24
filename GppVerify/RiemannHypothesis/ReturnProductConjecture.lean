@@ -11317,3 +11317,21 @@ theorem lambda_div_prime_tendsto_one :
 end GppLambdaPrimeMertensRatio
 
 #print axioms GppLambdaPrimeMertensRatio.lambda_div_prime_tendsto_one
+
+namespace GppPrimeLambdaMertensRatio
+
+open Filter Topology ArithmeticFunction
+
+theorem prime_div_lambda_tendsto_one :
+    Tendsto (fun m : ℕ =>
+      (∑ p ∈ Nat.primesLE m, Real.log p / p) /
+        ∑ d ∈ Finset.Ioc 0 m, Λ d / d)
+      atTop (𝓝 1) := by
+  have h :=
+    GppLambdaPrimeMertensRatio.lambda_div_prime_tendsto_one.inv₀
+      (by norm_num)
+  simpa [div_eq_mul_inv, mul_comm] using h
+
+end GppPrimeLambdaMertensRatio
+
+#print axioms GppPrimeLambdaMertensRatio.prime_div_lambda_tendsto_one
