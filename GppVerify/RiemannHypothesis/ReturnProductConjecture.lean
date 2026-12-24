@@ -6149,3 +6149,42 @@ end GppThetaEventual
 
 #print axioms GppThetaEventual.theta_eventually
 #print axioms GppThetaEventual.exists_alpha_coefficient
+
+namespace GppPartialSummation
+
+noncomputable def slopeWeight (x : ℝ) : ℝ :=
+  2 * Real.log x / Real.sqrt x
+
+theorem slopeWeight_antitoneOn :
+    AntitoneOn slopeWeight (Set.Ici (Real.exp 2)) := by
+  intro x hx y hy hxy
+  unfold slopeWeight
+  have hxpos : 0 < x := lt_of_lt_of_le (Real.exp_pos 2) hx
+  have hypos : 0 < y := lt_of_lt_of_le (Real.exp_pos 2) hy
+  have hlogx : 2 ≤ Real.log x := by
+    rw [Real.le_log_iff_exp_le hxpos]
+    exact hx
+  have hcoeff := GppPeakAssembly.coeff_antitoneOn hx hy hxy
+  unfold GppPrimeCoefficients.primeCoeff at hcoeff
+  exact hcoeff
+
+theorem separation_of_lambda_excess {m : ℕ} {a E C : ℝ}
+    (hlambda : a * Real.sqrt m * Real.log m + E ≤
+      ∑ p ∈ GppConcreteSeparation.primeRealSet m,
+        GppCentreSeparation.slopeCoeff p + C)
+    (hC : C ≤ E) (σ : ℝ) :
+    a * Real.sqrt m * Real.log m * |σ - 1 / 2| ≤
+      |GppCentreSeparation.primeDifference
+        (GppConcreteSeparation.primeRealSet m) σ| := by
+  apply GppSlopeAsymptotic.separation_of_slope_ge _ σ
+  linarith
+
+theorem coefficient_four_mul_of_theta {c a : ℝ}
+    (ha : a < 4 * c) :
+    ∃ ε : ℝ, 0 < ε ∧ a + ε < 4 * c :=
+  ⟨(4 * c - a) / 2, by linarith, by linarith⟩
+
+end GppPartialSummation
+
+#print axioms GppPartialSummation.slopeWeight_antitoneOn
+#print axioms GppPartialSummation.separation_of_lambda_excess
