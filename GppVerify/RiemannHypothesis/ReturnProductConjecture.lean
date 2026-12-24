@@ -9460,3 +9460,41 @@ theorem slope_lt_slope_two_mul {m : ℕ} (hm : m ≠ 0) :
 end GppBertrandSlope
 
 #print axioms GppBertrandSlope.slope_lt_slope_two_mul
+
+namespace GppBertrandLambda
+
+open ArithmeticFunction
+
+theorem lambda_sum_lt_two_mul {m : ℕ} (hm : m ≠ 0) :
+    (∑ d ∈ Finset.Ioc 0 m,
+      Λ d * (2 * Real.log d / Real.sqrt d)) <
+    ∑ d ∈ Finset.Ioc 0 (2 * m),
+      Λ d * (2 * Real.log d / Real.sqrt d) := by
+  obtain ⟨p, hpprime, hpm, hp2m⟩ :=
+    Nat.exists_prime_lt_and_le_two_mul m hm
+  apply Finset.sum_lt_sum_of_subset _ _ _ _
+  · intro q hq
+    rw [Finset.mem_Ioc] at hq ⊢
+    omega
+  · rw [Finset.mem_Ioc]
+    omega
+  · rw [Finset.mem_Ioc]
+    omega
+  · rw [ArithmeticFunction.vonMangoldt_apply_prime hpprime]
+    have hlog : 0 < Real.log p :=
+      Real.log_pos (by exact_mod_cast hpprime.one_lt)
+    have hsqrt : 0 < Real.sqrt p :=
+      Real.sqrt_pos.2 (by exact_mod_cast hpprime.pos)
+    positivity
+  · intro q hq _
+    rw [Finset.mem_Ioc] at hq
+    have hlog : 0 ≤ Real.log q :=
+      Real.log_nonneg (by exact_mod_cast hq.1)
+    have hsqrt : 0 < Real.sqrt q :=
+      Real.sqrt_pos.2 (by exact_mod_cast hq.1)
+    have hΛ : 0 ≤ Λ q := ArithmeticFunction.vonMangoldt_nonneg
+    positivity
+
+end GppBertrandLambda
+
+#print axioms GppBertrandLambda.lambda_sum_lt_two_mul
