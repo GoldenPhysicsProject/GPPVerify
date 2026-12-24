@@ -197,3 +197,48 @@ end GppPrimeCoefficients
 
 #print axioms GppPrimeCoefficients.primeCoeff_pos
 #print axioms GppPrimeCoefficients.window_terms_distinct
+
+namespace GppCountertermSlope
+
+theorem linear_counterterm_unbounded {k : ℝ} (hk : k ≠ 0) :
+    ¬ ∃ K, ∀ σ, |k * (σ - 1 / 2)| ≤ K := by
+  rintro ⟨K, hK⟩
+  have h := hK (1 / 2 + (|K| + 1) / |k|)
+  have hkpos : 0 < |k| := abs_pos.2 hk
+  simp at h
+  rw [abs_mul, abs_div, abs_of_pos (by positivity : (0:ℝ) < |K| + 1),
+    abs_abs] at h
+  field_simp at h
+  nlinarith [abs_nonneg K]
+
+theorem bounded_additive_counterterm_zero {C : ℝ → ℝ} {K : ℝ}
+    (hbound : ∀ x, |C x| ≤ K)
+    (hadd : ∀ x y, C (x + y) = C x + C y) :
+    ∀ x, C x = 0 := by
+  intro x
+  by_contra hx
+  have hpos : 0 < |C x| := abs_pos.2 hx
+  obtain ⟨n, hn⟩ := exists_nat_gt (K / |C x|)
+  have hCn : C (n * x) = n * C x := by
+    induction n with
+    | zero => simp [hadd 0 0]
+    | succ n ih =>
+      have : ((n + 1 : ℕ) : ℝ) * x = n * x + x := by
+        push_cast; ring
+      rw [this, hadd, ih]
+      push_cast; ring
+  have hle := hbound (n * x)
+  rw [hCn, abs_mul] at hle
+  have hn' : K / |C x| < n := hn
+  have : K < n * |C x| := by
+    rw [div_lt_iff₀ hpos] at hn'
+    linarith
+  have habs : |(n : ℝ)| = n := by
+    rw [abs_of_nonneg (by positivity)]
+  rw [habs] at hle
+  linarith
+
+end GppCountertermSlope
+
+#print axioms GppCountertermSlope.linear_counterterm_unbounded
+#print axioms GppCountertermSlope.bounded_additive_counterterm_zero
