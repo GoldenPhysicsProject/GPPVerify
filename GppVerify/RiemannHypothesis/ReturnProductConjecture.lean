@@ -385,3 +385,40 @@ theorem coeff_eleven_lt_seven :
 end GppPrimeCoeffEleven
 
 #print axioms GppPrimeCoeffEleven.coeff_eleven_lt_seven
+
+namespace GppAdditiveRational
+
+theorem additive_nat_mul {C : ℝ → ℝ}
+    (hadd : ∀ x y, C (x + y) = C x + C y) (n : ℕ) (x : ℝ) :
+    C (n * x) = n * C x := by
+  induction n with
+  | zero =>
+    simp
+    have h := hadd 0 0
+    simp at h
+    linarith
+  | succ n ih =>
+    have heq : ((n + 1 : ℕ) : ℝ) * x = n * x + x := by
+      push_cast; ring
+    rw [heq, hadd, ih]
+    push_cast; ring
+
+theorem additive_bound_rational_step {C : ℝ → ℝ} {K δ : ℝ}
+    (hadd : ∀ x y, C (x + y) = C x + C y)
+    (hbound : ∀ x, |x| ≤ δ → |C x| ≤ K)
+    (n : ℕ) (hn : 0 < n) {x : ℝ} (hx : |x| ≤ δ) :
+    |C (x / n)| ≤ K / n := by
+  have h := hbound x hx
+  have heq : C x = n * C (x / n) := by
+    have := additive_nat_mul hadd n (x / n)
+    rw [mul_div_cancel₀ x (by exact_mod_cast hn.ne')] at this
+    exact this
+  rw [heq, abs_mul] at h
+  have habs : |(n : ℝ)| = n := abs_of_nonneg (by positivity)
+  rw [habs] at h
+  rw [le_div_iff₀ (by exact_mod_cast hn : (0:ℝ) < n)]
+  linarith
+
+end GppAdditiveRational
+
+#print axioms GppAdditiveRational.additive_bound_rational_step
