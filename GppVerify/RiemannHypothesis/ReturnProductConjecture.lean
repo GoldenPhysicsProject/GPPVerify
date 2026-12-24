@@ -9795,3 +9795,36 @@ theorem prime_count_tendsto_atTop :
 end GppPrimeCountTendsto
 
 #print axioms GppPrimeCountTendsto.prime_count_tendsto_atTop
+
+namespace GppLambdaTendsto
+
+open Filter Topology ArithmeticFunction
+
+theorem lambda_sum_tendsto_atTop :
+    Tendsto (fun m : ℕ =>
+      ∑ d ∈ Finset.Ioc 0 m,
+        Λ d * (2 * Real.log d / Real.sqrt d))
+      atTop atTop := by
+  obtain ⟨N₀, hN₀⟩ := GppLambdaSumConcrete.lambda_sum_two_six
+  apply tendsto_atTop_mono' atTop _ _
+  · filter_upwards [eventually_ge_atTop N₀] with m hm
+    obtain ⟨k, hk⟩ : ∃ k : ℕ, m = N₀ + k :=
+      ⟨m - N₀, by omega⟩
+    obtain ⟨hlow, -⟩ := hN₀ k
+    rw [← hk] at hlow
+    exact hlow
+  · have hsqrt : Tendsto
+        (fun m : ℕ => Real.sqrt m) atTop atTop :=
+      Real.tendsto_sqrt_atTop.comp
+        tendsto_natCast_atTop_atTop
+    have hlog : Tendsto
+        (fun m : ℕ => Real.log m) atTop atTop :=
+      Real.tendsto_log_atTop.comp
+        tendsto_natCast_atTop_atTop
+    simpa [mul_comm] using
+      (hsqrt.atTop_mul_atTop hlog).atTop_mul_const
+        (by norm_num : (0 : ℝ) < 2)
+
+end GppLambdaTendsto
+
+#print axioms GppLambdaTendsto.lambda_sum_tendsto_atTop
