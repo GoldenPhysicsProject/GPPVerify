@@ -13006,3 +13006,56 @@ theorem dyadic_theta_lower (k : ℕ) :
 end GppDyadicThetaLower
 
 #print axioms GppDyadicThetaLower.dyadic_theta_lower
+
+namespace GppDyadicMertensLower
+
+theorem dyadic_mertens_lower (k : ℕ) :
+    Real.log 2 * (1 - (k + 1 : ℝ) / 2 ^ k) ≤
+      ∑ p ∈ Nat.primesLE (2 ^ k), Real.log p / p := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+      by_cases hk : k = 0
+      · subst hk
+        simp [Nat.primesLE]
+        positivity
+      · have hk1 : 1 ≤ k := Nat.one_le_iff_ne_zero.mpr hk
+        have hsplit :
+            ∑ p ∈ Nat.primesLE (2 ^ (k + 1)), Real.log p / p =
+              (∑ p ∈ Nat.primesLE (2 ^ k), Real.log p / p) +
+                ∑ p ∈ Nat.primesLE (2 ^ (k + 1)) \
+                    Nat.primesLE (2 ^ k), Real.log p / p := by
+          rw [← Finset.sum_sdiff]
+          apply Nat.primesLE_mono
+          exact Nat.pow_le_pow_right (by norm_num) (by omega)
+        have hinterval :
+            Real.log (2 ^ k : ℕ) / (2 * 2 ^ k) ≤
+              ∑ p ∈ Nat.primesLE (2 * 2 ^ k) \
+                  Nat.primesLE (2 ^ k), Real.log p / p :=
+          GppBertrandIntervalMertens.interval_mertens_ge (by
+            calc (2 : ℕ) = 2 ^ 1 := rfl
+              _ ≤ 2 ^ k :=
+                  Nat.pow_le_pow_right (by norm_num) hk1)
+        have hpow : 2 ^ (k + 1) = 2 * 2 ^ k := by ring
+        rw [hsplit, hpow]
+        have hlog : Real.log ((2 ^ k : ℕ) : ℝ) =
+            k * Real.log 2 := by
+          push_cast
+          rw [Real.log_pow]
+        have hcast : ((2 * 2 ^ k : ℕ) : ℝ) = 2 * (2 : ℝ) ^ k := by
+          push_cast
+          ring
+        rw [hlog, hcast] at hinterval
+        have hgoal : Real.log 2 *
+              (1 - ((k + 1 : ℕ) + 1 : ℝ) / 2 ^ (k + 1)) =
+            Real.log 2 * (1 - (k + 1 : ℝ) / 2 ^ k) +
+              k * Real.log 2 / (2 * (2 : ℝ) ^ k) := by
+          have hpos : (0 : ℝ) < (2 : ℝ) ^ k := by positivity
+          field_simp
+          ring
+        rw [hgoal]
+        exact add_le_add ih hinterval
+
+end GppDyadicMertensLower
+
+#print axioms GppDyadicMertensLower.dyadic_mertens_lower
