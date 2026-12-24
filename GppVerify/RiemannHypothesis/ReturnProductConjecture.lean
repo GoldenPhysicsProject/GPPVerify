@@ -6289,3 +6289,98 @@ end GppAbelIdentification
 
 #print axioms GppAbelIdentification.sum_primeLogCoeff
 #print axioms GppAbelIdentification.slope_abel_identity
+
+namespace GppAbelLowerBound
+
+theorem slope_sum_eq_abel (m : ℕ) :
+    ∑ p ∈ GppConcreteSeparation.primeRealSet m,
+        GppCentreSeparation.slopeCoeff p =
+      GppPartialSummation.slopeWeight m * Chebyshev.theta m -
+        ∫ t in Set.Ioc (2 : ℝ) m,
+          deriv GppPartialSummation.slopeWeight t *
+            Chebyshev.theta t := by
+  rw [← GppAbelIdentification.slope_abel_identity]
+  unfold GppConcreteSeparation.primeRealSet
+  rw [Finset.sum_image]
+  · symm
+    apply Finset.sum_subset
+    · intro n hn
+      simp only [Nat.mem_primesLE] at hn
+      simp only [Finset.mem_Icc]
+      omega
+    · intro n hn hnot
+      simp only [Finset.mem_Icc] at hn
+      have hprime : ¬ n.Prime := by
+        intro hp
+        apply hnot
+        simp [Nat.mem_primesLE, hp, hn.2]
+      unfold GppAbelIdentification.primeLogCoeff
+      simp [hprime]
+    · intro n hn
+      simp only [Nat.mem_primesLE] at hn
+      unfold GppAbelIdentification.primeLogCoeff
+        GppPartialSummation.slopeWeight
+        GppCentreSeparation.slopeCoeff
+      simp [hn.2]
+      ring
+  · intro a _ b _ hab
+    exact_mod_cast hab
+
+theorem slope_ge_of_integral_bound {m : ℕ} {c E : ℝ}
+    (hboundary : c * m * GppPartialSummation.slopeWeight m ≤
+      GppPartialSummation.slopeWeight m * Chebyshev.theta m)
+    (hintegral : ∫ t in Set.Ioc (2 : ℝ) m,
+        deriv GppPartialSummation.slopeWeight t *
+          Chebyshev.theta t ≤
+      c * ∫ t in Set.Ioc (2 : ℝ) m,
+          deriv GppPartialSummation.slopeWeight t * t + E)
+    (hmain : 4 * c * Real.sqrt m * (Real.log m - 2) - E ≤
+      c * m * GppPartialSummation.slopeWeight m -
+        c * ∫ t in Set.Ioc (2 : ℝ) m,
+          deriv GppPartialSummation.slopeWeight t * t) :
+    4 * c * Real.sqrt m * (Real.log m - 2) - E ≤
+      ∑ p ∈ GppConcreteSeparation.primeRealSet m,
+        GppCentreSeparation.slopeCoeff p := by
+  rw [slope_sum_eq_abel]
+  linarith
+
+theorem exists_separation_of_slope_lower {a c : ℝ}
+    (hslope : ∃ N0 E : ℕ, ∀ k : ℕ,
+      4 * c * Real.sqrt (N0 + k) * (Real.log (N0 + k) - 2) - E ≤
+        ∑ p ∈ GppConcreteSeparation.primeRealSet (N0 + k),
+          GppCentreSeparation.slopeCoeff p)
+    (ha : ∀ m : ℕ, ∃ N0 : ℕ, ∀ k : ℕ,
+      a * Real.sqrt (N0 + k) * Real.log (N0 + k) ≤
+        4 * c * Real.sqrt (N0 + k) * (Real.log (N0 + k) - 2) - m) :
+    ∃ N0 : ℕ, ∀ k : ℕ, ∀ σ : ℝ,
+      a * Real.sqrt (N0 + k) * Real.log (N0 + k) *
+          |σ - 1 / 2| ≤
+        |GppCentreSeparation.primeDifference
+          (GppConcreteSeparation.primeRealSet (N0 + k)) σ| := by
+  obtain ⟨N1, E, h1⟩ := hslope
+  obtain ⟨N2, h2⟩ := ha E
+  refine ⟨max N1 N2, fun k σ => ?_⟩
+  set m := max N1 N2 + k with hmdef
+  have hm1 : ∃ j, m = N1 + j :=
+    ⟨m - N1, by
+      have : N1 ≤ m :=
+        le_trans (le_max_left _ _) (Nat.le_add_right _ _)
+      omega⟩
+  have hm2 : ∃ j, m = N2 + j :=
+    ⟨m - N2, by
+      have : N2 ≤ m :=
+        le_trans (le_max_right _ _) (Nat.le_add_right _ _)
+      omega⟩
+  obtain ⟨j1, hj1⟩ := hm1
+  obtain ⟨j2, hj2⟩ := hm2
+  apply GppSlopeAsymptotic.separation_of_slope_ge _ σ
+  have hs := h1 j1
+  have hmain := h2 j2
+  rw [← hj1] at hs
+  rw [← hj2] at hmain
+  linarith
+
+end GppAbelLowerBound
+
+#print axioms GppAbelLowerBound.slope_sum_eq_abel
+#print axioms GppAbelLowerBound.slope_ge_of_integral_bound
