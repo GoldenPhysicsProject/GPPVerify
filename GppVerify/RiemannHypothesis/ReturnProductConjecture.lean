@@ -10778,3 +10778,48 @@ theorem excess_le_prime_sum {m : ℕ} :
 end GppMertensExcessPrimeSum
 
 #print axioms GppMertensExcessPrimeSum.excess_le_prime_sum
+
+namespace GppMertensExcessSummable
+
+theorem term_le {p : ℕ} (hp : p.Prime) :
+    Real.log p / (p * (p - 1 : ℝ)) ≤
+      2 * (Real.log p / Real.sqrt (p ^ 3)) := by
+  have hp2 : (2 : ℝ) ≤ p := by exact_mod_cast hp.two_le
+  have hppos : (0 : ℝ) < p := by linarith
+  have hlogp : 0 ≤ Real.log p :=
+    Real.log_nonneg (by exact_mod_cast hp.one_le)
+  have hden : Real.sqrt ((p ^ 3 : ℕ) : ℝ) ≤
+      2 * (p * (p - 1 : ℝ)) := by
+    rw [Real.sqrt_le_iff]
+    constructor
+    · positivity
+    · rw [Nat.cast_pow]
+      nlinarith [sq_nonneg ((p : ℝ) - 2), hp2]
+  rw [show (2 * (Real.log p / Real.sqrt (p ^ 3))) =
+      (2 * Real.log p) / Real.sqrt (p ^ 3) by ring]
+  rw [div_le_div_iff₀ (by positivity) (by positivity)]
+  nlinarith [mul_le_mul_of_nonneg_left hden hlogp]
+
+theorem exists_prime_sum_bound :
+    ∃ K : ℝ, ∀ m : ℕ,
+      ∑ p ∈ Nat.primesLE m,
+        Real.log p / (p * (p - 1 : ℝ)) ≤ K := by
+  obtain ⟨K, hK⟩ := GppSummableHigherPower.exists_sum_bound
+  refine ⟨2 * K, fun m => ?_⟩
+  calc
+    ∑ p ∈ Nat.primesLE m,
+          Real.log p / (p * (p - 1 : ℝ)) ≤
+        ∑ p ∈ Nat.primesLE m,
+          2 * (Real.log p / Real.sqrt (p ^ 3)) :=
+      Finset.sum_le_sum fun p hp =>
+        term_le (Nat.mem_primesLE.1 hp).2
+    _ = 2 * ∑ p ∈ Nat.primesLE m,
+          Real.log p / Real.sqrt (p ^ 3) := by
+        rw [Finset.mul_sum]
+    _ ≤ 2 * K :=
+        mul_le_mul_of_nonneg_left (hK m) (by norm_num)
+
+end GppMertensExcessSummable
+
+#print axioms GppMertensExcessSummable.term_le
+#print axioms GppMertensExcessSummable.exists_prime_sum_bound
