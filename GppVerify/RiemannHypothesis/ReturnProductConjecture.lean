@@ -11,6 +11,7 @@ import Mathlib.NumberTheory.AbelSummation
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import GppVerify.NumberTheory.MertensFirst
 import Mathlib.MeasureTheory.Function.Floor
+import Mathlib.NumberTheory.Bertrand
 
 /-!
 # Return product conjecture, finite layer
@@ -9355,3 +9356,26 @@ theorem prime_count_window :
 end GppPrimeCountWindow
 
 #print axioms GppPrimeCountWindow.prime_count_window
+
+namespace GppBertrandCount
+
+theorem prime_count_two_mul_gt {m : ℕ} (hm : m ≠ 0) :
+    (Nat.primesLE m).card < (Nat.primesLE (2 * m)).card := by
+  obtain ⟨p, hpprime, hpm, hp2m⟩ :=
+    Nat.exists_prime_lt_and_le_two_mul m hm
+  apply Finset.card_lt_card
+  constructor
+  · intro q hq
+    rw [Nat.mem_primesLE] at hq ⊢
+    exact ⟨le_trans hq.1 (by omega), hq.2⟩
+  · intro hsub
+    have hp_mem : p ∈ Nat.primesLE (2 * m) := by
+      rw [Nat.mem_primesLE]
+      exact ⟨hp2m, hpprime⟩
+    have := hsub hp_mem
+    rw [Nat.mem_primesLE] at this
+    omega
+
+end GppBertrandCount
+
+#print axioms GppBertrandCount.prime_count_two_mul_gt
