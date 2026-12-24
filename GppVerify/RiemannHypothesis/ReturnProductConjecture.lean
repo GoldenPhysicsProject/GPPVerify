@@ -4126,3 +4126,110 @@ end GppThresholdSixtyEightHundredthsAll
 
 #print axioms GppThresholdSixtyEightHundredthsAll.threshold_all
 #print axioms GppThresholdSixtyEightHundredthsAll.concrete_separation
+
+namespace GppThresholdOneHundredThirtySevenTwoHundredths
+
+theorem log16796160_lower : (16.63666084 : ℝ) < Real.log 16796160 := by
+  have hdecomp : Real.log 16796160 =
+      9 * Real.log 2 + 8 * Real.log 3 + Real.log 5 := by
+    rw [show (16796160 : ℝ) = 2^9 * 3^8 * 5 by norm_num,
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_pow, Real.log_pow]
+    push_cast
+    ring
+  rw [hdecomp]
+  have h2 := Real.log_two_gt_d9
+  have h3 := Real.log_three_gt_d9
+  have h5 := Real.log_five_gt_d9
+  linarith
+
+theorem log16796160_upper : Real.log 16796160 < (16.63666085 : ℝ) := by
+  have hdecomp : Real.log 16796160 =
+      9 * Real.log 2 + 8 * Real.log 3 + Real.log 5 := by
+    rw [show (16796160 : ℝ) = 2^9 * 3^8 * 5 by norm_num,
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_pow, Real.log_pow]
+    push_cast
+    ring
+  rw [hdecomp]
+  have h2 := Real.log_two_lt_d9
+  have h3 := Real.log_three_lt_d9
+  have h5 := Real.log_five_lt_d9
+  linarith
+
+theorem threshold_16668022_killed :
+    ¬ Real.log 16668023 + 2 * Real.sqrt 16668022 * Real.log 16668022 ≤
+      (Real.log 2 - 137 / 200) * 16668022 := by
+  intro h
+  have hratio : Real.log (16796160 / 16668022 : ℝ) ≤ 0.0076583 := by
+    rw [Real.log_le_iff_le_exp (by norm_num)]
+    have hbound := Real.sum_le_exp_of_nonneg
+      (x := 0.0076583) (by norm_num) 3
+    norm_num [Finset.sum_range_succ] at hbound ⊢
+    linarith
+  have hlog16668022 : (16.62900254 : ℝ) < Real.log 16668022 := by
+    have heq : Real.log 16668022 =
+        Real.log 16796160 - Real.log (16796160 / 16668022 : ℝ) := by
+      rw [← Real.log_div (by norm_num) (by norm_num)]
+      norm_num
+    rw [heq]
+    have h16796160 := log16796160_lower
+    linarith
+  have hlog16668023 : Real.log 16668022 < Real.log 16668023 :=
+    Real.log_lt_log (by norm_num) (by norm_num)
+  have hsqrt : (4082.64889 : ℝ) < Real.sqrt 16668022 := by
+    rw [Real.lt_sqrt (by norm_num)]
+    norm_num
+  have hprod : (4082.64889 : ℝ) * 16.62900254 <
+      Real.sqrt 16668022 * Real.log 16668022 :=
+    mul_lt_mul'' hsqrt hlog16668022 (by norm_num) (by positivity)
+  have hlog2 := Real.log_two_lt_d9
+  linarith
+
+theorem threshold_16668023 :
+    Real.log 16668024 + 2 * Real.sqrt 16668023 * Real.log 16668023 ≤
+      (Real.log 2 - 137 / 200) * 16668023 := by
+  have hratio : (0.0076581 : ℝ) <
+      Real.log (16796160 / 16668023 : ℝ) := by
+    rw [Real.lt_log_iff_exp_lt (by norm_num)]
+    have hbound := Real.exp_bound' (x := 0.0076581)
+      (by norm_num) (by norm_num) (n := 3) (by norm_num)
+    norm_num [Finset.sum_range_succ] at hbound ⊢
+    linarith
+  have hlog16668023 : Real.log 16668023 < (16.62900275 : ℝ) := by
+    have heq : Real.log 16668023 =
+        Real.log 16796160 - Real.log (16796160 / 16668023 : ℝ) := by
+      rw [← Real.log_div (by norm_num) (by norm_num)]
+      norm_num
+    rw [heq]
+    have h16796160 := log16796160_upper
+    linarith
+  have hlog16668024 : Real.log 16668024 < (16.62900281 : ℝ) := by
+    have hinc : Real.log 16668024 ≤
+        Real.log 16668023 + 1 / 16668023 := by
+      have heq : Real.log 16668024 =
+          Real.log 16668023 + Real.log (16668024 / 16668023 : ℝ) := by
+        rw [← Real.log_mul (by norm_num) (by norm_num)]
+        norm_num
+      have hle := Real.log_le_sub_one_of_pos
+        (show (0 : ℝ) < 16668024 / 16668023 by norm_num)
+      rw [heq]
+      norm_num at hle ⊢
+      linarith
+    linarith
+  have hsqrt : Real.sqrt 16668023 < (4082.64902 : ℝ) := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  have hprod : Real.sqrt 16668023 * Real.log 16668023 <
+      4082.64902 * 16.62900275 :=
+    mul_lt_mul'' hsqrt hlog16668023 (by norm_num)
+      (Real.log_pos (by norm_num)).le
+  have hlog2 := Real.log_two_gt_d9
+  linarith
+
+end GppThresholdOneHundredThirtySevenTwoHundredths
+
+#print axioms GppThresholdOneHundredThirtySevenTwoHundredths.threshold_16668022_killed
+#print axioms GppThresholdOneHundredThirtySevenTwoHundredths.threshold_16668023
