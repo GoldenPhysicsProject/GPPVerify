@@ -4890,3 +4890,106 @@ end GppThresholdSixtyNineHundredthsAll
 
 #print axioms GppThresholdSixtyNineHundredthsAll.threshold_all
 #print axioms GppThresholdSixtyNineHundredthsAll.concrete_separation
+
+namespace GppThresholdElevenSixteenths
+
+theorem log38263752_lower : (17.46001358 : ℝ) < Real.log 38263752 := by
+  have hdecomp : Real.log 38263752 =
+      3 * Real.log 2 + 14 * Real.log 3 := by
+    rw [show (38263752 : ℝ) = 2^3 * 3^14 by norm_num,
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_pow, Real.log_pow]
+    push_cast
+    ring
+  rw [hdecomp]
+  have h2 := Real.log_two_gt_d9
+  have h3 := Real.log_three_gt_d9
+  linarith
+
+theorem log38263752_upper : Real.log 38263752 < (17.46001359 : ℝ) := by
+  have hdecomp : Real.log 38263752 =
+      3 * Real.log 2 + 14 * Real.log 3 := by
+    rw [show (38263752 : ℝ) = 2^3 * 3^14 by norm_num,
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_pow, Real.log_pow]
+    push_cast
+    ring
+  rw [hdecomp]
+  have h2 := Real.log_two_lt_d9
+  have h3 := Real.log_three_lt_d9
+  linarith
+
+theorem threshold_38240711_killed :
+    ¬ Real.log 38240712 + 2 * Real.sqrt 38240711 * Real.log 38240711 ≤
+      (Real.log 2 - 11 / 16) * 38240711 := by
+  intro h
+  have hratio : Real.log (38263752 / 38240711 : ℝ) ≤ 0.0006024 := by
+    rw [Real.log_le_iff_le_exp (by norm_num)]
+    have hbound := Real.sum_le_exp_of_nonneg
+      (x := 0.0006024) (by norm_num) 3
+    norm_num [Finset.sum_range_succ] at hbound ⊢
+    linarith
+  have hlog38240711 : (17.45941118 : ℝ) < Real.log 38240711 := by
+    have heq : Real.log 38240711 =
+        Real.log 38263752 - Real.log (38263752 / 38240711 : ℝ) := by
+      rw [← Real.log_div (by norm_num) (by norm_num)]
+      norm_num
+    rw [heq]
+    have h38263752 := log38263752_lower
+    linarith
+  have hlog38240712 : Real.log 38240711 < Real.log 38240712 :=
+    Real.log_lt_log (by norm_num) (by norm_num)
+  have hsqrt : (6183.90742 : ℝ) < Real.sqrt 38240711 := by
+    rw [Real.lt_sqrt (by norm_num)]
+    norm_num
+  have hprod : (6183.90742 : ℝ) * 17.45941118 <
+      Real.sqrt 38240711 * Real.log 38240711 :=
+    mul_lt_mul'' hsqrt hlog38240711 (by norm_num) (by positivity)
+  have hlog2 := Real.log_two_lt_d9
+  linarith
+
+theorem threshold_38240732 :
+    Real.log 38240733 + 2 * Real.sqrt 38240732 * Real.log 38240732 ≤
+      (Real.log 2 - 11 / 16) * 38240732 := by
+  have hratio : (0.0006015 : ℝ) <
+      Real.log (38263752 / 38240732 : ℝ) := by
+    rw [Real.lt_log_iff_exp_lt (by norm_num)]
+    have hbound := Real.exp_bound' (x := 0.0006015)
+      (by norm_num) (by norm_num) (n := 3) (by norm_num)
+    norm_num [Finset.sum_range_succ] at hbound ⊢
+    linarith
+  have hlog38240732 : Real.log 38240732 < (17.45941209 : ℝ) := by
+    have heq : Real.log 38240732 =
+        Real.log 38263752 - Real.log (38263752 / 38240732 : ℝ) := by
+      rw [← Real.log_div (by norm_num) (by norm_num)]
+      norm_num
+    rw [heq]
+    have h38263752 := log38263752_upper
+    linarith
+  have hlog38240733 : Real.log 38240733 < (17.45941212 : ℝ) := by
+    have hinc : Real.log 38240733 ≤
+        Real.log 38240732 + 1 / 38240732 := by
+      have heq : Real.log 38240733 =
+          Real.log 38240732 + Real.log (38240733 / 38240732 : ℝ) := by
+        rw [← Real.log_mul (by norm_num) (by norm_num)]
+        norm_num
+      have hle := Real.log_le_sub_one_of_pos
+        (show (0 : ℝ) < 38240733 / 38240732 by norm_num)
+      rw [heq]
+      norm_num at hle ⊢
+      linarith
+    linarith
+  have hsqrt : Real.sqrt 38240732 < (6183.90913 : ℝ) := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  have hprod : Real.sqrt 38240732 * Real.log 38240732 <
+      6183.90913 * 17.45941209 :=
+    mul_lt_mul'' hsqrt hlog38240732 (by norm_num)
+      (Real.log_pos (by norm_num)).le
+  have hlog2 := Real.log_two_gt_d9
+  linarith
+
+end GppThresholdElevenSixteenths
+
+#print axioms GppThresholdElevenSixteenths.threshold_38240711_killed
+#print axioms GppThresholdElevenSixteenths.threshold_38240732
