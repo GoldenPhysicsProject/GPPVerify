@@ -8057,3 +8057,15 @@ end GppPsiThetaDischarge
 
 #print axioms GppPsiThetaDischarge.bound
 #print axioms GppPsiThetaDischarge.tendsto_diff_div
+
+namespace GppPNTPsiTheta
+
+theorem pntTheta_of_pntPsi
+    (hpsi : GppPNTPsiRoute.PNTPsi) :
+    GppPNTInput.PNTTheta :=
+  GppPNTPsiRoute.pntTheta_of_psi_diff hpsi
+    GppPsiThetaDischarge.tendsto_diff_div
+
+end GppPNTPsiTheta
+
+#print axioms GppPNTPsiTheta.pntTheta_of_pntPsi
