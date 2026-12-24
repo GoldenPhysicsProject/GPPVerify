@@ -10866,3 +10866,45 @@ theorem prime_mertens_tendsto_atTop :
 end GppPrimeMertensTendsto
 
 #print axioms GppPrimeMertensTendsto.prime_mertens_tendsto_atTop
+
+namespace GppPrimeMertensDifference
+
+open Filter Topology ArithmeticFunction
+
+theorem exists_difference_bound :
+    ∃ K : ℝ, ∀ᶠ m : ℕ in atTop,
+      |(∑ p ∈ Nat.primesLE m, Real.log p / p) -
+          Real.log m| ≤ K := by
+  obtain ⟨K, hK⟩ :=
+    GppMertensExcessSummable.exists_prime_sum_bound
+  refine ⟨|K| + (Real.log 4 + 4), ?_⟩
+  filter_upwards [GppMertensDifferenceBound.mertens_sub_log_bound,
+    eventually_ge_atTop 2] with m hdiff hm
+  have hsplit := GppMertensPairSplit.sum_eq_prime_add_excess hm
+  have hexcess_le :
+      (∑ k ∈ Finset.Icc 2
+          ⌊Real.log m / Real.log 2⌋₊,
+        ∑ p ∈ (Finset.Ioc 0
+            ⌊(m : ℝ) ^ ((1 : ℝ) / k)⌋₊).filter Nat.Prime,
+          Real.log p / (p : ℝ) ^ k) ≤ K :=
+    le_trans GppMertensExcessPrimeSum.excess_le_prime_sum (hK m)
+  have hexcess_nonneg :
+      0 ≤ ∑ k ∈ Finset.Icc 2
+          ⌊Real.log m / Real.log 2⌋₊,
+        ∑ p ∈ (Finset.Ioc 0
+            ⌊(m : ℝ) ^ ((1 : ℝ) / k)⌋₊).filter Nat.Prime,
+          Real.log p / (p : ℝ) ^ k := by
+    apply Finset.sum_nonneg
+    intro k _
+    apply Finset.sum_nonneg
+    intro p hp
+    have hpprime : p.Prime := (Finset.mem_filter.1 hp).2
+    have hlogp : 0 ≤ Real.log p :=
+      Real.log_nonneg (by exact_mod_cast hpprime.one_le)
+    positivity
+  rw [abs_le] at hdiff ⊢
+  constructor <;> linarith [le_abs_self K, neg_abs_le K]
+
+end GppPrimeMertensDifference
+
+#print axioms GppPrimeMertensDifference.exists_difference_bound
