@@ -12698,3 +12698,62 @@ theorem euler_log_threshold {a : ℝ} (ha0 : 0 < a) :
 end GppEulerLogThreshold
 
 #print axioms GppEulerLogThreshold.euler_log_threshold
+
+namespace GppPrimeSquareExplicit
+
+theorem sum_range_telescope (m : ℕ) :
+    ∑ n ∈ Finset.range m, (1 : ℝ) / ((n + 2) * (n + 1)) =
+      1 - 1 / (m + 1 : ℝ) := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+      rw [Finset.sum_range_succ, ih]
+      have h1 : ((m : ℝ) + 1) ≠ 0 := by positivity
+      have h2 : ((m : ℝ) + 2) ≠ 0 := by positivity
+      field_simp
+      ring
+
+theorem prime_square_sum_le_one (m : ℕ) :
+    ∑ p ∈ Nat.primesLE m, (1 : ℝ) / (p : ℝ) ^ 2 ≤ 1 := by
+  calc ∑ p ∈ Nat.primesLE m, (1 : ℝ) / (p : ℝ) ^ 2
+      ≤ ∑ p ∈ Nat.primesLE m,
+          (1 : ℝ) / ((p : ℝ) * ((p : ℝ) - 1)) := by
+        apply Finset.sum_le_sum
+        intro p hp
+        have hp2 : 2 ≤ p := Nat.two_le_of_mem_primesLE hp
+        have hpos : (0 : ℝ) < (p : ℝ) * ((p : ℝ) - 1) := by
+          have : (2 : ℝ) ≤ p := by exact_mod_cast hp2
+          positivity
+        apply one_div_le_one_div_of_le hpos
+        have : (2 : ℝ) ≤ p := by exact_mod_cast hp2
+        nlinarith
+    _ ≤ ∑ n ∈ Finset.Icc 2 m,
+          (1 : ℝ) / ((n : ℝ) * ((n : ℝ) - 1)) := by
+        apply Finset.sum_le_sum_of_subset_of_nonneg
+        · intro p hp
+          have hp2 : 2 ≤ p := Nat.two_le_of_mem_primesLE hp
+          have hpm : p ≤ m := Nat.le_of_mem_primesLE hp
+          exact Finset.mem_Icc.mpr ⟨hp2, hpm⟩
+        · intro n hn _
+          have hn2 : 2 ≤ n := (Finset.mem_Icc.mp hn).1
+          have : (2 : ℝ) ≤ n := by exact_mod_cast hn2
+          positivity
+    _ = ∑ n ∈ Finset.range (m + 1 - 2),
+          (1 : ℝ) / (((2 + n : ℕ) : ℝ) * (((2 + n : ℕ) : ℝ) - 1)) :=
+        Finset.sum_Icc_eq_sum_range _ _ _
+    _ = ∑ n ∈ Finset.range (m + 1 - 2),
+          (1 : ℝ) / ((n + 2) * (n + 1)) := by
+        apply Finset.sum_congr rfl
+        intro n _
+        push_cast
+        ring_nf
+    _ = 1 - 1 / ((m + 1 - 2 : ℕ) + 1 : ℝ) :=
+        sum_range_telescope _
+    _ ≤ 1 := by
+        have : (0 : ℝ) ≤ 1 / ((m + 1 - 2 : ℕ) + 1 : ℝ) := by
+          positivity
+        linarith
+
+end GppPrimeSquareExplicit
+
+#print axioms GppPrimeSquareExplicit.prime_square_sum_le_one
