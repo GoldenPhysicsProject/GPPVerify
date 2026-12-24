@@ -13228,3 +13228,19 @@ theorem lambda_sum_le (m : ℕ) :
 end GppLambdaExplicitUpper
 
 #print axioms GppLambdaExplicitUpper.lambda_sum_le
+
+namespace GppExplicitUpperWindow
+
+open ArithmeticFunction
+
+theorem explicit_upper_window {m : ℕ} (hm : 2 ≤ m) :
+    (Nat.primesLE m).card ≤ m ∧
+    ∑ p ∈ Nat.primesLE m, Real.log p ≤ m * Real.log m ∧
+    ∑ d ∈ Finset.Ioc 0 m, Λ d ≤ m * Real.log m :=
+  ⟨GppPrimeCountExplicit.prime_count_le m,
+    GppThetaExplicitUpper.theta_le_card_mul_log hm,
+    GppLambdaExplicitUpper.lambda_sum_le m⟩
+
+end GppExplicitUpperWindow
+
+#print axioms GppExplicitUpperWindow.explicit_upper_window
