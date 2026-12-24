@@ -11050,3 +11050,22 @@ theorem prime_reciprocal_upper :
 end GppPrimeReciprocalUpper
 
 #print axioms GppPrimeReciprocalUpper.prime_reciprocal_upper
+
+namespace GppPrimeReciprocalWindow
+
+open Filter Topology
+
+theorem prime_reciprocal_window :
+    ∀ᶠ m : ℕ in atTop,
+      1 / 2 ≤ ∑ p ∈ Nat.primesLE m, (1 : ℝ) / p ∧
+      (∑ p ∈ Nat.primesLE m, (1 : ℝ) / p) ≤
+        3 * Real.log m := by
+  filter_upwards
+    [GppPrimeReciprocalLower.prime_reciprocal_lower,
+     GppPrimeReciprocalUpper.prime_reciprocal_upper]
+    with m hlow hup
+  exact ⟨hlow, hup⟩
+
+end GppPrimeReciprocalWindow
+
+#print axioms GppPrimeReciprocalWindow.prime_reciprocal_window
