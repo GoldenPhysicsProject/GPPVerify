@@ -11949,3 +11949,75 @@ theorem log_le_inv_mul_rpow {x ε : ℝ} (hx : 0 < x) (hε : 0 < ε) :
 end GppLogRpowBound
 
 #print axioms GppLogRpowBound.log_le_inv_mul_rpow
+
+namespace GppPrimeLogPowerBound
+
+theorem exists_log_power_bound (k : ℕ) :
+    ∃ K : ℝ, ∀ m : ℕ,
+      ∑ p ∈ Nat.primesLE m, (Real.log p) ^ k / p ^ 2 ≤ K := by
+  by_cases hk : k = 0
+  · subst hk
+    obtain ⟨K, hK⟩ :=
+      GppPrimeSquareReciprocalBound.exists_square_reciprocal_bound
+    exact ⟨K, fun m => by simpa using hK m⟩
+  · have hkpos : (0 : ℝ) < k := by
+      exact_mod_cast Nat.pos_of_ne_zero hk
+    obtain ⟨K, hK⟩ := GppPrimeRpowBound.exists_rpow_bound
+      (a := 3 / 2) (by norm_num)
+    refine ⟨(2 * (k : ℝ)) ^ k * |K|, fun m => ?_⟩
+    calc ∑ p ∈ Nat.primesLE m, (Real.log p) ^ k / p ^ 2
+        ≤ ∑ p ∈ Nat.primesLE m,
+            (2 * (k : ℝ)) ^ k * (1 / (p : ℝ) ^ (3 / 2 : ℝ)) := by
+          apply Finset.sum_le_sum
+          intro p hp
+          have hp2 : 2 ≤ p := Nat.two_le_of_mem_primesLE hp
+          have hppos : (0 : ℝ) < p := by
+            exact_mod_cast (by omega : 0 < p)
+          have hlognn : 0 ≤ Real.log p := by
+            apply Real.log_nonneg
+            exact_mod_cast hp2.trans' (by norm_num)
+          have hε : (0 : ℝ) < (2 * (k : ℝ))⁻¹ := by positivity
+          have hlog := GppLogRpowBound.log_le_inv_mul_rpow hppos hε
+          rw [inv_inv] at hlog
+          have hpow : ((p : ℝ) ^ ((2 * (k : ℝ))⁻¹)) ^ k =
+              (p : ℝ) ^ (1 / 2 : ℝ) := by
+            rw [← Real.rpow_natCast, ← Real.rpow_mul hppos.le,
+              show (2 * (k : ℝ))⁻¹ * (k : ℝ) = 1 / 2 by
+                field_simp]
+          have hlogpow : (Real.log p) ^ k ≤
+              (2 * (k : ℝ)) ^ k * (p : ℝ) ^ (1 / 2 : ℝ) := by
+            have h := pow_le_pow_left₀ hlognn hlog k
+            rw [mul_pow, hpow] at h
+            exact h
+          rw [div_le_iff₀ (by positivity : (0:ℝ) < p ^ 2)]
+          have hmul : (Real.log p) ^ k ≤
+              (2 * (k : ℝ)) ^ k *
+                (1 / (p : ℝ) ^ (3 / 2 : ℝ)) * p ^ 2 := by
+            rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity :
+              (0:ℝ) < (p : ℝ) ^ (3 / 2 : ℝ))]
+            have h1 : (Real.log p) ^ k *
+                  (p : ℝ) ^ (3 / 2 : ℝ) ≤
+                ((2 * (k : ℝ)) ^ k * (p : ℝ) ^ (1 / 2 : ℝ)) *
+                  (p : ℝ) ^ (3 / 2 : ℝ) :=
+              mul_le_mul_of_nonneg_right hlogpow (by positivity)
+            have h2 : ((2 * (k : ℝ)) ^ k *
+                  (p : ℝ) ^ (1 / 2 : ℝ)) *
+                  (p : ℝ) ^ (3 / 2 : ℝ) =
+                (2 * (k : ℝ)) ^ k * p ^ 2 := by
+              rw [mul_assoc, ← Real.rpow_add hppos,
+                show (1 / 2 + 3 / 2 : ℝ) = 2 by norm_num,
+                Real.rpow_two]
+            linarith
+          exact hmul
+      _ = (2 * (k : ℝ)) ^ k * ∑ p ∈ Nat.primesLE m,
+            1 / (p : ℝ) ^ (3 / 2 : ℝ) := by
+          rw [Finset.mul_sum]
+      _ ≤ (2 * (k : ℝ)) ^ k * |K| := by
+          have h := hK m
+          have hC : (0 : ℝ) ≤ (2 * (k : ℝ)) ^ k := by positivity
+          exact mul_le_mul_of_nonneg_left
+            (le_trans h (le_abs_self K)) hC
+
+end GppPrimeLogPowerBound
+
+#print axioms GppPrimeLogPowerBound.exists_log_power_bound
