@@ -2802,3 +2802,135 @@ end GppThresholdThreeFifths
 
 #print axioms GppThresholdThreeFifths.threshold_55195_killed
 #print axioms GppThresholdThreeFifths.threshold_55196
+
+namespace GppThresholdThreeFifthsAll
+
+theorem ratio_bound {n : ℝ} (hn : 55196 ≤ n) :
+    (Real.log n + 2) / Real.sqrt n ≤ 34 / 100 :=
+  GppThresholdThreeFifthsAll.ratio_bound (by linarith)
+
+theorem threshold_step {n : ℝ} (hn : 55196 ≤ n)
+    (hthreshold : Real.log (n + 1) +
+        2 * Real.sqrt n * Real.log n ≤
+        (Real.log 2 - 3 / 5) * n) :
+    Real.log (n + 2) +
+        2 * Real.sqrt (n + 1) * Real.log (n + 1) ≤
+        (Real.log 2 - 3 / 5) * (n + 1) := by
+  have hn0 : (0 : ℝ) < n := by linarith
+  have hsqrt : 0 < Real.sqrt n := Real.sqrt_pos.2 hn0
+  have hratio := ratio_bound hn
+  have hloginc : Real.log (n + 2) ≤
+      Real.log (n + 1) + 1 / (n + 1) := by
+    have heq : Real.log (n + 2) =
+        Real.log (n + 1) + Real.log ((n + 2) / (n + 1)) := by
+      rw [← Real.log_mul (by linarith) (by positivity)]
+      congr 1
+      field_simp
+      ring
+    have hle := Real.log_le_sub_one_of_pos
+      (show (0 : ℝ) < (n + 2) / (n + 1) by positivity)
+    rw [heq]
+    have hfrac : (n + 2) / (n + 1) - 1 = 1 / (n + 1) := by
+      field_simp
+      ring
+    linarith
+  have hlogn1 : Real.log (n + 1) ≤ Real.log n + 1 / n := by
+    have heq : Real.log (n + 1) =
+        Real.log n + Real.log ((n + 1) / n) := by
+      rw [← Real.log_mul (by linarith) (by positivity)]
+      congr 1
+      field_simp
+    have hle := Real.log_le_sub_one_of_pos
+      (show (0 : ℝ) < (n + 1) / n by positivity)
+    rw [heq]
+    have hfrac : (n + 1) / n - 1 = 1 / n := by field_simp
+    linarith
+  have hsqrtn1 : Real.sqrt (n + 1) ≤
+      Real.sqrt n + 1 / (2 * Real.sqrt n) := by
+    rw [Real.sqrt_le_left (by positivity)]
+    have hsq : (Real.sqrt n + 1 / (2 * Real.sqrt n))^2 =
+        n + 1 + 1 / (4 * n) := by
+      field_simp
+      rw [Real.sq_sqrt hn0.le]
+      ring
+    rw [hsq]
+    positivity
+  have hprod : Real.sqrt (n + 1) * Real.log (n + 1) ≤
+      (Real.sqrt n + 1 / (2 * Real.sqrt n)) *
+        (Real.log n + 1 / n) :=
+    mul_le_mul hsqrtn1 hlogn1 (by positivity) (by positivity)
+  have hexpand :
+      (Real.sqrt n + 1 / (2 * Real.sqrt n)) *
+          (Real.log n + 1 / n) =
+        Real.sqrt n * Real.log n +
+          (Real.log n + 2) / (2 * Real.sqrt n) +
+          1 / (2 * n * Real.sqrt n) := by
+    field_simp
+    rw [Real.sq_sqrt hn0.le]
+    ring
+  have hsmall1 : 1 / (n + 1) ≤ 1 / 55197 := by
+    apply one_div_le_one_div_of_le (by norm_num)
+    linarith
+  have hsqrt234 : (234 : ℝ) ≤ Real.sqrt n := by
+    rw [Real.le_sqrt (by norm_num) hn0.le]
+    nlinarith
+  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000 := by
+    apply one_div_le_one_div_of_le (by norm_num)
+    nlinarith [hn, hsqrt234, hsqrt]
+  have ha : (0.093 : ℝ) < Real.log 2 - 3 / 5 := by
+    have h2 := Real.log_two_gt_d9
+    linarith
+  rw [hexpand] at hprod
+  linarith
+
+theorem threshold_all (k : ℕ) :
+    Real.log (55196 + k + 1) +
+        2 * Real.sqrt (55196 + k) * Real.log (55196 + k) ≤
+        (Real.log 2 - 3 / 5) * (55196 + k) := by
+  induction k with
+  | zero =>
+      norm_num
+      exact GppThresholdFifth.threshold_55196
+  | succ k ih =>
+      have hstep := threshold_step (n := 55196 + k)
+        (by positivity) ih
+      push_cast at hstep ⊢
+      convert hstep using 2 <;> ring
+
+theorem concrete_separation (k : ℕ) (σ : ℝ) :
+    2 * Real.log 2 * (3 / 5) * Real.sqrt (55196 + k) *
+        |σ - 3 / 5| ≤
+      |GppCentreSeparation.primeDifference
+        (GppConcreteSeparation.primeRealSet (55196 + k)) σ| := by
+  have hs : ∀ p ∈ GppConcreteSeparation.primeRealSet (55196 + k),
+      2 ≤ p ∧ p ≤ (55196 + k : ℕ) := by
+    intro p hp
+    unfold GppConcreteSeparation.primeRealSet at hp
+    obtain ⟨q, hq, rfl⟩ := Finset.mem_image.1 hp
+    constructor
+    · exact_mod_cast Nat.two_le_of_mem_primesLE hq
+    · exact_mod_cast Nat.le_of_mem_primesLE hq
+  have hsum : ∑ p ∈ GppConcreteSeparation.primeRealSet (55196 + k),
+        Real.log p = Chebyshev.theta (55196 + k) := by
+    unfold GppConcreteSeparation.primeRealSet
+    rw [Finset.sum_image]
+    · exact (Chebyshev.theta_eq_sum_primesLE_log (55196 + k)).symm
+    · intro a _ b _ hab
+      exact_mod_cast hab
+  have hθ : (3 / 5 : ℝ) * (55196 + k) ≤
+      ∑ p ∈ GppConcreteSeparation.primeRealSet (55196 + k),
+        Real.log p := by
+    rw [hsum]
+    have hcheb := Chebyshev.theta_ge (55196 + k)
+    have hthreshold := threshold_all k
+    push_cast at hcheb hthreshold ⊢
+    linarith
+  have hslope := GppSharpSeparation.slope_sum_ge_two
+    hs (by positivity) hθ
+  exact GppSeparationAssembly.abs_separation
+    (fun p hp => by linarith [(hs p hp).1]) hslope (by positivity)
+
+end GppThresholdThreeFifthsAll
+
+#print axioms GppThresholdThreeFifthsAll.threshold_all
+#print axioms GppThresholdThreeFifthsAll.concrete_separation
