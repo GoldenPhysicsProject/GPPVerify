@@ -13244,3 +13244,24 @@ theorem explicit_upper_window {m : ℕ} (hm : 2 ≤ m) :
 end GppExplicitUpperWindow
 
 #print axioms GppExplicitUpperWindow.explicit_upper_window
+
+namespace GppReciprocalExplicitUpper
+
+theorem reciprocal_sum_le (m : ℕ) :
+    ∑ p ∈ Nat.primesLE m, (1 : ℝ) / p ≤ m / 2 := by
+  calc ∑ p ∈ Nat.primesLE m, (1 : ℝ) / p
+      ≤ ∑ _p ∈ Nat.primesLE m, (1 : ℝ) / 2 := by
+        apply Finset.sum_le_sum
+        intro p hp
+        apply one_div_le_one_div_of_le (by norm_num)
+        exact_mod_cast Nat.two_le_of_mem_primesLE hp
+    _ = (Nat.primesLE m).card / 2 := by
+        rw [Finset.sum_const, nsmul_eq_mul]
+        ring
+    _ ≤ m / 2 := by
+        apply div_le_div_of_nonneg_right _ (by norm_num)
+        exact_mod_cast GppPrimeCountExplicit.prime_count_le m
+
+end GppReciprocalExplicitUpper
+
+#print axioms GppReciprocalExplicitUpper.reciprocal_sum_le
