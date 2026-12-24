@@ -11355,3 +11355,40 @@ theorem mertens_ratio_window :
 end GppMertensRatioWindowBoth
 
 #print axioms GppMertensRatioWindowBoth.mertens_ratio_window
+
+namespace GppPrimeReciprocalLogLower
+
+open Filter Topology
+
+theorem prime_reciprocal_log_lower :
+    ∀ᶠ m : ℕ in atTop,
+      1 / (2 * Real.log m) ≤
+        ∑ p ∈ Nat.primesLE m, (1 : ℝ) / p := by
+  filter_upwards
+    [GppPrimeMertensBounds.prime_mertens_bounds,
+     eventually_ge_atTop 2] with m hm h2m
+  obtain ⟨hlow, -⟩ := hm
+  have hlog : (0:ℝ) < Real.log m := by
+    apply Real.log_pos
+    exact_mod_cast (by omega : 1 < m)
+  have hterm :
+      (∑ p ∈ Nat.primesLE m, Real.log p / p) ≤
+        Real.log m * ∑ p ∈ Nat.primesLE m, (1 : ℝ) / p := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_le_sum
+    intro p hp
+    have hp2 : 2 ≤ p := Nat.two_le_of_mem_primesLE hp
+    have hpm : p ≤ m := Nat.le_of_mem_primesLE hp
+    have hlogp : Real.log p ≤ Real.log m := by
+      apply Real.log_le_log (by positivity)
+      exact_mod_cast hpm
+    have hppos : (0:ℝ) < p := by exact_mod_cast (by omega : 0 < p)
+    rw [div_le_iff₀ hppos]
+    calc Real.log p ≤ Real.log m := hlogp
+      _ = Real.log m * (1 / p) * p := by field_simp
+  rw [div_le_iff₀ (by positivity : (0:ℝ) < 2 * Real.log m)]
+  nlinarith [hlow, hterm, hlog]
+
+end GppPrimeReciprocalLogLower
+
+#print axioms GppPrimeReciprocalLogLower.prime_reciprocal_log_lower
