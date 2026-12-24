@@ -9293,3 +9293,39 @@ theorem prime_count_lower :
 end GppPrimeCountConcrete
 
 #print axioms GppPrimeCountConcrete.prime_count_lower
+
+namespace GppPrimeCountUpper
+
+theorem prime_count_upper :
+    ∃ N₀ : ℕ, ∀ k : ℕ,
+      (Nat.primesLE (N₀ + k)).card ≤ 3 * (N₀ + k) := by
+  obtain ⟨N₀, hN₀⟩ := GppThetaConcrete.theta_half_three_half
+  refine ⟨N₀, ?_⟩
+  intro k
+  obtain ⟨-, hup⟩ := hN₀ k
+  have htheta_ge :
+      (Nat.primesLE (N₀ + k)).card * Real.log 2 ≤
+        Chebyshev.theta (N₀ + k) := by
+    rw [Chebyshev.theta_eq_sum_primesLE_log]
+    calc (Nat.primesLE (N₀ + k)).card * Real.log 2
+        = ∑ _p ∈ Nat.primesLE (N₀ + k), Real.log 2 := by
+          rw [Finset.sum_const, nsmul_eq_mul]
+      _ ≤ ∑ p ∈ Nat.primesLE (N₀ + k), Real.log p := by
+          apply Finset.sum_le_sum
+          intro p hp
+          apply Real.log_le_log (by norm_num)
+          exact_mod_cast Nat.two_le_of_mem_primesLE hp
+  have hlog : (1 / 2 : ℝ) < Real.log 2 := by
+    have h := Real.log_two_gt_d9
+    norm_num at h ⊢
+    linarith
+  have hcard_nonneg :
+      (0 : ℝ) ≤ (Nat.primesLE (N₀ + k)).card := by positivity
+  have hm_nonneg : (0 : ℝ) ≤ N₀ + k := by positivity
+  have hmain : (Nat.primesLE (N₀ + k)).card ≤
+      3 * (N₀ + k) := by nlinarith
+  exact_mod_cast hmain
+
+end GppPrimeCountUpper
+
+#print axioms GppPrimeCountUpper.prime_count_upper
