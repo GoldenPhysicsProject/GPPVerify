@@ -629,3 +629,38 @@ theorem centre_unique_zero {F : ℝ → ℝ}
 end GppCentreBolder
 
 #print axioms GppCentreBolder.centre_unique_zero
+
+namespace GppThresholdNumeric
+
+theorem threshold_10000 :
+    Real.log 10001 + 2 * Real.sqrt 10000 * Real.log 10000 ≤
+      (Real.log 2 - 1 / 10) * 10000 := by
+  have hsqrt : Real.sqrt 10000 = 100 := by
+    rw [show (10000 : ℝ) = 100^2 by norm_num, Real.sqrt_sq (by norm_num)]
+  have hlog10000 : Real.log 10000 < 9.3 := by
+    have h : Real.log 10000 = 4 * (Real.log 2 + Real.log 5) := by
+      rw [show (10000 : ℝ) = (2 * 5)^4 by norm_num, Real.log_pow,
+        Real.log_mul (by norm_num) (by norm_num)]
+      push_cast
+      ring
+    rw [h]
+    have h2 := Real.log_two_lt_d9
+    have h5 := Real.log_five_lt_d9
+    linarith
+  have hlog10001 : Real.log 10001 < 9.3 := by
+    have hmono : Real.log 10001 < Real.log 20000 :=
+      Real.log_lt_log (by norm_num) (by norm_num)
+    have h : Real.log 20000 = Real.log 2 + Real.log 10000 := by
+      rw [show (20000 : ℝ) = 2 * 10000 by norm_num,
+        Real.log_mul (by norm_num) (by norm_num)]
+    have h2 := Real.log_two_lt_d9
+    linarith
+  have hlog2 : (0.69 : ℝ) < Real.log 2 := by
+    have h := Real.log_two_gt_d9
+    linarith
+  rw [hsqrt]
+  nlinarith
+
+end GppThresholdNumeric
+
+#print axioms GppThresholdNumeric.threshold_10000
