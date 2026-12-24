@@ -10129,3 +10129,35 @@ theorem slope_div_lambda_tendsto_one :
 end GppSlopeLambdaRatio
 
 #print axioms GppSlopeLambdaRatio.slope_div_lambda_tendsto_one
+
+namespace GppRatioTendstoWindow
+
+open Filter Topology ArithmeticFunction
+
+theorem ratio_tendsto_window :
+    Tendsto (fun m : ℕ =>
+      Chebyshev.psi m / Chebyshev.theta m)
+        atTop (𝓝 1) ∧
+    Tendsto (fun m : ℕ =>
+      Chebyshev.theta m / Chebyshev.psi m)
+        atTop (𝓝 1) ∧
+    Tendsto (fun m : ℕ =>
+      (∑ d ∈ Finset.Ioc 0 m,
+        Λ d * (2 * Real.log d / Real.sqrt d)) /
+      ∑ p ∈ Nat.primesLE m,
+        GppCentreSeparation.slopeCoeff p)
+        atTop (𝓝 1) ∧
+    Tendsto (fun m : ℕ =>
+      (∑ p ∈ Nat.primesLE m,
+        GppCentreSeparation.slopeCoeff p) /
+      ∑ d ∈ Finset.Ioc 0 m,
+        Λ d * (2 * Real.log d / Real.sqrt d))
+        atTop (𝓝 1) :=
+  ⟨GppPsiThetaRatio.psi_div_theta_tendsto_one,
+   GppThetaPsiRatio.theta_div_psi_tendsto_one,
+   GppLambdaSlopeRatio.lambda_div_slope_tendsto_one,
+   GppSlopeLambdaRatio.slope_div_lambda_tendsto_one⟩
+
+end GppRatioTendstoWindow
+
+#print axioms GppRatioTendstoWindow.ratio_tendsto_window
