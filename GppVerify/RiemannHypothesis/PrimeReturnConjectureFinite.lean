@@ -58,7 +58,6 @@ theorem returnRatioTheta_eq_one_iff {L θ σ : ℝ} (hL : L ≠ 0) :
   · intro h
     rw [h]
     ring_nf
-    simp
 
 theorem returnRatio_empty (σ : ℝ) :
     returnRatio 0 σ = 1 := by
