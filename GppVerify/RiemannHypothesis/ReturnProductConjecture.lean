@@ -13076,3 +13076,42 @@ theorem dyadic_window (k : ℕ) :
 end GppDyadicWindow
 
 #print axioms GppDyadicWindow.dyadic_window
+
+namespace GppDyadicSlopeLower
+
+theorem dyadic_slope_lower (k : ℕ) :
+    4 * Real.log 2 *
+        (Real.log 2 * (1 - (k + 1 : ℝ) / 2 ^ k)) ≤
+      ∑ p ∈ Nat.primesLE (2 ^ k), 4 * (Real.log p) ^ 2 / p := by
+  have hterm : ∀ p ∈ Nat.primesLE (2 ^ k),
+      4 * Real.log 2 * (Real.log p / p) ≤
+        4 * (Real.log p) ^ 2 / p := by
+    intro p hp
+    have hp2 : 2 ≤ p := Nat.two_le_of_mem_primesLE hp
+    have hlog2 : Real.log 2 ≤ Real.log p :=
+      Real.log_le_log (by norm_num) (by exact_mod_cast hp2)
+    have hlogp : (0 : ℝ) ≤ Real.log p :=
+      Real.log_nonneg (by exact_mod_cast hp2.trans' (by norm_num))
+    rw [show 4 * Real.log 2 * (Real.log p / (p : ℝ)) =
+        (4 * Real.log 2 * Real.log p) / p by ring,
+      div_le_div_iff_of_pos_right (by positivity : (0 : ℝ) < p)]
+    nlinarith
+  calc 4 * Real.log 2 *
+          (Real.log 2 * (1 - (k + 1 : ℝ) / 2 ^ k))
+      ≤ 4 * Real.log 2 *
+          ∑ p ∈ Nat.primesLE (2 ^ k), Real.log p / p := by
+        apply mul_le_mul_of_nonneg_left
+          (GppDyadicMertensLower.dyadic_mertens_lower k)
+        have : (0 : ℝ) ≤ Real.log 2 :=
+          Real.log_nonneg (by norm_num)
+        positivity
+    _ = ∑ p ∈ Nat.primesLE (2 ^ k),
+          4 * Real.log 2 * (Real.log p / p) := by
+        rw [Finset.mul_sum]
+    _ ≤ ∑ p ∈ Nat.primesLE (2 ^ k),
+          4 * (Real.log p) ^ 2 / p :=
+        Finset.sum_le_sum hterm
+
+end GppDyadicSlopeLower
+
+#print axioms GppDyadicSlopeLower.dyadic_slope_lower
