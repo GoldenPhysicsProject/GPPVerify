@@ -13265,3 +13265,37 @@ theorem reciprocal_sum_le (m : ℕ) :
 end GppReciprocalExplicitUpper
 
 #print axioms GppReciprocalExplicitUpper.reciprocal_sum_le
+
+namespace GppMertensExplicitUpper
+
+theorem mertens_sum_le {m : ℕ} (hm : 2 ≤ m) :
+    ∑ p ∈ Nat.primesLE m, Real.log p / p ≤
+      m * Real.log m / 2 := by
+  have hlogm : (0 : ℝ) ≤ Real.log m :=
+    Real.log_nonneg (by exact_mod_cast hm.trans' (by norm_num))
+  calc ∑ p ∈ Nat.primesLE m, Real.log p / p
+      ≤ ∑ _p ∈ Nat.primesLE m, Real.log m / 2 := by
+        apply Finset.sum_le_sum
+        intro p hp
+        have hp2 : 2 ≤ p := Nat.two_le_of_mem_primesLE hp
+        have hlogp : Real.log p ≤ Real.log m :=
+          Real.log_le_log
+            (by exact_mod_cast hp2.trans' (by norm_num))
+            (by exact_mod_cast Nat.le_of_mem_primesLE hp)
+        have hlogp0 : (0 : ℝ) ≤ Real.log p :=
+          Real.log_nonneg
+            (by exact_mod_cast hp2.trans' (by norm_num))
+        rw [div_le_div_iff (by positivity : (0 : ℝ) < p)
+          (by norm_num : (0 : ℝ) < 2)]
+        nlinarith
+    _ = (Nat.primesLE m).card * Real.log m / 2 := by
+        rw [Finset.sum_const, nsmul_eq_mul]
+        ring
+    _ ≤ m * Real.log m / 2 := by
+        apply div_le_div_of_nonneg_right _ (by norm_num)
+        apply mul_le_mul_of_nonneg_right _ hlogm
+        exact_mod_cast GppPrimeCountExplicit.prime_count_le m
+
+end GppMertensExplicitUpper
+
+#print axioms GppMertensExplicitUpper.mertens_sum_le
