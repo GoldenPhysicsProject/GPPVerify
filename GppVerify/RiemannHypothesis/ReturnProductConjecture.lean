@@ -11241,3 +11241,22 @@ theorem exists_lambda_le_prime_add :
 end GppLambdaMertensLePrimeAdd
 
 #print axioms GppLambdaMertensLePrimeAdd.exists_lambda_le_prime_add
+
+namespace GppMertensSandwich
+
+open ArithmeticFunction
+
+theorem exists_mertens_sandwich :
+    ∃ K : ℝ, ∀ m : ℕ, 2 ≤ m →
+      (∑ p ∈ Nat.primesLE m, Real.log p / p) ≤
+        ∑ d ∈ Finset.Ioc 0 m, Λ d / d ∧
+      ∑ d ∈ Finset.Ioc 0 m, Λ d / d ≤
+        (∑ p ∈ Nat.primesLE m, Real.log p / p) + K := by
+  obtain ⟨K, hK⟩ :=
+    GppLambdaMertensLePrimeAdd.exists_lambda_le_prime_add
+  exact ⟨K, fun m hm =>
+    ⟨GppPrimeMertensLeLambda.prime_le_lambda hm, hK m hm⟩⟩
+
+end GppMertensSandwich
+
+#print axioms GppMertensSandwich.exists_mertens_sandwich
