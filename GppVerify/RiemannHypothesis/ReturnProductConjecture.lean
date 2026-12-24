@@ -120,3 +120,30 @@ end GppAlphaConjecture
 
 #print axioms GppAlphaConjecture.alpha_product_forces_tau
 #print axioms GppAlphaConjecture.alpha_product_counterexample
+
+namespace GppCountertermBound
+
+theorem sigma_deviation_bound {L C K σ : ℝ}
+    (hL : 0 < L) (hC : |C| ≤ K)
+    (h : Real.exp ((1 - 2 * σ) * L + C) = 1) :
+    |σ - 1 / 2| ≤ K / (2 * L) := by
+  rw [Real.exp_eq_one_iff] at h
+  have hσ : σ - 1 / 2 = C / (2 * L) := by
+    field_simp
+    linarith
+  rw [hσ, abs_div]
+  have h2L : |(2 : ℝ) * L| = 2 * L := by
+    rw [abs_of_pos (by positivity)]
+  rw [h2L]
+  apply div_le_div_of_nonneg_right hC (by positivity)
+
+theorem counterterm_not_forced :
+    ¬ ∀ C L : ℝ, 0 < L → C / L = 0 := by
+  intro h
+  have := h 1 1 one_pos
+  norm_num at this
+
+end GppCountertermBound
+
+#print axioms GppCountertermBound.sigma_deviation_bound
+#print axioms GppCountertermBound.counterterm_not_forced
