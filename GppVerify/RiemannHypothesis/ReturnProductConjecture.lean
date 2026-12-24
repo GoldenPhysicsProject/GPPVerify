@@ -1196,3 +1196,84 @@ theorem threshold_separation_abs {s : Finset ℝ} {n : ℕ}
 end GppThresholdSeparation
 
 #print axioms GppThresholdSeparation.threshold_separation_abs
+
+namespace GppThresholdMonotone
+
+theorem threshold_step_of_ratio {n : ℝ} (hn : 443 ≤ n)
+    (hratio : (Real.log n + 2) / Real.sqrt n ≤ 39 / 100)
+    (hthreshold : Real.log (n + 1) +
+        2 * Real.sqrt n * Real.log n ≤
+        (Real.log 2 - 1 / 10) * n) :
+    Real.log (n + 2) +
+        2 * Real.sqrt (n + 1) * Real.log (n + 1) ≤
+        (Real.log 2 - 1 / 10) * (n + 1) := by
+  have hn0 : (0 : ℝ) < n := by linarith
+  have hsqrt : 0 < Real.sqrt n := Real.sqrt_pos.2 hn0
+  have hloginc : Real.log (n + 2) ≤
+      Real.log (n + 1) + 1 / (n + 1) := by
+    have heq : Real.log (n + 2) =
+        Real.log (n + 1) + Real.log ((n + 2) / (n + 1)) := by
+      rw [← Real.log_mul (by linarith) (by positivity)]
+      congr 1
+      field_simp
+      ring
+    have hle := Real.log_le_sub_one_of_pos
+      (show (0 : ℝ) < (n + 2) / (n + 1) by positivity)
+    rw [heq]
+    have hfrac : (n + 2) / (n + 1) - 1 = 1 / (n + 1) := by
+      field_simp
+      ring
+    linarith
+  have hlogn1 : Real.log (n + 1) ≤ Real.log n + 1 / n := by
+    have heq : Real.log (n + 1) =
+        Real.log n + Real.log ((n + 1) / n) := by
+      rw [← Real.log_mul (by linarith) (by positivity)]
+      congr 1
+      field_simp
+    have hle := Real.log_le_sub_one_of_pos
+      (show (0 : ℝ) < (n + 1) / n by positivity)
+    rw [heq]
+    have hfrac : (n + 1) / n - 1 = 1 / n := by
+      field_simp
+    linarith
+  have hsqrtn1 : Real.sqrt (n + 1) ≤
+      Real.sqrt n + 1 / (2 * Real.sqrt n) := by
+    rw [Real.sqrt_le_left (by positivity)]
+    have hsq : (Real.sqrt n + 1 / (2 * Real.sqrt n))^2 =
+        n + 1 + 1 / (4 * n) := by
+      field_simp
+      rw [Real.sq_sqrt hn0.le]
+      ring
+    rw [hsq]
+    positivity
+  have hprod : Real.sqrt (n + 1) * Real.log (n + 1) ≤
+      (Real.sqrt n + 1 / (2 * Real.sqrt n)) *
+        (Real.log n + 1 / n) :=
+    mul_le_mul hsqrtn1 hlogn1 (by positivity) (by positivity)
+  have hexpand :
+      (Real.sqrt n + 1 / (2 * Real.sqrt n)) *
+          (Real.log n + 1 / n) =
+        Real.sqrt n * Real.log n +
+          (Real.log n + 2) / (2 * Real.sqrt n) +
+          1 / (2 * n * Real.sqrt n) := by
+    field_simp
+    rw [Real.sq_sqrt hn0.le]
+    ring
+  have hsmall1 : 1 / (n + 1) ≤ 1 / 444 := by
+    apply one_div_le_one_div_of_le (by norm_num)
+    linarith
+  have hsqrt21 : (21 : ℝ) ≤ Real.sqrt n := by
+    rw [Real.le_sqrt (by norm_num) hn0.le]
+    nlinarith
+  have hsmall2 : 1 / (n * Real.sqrt n) ≤ 1 / 1000 := by
+    apply one_div_le_one_div_of_le (by norm_num)
+    nlinarith [hn, hsqrt21, hsqrt]
+  have ha : (0.593 : ℝ) < Real.log 2 - 1 / 10 := by
+    have h2 := Real.log_two_gt_d9
+    linarith
+  rw [hexpand] at hprod
+  linarith
+
+end GppThresholdMonotone
+
+#print axioms GppThresholdMonotone.threshold_step_of_ratio
