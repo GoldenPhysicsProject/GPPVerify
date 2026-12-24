@@ -12416,3 +12416,26 @@ theorem log_power_diverges (k : ℕ) {a : ℝ} (ha : a ≤ 1) :
 end GppPrimeLogPowerDiverges
 
 #print axioms GppPrimeLogPowerDiverges.log_power_diverges
+
+namespace GppPrimeLogPowerThreshold
+
+open Filter Topology
+
+theorem log_power_threshold (k : ℕ) (a : ℝ) :
+    (1 < a → ∃ L : ℝ,
+      Tendsto (fun m : ℕ =>
+        ∑ p ∈ Nat.primesLE m, (Real.log p) ^ k / (p : ℝ) ^ a)
+        atTop (nhds L) ∧
+      ∀ m : ℕ,
+        (∑ p ∈ Nat.primesLE m,
+          (Real.log p) ^ k / (p : ℝ) ^ a) ≤ L) ∧
+    (a ≤ 1 → Tendsto (fun m : ℕ =>
+        ∑ p ∈ Nat.primesLE m, (Real.log p) ^ k / (p : ℝ) ^ a)
+        atTop atTop) :=
+  ⟨fun ha =>
+      GppPrimeLogPowerZetaTendsto.exists_log_power_zeta_tendsto k ha,
+    fun ha => GppPrimeLogPowerDiverges.log_power_diverges k ha⟩
+
+end GppPrimeLogPowerThreshold
+
+#print axioms GppPrimeLogPowerThreshold.log_power_threshold
