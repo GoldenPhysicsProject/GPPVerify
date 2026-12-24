@@ -6897,3 +6897,51 @@ end GppThetaIntegrable
 #print axioms GppThetaIntegrable.integrableOn_deriv_mul_theta
 #print axioms GppThetaIntegrable.integrableOn_abs_deriv_mul
 #print axioms GppThetaIntegrable.integrableOn_deriv_mul_linear
+
+namespace GppAbelEventual
+
+open MeasureTheory
+
+theorem exists_slope_eventually {c : ℝ} (hc : c < Real.log 2) :
+    ∃ A E : ℝ, ∀ m : ℕ, A ≤ m →
+      4 * c * Real.sqrt m * (Real.log m - 2) - E ≤
+        ∑ p ∈ GppConcreteSeparation.primeRealSet m,
+          GppCentreSeparation.slopeCoeff p := by
+  obtain ⟨A₀, hA₀⟩ :=
+    GppThetaRealEventual.exists_theta_real_eventually hc
+  set A := max (max A₀ (Real.exp 2)) 2 with hAdef
+  set E := ∫ t in Set.Ioc (2 : ℝ) A,
+      |deriv GppPartialSummation.slopeWeight t| *
+        (Real.log 4 * t) -
+    c * (A * GppPartialSummation.slopeWeight A -
+      4 * Real.sqrt A * (Real.log A - 2)) with hEdef
+  refine ⟨A, E, ?_⟩
+  intro m hm
+  have hA2 : 2 ≤ A := le_max_right _ _
+  have hAexp : Real.exp 2 ≤ A :=
+    le_trans (le_max_right A₀ _) (le_max_left _ _)
+  have hApos : 0 < A := by linarith
+  have hm1 : 1 ≤ m := by
+    by_contra h
+    interval_cases m
+    norm_num at hm
+    linarith
+  have h := GppAbelCoefficient.slope_ge_of_theta
+    (A := A) (c := c)
+    (E := ∫ t in Set.Ioc (2 : ℝ) A,
+      |deriv GppPartialSummation.slopeWeight t| *
+        (Real.log 4 * t))
+    hApos hA2 hm hAexp hm1
+    (fun t ht => hA₀ t (le_trans (le_trans (le_max_left A₀ _)
+      (le_max_left _ _)) ht))
+    (GppThetaIntegrable.integrableOn_deriv_mul_theta (by norm_num))
+    (GppThetaIntegrable.integrableOn_abs_deriv_mul (by norm_num))
+    (GppThetaIntegrable.integrableOn_deriv_mul_theta hApos)
+    (GppThetaIntegrable.integrableOn_deriv_mul_linear hApos)
+    le_rfl
+  dsimp [E]
+  linarith
+
+end GppAbelEventual
+
+#print axioms GppAbelEventual.exists_slope_eventually
