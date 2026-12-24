@@ -9886,3 +9886,32 @@ theorem slope_tendsto_atTop :
 end GppSlopeTendsto
 
 #print axioms GppSlopeTendsto.slope_tendsto_atTop
+
+namespace GppTendstoWindow
+
+open Filter Topology ArithmeticFunction
+
+theorem tendsto_window :
+    Tendsto (fun m : ℕ => (Nat.primesLE m).card)
+        atTop atTop ∧
+    Tendsto (fun m : ℕ => Chebyshev.theta m)
+        atTop atTop ∧
+    Tendsto (fun m : ℕ => Chebyshev.psi m)
+        atTop atTop ∧
+    Tendsto (fun m : ℕ =>
+      ∑ p ∈ Nat.primesLE m,
+        GppCentreSeparation.slopeCoeff p)
+        atTop atTop ∧
+    Tendsto (fun m : ℕ =>
+      ∑ d ∈ Finset.Ioc 0 m,
+        Λ d * (2 * Real.log d / Real.sqrt d))
+        atTop atTop :=
+  ⟨GppPrimeCountTendsto.prime_count_tendsto_atTop,
+   GppThetaTendsto.theta_tendsto_atTop,
+   GppPsiTendsto.psi_tendsto_atTop,
+   GppSlopeTendsto.slope_tendsto_atTop,
+   GppLambdaTendsto.lambda_sum_tendsto_atTop⟩
+
+end GppTendstoWindow
+
+#print axioms GppTendstoWindow.tendsto_window
