@@ -8451,3 +8451,90 @@ theorem prime_slope_le_lambda_sum {m : ℕ} (hm : 2 ≤ m) :
 end GppLambdaLower
 
 #print axioms GppLambdaLower.prime_slope_le_lambda_sum
+
+namespace GppLambdaRatio
+
+open Filter Topology ArithmeticFunction
+
+theorem tendsto_lambda_ratio_of_pntTheta
+    (h : GppPNTInput.PNTTheta)
+    (hexcess : Tendsto
+      (fun m : ℕ => (Real.log m) ^ 2 /
+        (Real.sqrt m * Real.log m)) atTop (𝓝 0)) :
+    Tendsto
+      (fun m : ℕ =>
+        (∑ d ∈ Finset.Ioc 0 m,
+          Λ d * (2 * Real.log d / Real.sqrt d)) /
+          (Real.sqrt m * Real.log m))
+      atTop (𝓝 4) := by
+  obtain ⟨K, hK⟩ := GppLambdaExcessAssembly.lambda_sum_le
+  have hslope := GppSlopeRatio.tendsto_slope_ratio_of_pntTheta h
+  rw [Metric.tendsto_atTop] at hslope ⊢
+  intro ε hε
+  obtain ⟨N₁, hN₁⟩ := hslope (ε / 2) (by linarith)
+  have hexcess' : Tendsto
+      (fun m : ℕ => K * ((Real.log m) ^ 2 /
+        (Real.sqrt m * Real.log m))) atTop (𝓝 0) := by
+    simpa using hexcess.const_mul K
+  rw [Metric.tendsto_atTop] at hexcess'
+  obtain ⟨N₂, hN₂⟩ := hexcess' (ε / 2) (by linarith)
+  refine ⟨max (max N₁ N₂) 3, ?_⟩
+  intro m hm
+  have hm1 : N₁ ≤ m :=
+    le_trans (le_trans (le_max_left N₁ N₂) (le_max_left _ _)) hm
+  have hm2 : N₂ ≤ m :=
+    le_trans (le_trans (le_max_right N₁ N₂) (le_max_left _ _)) hm
+  have hm3 : 3 ≤ m := le_trans (le_max_right _ _) hm
+  have hden : 0 < Real.sqrt m * Real.log m := by
+    apply mul_pos (Real.sqrt_pos.2 (by exact_mod_cast hm3.trans' (by norm_num)))
+    apply Real.log_pos
+    exact_mod_cast hm3.trans' (by norm_num)
+  have hprimeSet :
+      (∑ p ∈ GppConcreteSeparation.primeRealSet m,
+          GppCentreSeparation.slopeCoeff p) =
+        ∑ p ∈ Nat.primesLE m,
+          GppCentreSeparation.slopeCoeff p := by
+    unfold GppConcreteSeparation.primeRealSet
+    rw [Finset.sum_image]
+    · rfl
+    · intro a _ b _ hab
+      exact_mod_cast hab
+  have hlower := GppLambdaLower.prime_slope_le_lambda_sum
+    (m := m) (by omega)
+  have hupper := hK m (by omega)
+  have hslope' := hN₁ m hm1
+  have hexcess'' := hN₂ m hm2
+  rw [dist_eq_norm, Real.norm_eq_abs] at hslope' hexcess'' ⊢
+  rw [hprimeSet] at hslope'
+  have hdiff_lower :
+      (∑ p ∈ Nat.primesLE m,
+          GppCentreSeparation.slopeCoeff p) /
+          (Real.sqrt m * Real.log m) - 4 ≤
+        (∑ d ∈ Finset.Ioc 0 m,
+          Λ d * (2 * Real.log d / Real.sqrt d)) /
+          (Real.sqrt m * Real.log m) - 4 := by
+    have := div_le_div_of_nonneg_right hlower hden.le
+    linarith
+  have hdiff_upper :
+      (∑ d ∈ Finset.Ioc 0 m,
+          Λ d * (2 * Real.log d / Real.sqrt d)) /
+          (Real.sqrt m * Real.log m) - 4 ≤
+        ((∑ p ∈ Nat.primesLE m,
+          GppCentreSeparation.slopeCoeff p) /
+          (Real.sqrt m * Real.log m) - 4) +
+          K * ((Real.log m) ^ 2 /
+            (Real.sqrt m * Real.log m)) := by
+    have hdiv := div_le_div_of_nonneg_right hupper hden.le
+    rw [add_div] at hdiv
+    have hKdiv : K * (Real.log m) ^ 2 /
+        (Real.sqrt m * Real.log m) =
+        K * ((Real.log m) ^ 2 /
+          (Real.sqrt m * Real.log m)) := by ring
+    rw [hKdiv] at hdiv
+    linarith
+  rw [abs_lt] at hslope' hexcess'' ⊢
+  constructor <;> linarith
+
+end GppLambdaRatio
+
+#print axioms GppLambdaRatio.tendsto_lambda_ratio_of_pntTheta
