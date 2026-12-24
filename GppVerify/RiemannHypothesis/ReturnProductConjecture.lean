@@ -497,3 +497,28 @@ theorem additive_epsilon_step {C : ℝ → ℝ} {x q ε : ℝ}
 end GppAdditiveLinear
 
 #print axioms GppAdditiveLinear.additive_epsilon_step
+
+namespace GppCutoffGrowth
+
+theorem cutoff_centre_positive {s : Finset ℝ}
+    (hs : ∀ p ∈ s, 1 < p) (hne : s.Nonempty) :
+    0 < ∑ p ∈ s, Real.log p / Real.sqrt p := by
+  apply Finset.sum_pos
+  · intro p hp
+    apply div_pos (Real.log_pos (hs p hp))
+    apply Real.sqrt_pos.2
+    linarith [hs p hp]
+  · exact hne
+
+theorem cutoff_growth_not_uniform :
+    ¬ ∃ c : ℝ, 0 < c ∧ ∀ N : ℝ, c * Real.sqrt N ≤ 1 := by
+  rintro ⟨c, hc, h⟩
+  have := h ((2 / c)^2)
+  rw [Real.sqrt_sq (by positivity)] at this
+  field_simp at this
+  nlinarith
+
+end GppCutoffGrowth
+
+#print axioms GppCutoffGrowth.cutoff_centre_positive
+#print axioms GppCutoffGrowth.cutoff_growth_not_uniform

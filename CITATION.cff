@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "GPPVerify: Lean 4 formalization of shadow holography, Which Way Is Forward, and the holographic layers (Golden Physics Project)"
-abstract: "A Lean 4 + Mathlib library of kernel-checked theorems formalizing the Golden Physics Project: shadow holography with s = Δ in the d = 1 celestial theory under the d = 2 celestial sphere, Which Way Is Forward with its three-label parity structure, and the holographic layers between them, built whole as theorems — 1,918 modules, 15,223 proved theorems, 0 sorries, 0 custom axioms."
+abstract: "A Lean 4 + Mathlib library of kernel-checked theorems formalizing the Golden Physics Project: shadow holography with s = Δ in the d = 1 celestial theory under the d = 2 celestial sphere, Which Way Is Forward with its three-label parity structure, and the holographic layers between them, built whole as theorems — 1,918 modules, 15,225 proved theorems, 0 sorries, 0 custom axioms."
 authors:
   - family-names: "Toupin"
     given-names: "Daniel"
