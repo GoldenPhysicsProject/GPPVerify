@@ -37,31 +37,28 @@ theorem returnRatio_shift_eq_one_iff {p σ θ : ℝ}
 theorem prod_returnRatio_eq_one_iff {s : Finset ℝ} {σ : ℝ}
     (hs : ∀ p ∈ s, 1 < p) (hne : s.Nonempty) :
     (∏ p ∈ s, returnRatio p σ) = 1 ↔ σ = 1 / 2 := by
+  have hprod : (∏ p ∈ s, returnRatio p σ) =
+      Real.exp ((1 / 2 - σ) * ∑ p ∈ s, Real.log p) := by
+    rw [Real.exp_mul]
+    simp [returnRatio, Finset.prod_exp]
+    rw [Finset.sum_mul]
+    apply Finset.prod_congr rfl
+    intro p _
+    ring_nf
+  rw [hprod, Real.exp_eq_one_iff]
+  have hsum : 0 < ∑ p ∈ s, Real.log p := by
+    apply Finset.sum_pos
+    · intro p hp
+      exact Real.log_pos (hs p hp)
+    · exact hne
   constructor
   · intro h
-    by_contra hσ
-    rcases lt_or_gt_of_ne hσ with hlt | hgt
-    · have hprod : 1 < ∏ p ∈ s, returnRatio p σ := by
-        apply Finset.one_lt_prod
-        · intro p hp
-          exact le_of_lt (returnRatio_pos p σ)
-        · obtain ⟨p, hp⟩ := hne
-          exact ⟨p, hp, returnRatio_gt_one (hs p hp) hlt⟩
-      linarith
-    · have hprod : ∏ p ∈ s, returnRatio p σ < 1 := by
-        apply Finset.prod_lt_one
-        · intro p hp
-          exact le_of_lt (returnRatio_pos p σ)
-        · intro p hp
-          exact le_of_lt (returnRatio_lt_one (hs p hp) hgt)
-        · obtain ⟨p, hp⟩ := hne
-          exact ⟨p, hp, returnRatio_lt_one (hs p hp) hgt⟩
-      linarith
+    rcases mul_eq_zero.1 h with h1 | h2
+    · linarith
+    · linarith
   · intro h
     rw [h]
-    apply Finset.prod_eq_one
-    intro p hp
-    exact (returnRatio_eq_one_iff (hs p hp)).2 rfl
+    simp
 
 end GppReturnProduct
 
