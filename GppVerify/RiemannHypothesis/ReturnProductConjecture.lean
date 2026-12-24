@@ -11223,3 +11223,21 @@ theorem prime_le_lambda {m : ℕ} (hm : 2 ≤ m) :
 end GppPrimeMertensLeLambda
 
 #print axioms GppPrimeMertensLeLambda.prime_le_lambda
+
+namespace GppLambdaMertensLePrimeAdd
+
+open ArithmeticFunction
+
+theorem exists_lambda_le_prime_add :
+    ∃ K : ℝ, ∀ m : ℕ, 2 ≤ m →
+      ∑ d ∈ Finset.Ioc 0 m, Λ d / d ≤
+        (∑ p ∈ Nat.primesLE m, Real.log p / p) + K := by
+  obtain ⟨K, hK⟩ := GppMertensExcessWindow.exists_excess_window
+  refine ⟨K, fun m hm => ?_⟩
+  rw [GppMertensPairSplit.sum_eq_prime_add_excess hm]
+  have hexcess := (hK m).2
+  linarith
+
+end GppLambdaMertensLePrimeAdd
+
+#print axioms GppLambdaMertensLePrimeAdd.exists_lambda_le_prime_add
