@@ -11491,3 +11491,27 @@ theorem reciprocal_sqrt_block :
 end GppPrimeReciprocalSqrtBlock
 
 #print axioms GppPrimeReciprocalSqrtBlock.reciprocal_sqrt_block
+
+namespace GppPrimeReciprocalSqrtBlockTwo
+
+open Filter Topology
+
+theorem reciprocal_sqrt_block_two :
+    ∀ᶠ m : ℕ in atTop,
+      1 / 2 ≤
+        (∑ p ∈ Nat.primesLE m, (1 : ℝ) / p) -
+          ∑ p ∈ Nat.primesLE (Nat.sqrt (Nat.sqrt m)), (1 : ℝ) / p := by
+  have hsqrt : Tendsto Nat.sqrt atTop atTop := by
+    rw [tendsto_atTop]
+    intro b
+    filter_upwards [eventually_ge_atTop (b ^ 2)] with m hm
+    exact Nat.le_sqrt'.2 hm
+  filter_upwards
+    [GppPrimeReciprocalSqrtBlock.reciprocal_sqrt_block,
+     GppPrimeReciprocalSqrtBlock.reciprocal_sqrt_block.comp hsqrt]
+    with m h1 h2
+  linarith
+
+end GppPrimeReciprocalSqrtBlockTwo
+
+#print axioms GppPrimeReciprocalSqrtBlockTwo.reciprocal_sqrt_block_two
