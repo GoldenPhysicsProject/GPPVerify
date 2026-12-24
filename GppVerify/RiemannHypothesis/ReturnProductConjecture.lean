@@ -10511,3 +10511,72 @@ theorem sum_eq_prime_add_excess {m : ℕ} (hm : 2 ≤ m) :
 end GppMertensPairSplit
 
 #print axioms GppMertensPairSplit.sum_eq_prime_add_excess
+
+namespace GppPrimeMertensRatioAssembly
+
+open Filter Topology ArithmeticFunction
+
+theorem prime_ratio_tendsto_one_of_excess_bound
+    (K : ℝ)
+    (hexcess : ∀ m : ℕ, 2 ≤ m →
+      (∑ k ∈ Finset.Icc 2
+          ⌊Real.log m / Real.log 2⌋₊,
+        ∑ p ∈ (Finset.Ioc 0
+            ⌊(m : ℝ) ^ ((1 : ℝ) / k)⌋₊).filter Nat.Prime,
+          Real.log p / (p : ℝ) ^ k) ≤ K) :
+    Tendsto (fun m : ℕ =>
+      (∑ p ∈ Nat.primesLE m, Real.log p / p) /
+        Real.log m)
+      atTop (𝓝 1) := by
+  have hlog : Tendsto (fun m : ℕ => Real.log m)
+      atTop atTop :=
+    Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
+  have hinv : Tendsto (fun m : ℕ => (Real.log m)⁻¹)
+      atTop (𝓝 0) := hlog.inv_tendsto_atTop
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le' _ _ _ _
+  · have h := GppMertensRatio.mertens_div_log_tendsto_one.sub
+      (tendsto_const_nhds.mul hinv)
+    simpa using h
+  · exact GppMertensRatio.mertens_div_log_tendsto_one
+  · filter_upwards [eventually_ge_atTop 2] with m hm
+    have hsplit := GppMertensPairSplit.sum_eq_prime_add_excess hm
+    have hex := hexcess m hm
+    have hlogpos : 0 < Real.log m :=
+      Real.log_pos (by exact_mod_cast (by omega : 1 < m))
+    have hprime :
+        (∑ d ∈ Finset.Ioc 0 m, Λ d / d) - K ≤
+          ∑ p ∈ Nat.primesLE m, Real.log p / p := by
+      rw [hsplit]; linarith
+    have hdiv := div_le_div_of_nonneg_right hprime hlogpos.le
+    calc
+      (∑ d ∈ Finset.Ioc 0 m, Λ d / d) / Real.log m -
+          K * (Real.log m)⁻¹ =
+        ((∑ d ∈ Finset.Ioc 0 m, Λ d / d) - K) /
+          Real.log m := by field_simp; ring
+      _ ≤ (∑ p ∈ Nat.primesLE m, Real.log p / p) /
+          Real.log m := hdiv
+  · filter_upwards [eventually_ge_atTop 2] with m hm
+    have hsplit := GppMertensPairSplit.sum_eq_prime_add_excess hm
+    have hexnn :
+        0 ≤ ∑ k ∈ Finset.Icc 2
+            ⌊Real.log m / Real.log 2⌋₊,
+          ∑ p ∈ (Finset.Ioc 0
+              ⌊(m : ℝ) ^ ((1 : ℝ) / k)⌋₊).filter Nat.Prime,
+            Real.log p / (p : ℝ) ^ k := by
+      apply Finset.sum_nonneg
+      intro k _
+      apply Finset.sum_nonneg
+      intro p hp
+      have hpprime : p.Prime := (Finset.mem_filter.1 hp).2
+      have hlogp : 0 ≤ Real.log p :=
+        Real.log_nonneg (by exact_mod_cast hpprime.one_le)
+      positivity
+    have hlogpos : 0 < Real.log m :=
+      Real.log_pos (by exact_mod_cast (by omega : 1 < m))
+    apply div_le_div_of_nonneg_right _ hlogpos.le
+    rw [hsplit]; linarith
+
+end GppPrimeMertensRatioAssembly
+
+#print axioms
+  GppPrimeMertensRatioAssembly.prime_ratio_tendsto_one_of_excess_bound
