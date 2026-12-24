@@ -8092,3 +8092,30 @@ theorem sum_eq_pair_sum {m : ℕ} :
 end GppLambdaPairReindex
 
 #print axioms GppLambdaPairReindex.sum_eq_pair_sum
+
+namespace GppLambdaPairTerms
+
+open ArithmeticFunction
+
+theorem pair_sum_eq {m : ℕ} :
+    ∑ d ∈ Finset.Ioc 0 m,
+        Λ d * (2 * Real.log d / Real.sqrt d) =
+      ∑ k ∈ Finset.Icc 1
+          ⌊Real.log m / Real.log 2⌋₊,
+        ∑ p ∈ (Finset.Ioc 0
+            ⌊(m : ℝ) ^ ((1 : ℝ) / k)⌋₊).filter Nat.Prime,
+          2 * k * (Real.log p) ^ 2 /
+            Real.sqrt (p ^ k) := by
+  rw [GppLambdaPairReindex.sum_eq_pair_sum]
+  apply Finset.sum_congr rfl
+  intro k hk
+  apply Finset.sum_congr rfl
+  intro p hp
+  have hpprime : p.Prime := (Finset.mem_filter.1 hp).2
+  have hkpos : 0 < k := (Finset.mem_Icc.1 hk).1
+  exact GppLambdaIdentification.lambda_term_prime_pow
+    hpprime hkpos
+
+end GppLambdaPairTerms
+
+#print axioms GppLambdaPairTerms.pair_sum_eq
