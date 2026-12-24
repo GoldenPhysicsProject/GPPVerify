@@ -6,6 +6,7 @@ Authors: Daniel Toupin (with AI assistance from Touchstone)
 import Mathlib.Tactic
 import GppVerify.RiemannHypothesis.PrimeReturnNorm
 import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.NumberTheory.Chebyshev
 
 /-!
 # Return product conjecture, finite layer
@@ -1145,3 +1146,53 @@ end GppSeparationAssembly
 
 #print axioms GppSeparationAssembly.mirror_separation
 #print axioms GppSeparationAssembly.abs_separation
+
+namespace GppThresholdSeparation
+
+theorem slope_sum_ge_of_theta {s : Finset ℝ} {N c : ℝ}
+    (hs : ∀ p ∈ s, 2 ≤ p ∧ p ≤ N) (hN : 0 < N)
+    (hθ : c * N ≤ ∑ p ∈ s, Real.log p) :
+    Real.log 2 * c * Real.sqrt N ≤
+      ∑ p ∈ s, GppCentreSeparation.slopeCoeff p := by
+  have hgrowth := GppSlopeGrowth.slope_growth hs
+  have hsqrt : 0 < Real.sqrt N := Real.sqrt_pos.2 hN
+  have hlog2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hθ' : Real.log 2 * c * Real.sqrt N ≤
+      2 * (Real.log 2 * ((∑ p ∈ s, Real.log p) / Real.sqrt N)) := by
+    field_simp
+    nlinarith [hθ, hlog2, Real.sqrt_nonneg N,
+      Real.mul_self_sqrt hN.le]
+  calc Real.log 2 * c * Real.sqrt N
+      ≤ 2 * (Real.log 2 * ((∑ p ∈ s, Real.log p) / Real.sqrt N)) := hθ'
+    _ ≤ 2 * ∑ p ∈ s, (Real.log p)^2 / Real.sqrt p := by
+        linarith [hgrowth]
+    _ = ∑ p ∈ s, GppCentreSeparation.slopeCoeff p := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro p _
+        unfold GppCentreSeparation.slopeCoeff
+        ring
+
+theorem threshold_separation_abs {s : Finset ℝ} {n : ℕ}
+    {σ c : ℝ}
+    (hs : ∀ p ∈ s, 2 ≤ p ∧ p ≤ n)
+    (hsum : ∑ p ∈ s, Real.log p = Chebyshev.theta n)
+    (hthreshold : Real.log (n + 1) +
+        2 * Real.sqrt n * Real.log n ≤ (Real.log 2 - c) * n)
+    (hc : 0 ≤ c) (hn : 0 < n) :
+    Real.log 2 * c * Real.sqrt n * |σ - 1 / 2| ≤
+      |GppCentreSeparation.primeDifference s σ| := by
+  have hθ : c * n ≤ ∑ p ∈ s, Real.log p := by
+    rw [hsum]
+    have hcheb := Chebyshev.theta_ge n
+    push_cast at hcheb hthreshold ⊢
+    linarith
+  have hslope := slope_sum_ge_of_theta hs (by exact_mod_cast hn) hθ
+  have hK0 : 0 ≤ Real.log 2 * c * Real.sqrt n := by
+    positivity
+  exact GppSeparationAssembly.abs_separation
+    (fun p hp => by linarith [(hs p hp).1]) hslope hK0
+
+end GppThresholdSeparation
+
+#print axioms GppThresholdSeparation.threshold_separation_abs
