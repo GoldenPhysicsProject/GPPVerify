@@ -5606,3 +5606,109 @@ end GppThetaInterval
 
 #print axioms GppThetaInterval.interval_log_sum_ge
 #print axioms GppThetaInterval.exists_separation_K
+
+namespace GppThetaInterval16
+
+theorem interval16_log_sum_ge {m : ℕ} (hm : 142350080 ≤ m) :
+    (3 / 5 : ℝ) * m ≤
+      ∑ p ∈ ((Nat.primesLE m).filter
+          (fun q : ℕ => (m : ℝ) / 16 < q)).image Nat.cast,
+        Real.log p := by
+  have hsum_image :
+      ∑ p ∈ ((Nat.primesLE m).filter
+          (fun q : ℕ => (m : ℝ) / 16 < q)).image Nat.cast,
+          Real.log p =
+        ∑ q ∈ (Nat.primesLE m).filter
+          (fun q : ℕ => (m : ℝ) / 16 < q), Real.log q := by
+    rw [Finset.sum_image]
+    intro a _ b _ hab
+    exact_mod_cast hab
+  rw [hsum_image]
+  have hsplit := Finset.sum_filter_add_sum_filter_not
+    (Nat.primesLE m) (fun q : ℕ => (m : ℝ) / 16 < q)
+    (fun q : ℕ => Real.log q)
+  have htheta : ∑ q ∈ Nat.primesLE m, Real.log q =
+      Chebyshev.theta m :=
+    (Chebyshev.theta_eq_sum_primesLE_log m).symm
+  have hlow_le :
+      ∑ q ∈ (Nat.primesLE m).filter
+          (fun q : ℕ => ¬ (m : ℝ) / 16 < q), Real.log q ≤
+        Chebyshev.theta (m / 16) := by
+    rw [Chebyshev.theta_eq_sum_primesLE_log]
+    apply Finset.sum_le_sum_of_subset_of_nonneg
+    · intro q hq
+      simp only [Finset.mem_filter] at hq
+      obtain ⟨hqprime, hqle⟩ := hq
+      rw [Nat.mem_primesLE] at hqprime ⊢
+      refine ⟨?_, hqprime.2⟩
+      have hqle' : (q : ℝ) ≤ m / 16 := by
+        push_neg at hqle
+        exact hqle
+      have : q ≤ m / 16 := by
+        rw [Nat.le_div_iff_mul_le (by norm_num : 0 < 16)]
+        have hcast : ((q * 16 : ℕ) : ℝ) ≤ m := by
+          push_cast
+          linarith
+        exact_mod_cast hcast
+      exact this
+    · intro q hq _
+      rw [Nat.mem_primesLE] at hq
+      exact Real.log_nonneg (by exact_mod_cast hq.2.two_le)
+  have htheta_low : Chebyshev.theta (m / 16) ≤
+      Real.log 4 * (m / 16 : ℕ) :=
+    Chebyshev.theta_le_log4_mul_x (by positivity)
+  have hlog4 : Real.log 4 = 2 * Real.log 2 := by
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]
+    norm_num
+  have hlog2 := Real.log_two_lt_d9
+  have htheta_m := GppThetaInterval.theta_ge_sixty_nine hm
+  have hmpos : (0 : ℝ) < m := by
+    exact_mod_cast lt_of_lt_of_le (by norm_num) hm
+  have hdiv : ((m / 16 : ℕ) : ℝ) ≤ m / 16 := by
+    exact_mod_cast Nat.div_le_self m 16 |>.trans_eq (by norm_num)
+  nlinarith [hsplit, htheta, hlow_le, htheta_low, hlog4, hlog2,
+    htheta_m, hmpos, hdiv, Real.log_pos (show (1:ℝ) < 4 by norm_num)]
+
+
+theorem separation_log {m : ℕ} (hm : 142350080 ≤ m) (σ : ℝ) :
+    (6 / 5) * (Real.log m - Real.log 16) * Real.sqrt m *
+        |σ - 1 / 2| ≤
+      |GppCentreSeparation.primeDifference
+        (GppConcreteSeparation.primeRealSet m) σ| := by
+  have hmpos : (0 : ℝ) < m := by
+    exact_mod_cast lt_of_lt_of_le (by norm_num) hm
+  apply GppSlopeInterval.separation_of_interval
+    (s := GppConcreteSeparation.primeRealSet m)
+    (t := ((Nat.primesLE m).filter
+      (fun q : ℕ => (m : ℝ) / 16 < q)).image Nat.cast)
+    (L := Real.log m - Real.log 16) (d := 3 / 5) hmpos _ _ _ _
+    (interval16_log_sum_ge hm) _ σ
+  · intro p hp
+    simp only [Finset.mem_image, Finset.mem_filter] at hp
+    obtain ⟨q, ⟨hq, -⟩, rfl⟩ := hp
+    unfold GppConcreteSeparation.primeRealSet
+    exact Finset.mem_image.2 ⟨q, hq, rfl⟩
+  · intro p hp
+    simp only [Finset.mem_image, Finset.mem_filter] at hp
+    obtain ⟨q, ⟨-, hqgt⟩, rfl⟩ := hp
+    have hlogq : Real.log (m / 16 : ℝ) ≤ Real.log q :=
+      Real.log_le_log (by positivity) hqgt.le
+    have heq : Real.log (m / 16 : ℝ) =
+        Real.log m - Real.log 16 :=
+      Real.log_div (ne_of_gt hmpos) (by norm_num)
+    linarith
+  · intro p hp
+    simp only [Finset.mem_image, Finset.mem_filter] at hp
+    obtain ⟨q, ⟨hq, -⟩, rfl⟩ := hp
+    exact_mod_cast Nat.le_of_mem_primesLE hq
+  · intro p hp
+    unfold GppConcreteSeparation.primeRealSet at hp
+    obtain ⟨q, hq, rfl⟩ := Finset.mem_image.1 hp
+    exact_mod_cast Nat.two_le_of_mem_primesLE hq
+  · ring_nf
+    exact le_refl _
+
+end GppThetaInterval16
+
+#print axioms GppThetaInterval16.interval16_log_sum_ge
+#print axioms GppThetaInterval16.separation_log
