@@ -440,3 +440,35 @@ theorem term_two_strictAnti :
 end GppPrimeTwoStrictAnti
 
 #print axioms GppPrimeTwoStrictAnti.term_two_strictAnti
+
+namespace GppPeakTail
+
+theorem log_ratio_lt {x y : ℝ} (hx : 2 ≤ Real.log x)
+    (hxy : x < y) (hxpos : 0 < x) :
+    Real.log y < Real.log x * Real.sqrt (y / x) := by
+  set r := y / x with hr
+  have hr1 : 1 < r := by
+    rw [hr, lt_div_iff₀ hxpos]
+    linarith
+  have hlogy : Real.log y = Real.log x + Real.log r := by
+    rw [hr, Real.log_div (by positivity) (ne_of_gt hxpos)]
+    ring
+  have hsqrt : 1 < Real.sqrt r := by
+    rw [Real.one_lt_sqrt hr1]
+    exact hr1
+  have hlogr : Real.log r < 2 * (Real.sqrt r - 1) := by
+    have h1 : Real.log (Real.sqrt r) < Real.sqrt r - 1 := by
+      have h := Real.log_lt_sub_one_of_pos (Real.sqrt_pos.2 (by linarith))
+      have hne : Real.sqrt r ≠ 1 := by linarith
+      exact h hne
+    have h2 : Real.log r = 2 * Real.log (Real.sqrt r) := by
+      rw [Real.log_sqrt (by linarith)]
+      ring
+    rw [h2]
+    linarith
+  rw [hlogy]
+  nlinarith [hx, hsqrt, hlogr]
+
+end GppPeakTail
+
+#print axioms GppPeakTail.log_ratio_lt
