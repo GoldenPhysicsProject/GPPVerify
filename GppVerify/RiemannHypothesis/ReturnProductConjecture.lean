@@ -9134,3 +9134,27 @@ theorem slope_upper_six :
 end GppSlopeConcrete
 
 #print axioms GppSlopeConcrete.slope_upper_six
+
+namespace GppLambdaSumConcrete
+
+open ArithmeticFunction
+
+theorem lambda_sum_two_six :
+    ∃ N₀ : ℕ, ∀ k : ℕ,
+      2 * Real.sqrt (N₀ + k) * Real.log (N₀ + k) ≤
+        (∑ d ∈ Finset.Ioc 0 (N₀ + k),
+          Λ d * (2 * Real.log d / Real.sqrt d)) ∧
+      (∑ d ∈ Finset.Ioc 0 (N₀ + k),
+          Λ d * (2 * Real.log d / Real.sqrt d)) ≤
+        6 * Real.sqrt (N₀ + k) * Real.log (N₀ + k) := by
+  apply GppLambdaChebyshevWindow.lambda_window
+  · have h := Real.log_two_gt_d9
+    norm_num at h ⊢
+    linarith
+  · have h := Real.log_two_lt_d9
+    norm_num at h ⊢
+    linarith
+
+end GppLambdaSumConcrete
+
+#print axioms GppLambdaSumConcrete.lambda_sum_two_six
