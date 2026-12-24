@@ -12597,3 +12597,26 @@ theorem euler_product_diverges {a : ℝ} (ha0 : 0 < a) (ha : a ≤ 1) :
 end GppEulerProductDiverges
 
 #print axioms GppEulerProductDiverges.euler_product_diverges
+
+namespace GppEulerProductThreshold
+
+open Filter Topology
+
+theorem euler_product_threshold {a : ℝ} (ha0 : 0 < a) :
+    (1 < a → ∃ L : ℝ,
+      Tendsto (fun m : ℕ =>
+        ∏ p ∈ Nat.primesLE m, (1 - 1 / (p : ℝ) ^ a)⁻¹)
+        atTop (nhds L) ∧
+      ∀ m : ℕ,
+        (∏ p ∈ Nat.primesLE m, (1 - 1 / (p : ℝ) ^ a)⁻¹) ≤ L) ∧
+    (a ≤ 1 → Tendsto (fun m : ℕ =>
+        ∏ p ∈ Nat.primesLE m, (1 - 1 / (p : ℝ) ^ a)⁻¹)
+        atTop atTop) :=
+  ⟨fun ha =>
+      GppEulerProductTendsto.exists_euler_product_tendsto ha,
+    fun ha =>
+      GppEulerProductDiverges.euler_product_diverges ha0 ha⟩
+
+end GppEulerProductThreshold
+
+#print axioms GppEulerProductThreshold.euler_product_threshold
