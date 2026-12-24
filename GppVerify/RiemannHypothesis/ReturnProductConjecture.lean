@@ -7730,3 +7730,32 @@ end GppLambdaIdentification
 #print axioms GppLambdaIdentification.lambda_term_prime_pow
 #print axioms GppLambdaIdentification.lambda_term_prime
 #print axioms GppLambdaIdentification.lambda_term_square
+
+namespace GppLambdaSum
+
+open ArithmeticFunction
+
+theorem lambda_sum_le_of_reindex {m : ℕ} (hm : 2 ≤ m)
+    (hreindex :
+      ∑ d ∈ Finset.Ioc 0 m,
+          Λ d * (2 * Real.log d / Real.sqrt d) ≤
+        (∑ p ∈ GppConcreteSeparation.primeRealSet m,
+          GppCentreSeparation.slopeCoeff p) +
+        ((∑ p ∈ Nat.primesLE m, 4 * (Real.log p) ^ 2 / p) +
+          ∑ pk ∈ (Nat.primesLE m ×ˢ Finset.Icc 3
+              ⌊Real.log m / Real.log 2⌋₊).filter
+                (fun pk => pk.1 ^ pk.2 ≤ m),
+            2 * pk.2 * (Real.log pk.1) ^ 2 /
+              Real.sqrt (pk.1 ^ pk.2))) :
+    ∃ K : ℝ,
+      ∑ d ∈ Finset.Ioc 0 m,
+          Λ d * (2 * Real.log d / Real.sqrt d) ≤
+        (∑ p ∈ GppConcreteSeparation.primeRealSet m,
+          GppCentreSeparation.slopeCoeff p) +
+          K * (Real.log m) ^ 2 := by
+  obtain ⟨K, hK⟩ := GppTotalExcess.exists_total_bound
+  exact ⟨K, le_trans hreindex (by linarith [hK m hm])⟩
+
+end GppLambdaSum
+
+#print axioms GppLambdaSum.lambda_sum_le_of_reindex
