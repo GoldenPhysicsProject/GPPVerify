@@ -11140,3 +11140,23 @@ theorem exists_log_square_bound :
 end GppPrimeLogSquareBound
 
 #print axioms GppPrimeLogSquareBound.exists_log_square_bound
+
+namespace GppPrimeSummableWindow
+
+theorem exists_summable_window :
+    ∃ K : ℝ, ∀ m : ℕ,
+      (∑ p ∈ Nat.primesLE m, (1 : ℝ) / p ^ 2) ≤ K ∧
+      (∑ p ∈ Nat.primesLE m, Real.log p / p ^ 2) ≤ K := by
+  obtain ⟨K₁, hK₁⟩ :=
+    GppPrimeSquareReciprocalBound.exists_square_reciprocal_bound
+  obtain ⟨K₂, hK₂⟩ :=
+    GppPrimeLogSquareBound.exists_log_square_bound
+  refine ⟨|K₁| + |K₂|, fun m => ⟨?_, ?_⟩⟩
+  · exact le_trans (hK₁ m)
+      (by linarith [le_abs_self K₁, abs_nonneg K₂])
+  · exact le_trans (hK₂ m)
+      (by linarith [le_abs_self K₂, abs_nonneg K₁])
+
+end GppPrimeSummableWindow
+
+#print axioms GppPrimeSummableWindow.exists_summable_window
