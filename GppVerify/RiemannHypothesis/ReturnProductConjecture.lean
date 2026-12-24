@@ -9,6 +9,7 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.NumberTheory.Chebyshev
 import Mathlib.NumberTheory.AbelSummation
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import GppVerify.NumberTheory.MertensFirst
 
 /-!
 # Return product conjecture, finite layer
@@ -6569,3 +6570,58 @@ theorem integral_t_mul_deriv {A m : ℝ} (hA : 0 < A) (hm : A ≤ m) :
 end GppAbelFTC
 
 #print axioms GppAbelFTC.integral_t_mul_deriv
+
+namespace GppMertensExcess
+
+open ArithmeticFunction
+
+theorem sum_log_prime_div_le {m : ℕ} (hm : 1 ≤ m) :
+    ∑ p ∈ Nat.primesLE m, Real.log p / p ≤
+      Real.log m + (Real.log 4 + 4) := by
+  have hsum : ∑ p ∈ Nat.primesLE m, Real.log p / p ≤
+      ∑ d ∈ Finset.Ioc 0 m, Λ d / d := by
+    apply Finset.sum_le_sum_of_subset_of_nonneg
+    · intro p hp
+      simp only [Nat.mem_primesLE] at hp
+      simp only [Finset.mem_Ioc]
+      exact ⟨hp.2.pos, hp.1⟩
+    · intro d hd hnot
+      simp only [Finset.mem_Ioc] at hd
+      positivity
+    · intro p hp
+      simp only [Nat.mem_primesLE] at hp
+      rw [ArithmeticFunction.vonMangoldt_apply_prime hp.2]
+  exact le_trans hsum (GppMertens.mertens_first m hm).2
+
+theorem square_excess_le {m : ℕ} (hm : 1 ≤ m) :
+    ∑ p ∈ Nat.primesLE m, 4 * (Real.log p) ^ 2 / p ≤
+      4 * Real.log m * (Real.log m + (Real.log 4 + 4)) := by
+  have hterm : ∀ p ∈ Nat.primesLE m,
+      4 * (Real.log p) ^ 2 / p ≤
+        4 * Real.log m * (Real.log p / p) := by
+    intro p hp
+    simp only [Nat.mem_primesLE] at hp
+    have hppos : (0 : ℝ) < p := by exact_mod_cast hp.2.pos
+    have hlogp : 0 ≤ Real.log (p : ℝ) :=
+      Real.log_nonneg (by exact_mod_cast hp.2.one_lt.le)
+    have hlogle : Real.log (p : ℝ) ≤ Real.log m :=
+      Real.log_le_log hppos (by exact_mod_cast hp.1)
+    rw [div_le_iff₀ hppos]
+    nlinarith [mul_le_mul_of_nonneg_left hlogle hlogp]
+  calc ∑ p ∈ Nat.primesLE m, 4 * (Real.log p) ^ 2 / p
+      ≤ ∑ p ∈ Nat.primesLE m,
+          4 * Real.log m * (Real.log p / p) :=
+        Finset.sum_le_sum hterm
+    _ = 4 * Real.log m *
+          ∑ p ∈ Nat.primesLE m, Real.log p / p := by
+        rw [Finset.mul_sum]
+    _ ≤ 4 * Real.log m * (Real.log m + (Real.log 4 + 4)) := by
+        apply mul_le_mul_of_nonneg_left (sum_log_prime_div_le hm)
+        have hlogm : 0 ≤ Real.log (m : ℝ) :=
+          Real.log_nonneg (by exact_mod_cast hm)
+        positivity
+
+end GppMertensExcess
+
+#print axioms GppMertensExcess.sum_log_prime_div_le
+#print axioms GppMertensExcess.square_excess_le
