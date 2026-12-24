@@ -3237,3 +3237,4 @@ import GppVerify.RiemannHypothesis.BertrandPowerConjectureFinite
 import GppVerify.RiemannHypothesis.ThetaTendstoConjectureFinite
 import GppVerify.RiemannHypothesis.PsiTendstoConjectureFinite
 import GppVerify.RiemannHypothesis.PrimeCountTendstoConjectureFinite
+import GppVerify.RiemannHypothesis.LambdaTendstoConjectureFinite
