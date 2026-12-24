@@ -900,3 +900,34 @@ theorem threshold_440_killed :
 end GppThreshold440
 
 #print axioms GppThreshold440.threshold_440_killed
+
+namespace GppPhaseCongruence
+
+theorem exp_eq_one_iff_re_and_phase {σ C : ℂ} {L : ℝ} (hL : L ≠ 0) :
+    Complex.exp (((1 - 2 * σ) * L + C : ℂ)) = 1 ↔
+      ∃ n : ℤ, σ.re = 1 / 2 + C.re / (2 * L) ∧
+        -2 * σ.im * L + C.im = n * (2 * Real.pi) := by
+  constructor
+  · intro h
+    obtain ⟨n, hn⟩ := Complex.exp_eq_one_iff.1 h
+    refine ⟨n, ?_, ?_⟩
+    · have hre := congrArg Complex.re hn
+      simp [Complex.add_re, Complex.mul_re] at hre
+      field_simp
+      linarith
+    · have him := congrArg Complex.im hn
+      simp [Complex.add_im, Complex.mul_im] at him
+      linarith
+  · rintro ⟨n, hre, him⟩
+    apply Complex.exp_eq_one_iff.2
+    refine ⟨n, ?_⟩
+    apply Complex.ext
+    · simp [Complex.add_re, Complex.mul_re]
+      field_simp at hre
+      linarith
+    · simp [Complex.add_im, Complex.mul_im]
+      linarith
+
+end GppPhaseCongruence
+
+#print axioms GppPhaseCongruence.exp_eq_one_iff_re_and_phase
