@@ -9979,3 +9979,19 @@ theorem psi_div_theta_tendsto_one :
 end GppPsiThetaRatio
 
 #print axioms GppPsiThetaRatio.psi_div_theta_tendsto_one
+
+namespace GppThetaPsiRatio
+
+open Filter Topology
+
+theorem theta_div_psi_tendsto_one :
+    Tendsto (fun m : ℕ =>
+      Chebyshev.theta m / Chebyshev.psi m)
+      atTop (𝓝 1) := by
+  have h := GppPsiThetaRatio.psi_div_theta_tendsto_one.inv₀
+    (by norm_num : (1 : ℝ) ≠ 0)
+  simpa [div_eq_mul_inv, mul_comm] using h
+
+end GppThetaPsiRatio
+
+#print axioms GppThetaPsiRatio.theta_div_psi_tendsto_one
