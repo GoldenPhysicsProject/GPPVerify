@@ -8213,3 +8213,52 @@ theorem lambda_sum_le_of_excess_subset
 end GppLambdaExcessBound
 
 #print axioms GppLambdaExcessBound.lambda_sum_le_of_excess_subset
+
+namespace GppLambdaSquareSubset
+
+theorem square_sum_le {m : ℕ} :
+    ∑ p ∈ (Finset.Ioc 0
+        ⌊(m : ℝ) ^ ((1 : ℝ) / 2)⌋₊).filter Nat.Prime,
+      2 * 2 * (Real.log p) ^ 2 /
+        Real.sqrt (p ^ 2) ≤
+    ∑ p ∈ Nat.primesLE m, 4 * (Real.log p) ^ 2 / p := by
+  apply Finset.sum_le_sum_of_subset_of_nonneg
+  · intro p hp
+    have hpprime : p.Prime := (Finset.mem_filter.1 hp).2
+    have hple : p ≤ ⌊(m : ℝ) ^ ((1 : ℝ) / 2)⌋₊ :=
+      (Finset.mem_Ioc.1 (Finset.mem_filter.1 hp).1).2
+    refine Nat.mem_primesLE.2 ⟨?_, hpprime⟩
+    by_contra hgt
+    push_neg at hgt
+    have hsqrt : (m : ℝ) ^ ((1 : ℝ) / 2) ≤ m := by
+      by_cases hm : (m : ℝ) ≤ 1
+      · have : (m : ℝ) ^ ((1 : ℝ) / 2) ≤ 1 := by
+          apply Real.rpow_le_one (Nat.cast_nonneg m) hm
+          norm_num
+        by_cases hm0 : m = 0
+        · simp [hm0]
+        · have : (1 : ℝ) ≤ m := by
+            exact_mod_cast Nat.one_le_iff_ne_zero.2 hm0
+          linarith
+      · push_neg at hm
+        have h := Real.rpow_le_rpow_of_exponent_le hm.le
+          (show (1 : ℝ) / 2 ≤ 1 by norm_num)
+        simpa using h
+    have hp_le : (p : ℝ) ≤ m := by
+      exact le_trans (by exact_mod_cast hple)
+        (le_trans (Nat.floor_le (by positivity)) hsqrt)
+    have : (m : ℝ) < p := by exact_mod_cast hgt
+    linarith
+  · intro p hp _
+    have hpprime : p.Prime := (Nat.mem_primesLE.1 hp).2
+    positivity
+  · intro p hp
+    have hpprime : p.Prime := (Finset.mem_filter.1 hp).2
+    have hppos : (0 : ℝ) < p := by exact_mod_cast hpprime.pos
+    rw [Nat.cast_pow, Real.sqrt_sq hppos.le]
+    field_simp
+    ring_nf
+
+end GppLambdaSquareSubset
+
+#print axioms GppLambdaSquareSubset.square_sum_le
