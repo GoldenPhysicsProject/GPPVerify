@@ -7197,3 +7197,96 @@ end GppPNTSeparation
 
 #print axioms GppPNTSeparation.separation_of_theta_eventually
 #print axioms GppPNTSeparation.separation_of_pnt
+
+namespace GppSlopeUpper
+
+open MeasureTheory
+
+theorem integral_ge_of_theta_le {A c E : ℝ} {m : ℕ}
+    (hA2 : 2 ≤ A) (hAm : A ≤ m) (hAexp : Real.exp 2 ≤ A)
+    (htheta : ∀ t : ℝ, A ≤ t → Chebyshev.theta t ≤ c * t)
+    (hint1 : IntegrableOn
+      (fun t => deriv GppPartialSummation.slopeWeight t *
+        Chebyshev.theta t) (Set.Ioc 2 A))
+    (hint2 : IntegrableOn
+      (fun t => deriv GppPartialSummation.slopeWeight t *
+        Chebyshev.theta t) (Set.Ioc A m))
+    (hint3 : IntegrableOn
+      (fun t => deriv GppPartialSummation.slopeWeight t * (c * t))
+      (Set.Ioc A m))
+    (hinit : E ≤ ∫ t in Set.Ioc (2 : ℝ) A,
+        deriv GppPartialSummation.slopeWeight t *
+          Chebyshev.theta t) :
+    c * ∫ t in Set.Ioc A (m : ℝ),
+        t * deriv GppPartialSummation.slopeWeight t + E ≤
+      ∫ t in Set.Ioc (2 : ℝ) m,
+        deriv GppPartialSummation.slopeWeight t *
+          Chebyshev.theta t := by
+  have hpoint : ∀ t ∈ Set.Ioc A (m : ℝ),
+      deriv GppPartialSummation.slopeWeight t * (c * t) ≤
+        deriv GppPartialSummation.slopeWeight t *
+          Chebyshev.theta t := by
+    intro t ht
+    have hderiv : deriv GppPartialSummation.slopeWeight t ≤ 0 :=
+      GppAbelTheta.slopeWeight_deriv_nonpos (le_trans hAexp ht.1.le)
+    exact mul_le_mul_of_nonpos_left (htheta t ht.1.le) hderiv
+  have hmain : ∫ t in Set.Ioc A (m : ℝ),
+        deriv GppPartialSummation.slopeWeight t * (c * t) ≤
+      ∫ t in Set.Ioc A (m : ℝ),
+        deriv GppPartialSummation.slopeWeight t *
+          Chebyshev.theta t :=
+    setIntegral_mono_on hint3 hint2 measurableSet_Ioc hpoint
+  have hfactor : ∫ t in Set.Ioc A (m : ℝ),
+        deriv GppPartialSummation.slopeWeight t * (c * t) =
+      c * ∫ t in Set.Ioc A (m : ℝ),
+        t * deriv GppPartialSummation.slopeWeight t := by
+    rw [← integral_const_mul]
+    apply setIntegral_congr_fun measurableSet_Ioc
+    intro t _
+    ring
+  have hsplit : ∫ t in Set.Ioc (2 : ℝ) m,
+        deriv GppPartialSummation.slopeWeight t *
+          Chebyshev.theta t =
+      (∫ t in Set.Ioc (2 : ℝ) A,
+        deriv GppPartialSummation.slopeWeight t *
+          Chebyshev.theta t) +
+      ∫ t in Set.Ioc A (m : ℝ),
+        deriv GppPartialSummation.slopeWeight t *
+          Chebyshev.theta t :=
+    (integral_Ioc_add_integral_Ioc hint1 hint2 hA2 hAm).symm
+  rw [hsplit, ← hfactor]
+  linarith
+
+theorem slope_le_of_theta_upper {A c E : ℝ} {m : ℕ}
+    (hApos : 0 < A) (hA2 : 2 ≤ A) (hAm : A ≤ m)
+    (hAexp : Real.exp 2 ≤ A) (hm1 : 1 ≤ m)
+    (htheta : ∀ t : ℝ, A ≤ t → Chebyshev.theta t ≤ c * t)
+    (hinit : E ≤ ∫ t in Set.Ioc (2 : ℝ) A,
+        deriv GppPartialSummation.slopeWeight t *
+          Chebyshev.theta t) :
+    ∑ p ∈ GppConcreteSeparation.primeRealSet m,
+        GppCentreSeparation.slopeCoeff p ≤
+      4 * c * Real.sqrt m * (Real.log m - 2) +
+        (c * (A * GppPartialSummation.slopeWeight A -
+          4 * Real.sqrt A * (Real.log A - 2)) - E) := by
+  have hint := integral_ge_of_theta_le hA2 hAm hAexp htheta
+    (GppThetaIntegrable.integrableOn_deriv_mul_theta (by norm_num))
+    (GppThetaIntegrable.integrableOn_deriv_mul_theta hApos)
+    (GppThetaIntegrable.integrableOn_deriv_mul_linear hApos)
+    hinit
+  have hftc := GppAbelFTC.integral_t_mul_deriv hApos hAm
+  have hslope := GppAbelLowerBound.slope_sum_eq_abel hm1
+  have hboundary : GppPartialSummation.slopeWeight m *
+        Chebyshev.theta m ≤
+      GppPartialSummation.slopeWeight m * (c * m) := by
+    apply mul_le_mul_of_nonneg_left (htheta m hAm)
+    unfold GppPartialSummation.slopeWeight
+    have hmpos : (0 : ℝ) < m := by exact_mod_cast hm1
+    positivity
+  rw [hslope]
+  nlinarith [hint, hftc, hboundary]
+
+end GppSlopeUpper
+
+#print axioms GppSlopeUpper.integral_ge_of_theta_le
+#print axioms GppSlopeUpper.slope_le_of_theta_upper
