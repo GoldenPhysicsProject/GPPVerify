@@ -11709,3 +11709,29 @@ theorem exists_log_squared_bound :
 end GppPrimeLogSquaredBound
 
 #print axioms GppPrimeLogSquaredBound.exists_log_squared_bound
+
+namespace GppPrimeSummableWindowFour
+
+theorem exists_summable_window_four :
+    ∃ K : ℝ, ∀ m : ℕ,
+      (∑ p ∈ Nat.primesLE m, (1 : ℝ) / p ^ 2) ≤ K ∧
+      (∑ p ∈ Nat.primesLE m, Real.log p / p ^ 2) ≤ K ∧
+      (∑ p ∈ Nat.primesLE m, 1 / Real.sqrt (p ^ 3)) ≤ K ∧
+      (∑ p ∈ Nat.primesLE m, (Real.log p) ^ 2 / p ^ 2) ≤ K := by
+  obtain ⟨K₁, hK₁⟩ :=
+    GppPrimeSummableWindowThree.exists_summable_window_three
+  obtain ⟨K₂, hK₂⟩ :=
+    GppPrimeLogSquaredBound.exists_log_squared_bound
+  refine ⟨|K₁| + |K₂|, fun m => ⟨?_, ?_, ?_, ?_⟩⟩
+  · have h := (hK₁ m).1
+    nlinarith [le_abs_self K₁, abs_nonneg K₂]
+  · have h := (hK₁ m).2.1
+    nlinarith [le_abs_self K₁, abs_nonneg K₂]
+  · have h := (hK₁ m).2.2
+    nlinarith [le_abs_self K₁, abs_nonneg K₂]
+  · have h := hK₂ m
+    nlinarith [le_abs_self K₂, abs_nonneg K₁]
+
+end GppPrimeSummableWindowFour
+
+#print axioms GppPrimeSummableWindowFour.exists_summable_window_four
