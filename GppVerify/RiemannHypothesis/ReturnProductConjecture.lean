@@ -12661,3 +12661,19 @@ theorem exists_euler_log_tendsto {a : ℝ} (ha : 1 < a) :
 end GppEulerLogTendsto
 
 #print axioms GppEulerLogTendsto.exists_euler_log_tendsto
+
+namespace GppEulerLogDiverges
+
+open Filter Topology
+
+theorem euler_log_diverges {a : ℝ} (ha0 : 0 < a) (ha : a ≤ 1) :
+    Tendsto (fun m : ℕ =>
+      Real.log (∏ p ∈ Nat.primesLE m,
+        (1 - 1 / (p : ℝ) ^ a)⁻¹))
+      atTop atTop :=
+  Real.tendsto_log_atTop.comp
+    (GppEulerProductDiverges.euler_product_diverges ha0 ha)
+
+end GppEulerLogDiverges
+
+#print axioms GppEulerLogDiverges.euler_log_diverges
