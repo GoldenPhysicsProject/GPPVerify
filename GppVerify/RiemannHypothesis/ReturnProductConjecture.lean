@@ -6465,3 +6465,49 @@ end GppAbelIntegrand
 #print axioms GppAbelIntegrand.integrand_le_of_theta_ge
 #print axioms GppAbelIntegrand.integrand_le_upper
 #print axioms GppAbelIntegrand.boundary_ge
+
+namespace GppAbelMainTerm
+
+theorem main_term_algebra {m A c : ℝ}
+    (hparts : ∫ t in Set.Ioc A m,
+        deriv GppPartialSummation.slopeWeight t * t =
+      m * GppPartialSummation.slopeWeight m -
+        A * GppPartialSummation.slopeWeight A -
+        (4 * Real.sqrt m * (Real.log m - 2) -
+          4 * Real.sqrt A * (Real.log A - 2))) :
+    c * m * GppPartialSummation.slopeWeight m -
+        c * ∫ t in Set.Ioc A m,
+          deriv GppPartialSummation.slopeWeight t * t =
+      4 * c * Real.sqrt m * (Real.log m - 2) +
+        c * (A * GppPartialSummation.slopeWeight A -
+          4 * Real.sqrt A * (Real.log A - 2)) := by
+  rw [hparts]
+  ring
+
+theorem slope_ge_of_split_bounds {m : ℕ} {A c E : ℝ}
+    (hboundary : c * m * GppPartialSummation.slopeWeight m ≤
+      GppPartialSummation.slopeWeight m * Chebyshev.theta m)
+    (hintegral : ∫ t in Set.Ioc (2 : ℝ) m,
+        deriv GppPartialSummation.slopeWeight t *
+          Chebyshev.theta t ≤
+      c * ∫ t in Set.Ioc A m,
+          deriv GppPartialSummation.slopeWeight t * t + E)
+    (hparts : ∫ t in Set.Ioc A m,
+        deriv GppPartialSummation.slopeWeight t * t =
+      m * GppPartialSummation.slopeWeight m -
+        A * GppPartialSummation.slopeWeight A -
+        (4 * Real.sqrt m * (Real.log m - 2) -
+          4 * Real.sqrt A * (Real.log A - 2))) :
+    4 * c * Real.sqrt m * (Real.log m - 2) +
+        c * (A * GppPartialSummation.slopeWeight A -
+          4 * Real.sqrt A * (Real.log A - 2)) - E ≤
+      ∑ p ∈ GppConcreteSeparation.primeRealSet m,
+        GppCentreSeparation.slopeCoeff p := by
+  rw [GppAbelLowerBound.slope_sum_eq_abel]
+  have hmain := main_term_algebra (c := c) hparts
+  linarith
+
+end GppAbelMainTerm
+
+#print axioms GppAbelMainTerm.main_term_algebra
+#print axioms GppAbelMainTerm.slope_ge_of_split_bounds
