@@ -10823,3 +10823,22 @@ end GppMertensExcessSummable
 
 #print axioms GppMertensExcessSummable.term_le
 #print axioms GppMertensExcessSummable.exists_prime_sum_bound
+
+namespace GppPrimeMertensRatio
+
+open Filter Topology
+
+theorem prime_mertens_ratio_tendsto_one :
+    Tendsto (fun m : ℕ =>
+      (∑ p ∈ Nat.primesLE m, Real.log p / p) /
+        Real.log m)
+      atTop (𝓝 1) := by
+  obtain ⟨K, hK⟩ :=
+    GppMertensExcessSummable.exists_prime_sum_bound
+  apply GppPrimeMertensRatioAssembly.prime_ratio_tendsto_one_of_excess_bound K
+  intro m _
+  exact le_trans GppMertensExcessPrimeSum.excess_le_prime_sum (hK m)
+
+end GppPrimeMertensRatio
+
+#print axioms GppPrimeMertensRatio.prime_mertens_ratio_tendsto_one
