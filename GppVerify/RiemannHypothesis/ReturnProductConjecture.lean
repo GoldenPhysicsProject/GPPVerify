@@ -3409,3 +3409,110 @@ end GppThresholdTwoThirdsAll
 
 #print axioms GppThresholdTwoThirdsAll.threshold_all
 #print axioms GppThresholdTwoThirdsAll.concrete_separation
+
+namespace GppThresholdSixtySevenHundredths
+
+theorem log1518750_lower : (14.23339818 : ℝ) < Real.log 1518750 := by
+  have hdecomp : Real.log 1518750 =
+      Real.log 2 + 5 * Real.log 3 + 5 * Real.log 5 := by
+    rw [show (1518750 : ℝ) = 2 * 3^5 * 5^5 by norm_num,
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_pow, Real.log_pow]
+    push_cast
+    ring
+  rw [hdecomp]
+  have h2 := Real.log_two_gt_d9
+  have h3 := Real.log_three_gt_d9
+  have h5 := Real.log_five_gt_d9
+  linarith
+
+theorem log1518750_upper : Real.log 1518750 < (14.23339819 : ℝ) := by
+  have hdecomp : Real.log 1518750 =
+      Real.log 2 + 5 * Real.log 3 + 5 * Real.log 5 := by
+    rw [show (1518750 : ℝ) = 2 * 3^5 * 5^5 by norm_num,
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_pow, Real.log_pow]
+    push_cast
+    ring
+  rw [hdecomp]
+  have h2 := Real.log_two_lt_d9
+  have h3 := Real.log_three_lt_d9
+  have h5 := Real.log_five_lt_d9
+  linarith
+
+theorem threshold_1512852_killed :
+    ¬ Real.log 1512853 + 2 * Real.sqrt 1512852 * Real.log 1512852 ≤
+      (Real.log 2 - 67 / 100) * 1512852 := by
+  intro h
+  have hratio : Real.log (1518750 / 1512852 : ℝ) ≤ 0.00389101 := by
+    rw [Real.log_le_iff_le_exp (by norm_num)]
+    have hbound := Real.sum_le_exp_of_nonneg
+      (x := 0.00389101) (by norm_num) 3
+    norm_num [Finset.sum_range_succ] at hbound ⊢
+    linarith
+  have hlog1512852 : (14.22950717 : ℝ) < Real.log 1512852 := by
+    have heq : Real.log 1512852 =
+        Real.log 1518750 - Real.log (1518750 / 1512852 : ℝ) := by
+      rw [← Real.log_div (by norm_num) (by norm_num)]
+      norm_num
+    rw [heq]
+    have h1518750 := log1518750_lower
+    linarith
+  have hlog1512853 : Real.log 1512852 < Real.log 1512853 :=
+    Real.log_lt_log (by norm_num) (by norm_num)
+  have hsqrt : (1229.98048 : ℝ) < Real.sqrt 1512852 := by
+    rw [Real.lt_sqrt (by norm_num)]
+    norm_num
+  have hprod : (1229.98048 : ℝ) * 14.22950717 <
+      Real.sqrt 1512852 * Real.log 1512852 :=
+    mul_lt_mul'' hsqrt hlog1512852 (by norm_num) (by positivity)
+  have hlog2 := Real.log_two_lt_d9
+  linarith
+
+theorem threshold_1512853 :
+    Real.log 1512854 + 2 * Real.sqrt 1512853 * Real.log 1512853 ≤
+      (Real.log 2 - 67 / 100) * 1512853 := by
+  have hratio : (0.00389035 : ℝ) <
+      Real.log (1518750 / 1512853 : ℝ) := by
+    rw [Real.lt_log_iff_exp_lt (by norm_num)]
+    have hbound := Real.exp_bound' (x := 0.00389035)
+      (by norm_num) (by norm_num) (n := 3) (by norm_num)
+    norm_num [Finset.sum_range_succ] at hbound ⊢
+    linarith
+  have hlog1512853 : Real.log 1512853 < (14.22950784 : ℝ) := by
+    have heq : Real.log 1512853 =
+        Real.log 1518750 - Real.log (1518750 / 1512853 : ℝ) := by
+      rw [← Real.log_div (by norm_num) (by norm_num)]
+      norm_num
+    rw [heq]
+    have h1518750 := log1518750_upper
+    linarith
+  have hlog1512854 : Real.log 1512854 < (14.22950851 : ℝ) := by
+    have hinc : Real.log 1512854 ≤
+        Real.log 1512853 + 1 / 1512853 := by
+      have heq : Real.log 1512854 =
+          Real.log 1512853 + Real.log (1512854 / 1512853 : ℝ) := by
+        rw [← Real.log_mul (by norm_num) (by norm_num)]
+        norm_num
+      have hle := Real.log_le_sub_one_of_pos
+        (show (0 : ℝ) < 1512854 / 1512853 by norm_num)
+      rw [heq]
+      norm_num at hle ⊢
+      linarith
+    linarith
+  have hsqrt : Real.sqrt 1512853 < (1229.9809 : ℝ) := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  have hprod : Real.sqrt 1512853 * Real.log 1512853 <
+      1229.9809 * 14.22950784 :=
+    mul_lt_mul'' hsqrt hlog1512853 (by norm_num)
+      (Real.log_pos (by norm_num)).le
+  have hlog2 := Real.log_two_gt_d9
+  linarith
+
+end GppThresholdSixtySevenHundredths
+
+#print axioms GppThresholdSixtySevenHundredths.threshold_1512852_killed
+#print axioms GppThresholdSixtySevenHundredths.threshold_1512853
