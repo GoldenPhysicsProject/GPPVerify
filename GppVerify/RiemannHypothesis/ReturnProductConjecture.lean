@@ -10931,3 +10931,26 @@ theorem prime_mertens_window :
 end GppPrimeMertensWindow
 
 #print axioms GppPrimeMertensWindow.prime_mertens_window
+
+namespace GppPrimeMertensRatioWindowSharp
+
+open Filter Topology
+
+theorem prime_mertens_ratio_window_sharp :
+    ∀ᶠ m : ℕ in atTop,
+      1 / 2 ≤
+        (∑ p ∈ Nat.primesLE m, Real.log p / p) /
+          Real.log m ∧
+      (∑ p ∈ Nat.primesLE m, Real.log p / p) /
+          Real.log m ≤ 3 / 2 := by
+  have h :=
+    (Metric.tendsto_atTop.1
+      GppPrimeMertensRatio.prime_mertens_ratio_tendsto_one)
+      (1 / 2) (by norm_num)
+  filter_upwards [h] with m hm
+  rw [Real.dist_eq, abs_lt] at hm
+  constructor <;> linarith
+
+end GppPrimeMertensRatioWindowSharp
+
+#print axioms GppPrimeMertensRatioWindowSharp.prime_mertens_ratio_window_sharp
