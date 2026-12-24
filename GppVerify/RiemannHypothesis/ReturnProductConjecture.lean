@@ -5146,3 +5146,141 @@ end GppThresholdElevenSixteenthsAll
 
 #print axioms GppThresholdElevenSixteenthsAll.threshold_all
 #print axioms GppThresholdElevenSixteenthsAll.concrete_separation
+
+namespace GppThresholdLimit
+
+theorem threshold_step {c n a : ℝ} (hn : 8 ≤ n)
+    (hratio : (Real.log n + 2) / Real.sqrt n ≤ a)
+    (hsmall : a + 1 / (n + 1) + 1 / (n * Real.sqrt n) ≤
+      Real.log 2 - c)
+    (hthreshold : Real.log (n + 1) +
+        2 * Real.sqrt n * Real.log n ≤
+        (Real.log 2 - c) * n) :
+    Real.log (n + 2) +
+        2 * Real.sqrt (n + 1) * Real.log (n + 1) ≤
+        (Real.log 2 - c) * (n + 1) := by
+  have hn0 : (0 : ℝ) < n := by linarith
+  have hsqrt : 0 < Real.sqrt n := Real.sqrt_pos.2 hn0
+  have hloginc : Real.log (n + 2) ≤
+      Real.log (n + 1) + 1 / (n + 1) := by
+    have heq : Real.log (n + 2) =
+        Real.log (n + 1) + Real.log ((n + 2) / (n + 1)) := by
+      rw [← Real.log_mul (by linarith) (by positivity)]
+      congr 1
+      field_simp
+      ring
+    have hle := Real.log_le_sub_one_of_pos
+      (show (0 : ℝ) < (n + 2) / (n + 1) by positivity)
+    rw [heq]
+    have hfrac : (n + 2) / (n + 1) - 1 = 1 / (n + 1) := by
+      field_simp
+      ring
+    linarith
+  have hlogn1 : Real.log (n + 1) ≤ Real.log n + 1 / n := by
+    have heq : Real.log (n + 1) =
+        Real.log n + Real.log ((n + 1) / n) := by
+      rw [← Real.log_mul (by linarith) (by positivity)]
+      congr 1
+      field_simp
+    have hle := Real.log_le_sub_one_of_pos
+      (show (0 : ℝ) < (n + 1) / n by positivity)
+    rw [heq]
+    have hfrac : (n + 1) / n - 1 = 1 / n := by field_simp
+    linarith
+  have hsqrtn1 : Real.sqrt (n + 1) ≤
+      Real.sqrt n + 1 / (2 * Real.sqrt n) := by
+    rw [Real.sqrt_le_left (by positivity)]
+    have hsq : (Real.sqrt n + 1 / (2 * Real.sqrt n))^2 =
+        n + 1 + 1 / (4 * n) := by
+      field_simp
+      rw [Real.sq_sqrt hn0.le]
+      ring
+    rw [hsq]
+    positivity
+  have hprod : Real.sqrt (n + 1) * Real.log (n + 1) ≤
+      (Real.sqrt n + 1 / (2 * Real.sqrt n)) *
+        (Real.log n + 1 / n) :=
+    mul_le_mul hsqrtn1 hlogn1 (by positivity) (by positivity)
+  have hexpand :
+      (Real.sqrt n + 1 / (2 * Real.sqrt n)) *
+          (Real.log n + 1 / n) =
+        Real.sqrt n * Real.log n +
+          (Real.log n + 2) / (2 * Real.sqrt n) +
+          1 / (2 * n * Real.sqrt n) := by
+    field_simp
+    rw [Real.sq_sqrt hn0.le]
+    ring
+  rw [hexpand] at hprod
+  linarith
+
+
+theorem threshold_all_of_base {c a : ℝ} {N0 : ℕ} (hN0 : 8 ≤ N0)
+    (hbase : Real.log (N0 + 1) +
+        2 * Real.sqrt N0 * Real.log N0 ≤
+        (Real.log 2 - c) * N0)
+    (hratio : ∀ n : ℝ, N0 ≤ n →
+      (Real.log n + 2) / Real.sqrt n ≤ a)
+    (hsmall : ∀ n : ℝ, N0 ≤ n →
+      a + 1 / (n + 1) + 1 / (n * Real.sqrt n) ≤
+        Real.log 2 - c) (k : ℕ) :
+    Real.log (N0 + k + 1) +
+        2 * Real.sqrt (N0 + k) * Real.log (N0 + k) ≤
+        (Real.log 2 - c) * (N0 + k) := by
+  induction k with
+  | zero =>
+      norm_num
+      exact hbase
+  | succ k ih =>
+      have hn : (8 : ℝ) ≤ N0 + k := by
+        have h8 : (8 : ℝ) ≤ N0 := by exact_mod_cast hN0
+        positivity
+      have hstep := threshold_step hn
+        (hratio _ (by positivity)) (hsmall _ (by positivity)) ih
+      push_cast at hstep ⊢
+      convert hstep using 2 <;> ring
+
+theorem concrete_separation_of_base {c a : ℝ} {N0 : ℕ}
+    (hc : 0 ≤ c) (hN0 : 8 ≤ N0)
+    (hbase : Real.log (N0 + 1) +
+        2 * Real.sqrt N0 * Real.log N0 ≤
+        (Real.log 2 - c) * N0)
+    (hratio : ∀ n : ℝ, N0 ≤ n →
+      (Real.log n + 2) / Real.sqrt n ≤ a)
+    (hsmall : ∀ n : ℝ, N0 ≤ n →
+      a + 1 / (n + 1) + 1 / (n * Real.sqrt n) ≤
+        Real.log 2 - c) (k : ℕ) (σ : ℝ) :
+    2 * Real.log 2 * c * Real.sqrt (N0 + k) * |σ - 1 / 2| ≤
+      |GppCentreSeparation.primeDifference
+        (GppConcreteSeparation.primeRealSet (N0 + k)) σ| := by
+  have hs : ∀ p ∈ GppConcreteSeparation.primeRealSet (N0 + k),
+      2 ≤ p ∧ p ≤ (N0 + k : ℕ) := by
+    intro p hp
+    unfold GppConcreteSeparation.primeRealSet at hp
+    obtain ⟨q, hq, rfl⟩ := Finset.mem_image.1 hp
+    constructor
+    · exact_mod_cast Nat.two_le_of_mem_primesLE hq
+    · exact_mod_cast Nat.le_of_mem_primesLE hq
+  have hsum : ∑ p ∈ GppConcreteSeparation.primeRealSet (N0 + k),
+        Real.log p = Chebyshev.theta (N0 + k) := by
+    unfold GppConcreteSeparation.primeRealSet
+    rw [Finset.sum_image]
+    · exact (Chebyshev.theta_eq_sum_primesLE_log (N0 + k)).symm
+    · intro a _ b _ hab
+      exact_mod_cast hab
+  have hθ : c * (N0 + k) ≤
+      ∑ p ∈ GppConcreteSeparation.primeRealSet (N0 + k),
+        Real.log p := by
+    rw [hsum]
+    have hcheb := Chebyshev.theta_ge (N0 + k)
+    have hthreshold := threshold_all_of_base hN0 hbase hratio hsmall k
+    push_cast at hcheb hthreshold ⊢
+    linarith
+  have hslope := GppSharpSeparation.slope_sum_ge_two
+    hs (by positivity) hθ
+  exact GppSeparationAssembly.abs_separation
+    (fun p hp => by linarith [(hs p hp).1]) hslope (by positivity)
+
+end GppThresholdLimit
+
+#print axioms GppThresholdLimit.threshold_step
+#print axioms GppThresholdLimit.concrete_separation_of_base
