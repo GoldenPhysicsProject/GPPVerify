@@ -307,3 +307,31 @@ theorem finite_bounded_not_linear :
 end GppBoundedFinite
 
 #print axioms GppBoundedFinite.finite_bounded_not_linear
+
+namespace GppPrimeStrictAnti
+
+theorem term_strictAnti {p : ℝ} (hp : 1 < p) :
+    StrictAnti (fun σ : ℝ =>
+      Real.log p / p ^ σ - Real.log p / p ^ (1 - σ)) := by
+  intro a b hab
+  have hlog : 0 < Real.log p := Real.log_pos hp
+  have h1 : p ^ b < p ^ a := by
+    apply Real.rpow_lt_rpow_of_exponent_lt hp
+    linarith
+  have h2 : p ^ (1 - b) < p ^ (1 - a) := by
+    apply Real.rpow_lt_rpow_of_exponent_lt hp
+    linarith
+  have hppos : 0 < p := by linarith
+  have hpa : 0 < p ^ a := Real.rpow_pos_of_pos hppos a
+  have hpb : 0 < p ^ b := Real.rpow_pos_of_pos hppos b
+  have hp1a : 0 < p ^ (1 - a) := Real.rpow_pos_of_pos hppos _
+  have hp1b : 0 < p ^ (1 - b) := Real.rpow_pos_of_pos hppos _
+  have g1 : Real.log p / p ^ b < Real.log p / p ^ a :=
+    div_lt_div_of_pos_left hlog hpb h1
+  have g2 : Real.log p / p ^ (1 - a) < Real.log p / p ^ (1 - b) :=
+    div_lt_div_of_pos_left hlog hp1a h2
+  linarith
+
+end GppPrimeStrictAnti
+
+#print axioms GppPrimeStrictAnti.term_strictAnti
