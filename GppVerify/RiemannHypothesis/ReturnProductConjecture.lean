@@ -10370,3 +10370,28 @@ theorem mertens_window :
 end GppMertensWindow
 
 #print axioms GppMertensWindow.mertens_window
+
+namespace GppPrimeMertensRatioUpper
+
+open Filter Topology
+
+theorem prime_mertens_ratio_le_two :
+    ∀ᶠ m : ℕ in atTop,
+      (∑ p ∈ Nat.primesLE m, Real.log p / p) /
+        Real.log m ≤ 2 := by
+  have hlog : Tendsto (fun m : ℕ => Real.log m)
+      atTop atTop :=
+    Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
+  filter_upwards
+    [hlog.eventually (eventually_ge_atTop (Real.log 4 + 4)),
+     eventually_ge_atTop 2] with m hm hm2
+  have hup := GppMertensExcess.sum_log_prime_div_le
+    (m := m) (by omega)
+  have hlogpos : 0 < Real.log m :=
+    Real.log_pos (by exact_mod_cast (by omega : 1 < m))
+  rw [div_le_iff₀ hlogpos]
+  linarith
+
+end GppPrimeMertensRatioUpper
+
+#print axioms GppPrimeMertensRatioUpper.prime_mertens_ratio_le_two
