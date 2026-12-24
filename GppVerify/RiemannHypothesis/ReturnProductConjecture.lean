@@ -11735,3 +11735,19 @@ theorem exists_summable_window_four :
 end GppPrimeSummableWindowFour
 
 #print axioms GppPrimeSummableWindowFour.exists_summable_window_four
+
+namespace GppPrimeFiveQuarterBound
+
+theorem exists_five_quarter_bound :
+    ∃ K : ℝ, ∀ m : ℕ,
+      ∑ p ∈ Nat.primesLE m, 1 / (p : ℝ) ^ (5 / 4 : ℝ) ≤ K := by
+  have hsumm : Summable fun n : ℕ => 1 / (n : ℝ) ^ (5 / 4 : ℝ) := by
+    have h := summable_nat_rpow_inv.2 (show (1:ℝ) < 5 / 4 by norm_num)
+    simpa [div_eq_mul_inv, Real.rpow_neg (by norm_num : (0:ℝ) ≤ 5 / 4)]
+      using h
+  refine ⟨∑' n : ℕ, 1 / (n : ℝ) ^ (5 / 4 : ℝ), fun m => ?_⟩
+  exact hsumm.sum_le_tsum _ (fun n _ => by positivity)
+
+end GppPrimeFiveQuarterBound
+
+#print axioms GppPrimeFiveQuarterBound.exists_five_quarter_bound
