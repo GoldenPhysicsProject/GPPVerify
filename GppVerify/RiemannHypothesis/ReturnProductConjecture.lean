@@ -7075,3 +7075,125 @@ end GppSummableHigherPower
 #print axioms GppSummableHigherPower.log_le_four_rpow_quarter
 #print axioms GppSummableHigherPower.term_le
 #print axioms GppSummableHigherPower.exists_sum_bound
+
+namespace GppPNTSeparation
+
+theorem separation_of_theta_eventually {a c : ℝ}
+    (hac : a < 4 * c)
+    (htheta : ∃ A : ℝ, ∀ t : ℝ, A ≤ t → c * t ≤ Chebyshev.theta t) :
+    ∃ N₀ : ℕ, ∀ k : ℕ, ∀ σ : ℝ,
+      a * Real.sqrt (N₀ + k) * Real.log (N₀ + k) *
+          |σ - 1 / 2| ≤
+        |GppCentreSeparation.primeDifference
+          (GppConcreteSeparation.primeRealSet (N₀ + k)) σ| := by
+  obtain ⟨A₀, hA₀⟩ := htheta
+  set A := max (max A₀ (Real.exp 2)) 2 with hAdef
+  set E := ∫ t in Set.Ioc (2 : ℝ) A,
+      |deriv GppPartialSummation.slopeWeight t| *
+        (Real.log 4 * t) -
+    c * (A * GppPartialSummation.slopeWeight A -
+      4 * Real.sqrt A * (Real.log A - 2)) with hEdef
+  have hA2 : 2 ≤ A := le_max_right _ _
+  have hAexp : Real.exp 2 ≤ A :=
+    le_trans (le_max_right A₀ _) (le_max_left _ _)
+  have hApos : 0 < A := by linarith
+  have hslope : ∀ m : ℕ, A ≤ m →
+      4 * c * Real.sqrt m * (Real.log m - 2) - E ≤
+        ∑ p ∈ GppConcreteSeparation.primeRealSet m,
+          GppCentreSeparation.slopeCoeff p := by
+    intro m hm
+    have hm1 : 1 ≤ m := by
+      by_contra h
+      interval_cases m
+      norm_num at hm
+      linarith
+    have h := GppAbelCoefficient.slope_ge_of_theta
+      (A := A) (c := c)
+      (E := ∫ t in Set.Ioc (2 : ℝ) A,
+        |deriv GppPartialSummation.slopeWeight t| *
+          (Real.log 4 * t))
+      hApos hA2 hm hAexp hm1
+      (fun t ht => hA₀ t (le_trans
+        (le_trans (le_max_left A₀ _) (le_max_left _ _)) ht))
+      (GppThetaIntegrable.integrableOn_deriv_mul_theta (by norm_num))
+      (GppThetaIntegrable.integrableOn_abs_deriv_mul (by norm_num))
+      (GppThetaIntegrable.integrableOn_deriv_mul_theta hApos)
+      (GppThetaIntegrable.integrableOn_deriv_mul_linear hApos)
+      le_rfl
+    dsimp [E]
+    linarith
+  have hgap : 0 < 4 * c - a := by linarith
+  refine ⟨⌈max (max A 1)
+      (Real.exp ((8 * c + |E| + 1) / (4 * c - a)))⌉₊, ?_⟩
+  intro k σ
+  set m := ⌈max (max A 1)
+      (Real.exp ((8 * c + |E| + 1) / (4 * c - a)))⌉₊ + k with hmdef
+  have hmA : A ≤ m := by
+    calc A ≤ max (max A 1)
+          (Real.exp ((8 * c + |E| + 1) / (4 * c - a))) :=
+        le_trans (le_max_left A 1) (le_max_left _ _)
+      _ ≤ ⌈max (max A 1)
+            (Real.exp ((8 * c + |E| + 1) / (4 * c - a)))⌉₊ :=
+          Nat.le_ceil _
+      _ ≤ m := by
+          rw [hmdef]
+          exact_mod_cast Nat.le_add_right _ _
+  have hm1 : (1 : ℝ) ≤ m := by
+    calc (1 : ℝ) ≤ max (max A 1)
+          (Real.exp ((8 * c + |E| + 1) / (4 * c - a))) :=
+        le_trans (le_max_right A 1) (le_max_left _ _)
+      _ ≤ ⌈max (max A 1)
+            (Real.exp ((8 * c + |E| + 1) / (4 * c - a)))⌉₊ :=
+          Nat.le_ceil _
+      _ ≤ m := by
+          rw [hmdef]
+          exact_mod_cast Nat.le_add_right _ _
+  have hmexp : Real.exp ((8 * c + |E| + 1) / (4 * c - a)) ≤ m := by
+    calc Real.exp ((8 * c + |E| + 1) / (4 * c - a))
+        ≤ max (max A 1)
+            (Real.exp ((8 * c + |E| + 1) / (4 * c - a))) :=
+          le_max_right _ _
+      _ ≤ ⌈max (max A 1)
+            (Real.exp ((8 * c + |E| + 1) / (4 * c - a)))⌉₊ :=
+          Nat.le_ceil _
+      _ ≤ m := by
+          rw [hmdef]
+          exact_mod_cast Nat.le_add_right _ _
+  have hlogm : (8 * c + |E| + 1) / (4 * c - a) ≤ Real.log m := by
+    rw [← Real.log_exp ((8 * c + |E| + 1) / (4 * c - a))]
+    exact Real.log_le_log (Real.exp_pos _) hmexp
+  have hsqrt : 1 ≤ Real.sqrt (m : ℝ) := by
+    rw [Real.one_le_sqrt]
+    exact hm1
+  have hmain : a * Real.sqrt m * Real.log m ≤
+      4 * c * Real.sqrt m * (Real.log m - 2) - E := by
+    have hgaplog : 8 * c + |E| + 1 ≤
+        (4 * c - a) * Real.log m := by
+      rw [div_le_iff₀ hgap] at hlogm
+      linarith
+    have hE : E ≤ |E| * Real.sqrt m := by
+      calc E ≤ |E| := le_abs_self E
+        _ ≤ |E| * Real.sqrt m :=
+            le_mul_of_one_le_right (abs_nonneg E) hsqrt
+    nlinarith [hgaplog, hE, hsqrt]
+  exact GppSlopeAsymptotic.separation_of_slope_ge
+    (le_trans hmain (hslope m hmA)) σ
+
+theorem separation_of_pnt
+    (hpnt : ∀ c : ℝ, c < 1 →
+      ∃ A : ℝ, ∀ t : ℝ, A ≤ t → c * t ≤ Chebyshev.theta t)
+    {a : ℝ} (ha : a < 4) :
+    ∃ N₀ : ℕ, ∀ k : ℕ, ∀ σ : ℝ,
+      a * Real.sqrt (N₀ + k) * Real.log (N₀ + k) *
+          |σ - 1 / 2| ≤
+        |GppCentreSeparation.primeDifference
+          (GppConcreteSeparation.primeRealSet (N₀ + k)) σ| := by
+  obtain ⟨c, hac, hc1⟩ : ∃ c : ℝ, a / 4 < c ∧ c < 1 := by
+    obtain ⟨c, h1, h2⟩ := exists_between (show a / 4 < 1 by linarith)
+    exact ⟨c, h1, h2⟩
+  exact separation_of_theta_eventually (by linarith) (hpnt c hc1)
+
+end GppPNTSeparation
+
+#print axioms GppPNTSeparation.separation_of_theta_eventually
+#print axioms GppPNTSeparation.separation_of_pnt
