@@ -12547,3 +12547,53 @@ theorem exists_euler_product_tendsto {a : ℝ} (ha : 1 < a) :
 end GppEulerProductTendsto
 
 #print axioms GppEulerProductTendsto.exists_euler_product_tendsto
+
+namespace GppEulerProductDiverges
+
+open Filter Topology
+
+theorem euler_product_diverges {a : ℝ} (ha0 : 0 < a) (ha : a ≤ 1) :
+    Tendsto (fun m : ℕ =>
+      ∏ p ∈ Nat.primesLE m, (1 - 1 / (p : ℝ) ^ a)⁻¹)
+      atTop atTop := by
+  apply tendsto_atTop_mono' atTop
+    (f₁ := fun m : ℕ =>
+      Real.exp (∑ p ∈ Nat.primesLE m, 1 / (p : ℝ) ^ a))
+  · filter_upwards with m
+    have hfactor : ∀ p ∈ Nat.primesLE m,
+        (0 : ℝ) < 1 - 1 / (p : ℝ) ^ a := by
+      intro p hp
+      have hp2 : 2 ≤ p := Nat.two_le_of_mem_primesLE hp
+      have hpa : (1 : ℝ) < (p : ℝ) ^ a := by
+        have h := Real.rpow_lt_rpow_of_exponent_lt
+          (show (1 : ℝ) < p by exact_mod_cast hp2.trans' (by norm_num))
+          ha0
+        rwa [Real.rpow_zero] at h
+      have hx : 1 / (p : ℝ) ^ a < 1 :=
+        (div_lt_one (by positivity)).mpr hpa
+      linarith
+    have hprodpos : (0 : ℝ) <
+        ∏ p ∈ Nat.primesLE m, (1 - 1 / (p : ℝ) ^ a)⁻¹ :=
+      Finset.prod_pos (fun p hp => inv_pos.mpr (hfactor p hp))
+    have hlog : (∑ p ∈ Nat.primesLE m, 1 / (p : ℝ) ^ a) ≤
+        Real.log (∏ p ∈ Nat.primesLE m,
+          (1 - 1 / (p : ℝ) ^ a)⁻¹) := by
+      rw [Real.log_prod _ _ (fun p hp =>
+        ne_of_gt (inv_pos.mpr (hfactor p hp)))]
+      apply Finset.sum_le_sum
+      intro p hp
+      rw [Real.log_inv]
+      have h := Real.log_le_sub_one_of_pos (hfactor p hp)
+      linarith
+    calc Real.exp (∑ p ∈ Nat.primesLE m, 1 / (p : ℝ) ^ a)
+        ≤ Real.exp (Real.log
+            (∏ p ∈ Nat.primesLE m, (1 - 1 / (p : ℝ) ^ a)⁻¹)) :=
+          Real.exp_le_exp.mpr hlog
+      _ = ∏ p ∈ Nat.primesLE m, (1 - 1 / (p : ℝ) ^ a)⁻¹ :=
+          Real.exp_log hprodpos
+  · exact Real.tendsto_exp_atTop.comp
+      (GppPrimeZetaDiverges.prime_zeta_diverges ha)
+
+end GppEulerProductDiverges
+
+#print axioms GppEulerProductDiverges.euler_product_diverges
