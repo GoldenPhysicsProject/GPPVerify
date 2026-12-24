@@ -1277,3 +1277,118 @@ theorem threshold_step_of_ratio {n : ℝ} (hn : 443 ≤ n)
 end GppThresholdMonotone
 
 #print axioms GppThresholdMonotone.threshold_step_of_ratio
+
+namespace GppThresholdAll
+
+theorem log450_upper : Real.log 450 < (6.10925 : ℝ) := by
+  have hdecomp : Real.log 450 =
+      Real.log 2 + 2 * Real.log 3 + 2 * Real.log 5 := by
+    rw [show (450 : ℝ) = 2 * 3^2 * 5^2 by norm_num,
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_pow, Real.log_pow]
+    push_cast
+    ring
+  rw [hdecomp]
+  have h2 := Real.log_two_lt_d9
+  have h3 := Real.log_three_lt_d9
+  have h5 := Real.log_five_lt_d9
+  linarith
+
+theorem log443_upper : Real.log 443 < (6.094 : ℝ) := by
+  have heq : Real.log 443 =
+      Real.log 450 - Real.log (450 / 443 : ℝ) := by
+    rw [← Real.log_div (by norm_num) (by norm_num)]
+    norm_num
+  have hratio : (1 : ℝ) - (450 / 443 : ℝ)⁻¹ ≤
+      Real.log (450 / 443 : ℝ) :=
+    Real.one_sub_inv_le_log_of_pos (by norm_num)
+  rw [heq]
+  have h450 := log450_upper
+  norm_num at hratio ⊢
+  linarith
+
+theorem log444_upper : Real.log 444 < (6.096 : ℝ) := by
+  have heq : Real.log 444 =
+      Real.log 450 - Real.log (450 / 444 : ℝ) := by
+    rw [← Real.log_div (by norm_num) (by norm_num)]
+    norm_num
+  have hratio : (1 : ℝ) - (450 / 444 : ℝ)⁻¹ ≤
+      Real.log (450 / 444 : ℝ) :=
+    Real.one_sub_inv_le_log_of_pos (by norm_num)
+  rw [heq]
+  have h450 := log450_upper
+  norm_num at hratio ⊢
+  linarith
+
+theorem ratio_bound {n : ℝ} (hn : 443 ≤ n) :
+    (Real.log n + 2) / Real.sqrt n ≤ 39 / 100 := by
+  have hsqrt443 : (21.04 : ℝ) < Real.sqrt 443 := by
+    rw [Real.lt_sqrt (by norm_num)]
+    norm_num
+  have hbase : (Real.log 443 + 2) / Real.sqrt 443 ≤ 39 / 100 := by
+    rw [div_le_iff₀ (Real.sqrt_pos.2 (by norm_num))]
+    have hlog := log443_upper
+    nlinarith
+  rcases eq_or_lt_of_le hn with rfl | hlt
+  · exact hbase
+  · have hshift := GppPeakTail.log_ratio_lt
+      (x := Real.exp 2 * 443) (y := Real.exp 2 * n)
+      (by
+        rw [Real.log_mul (Real.exp_ne_zero 2) (by norm_num),
+          Real.log_exp]
+        have hlog443 : 0 < Real.log 443 :=
+          Real.log_pos (by norm_num)
+        linarith)
+      (by
+        apply mul_lt_mul_of_pos_left hlt (Real.exp_pos 2))
+      (by positivity)
+    rw [Real.log_mul (Real.exp_ne_zero 2) (by linarith),
+      Real.log_mul (Real.exp_ne_zero 2) (by norm_num),
+      Real.log_exp] at hshift
+    have hdiv : Real.exp 2 * n / (Real.exp 2 * 443) = n / 443 := by
+      field_simp
+    rw [hdiv, Real.sqrt_div (by linarith)] at hshift
+    have hsqrtn : 0 < Real.sqrt n := Real.sqrt_pos.2 (by linarith)
+    have hsqrt443pos : 0 < Real.sqrt 443 :=
+      Real.sqrt_pos.2 (by norm_num)
+    rw [div_le_iff₀ hsqrtn]
+    rw [div_le_iff₀ hsqrt443pos] at hbase
+    field_simp at hshift
+    nlinarith [hshift, hbase, hsqrtn, hsqrt443pos]
+
+theorem threshold_443 :
+    Real.log 444 + 2 * Real.sqrt 443 * Real.log 443 ≤
+      (Real.log 2 - 1 / 10) * 443 := by
+  have hsqrt : Real.sqrt 443 < (21.048 : ℝ) := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  have hprod : Real.sqrt 443 * Real.log 443 <
+      21.048 * 6.094 :=
+    mul_lt_mul'' hsqrt log443_upper (by norm_num)
+      (Real.log_pos (by norm_num)).le
+  have hlog444 := log444_upper
+  have hlog2 := Real.log_two_gt_d9
+  linarith
+
+theorem threshold_all (k : ℕ) :
+    Real.log (443 + k + 1) +
+        2 * Real.sqrt (443 + k) * Real.log (443 + k) ≤
+        (Real.log 2 - 1 / 10) * (443 + k) := by
+  induction k with
+  | zero =>
+      norm_num
+      exact threshold_443
+  | succ k ih =>
+      have hstep := GppThresholdMonotone.threshold_step_of_ratio
+        (n := 443 + k)
+        (by positivity)
+        (ratio_bound (by positivity))
+        ih
+      push_cast at hstep ⊢
+      convert hstep using 2 <;> ring
+
+end GppThresholdAll
+
+#print axioms GppThresholdAll.ratio_bound
+#print axioms GppThresholdAll.threshold_all
