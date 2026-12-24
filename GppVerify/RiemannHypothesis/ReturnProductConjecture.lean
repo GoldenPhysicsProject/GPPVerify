@@ -5875,3 +5875,51 @@ theorem exists_coefficient {a : ℝ} (ha : a < 69 / 50) :
 end GppCoefficientLimit
 
 #print axioms GppCoefficientLimit.exists_coefficient
+
+namespace GppSlopeAsymptotic
+
+theorem antiderivative_deriv {x : ℝ} (hx : 0 < x) :
+    deriv (fun t : ℝ => 4 * Real.sqrt t * (Real.log t - 2)) x =
+      2 * Real.log x / Real.sqrt x := by
+  have hsqrt : HasDerivAt Real.sqrt (1 / (2 * Real.sqrt x)) x :=
+    Real.hasDerivAt_sqrt (ne_of_gt hx)
+  have hlog : HasDerivAt (fun t : ℝ => Real.log t - 2)
+      (1 / x) x := by
+    simpa using (Real.hasDerivAt_log (ne_of_gt hx)).sub_const 2
+  have hmul := (hsqrt.const_mul 4).mul hlog
+  rw [hmul.deriv]
+  field_simp
+  rw [Real.sq_sqrt hx.le]
+  ring
+
+theorem separation_of_slope_ge {m : ℕ} {a : ℝ}
+    (hslope : a * Real.sqrt m * Real.log m ≤
+      ∑ p ∈ GppConcreteSeparation.primeRealSet m,
+        GppCentreSeparation.slopeCoeff p) (σ : ℝ) :
+    a * Real.sqrt m * Real.log m * |σ - 1 / 2| ≤
+      |GppCentreSeparation.primeDifference
+        (GppConcreteSeparation.primeRealSet m) σ| := by
+  apply GppSeparationAssembly.abs_separation _ hslope _
+  · intro p hp
+    unfold GppConcreteSeparation.primeRealSet at hp
+    obtain ⟨q, hq, rfl⟩ := Finset.mem_image.1 hp
+    exact_mod_cast Nat.two_le_of_mem_primesLE hq
+  · positivity
+
+theorem exists_separation_of_slope_eventually {a : ℝ}
+    (hslope : ∃ N0 : ℕ, ∀ k : ℕ,
+      a * Real.sqrt (N0 + k) * Real.log (N0 + k) ≤
+        ∑ p ∈ GppConcreteSeparation.primeRealSet (N0 + k),
+          GppCentreSeparation.slopeCoeff p) :
+    ∃ N0 : ℕ, ∀ k : ℕ, ∀ σ : ℝ,
+      a * Real.sqrt (N0 + k) * Real.log (N0 + k) *
+          |σ - 1 / 2| ≤
+        |GppCentreSeparation.primeDifference
+          (GppConcreteSeparation.primeRealSet (N0 + k)) σ| := by
+  obtain ⟨N0, hN0⟩ := hslope
+  exact ⟨N0, fun k σ => separation_of_slope_ge (hN0 k) σ⟩
+
+end GppSlopeAsymptotic
+
+#print axioms GppSlopeAsymptotic.antiderivative_deriv
+#print axioms GppSlopeAsymptotic.exists_separation_of_slope_eventually
