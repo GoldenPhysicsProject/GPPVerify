@@ -9329,3 +9329,29 @@ theorem prime_count_upper :
 end GppPrimeCountUpper
 
 #print axioms GppPrimeCountUpper.prime_count_upper
+
+namespace GppPrimeCountWindow
+
+theorem prime_count_window :
+    ∃ N₀ : ℕ, ∀ k : ℕ,
+      (N₀ + k : ℝ) / (2 * Real.log (N₀ + k)) ≤
+        (Nat.primesLE (N₀ + k)).card ∧
+      (Nat.primesLE (N₀ + k)).card ≤ 3 * (N₀ + k) := by
+  obtain ⟨N₁, hN₁⟩ := GppPrimeCountConcrete.prime_count_lower
+  obtain ⟨N₂, hN₂⟩ := GppPrimeCountUpper.prime_count_upper
+  refine ⟨max N₁ N₂, ?_⟩
+  intro k
+  set m := max N₁ N₂ + k with hmdef
+  obtain ⟨k₁, hk₁⟩ : ∃ k₁ : ℕ, m = N₁ + k₁ :=
+    ⟨m - N₁, by omega⟩
+  obtain ⟨k₂, hk₂⟩ : ∃ k₂ : ℕ, m = N₂ + k₂ :=
+    ⟨m - N₂, by omega⟩
+  have hlow := hN₁ k₁
+  have hup := hN₂ k₂
+  rw [← hk₁] at hlow
+  rw [← hk₂] at hup
+  exact ⟨hlow, hup⟩
+
+end GppPrimeCountWindow
+
+#print axioms GppPrimeCountWindow.prime_count_window
