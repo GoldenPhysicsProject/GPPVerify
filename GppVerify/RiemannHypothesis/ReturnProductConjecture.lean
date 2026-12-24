@@ -9653,3 +9653,33 @@ theorem bertrand_window {m : ℕ} (hm : m ≠ 0) :
 end GppBertrandWindow
 
 #print axioms GppBertrandWindow.bertrand_window
+
+namespace GppBertrandQuadruple
+
+open ArithmeticFunction
+
+theorem bertrand_quadruple {m : ℕ} (hm : m ≠ 0) :
+    (Nat.primesLE m).card < (Nat.primesLE (4 * m)).card ∧
+    Chebyshev.theta m < Chebyshev.theta (4 * m) ∧
+    Chebyshev.psi m < Chebyshev.psi (4 * m) ∧
+    (∑ p ∈ Nat.primesLE m,
+      2 * Real.log p / Real.sqrt p) <
+    (∑ p ∈ Nat.primesLE (4 * m),
+      2 * Real.log p / Real.sqrt p) ∧
+    (∑ d ∈ Finset.Ioc 0 m,
+      Λ d * (2 * Real.log d / Real.sqrt d)) <
+    ∑ d ∈ Finset.Ioc 0 (4 * m),
+      Λ d * (2 * Real.log d / Real.sqrt d) := by
+  have h1 := GppBertrandWindow.bertrand_window hm
+  have h2 := GppBertrandWindow.bertrand_window
+    (m := 2 * m) (by omega)
+  have h4 : 2 * (2 * m) = 4 * m := by ring
+  rw [h4] at h2
+  exact ⟨lt_trans h1.1 h2.1, lt_trans h1.2.1 h2.2.1,
+    lt_trans h1.2.2.1 h2.2.2.1,
+    lt_trans h1.2.2.2.1 h2.2.2.2.1,
+    lt_trans h1.2.2.2.2 h2.2.2.2.2⟩
+
+end GppBertrandQuadruple
+
+#print axioms GppBertrandQuadruple.bertrand_quadruple
