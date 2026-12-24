@@ -9433,3 +9433,30 @@ theorem psi_lt_psi_two_mul {m : ℕ} (hm : m ≠ 0) :
 end GppBertrandPsi
 
 #print axioms GppBertrandPsi.psi_lt_psi_two_mul
+
+namespace GppBertrandSlope
+
+theorem slope_lt_slope_two_mul {m : ℕ} (hm : m ≠ 0) :
+    (∑ p ∈ Nat.primesLE m,
+      2 * Real.log p / Real.sqrt p) <
+    ∑ p ∈ Nat.primesLE (2 * m),
+      2 * Real.log p / Real.sqrt p := by
+  obtain ⟨p, hpprime, hpm, hp2m⟩ :=
+    Nat.exists_prime_lt_and_le_two_mul m hm
+  apply Finset.sum_lt_sum_of_subset _ _ _ _
+  · intro q hq
+    rw [Nat.mem_primesLE] at hq ⊢
+    exact ⟨le_trans hq.1 (by omega), hq.2⟩
+  · rw [Nat.mem_primesLE]
+    exact ⟨hp2m, hpprime⟩
+  · rw [Nat.mem_primesLE]
+    omega
+  · exact GppPrimeCoefficients.primeCoeff_pos
+      (by exact_mod_cast hpprime.one_lt)
+  · intro q hq _
+    exact (GppPrimeCoefficients.primeCoeff_pos
+      (by exact_mod_cast (Nat.mem_primesLE.1 hq).2.one_lt)).le
+
+end GppBertrandSlope
+
+#print axioms GppBertrandSlope.slope_lt_slope_two_mul
