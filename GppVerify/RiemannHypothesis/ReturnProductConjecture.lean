@@ -10395,3 +10395,30 @@ theorem prime_mertens_ratio_le_two :
 end GppPrimeMertensRatioUpper
 
 #print axioms GppPrimeMertensRatioUpper.prime_mertens_ratio_le_two
+
+namespace GppPrimeMertensRatioWindow
+
+open Filter Topology
+
+theorem prime_mertens_ratio_window :
+    ∀ᶠ m : ℕ in atTop,
+      0 ≤ (∑ p ∈ Nat.primesLE m, Real.log p / p) /
+          Real.log m ∧
+      (∑ p ∈ Nat.primesLE m, Real.log p / p) /
+          Real.log m ≤ 2 := by
+  filter_upwards
+    [GppPrimeMertensRatioUpper.prime_mertens_ratio_le_two,
+     eventually_ge_atTop 2] with m hm hm2
+  refine ⟨?_, hm⟩
+  apply div_nonneg _ (Real.log_nonneg
+    (by exact_mod_cast (by omega : 1 ≤ m)))
+  apply Finset.sum_nonneg
+  intro p hp
+  simp only [Nat.mem_primesLE] at hp
+  have hlog : 0 ≤ Real.log p :=
+    Real.log_nonneg (by exact_mod_cast hp.2.one_le)
+  positivity
+
+end GppPrimeMertensRatioWindow
+
+#print axioms GppPrimeMertensRatioWindow.prime_mertens_ratio_window
