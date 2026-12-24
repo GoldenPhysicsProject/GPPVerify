@@ -6422,3 +6422,46 @@ end GppPrimePowerExcess
 
 #print axioms GppPrimePowerExcess.separation_of_excess_log_sq
 #print axioms GppPrimePowerExcess.log_sq_div_sqrt_log_tendsto_zero
+
+namespace GppAbelIntegrand
+
+theorem integrand_le_of_theta_ge {t c : ℝ}
+    (ht : Real.exp 2 ≤ t)
+    (htheta : c * t ≤ Chebyshev.theta t) :
+    deriv GppPartialSummation.slopeWeight t * Chebyshev.theta t ≤
+      deriv GppPartialSummation.slopeWeight t * (c * t) := by
+  have hw := GppAbelTheta.slopeWeight_deriv_nonpos ht
+  nlinarith [mul_nonpos_of_nonpos_of_nonneg hw
+    (sub_nonneg.2 htheta)]
+
+theorem integrand_le_upper {t : ℝ} (ht : 0 ≤ t) :
+    deriv GppPartialSummation.slopeWeight t * Chebyshev.theta t ≤
+      |deriv GppPartialSummation.slopeWeight t| * (Real.log 4 * t) := by
+  have htheta : Chebyshev.theta t ≤ Real.log 4 * t :=
+    Chebyshev.theta_le_log4_mul_x ht
+  have htheta0 : 0 ≤ Chebyshev.theta t := by
+    unfold Chebyshev.theta
+    positivity
+  calc deriv GppPartialSummation.slopeWeight t * Chebyshev.theta t
+      ≤ |deriv GppPartialSummation.slopeWeight t| *
+          Chebyshev.theta t :=
+        mul_le_mul_of_nonneg_right (le_abs_self _) htheta0
+    _ ≤ |deriv GppPartialSummation.slopeWeight t| *
+          (Real.log 4 * t) :=
+        mul_le_mul_of_nonneg_left htheta (abs_nonneg _)
+
+theorem boundary_ge {m : ℕ} {c : ℝ}
+    (hm : 1 ≤ m) (htheta : c * m ≤ Chebyshev.theta m) :
+    c * m * GppPartialSummation.slopeWeight m ≤
+      GppPartialSummation.slopeWeight m * Chebyshev.theta m := by
+  unfold GppPartialSummation.slopeWeight
+  have hlog : 0 ≤ Real.log (m : ℝ) :=
+    Real.log_nonneg (by exact_mod_cast hm)
+  have hw : 0 ≤ 2 * Real.log (m : ℝ) / Real.sqrt m := by positivity
+  nlinarith [mul_le_mul_of_nonneg_left htheta hw]
+
+end GppAbelIntegrand
+
+#print axioms GppAbelIntegrand.integrand_le_of_theta_ge
+#print axioms GppAbelIntegrand.integrand_le_upper
+#print axioms GppAbelIntegrand.boundary_ge
