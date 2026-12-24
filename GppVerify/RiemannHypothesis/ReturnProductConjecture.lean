@@ -9995,3 +9995,118 @@ theorem theta_div_psi_tendsto_one :
 end GppThetaPsiRatio
 
 #print axioms GppThetaPsiRatio.theta_div_psi_tendsto_one
+
+namespace GppLambdaSlopeRatio
+
+open Filter Topology ArithmeticFunction
+
+theorem lambda_div_slope_tendsto_one :
+    Tendsto (fun m : ℕ =>
+      (∑ d ∈ Finset.Ioc 0 m,
+        Λ d * (2 * Real.log d / Real.sqrt d)) /
+      ∑ p ∈ Nat.primesLE m,
+        GppCentreSeparation.slopeCoeff p)
+      atTop (𝓝 1) := by
+  obtain ⟨K, hK⟩ := GppLambdaSandwich.exists_sandwich
+  obtain ⟨N₀, hN₀⟩ := GppLambdaSumConcrete.lambda_sum_two_six
+  have hdiff : Tendsto (fun m : ℕ =>
+      ((∑ d ∈ Finset.Ioc 0 m,
+        Λ d * (2 * Real.log d / Real.sqrt d)) -
+      ∑ p ∈ Nat.primesLE m,
+        GppCentreSeparation.slopeCoeff p) /
+      ∑ p ∈ Nat.primesLE m,
+        GppCentreSeparation.slopeCoeff p)
+      atTop (𝓝 0) := by
+    apply squeeze_zero_norm _ _
+    · have hexcess :=
+        GppLambdaRatioDischarge.excess_ratio_tendsto_zero
+      have hsmall : ∀ᶠ m : ℕ in atTop,
+          |K| * ((Real.log m) ^ 2 /
+            (Real.sqrt m * Real.log m)) ≤ 1 := by
+        have hlim : Tendsto
+            (fun m : ℕ => |K| * ((Real.log m) ^ 2 /
+              (Real.sqrt m * Real.log m)))
+            atTop (𝓝 0) := by
+          simpa using tendsto_const_nhds.mul hexcess
+        exact hlim.eventually (eventually_le_nhds one_pos)
+      filter_upwards [eventually_ge_atTop (max N₀ 3), hsmall]
+          with m hm hsm
+      obtain ⟨k, hk⟩ : ∃ k : ℕ, m = N₀ + k :=
+        ⟨m - N₀, by omega⟩
+      obtain ⟨hlow, -⟩ := hN₀ k
+      rw [← hk] at hlow
+      obtain ⟨hslopele, hup⟩ := hK m (by omega)
+      have hpos : 0 < Real.sqrt m * Real.log m := by
+        apply mul_pos
+          (Real.sqrt_pos.2 (by exact_mod_cast (by omega : 0 < m)))
+        apply Real.log_pos
+        exact_mod_cast (by omega : 1 < m)
+      have hKle : K * (Real.log m) ^ 2 ≤
+          Real.sqrt m * Real.log m := by
+        have h1 : K * (Real.log m) ^ 2 ≤
+            |K| * (Real.log m) ^ 2 :=
+          mul_le_mul_of_nonneg_right (le_abs_self K) (sq_nonneg _)
+        have h2 : |K| * (Real.log m) ^ 2 ≤
+            Real.sqrt m * Real.log m := by
+          have := mul_le_mul_of_nonneg_right hsm hpos.le
+          rwa [one_mul, mul_div_cancel₀ _ hpos.ne'] at this
+        exact le_trans h1 h2
+      have hslopelower : Real.sqrt m * Real.log m ≤
+          ∑ p ∈ Nat.primesLE m,
+            GppCentreSeparation.slopeCoeff p := by linarith
+      have hslopepos : 0 <
+          ∑ p ∈ Nat.primesLE m,
+            GppCentreSeparation.slopeCoeff p :=
+        lt_of_lt_of_le hpos hslopelower
+      rw [Real.norm_eq_abs, abs_div, abs_of_pos hslopepos,
+        div_le_iff₀ hslopepos]
+      have hdiffnonneg : 0 ≤
+          (∑ d ∈ Finset.Ioc 0 m,
+            Λ d * (2 * Real.log d / Real.sqrt d)) -
+          ∑ p ∈ Nat.primesLE m,
+            GppCentreSeparation.slopeCoeff p := by linarith
+      rw [abs_of_nonneg hdiffnonneg]
+      calc (∑ d ∈ Finset.Ioc 0 m,
+              Λ d * (2 * Real.log d / Real.sqrt d)) -
+            ∑ p ∈ Nat.primesLE m,
+              GppCentreSeparation.slopeCoeff p
+          ≤ |K| * (Real.log m) ^ 2 := by
+            have h1 : K * (Real.log m) ^ 2 ≤
+                |K| * (Real.log m) ^ 2 :=
+              mul_le_mul_of_nonneg_right (le_abs_self K)
+                (sq_nonneg _)
+            linarith
+        _ = (|K| * ((Real.log m) ^ 2 /
+              (Real.sqrt m * Real.log m))) *
+              (Real.sqrt m * Real.log m) := by
+            field_simp
+            ring
+        _ ≤ (|K| * ((Real.log m) ^ 2 /
+              (Real.sqrt m * Real.log m))) *
+              ∑ p ∈ Nat.primesLE m,
+                GppCentreSeparation.slopeCoeff p :=
+            mul_le_mul_of_nonneg_left hslopelower
+              (by positivity)
+    · simpa using tendsto_const_nhds.mul
+        GppLambdaRatioDischarge.excess_ratio_tendsto_zero
+  have heq : (fun m : ℕ =>
+        (∑ d ∈ Finset.Ioc 0 m,
+          Λ d * (2 * Real.log d / Real.sqrt d)) /
+        ∑ p ∈ Nat.primesLE m,
+          GppCentreSeparation.slopeCoeff p) =ᶠ[atTop]
+      fun m : ℕ => 1 +
+        ((∑ d ∈ Finset.Ioc 0 m,
+          Λ d * (2 * Real.log d / Real.sqrt d)) -
+        ∑ p ∈ Nat.primesLE m,
+          GppCentreSeparation.slopeCoeff p) /
+        ∑ p ∈ Nat.primesLE m,
+          GppCentreSeparation.slopeCoeff p := by
+    filter_upwards [GppSlopeTendsto.slope_tendsto_atTop.eventually
+      (eventually_gt_atTop 0)] with m hm
+    field_simp
+    ring
+  exact (tendsto_const_nhds.add hdiff).congr' heq.symm
+
+end GppLambdaSlopeRatio
+
+#print axioms GppLambdaSlopeRatio.lambda_div_slope_tendsto_one
