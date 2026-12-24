@@ -8292,3 +8292,82 @@ theorem higher_sum_le_of_injection {m : ℕ}
 end GppLambdaHigherSubset
 
 #print axioms GppLambdaHigherSubset.higher_sum_le_of_injection
+
+namespace GppLambdaHigherInjection
+
+theorem higher_sum_le {m : ℕ} :
+    (∑ k ∈ Finset.Icc 3
+          ⌊Real.log m / Real.log 2⌋₊,
+        ∑ p ∈ (Finset.Ioc 0
+            ⌊(m : ℝ) ^ ((1 : ℝ) / k)⌋₊).filter Nat.Prime,
+          2 * k * (Real.log p) ^ 2 /
+            Real.sqrt (p ^ k)) ≤
+      ∑ pk ∈ (Nat.primesLE m ×ˢ Finset.Icc 3
+          ⌊Real.log m / Real.log 2⌋₊).filter
+            (fun pk => pk.1 ^ pk.2 ≤ m),
+        2 * pk.2 * (Real.log pk.1) ^ 2 /
+          Real.sqrt (pk.1 ^ pk.2) := by
+  rw [Finset.sum_filter]
+  rw [Finset.sum_product_right]
+  apply Finset.sum_le_sum
+  intro k hk
+  have hk3 : 3 ≤ k := (Finset.mem_Icc.1 hk).1
+  apply Finset.sum_le_sum_of_subset_of_nonneg
+  · intro p hp
+    have hpprime : p.Prime := (Finset.mem_filter.1 hp).2
+    have hple : p ≤ ⌊(m : ℝ) ^ ((1 : ℝ) / k)⌋₊ :=
+      (Finset.mem_Ioc.1 (Finset.mem_filter.1 hp).1).2
+    refine Nat.mem_primesLE.2 ⟨?_, hpprime⟩
+    by_contra hgt
+    push_neg at hgt
+    have hroot : (m : ℝ) ^ ((1 : ℝ) / k) ≤ m := by
+      by_cases hm : (m : ℝ) ≤ 1
+      · have h1 : (m : ℝ) ^ ((1 : ℝ) / k) ≤ 1 := by
+          apply Real.rpow_le_one (Nat.cast_nonneg m) hm
+          positivity
+        by_cases hm0 : m = 0
+        · simp [hm0]
+        · have : (1 : ℝ) ≤ m := by
+            exact_mod_cast Nat.one_le_iff_ne_zero.2 hm0
+          linarith
+      · push_neg at hm
+        have h := Real.rpow_le_rpow_of_exponent_le hm.le
+          (show (1 : ℝ) / k ≤ 1 by
+            rw [div_le_one (by positivity)]
+            exact_mod_cast hk3.trans' (by norm_num))
+        simpa using h
+    have hp_le : (p : ℝ) ≤ m :=
+      le_trans (by exact_mod_cast hple)
+        (le_trans (Nat.floor_le (by positivity)) hroot)
+    have : (m : ℝ) < p := by exact_mod_cast hgt
+    linarith
+  · intro p hp _
+    by_cases hpk : p ^ k ≤ m
+    · simp [hpk]
+      positivity
+    · simp [hpk]
+  · intro p hp
+    have hpprime : p.Prime := (Finset.mem_filter.1 hp).2
+    have hple : p ≤ ⌊(m : ℝ) ^ ((1 : ℝ) / k)⌋₊ :=
+      (Finset.mem_Ioc.1 (Finset.mem_filter.1 hp).1).2
+    have hpk : p ^ k ≤ m := by
+      by_contra hgt
+      push_neg at hgt
+      have hroot : (m : ℝ) ^ ((1 : ℝ) / k) < p := by
+        rw [Real.rpow_lt_iff_left (Nat.cast_nonneg m)
+          (by positivity)]
+        · have : (m : ℝ) < p ^ k := by exact_mod_cast hgt
+          convert this using 1
+          rw [← Real.rpow_natCast]
+          rw [← Real.rpow_mul (by positivity)]
+          field_simp
+        · positivity
+      have hp_le : (p : ℝ) ≤ (m : ℝ) ^ ((1 : ℝ) / k) :=
+        le_trans (by exact_mod_cast hple)
+          (Nat.floor_le (by positivity))
+      linarith
+    simp [hpk]
+
+end GppLambdaHigherInjection
+
+#print axioms GppLambdaHigherInjection.higher_sum_le
