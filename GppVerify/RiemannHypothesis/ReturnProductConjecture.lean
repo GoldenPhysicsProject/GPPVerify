@@ -8997,3 +8997,34 @@ theorem lambda_lower {a : ℝ} (ha : a < 4 * Real.log 2) :
 end GppLambdaChebyshevLower
 
 #print axioms GppLambdaChebyshevLower.lambda_lower
+
+namespace GppLambdaChebyshevWindow
+
+open ArithmeticFunction
+
+theorem lambda_window {a b : ℝ}
+    (ha : a < 4 * Real.log 2) (hb : 8 * Real.log 2 < b) :
+    ∃ N₀ : ℕ, ∀ k : ℕ,
+      a * Real.sqrt (N₀ + k) * Real.log (N₀ + k) ≤
+        (∑ d ∈ Finset.Ioc 0 (N₀ + k),
+          Λ d * (2 * Real.log d / Real.sqrt d)) ∧
+      (∑ d ∈ Finset.Ioc 0 (N₀ + k),
+          Λ d * (2 * Real.log d / Real.sqrt d)) ≤
+        b * Real.sqrt (N₀ + k) * Real.log (N₀ + k) := by
+  obtain ⟨N₁, hN₁⟩ := GppLambdaChebyshevLower.lambda_lower ha
+  obtain ⟨N₂, hN₂⟩ := GppLambdaChebyshevUpper.lambda_upper hb
+  refine ⟨max N₁ N₂, ?_⟩
+  intro k
+  obtain ⟨k₁, hk₁⟩ : ∃ k₁ : ℕ, max N₁ N₂ + k = N₁ + k₁ :=
+    ⟨max N₁ N₂ + k - N₁, by omega⟩
+  obtain ⟨k₂, hk₂⟩ : ∃ k₂ : ℕ, max N₁ N₂ + k = N₂ + k₂ :=
+    ⟨max N₁ N₂ + k - N₂, by omega⟩
+  constructor
+  · rw [hk₁]
+    exact hN₁ k₁
+  · rw [hk₂]
+    exact hN₂ k₂
+
+end GppLambdaChebyshevWindow
+
+#print axioms GppLambdaChebyshevWindow.lambda_window
