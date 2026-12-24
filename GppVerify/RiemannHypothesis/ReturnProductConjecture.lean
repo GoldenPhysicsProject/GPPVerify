@@ -8371,3 +8371,55 @@ theorem higher_sum_le {m : ℕ} :
 end GppLambdaHigherInjection
 
 #print axioms GppLambdaHigherInjection.higher_sum_le
+
+namespace GppLambdaExcessAssembly
+
+open ArithmeticFunction
+
+theorem excess_subset {m : ℕ} (hm : 2 ≤ m) :
+    (∑ k ∈ Finset.Icc 2
+          ⌊Real.log m / Real.log 2⌋₊,
+        ∑ p ∈ (Finset.Ioc 0
+            ⌊(m : ℝ) ^ ((1 : ℝ) / k)⌋₊).filter Nat.Prime,
+          2 * k * (Real.log p) ^ 2 /
+            Real.sqrt (p ^ k)) ≤
+      (∑ p ∈ Nat.primesLE m, 4 * (Real.log p) ^ 2 / p) +
+        (∑ pk ∈ (Nat.primesLE m ×ˢ Finset.Icc 3
+            ⌊Real.log m / Real.log 2⌋₊).filter
+              (fun pk => pk.1 ^ pk.2 ≤ m),
+          2 * pk.2 * (Real.log pk.1) ^ 2 /
+            Real.sqrt (pk.1 ^ pk.2)) := by
+  have hN : 2 ≤ ⌊Real.log m / Real.log 2⌋₊ := by
+    by_cases hm4 : 4 ≤ m
+    · rw [Nat.le_floor_iff]
+      · rw [le_div_iff₀ (Real.log_pos (by norm_num))]
+        have hlog : Real.log 4 ≤ Real.log m := by
+          apply Real.log_le_log (by norm_num)
+          exact_mod_cast hm4
+        have hlog4 : Real.log 4 = 2 * Real.log 2 := by
+          rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]
+          norm_num
+        linarith
+      · positivity
+    · interval_cases m
+      · norm_num
+      · norm_num
+  rw [← Finset.sum_Icc_succ_top hN]
+  have hsquare := GppLambdaSquareSubset.square_sum_le (m := m)
+  have hhigher := GppLambdaHigherInjection.higher_sum_le (m := m)
+  linarith
+
+theorem lambda_sum_le :
+    ∃ K : ℝ, ∀ m : ℕ, 2 ≤ m →
+      ∑ d ∈ Finset.Ioc 0 m,
+          Λ d * (2 * Real.log d / Real.sqrt d) ≤
+        (∑ p ∈ Nat.primesLE m,
+          GppCentreSeparation.slopeCoeff p) +
+          K * (Real.log m) ^ 2 :=
+  GppLambdaExcessBound.lambda_sum_le_of_excess_subset
+    (fun m hm => excess_subset hm)
+
+end GppLambdaExcessAssembly
+
+#print axioms GppLambdaExcessAssembly.excess_subset
+#print axioms GppLambdaExcessAssembly.lambda_sum_le
