@@ -1392,3 +1392,37 @@ end GppThresholdAll
 
 #print axioms GppThresholdAll.ratio_bound
 #print axioms GppThresholdAll.threshold_all
+
+namespace GppConcreteSeparation
+
+noncomputable def primeRealSet (n : ℕ) : Finset ℝ :=
+  (Nat.primesLE n).image Nat.cast
+
+theorem concrete_separation (k : ℕ) (σ : ℝ) :
+    Real.log 2 * (1 / 10) * Real.sqrt (443 + k) *
+        |σ - 1 / 2| ≤
+      |GppCentreSeparation.primeDifference
+        (primeRealSet (443 + k)) σ| := by
+  apply GppThresholdSeparation.threshold_separation_abs
+    (s := primeRealSet (443 + k)) (n := 443 + k)
+    (σ := σ) (c := 1 / 10)
+  · intro p hp
+    unfold primeRealSet at hp
+    obtain ⟨q, hq, rfl⟩ := Finset.mem_image.1 hp
+    constructor
+    · exact_mod_cast Nat.two_le_of_mem_primesLE hq
+    · exact_mod_cast Nat.le_of_mem_primesLE hq
+  · unfold primeRealSet
+    rw [Finset.sum_image]
+    · exact (Chebyshev.theta_eq_sum_primesLE_log (443 + k)).symm
+    · intro a _ b _ hab
+      exact_mod_cast hab
+  · have h := GppThresholdAll.threshold_all k
+    push_cast at h ⊢
+    convert h using 2 <;> ring
+  · norm_num
+  · omega
+
+end GppConcreteSeparation
+
+#print axioms GppConcreteSeparation.concrete_separation
