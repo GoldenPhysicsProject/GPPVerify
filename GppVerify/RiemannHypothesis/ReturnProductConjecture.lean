@@ -9028,3 +9028,52 @@ theorem lambda_window {a b : ℝ}
 end GppLambdaChebyshevWindow
 
 #print axioms GppLambdaChebyshevWindow.lambda_window
+
+namespace GppLambdaRatioChebyshev
+
+open ArithmeticFunction
+
+theorem ratio_window {a b : ℝ}
+    (ha : a < 4 * Real.log 2) (hb : 8 * Real.log 2 < b) :
+    ∃ N₀ : ℕ, ∀ k : ℕ,
+      a ≤ (∑ d ∈ Finset.Ioc 0 (N₀ + k),
+          Λ d * (2 * Real.log d / Real.sqrt d)) /
+          (Real.sqrt (N₀ + k) * Real.log (N₀ + k)) ∧
+      (∑ d ∈ Finset.Ioc 0 (N₀ + k),
+          Λ d * (2 * Real.log d / Real.sqrt d)) /
+          (Real.sqrt (N₀ + k) * Real.log (N₀ + k)) ≤ b := by
+  obtain ⟨N₀, hN₀⟩ :=
+    GppLambdaChebyshevWindow.lambda_window ha hb
+  refine ⟨max N₀ 2, ?_⟩
+  intro k
+  obtain ⟨k₀, hk₀⟩ : ∃ k₀ : ℕ, max N₀ 2 + k = N₀ + k₀ :=
+    ⟨max N₀ 2 + k - N₀, by omega⟩
+  have hm2 : 2 ≤ max N₀ 2 + k := by omega
+  have hpos : 0 < Real.sqrt (max N₀ 2 + k) *
+      Real.log (max N₀ 2 + k) := by
+    apply mul_pos
+    · apply Real.sqrt_pos.2
+      exact_mod_cast lt_of_lt_of_le (by norm_num) hm2
+    · apply Real.log_pos
+      exact_mod_cast lt_of_lt_of_le (by norm_num) hm2
+  obtain ⟨hlow, hup⟩ := hN₀ k₀
+  rw [← hk₀] at hlow hup
+  constructor
+  · rw [le_div_iff₀ hpos]
+    calc a * (Real.sqrt (max N₀ 2 + k) *
+            Real.log (max N₀ 2 + k))
+        = a * Real.sqrt (max N₀ 2 + k) *
+            Real.log (max N₀ 2 + k) := by ring
+      _ ≤ ∑ d ∈ Finset.Ioc 0 (max N₀ 2 + k),
+            Λ d * (2 * Real.log d / Real.sqrt d) := hlow
+  · rw [div_le_iff₀ hpos]
+    calc (∑ d ∈ Finset.Ioc 0 (max N₀ 2 + k),
+            Λ d * (2 * Real.log d / Real.sqrt d))
+        ≤ b * Real.sqrt (max N₀ 2 + k) *
+            Real.log (max N₀ 2 + k) := hup
+      _ = b * (Real.sqrt (max N₀ 2 + k) *
+            Real.log (max N₀ 2 + k)) := by ring
+
+end GppLambdaRatioChebyshev
+
+#print axioms GppLambdaRatioChebyshev.ratio_window
