@@ -3082,3 +3082,4 @@ import GppVerify.RiemannHypothesis.FixedLocusDeepFinite
 import GppVerify.RiemannHypothesis.PrimeReturnConjectureFinite
 import GppVerify.RiemannHypothesis.CountertermReturnConjectureFinite
 import GppVerify.RiemannHypothesis.CountertermBoundConjectureFinite
+import GppVerify.RiemannHypothesis.VacuumCoefficientConjectureFinite
