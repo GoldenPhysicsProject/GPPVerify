@@ -13162,3 +13162,22 @@ theorem dyadic_window_five (k : ℕ) :
 end GppDyadicWindowFive
 
 #print axioms GppDyadicWindowFive.dyadic_window_five
+
+namespace GppPrimeCountExplicit
+
+theorem prime_count_le (m : ℕ) :
+    (Nat.primesLE m).card ≤ m := by
+  calc (Nat.primesLE m).card
+      ≤ (Finset.Icc 2 m).card := by
+        apply Finset.card_le_card
+        intro p hp
+        exact Finset.mem_Icc.mpr
+          ⟨Nat.two_le_of_mem_primesLE hp,
+            Nat.le_of_mem_primesLE hp⟩
+    _ ≤ m := by
+        rw [Nat.card_Icc]
+        omega
+
+end GppPrimeCountExplicit
+
+#print axioms GppPrimeCountExplicit.prime_count_le
