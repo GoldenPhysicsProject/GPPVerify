@@ -1763,3 +1763,107 @@ end GppThresholdFifthAll
 
 #print axioms GppThresholdFifthAll.threshold_all
 #print axioms GppThresholdFifthAll.concrete_separation
+
+namespace GppThresholdThreeTenths
+
+theorem log1440_lower : (7.27239 : ℝ) < Real.log 1440 := by
+  have hdecomp : Real.log 1440 =
+      5 * Real.log 2 + 2 * Real.log 3 + Real.log 5 := by
+    rw [show (1440 : ℝ) = 2^5 * 3^2 * 5 by norm_num,
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_pow, Real.log_pow]
+    push_cast
+    ring
+  rw [hdecomp]
+  have h2 := Real.log_two_gt_d9
+  have h3 := Real.log_three_gt_d9
+  have h5 := Real.log_five_gt_d9
+  linarith
+
+theorem log1440_upper : Real.log 1440 < (7.27240 : ℝ) := by
+  have hdecomp : Real.log 1440 =
+      5 * Real.log 2 + 2 * Real.log 3 + Real.log 5 := by
+    rw [show (1440 : ℝ) = 2^5 * 3^2 * 5 by norm_num,
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_pow, Real.log_pow]
+    push_cast
+    ring
+  rw [hdecomp]
+  have h2 := Real.log_two_lt_d9
+  have h3 := Real.log_three_lt_d9
+  have h5 := Real.log_five_lt_d9
+  linarith
+
+theorem threshold_1392_killed :
+    ¬ Real.log 1393 + 2 * Real.sqrt 1392 * Real.log 1392 ≤
+      (Real.log 2 - 3 / 10) * 1392 := by
+  intro h
+  have hlog1392 : (7.23791 : ℝ) < Real.log 1392 := by
+    have heq : Real.log 1392 =
+        Real.log 1440 - Real.log (1440 / 1392 : ℝ) := by
+      rw [← Real.log_div (by norm_num) (by norm_num)]
+      norm_num
+    have hratio : Real.log (1440 / 1392 : ℝ) ≤ 48 / 1392 := by
+      have hle := Real.log_le_sub_one_of_pos
+        (show (0 : ℝ) < 1440 / 1392 by norm_num)
+      norm_num at hle ⊢
+      linarith
+    rw [heq]
+    have h1440 := log1440_lower
+    linarith
+  have hlog1393 : Real.log 1392 < Real.log 1393 :=
+    Real.log_lt_log (by norm_num) (by norm_num)
+  have hsqrt : (37.309 : ℝ) < Real.sqrt 1392 := by
+    rw [Real.lt_sqrt (by norm_num)]
+    norm_num
+  have hprod : (37.309 : ℝ) * 7.23791 <
+      Real.sqrt 1392 * Real.log 1392 :=
+    mul_lt_mul'' hsqrt hlog1392 (by norm_num) (by positivity)
+  have hlog2 := Real.log_two_lt_d9
+  linarith
+
+theorem threshold_1393 :
+    Real.log 1394 + 2 * Real.sqrt 1393 * Real.log 1393 ≤
+      (Real.log 2 - 3 / 10) * 1393 := by
+  have hratio : (0.03317 : ℝ) < Real.log (1440 / 1393 : ℝ) := by
+    rw [Real.lt_log_iff_exp_lt (by norm_num)]
+    have hbound := Real.exp_bound' (x := 0.03317)
+      (by norm_num) (by norm_num) (n := 3) (by norm_num)
+    norm_num [Finset.sum_range_succ] at hbound ⊢
+    linarith
+  have hlog1393 : Real.log 1393 < (7.23923 : ℝ) := by
+    have heq : Real.log 1393 =
+        Real.log 1440 - Real.log (1440 / 1393 : ℝ) := by
+      rw [← Real.log_div (by norm_num) (by norm_num)]
+      norm_num
+    rw [heq]
+    have h1440 := log1440_upper
+    linarith
+  have hlog1394 : Real.log 1394 < (7.23995 : ℝ) := by
+    have hinc : Real.log 1394 ≤ Real.log 1393 + 1 / 1393 := by
+      have heq : Real.log 1394 =
+          Real.log 1393 + Real.log (1394 / 1393 : ℝ) := by
+        rw [← Real.log_mul (by norm_num) (by norm_num)]
+        norm_num
+      have hle := Real.log_le_sub_one_of_pos
+        (show (0 : ℝ) < 1394 / 1393 by norm_num)
+      rw [heq]
+      norm_num at hle ⊢
+      linarith
+    linarith
+  have hsqrt : Real.sqrt 1393 < (37.324 : ℝ) := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  have hprod : Real.sqrt 1393 * Real.log 1393 <
+      37.324 * 7.23923 :=
+    mul_lt_mul'' hsqrt hlog1393 (by norm_num)
+      (Real.log_pos (by norm_num)).le
+  have hlog2 := Real.log_two_gt_d9
+  linarith
+
+end GppThresholdThreeTenths
+
+#print axioms GppThresholdThreeTenths.threshold_1392_killed
+#print axioms GppThresholdThreeTenths.threshold_1393
