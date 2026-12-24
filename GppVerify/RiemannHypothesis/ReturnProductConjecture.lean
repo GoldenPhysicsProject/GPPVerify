@@ -13115,3 +13115,24 @@ theorem dyadic_slope_lower (k : ℕ) :
 end GppDyadicSlopeLower
 
 #print axioms GppDyadicSlopeLower.dyadic_slope_lower
+
+namespace GppDyadicLambdaLower
+
+open ArithmeticFunction
+
+theorem dyadic_lambda_lower (k : ℕ) :
+    (k : ℝ) * (k - 1) / 2 * Real.log 2 ≤
+      ∑ d ∈ Finset.Ioc 0 (2 ^ k), Λ d := by
+  rw [GppLambdaFinset.psi_eq_theta_add_prime_pow_filter,
+    Chebyshev.theta_eq_sum_primesLE_log]
+  have hnonneg : (0 : ℝ) ≤
+      ∑ d ∈ (Finset.Ioc 0 (2 ^ k)).filter
+          (fun d => IsPrimePow d ∧ ¬ d.Prime), Λ d :=
+    Finset.sum_nonneg (fun d _ =>
+      ArithmeticFunction.vonMangoldt_nonneg)
+  have htheta := GppDyadicThetaLower.dyadic_theta_lower k
+  linarith
+
+end GppDyadicLambdaLower
+
+#print axioms GppDyadicLambdaLower.dyadic_lambda_lower
