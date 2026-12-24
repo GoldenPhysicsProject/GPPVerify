@@ -11412,3 +11412,82 @@ theorem prime_reciprocal_log_window :
 end GppPrimeReciprocalLogWindow
 
 #print axioms GppPrimeReciprocalLogWindow.prime_reciprocal_log_window
+
+namespace GppPrimeReciprocalSqrtBlock
+
+open Filter Topology
+
+theorem reciprocal_sqrt_block :
+    ∀ᶠ m : ℕ in atTop,
+      1 / 4 ≤
+        (∑ p ∈ Nat.primesLE m, (1 : ℝ) / p) -
+          ∑ p ∈ Nat.primesLE (Nat.sqrt m), (1 : ℝ) / p := by
+  obtain ⟨K, hK⟩ :=
+    GppPrimeMertensDifference.exists_difference_bound
+  have hsqrt : Tendsto Nat.sqrt atTop atTop := by
+    rw [tendsto_atTop]
+    intro b
+    filter_upwards [eventually_ge_atTop (b ^ 2)] with m hm
+    exact Nat.le_sqrt'.2 hm
+  have hlog : Tendsto (fun m : ℕ => Real.log m)
+      atTop atTop :=
+    Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
+  filter_upwards [hK, hK.comp hsqrt,
+    hlog.eventually_ge_atTop (8 * |K| + 8),
+    eventually_ge_atTop 2] with m hm hs hlogm h2m
+  rw [abs_le] at hm hs
+  have hlogpos : (0:ℝ) < Real.log m := by linarith [abs_nonneg K]
+  have hlogsqrt : Real.log (Nat.sqrt m) ≤ Real.log m / 2 := by
+    calc Real.log (Nat.sqrt m) ≤ Real.log (Real.sqrt m) := by
+          apply Real.log_le_log (by positivity)
+          exact Real.nat_sqrt_le_real_sqrt
+      _ = Real.log m / 2 := Real.log_sqrt (by positivity)
+  have hsub : Nat.primesLE (Nat.sqrt m) ⊆ Nat.primesLE m :=
+    Nat.primesLE_mono (Nat.sqrt_le_self m)
+  have hPdiff :
+      (∑ p ∈ Nat.primesLE m \ Nat.primesLE (Nat.sqrt m),
+        Real.log p / p) =
+      (∑ p ∈ Nat.primesLE m, Real.log p / p) -
+        ∑ p ∈ Nat.primesLE (Nat.sqrt m), Real.log p / p := by
+    rw [← Finset.sum_sdiff hsub]
+    ring
+  have hRdiff :
+      (∑ p ∈ Nat.primesLE m \ Nat.primesLE (Nat.sqrt m),
+        (1 : ℝ) / p) =
+      (∑ p ∈ Nat.primesLE m, (1 : ℝ) / p) -
+        ∑ p ∈ Nat.primesLE (Nat.sqrt m), (1 : ℝ) / p := by
+    rw [← Finset.sum_sdiff hsub]
+    ring
+  have hterm :
+      (∑ p ∈ Nat.primesLE m \ Nat.primesLE (Nat.sqrt m),
+        Real.log p / p) ≤
+      Real.log m *
+        ∑ p ∈ Nat.primesLE m \ Nat.primesLE (Nat.sqrt m),
+          (1 : ℝ) / p := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_le_sum
+    intro p hp
+    have hpm : p ≤ m :=
+      Nat.le_of_mem_primesLE (Finset.mem_sdiff.1 hp).1
+    have hp2 : 2 ≤ p :=
+      Nat.two_le_of_mem_primesLE (Finset.mem_sdiff.1 hp).1
+    have hlogp : Real.log p ≤ Real.log m := by
+      apply Real.log_le_log (by positivity)
+      exact_mod_cast hpm
+    have hppos : (0:ℝ) < p := by exact_mod_cast (by omega : 0 < p)
+    rw [div_le_iff₀ hppos]
+    calc Real.log p ≤ Real.log m := hlogp
+      _ = Real.log m * (1 / p) * p := by field_simp
+  rw [hPdiff] at hterm
+  rw [hRdiff] at hterm
+  have hKle : K ≤ |K| := le_abs_self K
+  have hKge : -|K| ≤ K := neg_abs_le K
+  by_contra hlt
+  push_neg at hlt
+  have hmul := mul_lt_mul_of_pos_left hlt hlogpos
+  nlinarith [hm.1, hm.2, hs.1, hs.2, hlogsqrt, hterm,
+    hlogm, hlogpos, hKle, hKge, abs_nonneg K, hmul]
+
+end GppPrimeReciprocalSqrtBlock
+
+#print axioms GppPrimeReciprocalSqrtBlock.reciprocal_sqrt_block
