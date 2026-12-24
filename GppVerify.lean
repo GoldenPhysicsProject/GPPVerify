@@ -3243,3 +3243,4 @@ import GppVerify.RiemannHypothesis.TendstoWindowConjectureFinite
 import GppVerify.RiemannHypothesis.PsiThetaRatioConjectureFinite
 import GppVerify.RiemannHypothesis.ThetaPsiRatioConjectureFinite
 import GppVerify.RiemannHypothesis.LambdaSlopeRatioConjectureFinite
+import GppVerify.RiemannHypothesis.SlopeLambdaRatioConjectureFinite
