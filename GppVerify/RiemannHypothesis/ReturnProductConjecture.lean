@@ -12350,3 +12350,24 @@ theorem prime_zeta_diverges {a : ℝ} (ha : a ≤ 1) :
 end GppPrimeZetaDiverges
 
 #print axioms GppPrimeZetaDiverges.prime_zeta_diverges
+
+namespace GppPrimeZetaThreshold
+
+open Filter Topology
+
+theorem prime_zeta_threshold (a : ℝ) :
+    (1 < a → ∃ L : ℝ,
+      Tendsto (fun m : ℕ =>
+        ∑ p ∈ Nat.primesLE m, 1 / (p : ℝ) ^ a)
+        atTop (nhds L) ∧
+      ∀ m : ℕ,
+        (∑ p ∈ Nat.primesLE m, 1 / (p : ℝ) ^ a) ≤ L) ∧
+    (a ≤ 1 → Tendsto (fun m : ℕ =>
+        ∑ p ∈ Nat.primesLE m, 1 / (p : ℝ) ^ a)
+        atTop atTop) :=
+  ⟨fun ha => GppPrimeZetaTendsto.exists_prime_zeta_tendsto ha,
+    fun ha => GppPrimeZetaDiverges.prime_zeta_diverges ha⟩
+
+end GppPrimeZetaThreshold
+
+#print axioms GppPrimeZetaThreshold.prime_zeta_threshold
