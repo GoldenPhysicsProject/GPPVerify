@@ -8774,3 +8774,23 @@ theorem slope_upper {a : ℝ} (ha : 8 * Real.log 2 < a) :
 end GppChebyshevSlopeUpper
 
 #print axioms GppChebyshevSlopeUpper.slope_upper
+
+namespace GppChebyshevWindow
+
+theorem coefficient_window {a b : ℝ}
+    (ha : a < 4 * Real.log 2) (hb : 8 * Real.log 2 < b) :
+    (∃ N₀ : ℕ, ∀ k : ℕ, ∀ σ : ℝ,
+      a * Real.sqrt (N₀ + k) * Real.log (N₀ + k) *
+          |σ - 1 / 2| ≤
+        |GppCentreSeparation.primeDifference
+          (GppConcreteSeparation.primeRealSet (N₀ + k)) σ|) ∧
+    ∃ N₀ : ℕ, ∀ k : ℕ,
+      ∑ p ∈ GppConcreteSeparation.primeRealSet (N₀ + k),
+          GppCentreSeparation.slopeCoeff p ≤
+        b * Real.sqrt (N₀ + k) * Real.log (N₀ + k) :=
+  ⟨GppChebyshevCoefficient.separation_all_lt_four_log_two ha,
+    GppChebyshevSlopeUpper.slope_upper hb⟩
+
+end GppChebyshevWindow
+
+#print axioms GppChebyshevWindow.coefficient_window
