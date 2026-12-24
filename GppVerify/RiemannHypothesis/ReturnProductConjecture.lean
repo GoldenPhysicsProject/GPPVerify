@@ -9101,3 +9101,20 @@ theorem ratio_two_six :
 end GppLambdaRatioConcrete
 
 #print axioms GppLambdaRatioConcrete.ratio_two_six
+
+namespace GppSeparationConcrete
+
+theorem separation_two :
+    ∃ N₀ : ℕ, ∀ k : ℕ, ∀ σ : ℝ,
+      2 * Real.sqrt (N₀ + k) * Real.log (N₀ + k) *
+          |σ - 1 / 2| ≤
+        |GppCentreSeparation.primeDifference
+          (GppConcreteSeparation.primeRealSet (N₀ + k)) σ| := by
+  apply GppChebyshevCoefficient.separation_all_lt_four_log_two
+  have h := Real.log_two_gt_d9
+  norm_num at h ⊢
+  linarith
+
+end GppSeparationConcrete
+
+#print axioms GppSeparationConcrete.separation_two
