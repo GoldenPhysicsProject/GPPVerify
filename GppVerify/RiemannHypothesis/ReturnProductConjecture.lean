@@ -84,11 +84,39 @@ theorem equatorWeight_eq_iff (σ γ : ℝ) :
   unfold equatorWeight
   constructor
   · intro h
-    nlinarith [sq_nonneg (σ - 1 / 2),
-      sq_pos_of_ne_zero (sub_ne_zero.2 (show σ ≠ 1 / 2 from by
-        intro hs; apply_fun (fun x => x) at hs; exact hs))]
+    have h2 : (σ - 1 / 2) ^ 2 = 0 := by nlinarith
+    have := pow_eq_zero_iff (by norm_num : (2:ℕ) ≠ 0) |>.1 h2
+    linarith
   · intro h; rw [h]
 
 end GppEquatorWeight
 
 #print axioms GppEquatorWeight.equatorWeight_le
+
+
+namespace GppAlphaConjecture
+
+theorem alpha_product_forces_tau {τ : ℝ}
+    (h : Real.exp (τ * Real.log 2) *
+      Real.exp (τ * Real.log 3) = 1) : τ = 0 := by
+  rw [← Real.exp_add, Real.exp_eq_one_iff] at h
+  have hlog : 0 < Real.log 2 + Real.log 3 := by
+    positivity
+  have : τ * (Real.log 2 + Real.log 3) = 0 := by
+    linarith [h]
+  rcases mul_eq_zero.1 this with hτ | hsum
+  · exact hτ
+  · linarith
+
+theorem alpha_product_counterexample :
+    ¬ ∀ a b : ℝ, 0 < a → 0 < b → a * b = 1 →
+      a = 1 ∧ b = 1 := by
+  intro h
+  have := h 2 (1 / 2) (by norm_num) (by norm_num)
+    (by norm_num)
+  norm_num at this
+
+end GppAlphaConjecture
+
+#print axioms GppAlphaConjecture.alpha_product_forces_tau
+#print axioms GppAlphaConjecture.alpha_product_counterexample
