@@ -13059,3 +13059,20 @@ theorem dyadic_mertens_lower (k : ℕ) :
 end GppDyadicMertensLower
 
 #print axioms GppDyadicMertensLower.dyadic_mertens_lower
+
+namespace GppDyadicWindow
+
+theorem dyadic_window (k : ℕ) :
+    1 - 1 / (2 : ℝ) ^ k ≤
+      ∑ p ∈ Nat.primesLE (2 ^ k), (1 : ℝ) / p ∧
+    (k : ℝ) * (k - 1) / 2 * Real.log 2 ≤
+      ∑ p ∈ Nat.primesLE (2 ^ k), Real.log p ∧
+    Real.log 2 * (1 - (k + 1 : ℝ) / 2 ^ k) ≤
+      ∑ p ∈ Nat.primesLE (2 ^ k), Real.log p / p :=
+  ⟨GppDyadicReciprocalLower.dyadic_reciprocal_lower k,
+    GppDyadicThetaLower.dyadic_theta_lower k,
+    GppDyadicMertensLower.dyadic_mertens_lower k⟩
+
+end GppDyadicWindow
+
+#print axioms GppDyadicWindow.dyadic_window
