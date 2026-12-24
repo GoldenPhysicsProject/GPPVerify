@@ -1999,3 +1999,99 @@ end GppThresholdThreeTenthsAll
 
 #print axioms GppThresholdThreeTenthsAll.threshold_all
 #print axioms GppThresholdThreeTenthsAll.concrete_separation
+
+namespace GppThresholdTwoFifths
+
+theorem log3072_lower : (8.03008 : ℝ) < Real.log 3072 := by
+  have hdecomp : Real.log 3072 =
+      10 * Real.log 2 + Real.log 3 := by
+    rw [show (3072 : ℝ) = 2^10 * 3 by norm_num,
+      Real.log_mul (by norm_num) (by norm_num), Real.log_pow]
+    push_cast
+    ring
+  rw [hdecomp]
+  have h2 := Real.log_two_gt_d9
+  have h3 := Real.log_three_gt_d9
+  linarith
+
+theorem log3072_upper : Real.log 3072 < (8.03009 : ℝ) := by
+  have hdecomp : Real.log 3072 =
+      10 * Real.log 2 + Real.log 3 := by
+    rw [show (3072 : ℝ) = 2^10 * 3 by norm_num,
+      Real.log_mul (by norm_num) (by norm_num), Real.log_pow]
+    push_cast
+    ring
+  rw [hdecomp]
+  have h2 := Real.log_two_lt_d9
+  have h3 := Real.log_three_lt_d9
+  linarith
+
+theorem threshold_3050_killed :
+    ¬ Real.log 3051 + 2 * Real.sqrt 3050 * Real.log 3050 ≤
+      (Real.log 2 - 2 / 5) * 3050 := by
+  intro h
+  have hlog3050 : (8.02287 : ℝ) < Real.log 3050 := by
+    have heq : Real.log 3050 =
+        Real.log 3072 - Real.log (3072 / 3050 : ℝ) := by
+      rw [← Real.log_div (by norm_num) (by norm_num)]
+      norm_num
+    have hratio : Real.log (3072 / 3050 : ℝ) ≤ 22 / 3050 := by
+      have hle := Real.log_le_sub_one_of_pos
+        (show (0 : ℝ) < 3072 / 3050 by norm_num)
+      norm_num at hle ⊢
+      linarith
+    rw [heq]
+    have h3072 := log3072_lower
+    linarith
+  have hlog3051 : Real.log 3050 < Real.log 3051 :=
+    Real.log_lt_log (by norm_num) (by norm_num)
+  have hsqrt : (55.226 : ℝ) < Real.sqrt 3050 := by
+    rw [Real.lt_sqrt (by norm_num)]
+    norm_num
+  have hprod : (55.226 : ℝ) * 8.02287 <
+      Real.sqrt 3050 * Real.log 3050 :=
+    mul_lt_mul'' hsqrt hlog3050 (by norm_num) (by positivity)
+  have hlog2 := Real.log_two_lt_d9
+  linarith
+
+theorem threshold_3051 :
+    Real.log 3052 + 2 * Real.sqrt 3051 * Real.log 3051 ≤
+      (Real.log 2 - 2 / 5) * 3051 := by
+  have hlog3051 : Real.log 3051 < (8.02325 : ℝ) := by
+    have heq : Real.log 3051 =
+        Real.log 3072 - Real.log (3072 / 3051 : ℝ) := by
+      rw [← Real.log_div (by norm_num) (by norm_num)]
+      norm_num
+    have hratio : (1 : ℝ) - (3072 / 3051 : ℝ)⁻¹ ≤
+        Real.log (3072 / 3051 : ℝ) :=
+      Real.one_sub_inv_le_log_of_pos (by norm_num)
+    rw [heq]
+    have h3072 := log3072_upper
+    norm_num at hratio ⊢
+    linarith
+  have hlog3052 : Real.log 3052 < (8.02358 : ℝ) := by
+    have heq : Real.log 3052 =
+        Real.log 3072 - Real.log (3072 / 3052 : ℝ) := by
+      rw [← Real.log_div (by norm_num) (by norm_num)]
+      norm_num
+    have hratio : (1 : ℝ) - (3072 / 3052 : ℝ)⁻¹ ≤
+        Real.log (3072 / 3052 : ℝ) :=
+      Real.one_sub_inv_le_log_of_pos (by norm_num)
+    rw [heq]
+    have h3072 := log3072_upper
+    norm_num at hratio ⊢
+    linarith
+  have hsqrt : Real.sqrt 3051 < (55.236 : ℝ) := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  have hprod : Real.sqrt 3051 * Real.log 3051 <
+      55.236 * 8.02325 :=
+    mul_lt_mul'' hsqrt hlog3051 (by norm_num)
+      (Real.log_pos (by norm_num)).le
+  have hlog2 := Real.log_two_gt_d9
+  linarith
+
+end GppThresholdTwoFifths
+
+#print axioms GppThresholdTwoFifths.threshold_3050_killed
+#print axioms GppThresholdTwoFifths.threshold_3051
