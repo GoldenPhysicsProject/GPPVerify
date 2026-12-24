@@ -10331,3 +10331,20 @@ theorem mertens_tendsto_atTop :
 end GppMertensTendsto
 
 #print axioms GppMertensTendsto.mertens_tendsto_atTop
+
+namespace GppMertensDifferenceBound
+
+open Filter Topology ArithmeticFunction
+
+theorem mertens_sub_log_bound :
+    ∀ᶠ m : ℕ in atTop,
+      |(∑ d ∈ Finset.Ioc 0 m, Λ d / d) - Real.log m| ≤
+        Real.log 4 + 4 := by
+  filter_upwards [eventually_ge_atTop 1] with m hm
+  obtain ⟨hlow, hup⟩ := GppMertens.mertens_first m hm
+  rw [abs_le]
+  constructor <;> linarith [Real.log_nonneg (by norm_num : (1:ℝ) ≤ 4)]
+
+end GppMertensDifferenceBound
+
+#print axioms GppMertensDifferenceBound.mertens_sub_log_bound
