@@ -11805,3 +11805,37 @@ theorem exists_log_cubed_bound :
 end GppPrimeLogCubedBound
 
 #print axioms GppPrimeLogCubedBound.exists_log_cubed_bound
+
+namespace GppPrimeSummableWindowSix
+
+theorem exists_summable_window_six :
+    ∃ K : ℝ, ∀ m : ℕ,
+      (∑ p ∈ Nat.primesLE m, (1 : ℝ) / p ^ 2) ≤ K ∧
+      (∑ p ∈ Nat.primesLE m, Real.log p / p ^ 2) ≤ K ∧
+      (∑ p ∈ Nat.primesLE m, 1 / Real.sqrt (p ^ 3)) ≤ K ∧
+      (∑ p ∈ Nat.primesLE m, (Real.log p) ^ 2 / p ^ 2) ≤ K ∧
+      (∑ p ∈ Nat.primesLE m, 1 / (p : ℝ) ^ (5 / 4 : ℝ)) ≤ K ∧
+      (∑ p ∈ Nat.primesLE m, (Real.log p) ^ 3 / p ^ 2) ≤ K := by
+  obtain ⟨K₁, hK₁⟩ :=
+    GppPrimeSummableWindowFour.exists_summable_window_four
+  obtain ⟨K₂, hK₂⟩ :=
+    GppPrimeFiveQuarterBound.exists_five_quarter_bound
+  obtain ⟨K₃, hK₃⟩ :=
+    GppPrimeLogCubedBound.exists_log_cubed_bound
+  refine ⟨|K₁| + |K₂| + |K₃|, fun m => ⟨?_, ?_, ?_, ?_, ?_, ?_⟩⟩
+  · have h := (hK₁ m).1
+    nlinarith [le_abs_self K₁, abs_nonneg K₂, abs_nonneg K₃]
+  · have h := (hK₁ m).2.1
+    nlinarith [le_abs_self K₁, abs_nonneg K₂, abs_nonneg K₃]
+  · have h := (hK₁ m).2.2.1
+    nlinarith [le_abs_self K₁, abs_nonneg K₂, abs_nonneg K₃]
+  · have h := (hK₁ m).2.2.2
+    nlinarith [le_abs_self K₁, abs_nonneg K₂, abs_nonneg K₃]
+  · have h := hK₂ m
+    nlinarith [le_abs_self K₂, abs_nonneg K₁, abs_nonneg K₃]
+  · have h := hK₃ m
+    nlinarith [le_abs_self K₃, abs_nonneg K₁, abs_nonneg K₂]
+
+end GppPrimeSummableWindowSix
+
+#print axioms GppPrimeSummableWindowSix.exists_summable_window_six
