@@ -599,3 +599,21 @@ theorem additive_interval_chain_statement {C : ℝ → ℝ} {K δ : ℝ}
 end GppAdditiveChain
 
 #print axioms GppAdditiveChain.additive_interval_chain_statement
+
+namespace GppChebyshevGrowth
+
+theorem termwise_growth {s : Finset ℝ} {N : ℝ}
+    (hs : ∀ p ∈ s, 1 < p ∧ p ≤ N) :
+    (∑ p ∈ s, Real.log p) / Real.sqrt N ≤
+      ∑ p ∈ s, Real.log p / Real.sqrt p := by
+  rw [Finset.sum_div]
+  apply Finset.sum_le_sum
+  intro p hp
+  obtain ⟨hp1, hpN⟩ := hs p hp
+  apply div_le_div_of_nonneg_left (Real.log_pos hp1).le
+    (Real.sqrt_pos.2 (by linarith))
+  exact Real.sqrt_le_sqrt hpN
+
+end GppChebyshevGrowth
+
+#print axioms GppChebyshevGrowth.termwise_growth
