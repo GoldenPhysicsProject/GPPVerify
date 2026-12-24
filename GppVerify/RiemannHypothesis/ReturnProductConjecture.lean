@@ -8638,3 +8638,18 @@ theorem separation_all_lt_four_log_two {a : ℝ}
 end GppChebyshevCoefficient
 
 #print axioms GppChebyshevCoefficient.separation_all_lt_four_log_two
+
+namespace GppChebyshevUpper
+
+theorem theta_le_log_four_mul {x : ℝ} (hx : 0 ≤ x) :
+    Chebyshev.theta x ≤ Real.log 4 * x :=
+  Chebyshev.theta_le_log4_mul_x hx
+
+theorem log_four_eq : Real.log 4 = 2 * Real.log 2 := by
+  rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]
+  norm_num
+
+end GppChebyshevUpper
+
+#print axioms GppChebyshevUpper.theta_le_log_four_mul
+#print axioms GppChebyshevUpper.log_four_eq
