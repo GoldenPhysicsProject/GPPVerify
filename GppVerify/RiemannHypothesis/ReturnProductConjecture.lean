@@ -11278,3 +11278,42 @@ theorem exists_difference_bound :
 end GppMertensDifferencePrimeLambda
 
 #print axioms GppMertensDifferencePrimeLambda.exists_difference_bound
+
+namespace GppLambdaPrimeMertensRatio
+
+open Filter Topology ArithmeticFunction
+
+theorem lambda_div_prime_tendsto_one :
+    Tendsto (fun m : ℕ =>
+      (∑ d ∈ Finset.Ioc 0 m, Λ d / d) /
+        ∑ p ∈ Nat.primesLE m, Real.log p / p)
+      atTop (𝓝 1) := by
+  obtain ⟨K, hK⟩ := GppMertensSandwich.exists_mertens_sandwich
+  have hprime :=
+    GppPrimeMertensTendsto.prime_mertens_tendsto_atTop
+  have hupper : Tendsto (fun m : ℕ =>
+      1 + |K| / ∑ p ∈ Nat.primesLE m, Real.log p / p)
+      atTop (𝓝 1) := by
+    simpa using tendsto_const_nhds.add
+      (hprime.const_div_atTop |K|)
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le'
+    tendsto_const_nhds hupper
+  · filter_upwards [eventually_ge_atTop 2,
+      hprime.eventually_ge_atTop 1] with m hm hpm
+    obtain ⟨hlow, -⟩ := hK m hm
+    rw [le_div_iff₀ (by linarith : (0:ℝ) <
+      ∑ p ∈ Nat.primesLE m, Real.log p / p)]
+    simpa using hlow
+  · filter_upwards [eventually_ge_atTop 2,
+      hprime.eventually_ge_atTop 1] with m hm hpm
+    obtain ⟨-, hup⟩ := hK m hm
+    have hppos : (0:ℝ) <
+        ∑ p ∈ Nat.primesLE m, Real.log p / p := by linarith
+    rw [div_le_iff₀ hppos]
+    have hKle : K ≤ |K| := le_abs_self K
+    field_simp
+    nlinarith [hup, hKle, hppos]
+
+end GppLambdaPrimeMertensRatio
+
+#print axioms GppLambdaPrimeMertensRatio.lambda_div_prime_tendsto_one
