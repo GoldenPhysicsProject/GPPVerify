@@ -8538,3 +8538,31 @@ theorem tendsto_lambda_ratio_of_pntTheta
 end GppLambdaRatio
 
 #print axioms GppLambdaRatio.tendsto_lambda_ratio_of_pntTheta
+
+namespace GppLambdaRatioDischarge
+
+open Filter Topology ArithmeticFunction
+
+theorem excess_ratio_tendsto_zero :
+    Tendsto
+      (fun m : ℕ => (Real.log m) ^ 2 /
+        (Real.sqrt m * Real.log m)) atTop (𝓝 0) := by
+  have h := GppPrimePowerExcess.log_sq_div_sqrt_log_tendsto_zero.comp
+    tendsto_natCast_atTop_atTop
+  simpa using h
+
+theorem tendsto_lambda_ratio_of_pntTheta
+    (h : GppPNTInput.PNTTheta) :
+    Tendsto
+      (fun m : ℕ =>
+        (∑ d ∈ Finset.Ioc 0 m,
+          Λ d * (2 * Real.log d / Real.sqrt d)) /
+          (Real.sqrt m * Real.log m))
+      atTop (𝓝 4) :=
+  GppLambdaRatio.tendsto_lambda_ratio_of_pntTheta h
+    excess_ratio_tendsto_zero
+
+end GppLambdaRatioDischarge
+
+#print axioms GppLambdaRatioDischarge.excess_ratio_tendsto_zero
+#print axioms GppLambdaRatioDischarge.tendsto_lambda_ratio_of_pntTheta
