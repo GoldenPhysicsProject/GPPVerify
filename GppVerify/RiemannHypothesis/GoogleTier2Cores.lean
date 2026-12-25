@@ -138,7 +138,7 @@ exactly the missing input. -/
 theorem quad_add_split {ι : Type*} (s : Finset ι) (x y : ι → ℝ) :
     quad s (x + y) = quad s x + quad s y + 2 * ∑ i ∈ s, x i * y i := by
   unfold quad
-  rw [Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.mul_sum]
+  rw [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun i _ => ?_
   simp only [Pi.add_apply]
   ring
@@ -153,8 +153,12 @@ theorem cross_term_bound {ι : Type*} (s : Finset ι) (x y : ι → ℝ) :
   have hterm : ∀ i ∈ s, |2 * (x i * y i)| ≤ x i ^ 2 + y i ^ 2 := by
     intro i _
     have h := sq_nonneg (|x i| - |y i|)
-    rw [abs_mul] at *
-    nlinarith [sq_abs (x i), sq_abs (y i), abs_nonneg (x i * y i)]
+    have habs : |2 * (x i * y i)| = 2 * |x i| * |y i| := by
+      rw [abs_mul, abs_mul]
+      norm_num
+      ring
+    rw [habs]
+    nlinarith [sq_abs (x i), sq_abs (y i)]
   have hsum : |2 * ∑ i ∈ s, x i * y i| ≤ quad s x + quad s y := by
     unfold quad
     rw [← Finset.sum_add_distrib, Finset.mul_sum]
