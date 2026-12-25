@@ -56,7 +56,7 @@ theorem psi_sub_theta_div_tendsto_zero :
     have hcomp := hlog.comp Real.tendsto_sqrt_atTop
     have h2 : Tendsto (fun x : ℝ => 4 * (Real.log (Real.sqrt x) / Real.sqrt x))
         atTop (𝓝 (4 * 0)) := hcomp.const_mul 4
-    simpa using h2.congr' ?_
+    refine Tendsto.congr' ?_ (by simpa using h2)
     filter_upwards [eventually_gt_atTop (0 : ℝ)] with x hx
     have hsqrt : Real.sqrt x ≠ 0 := Real.sqrt_ne_zero'.2 hx
     have hlogx : Real.log x = 2 * Real.log (Real.sqrt x) := by
@@ -76,7 +76,10 @@ theorem pntTheta_iff_pntPsi : PNTTheta ↔ PNTPsi := by
     have : Tendsto (fun x : ℝ => Chebyshev.theta x / x +
         (Chebyshev.psi x - Chebyshev.theta x) / x) atTop (𝓝 (1 + 0)) :=
       h.add hdiff
-    refine (by simpa using this).congr (fun x => ?_)
+    have h' : Tendsto (fun x : ℝ => Chebyshev.theta x / x +
+        (Chebyshev.psi x - Chebyshev.theta x) / x) atTop (𝓝 1) := by
+      simpa using this
+    refine h'.congr (fun x => ?_)
     by_cases hx : x = 0
     · simp [hx]
     · field_simp
@@ -85,7 +88,10 @@ theorem pntTheta_iff_pntPsi : PNTTheta ↔ PNTPsi := by
     have : Tendsto (fun x : ℝ => Chebyshev.psi x / x -
         (Chebyshev.psi x - Chebyshev.theta x) / x) atTop (𝓝 (1 - 0)) :=
       h.sub hdiff
-    refine (by simpa using this).congr (fun x => ?_)
+    have h' : Tendsto (fun x : ℝ => Chebyshev.psi x / x -
+        (Chebyshev.psi x - Chebyshev.theta x) / x) atTop (𝓝 1) := by
+      simpa using this
+    refine h'.congr (fun x => ?_)
     by_cases hx : x = 0
     · simp [hx]
     · field_simp

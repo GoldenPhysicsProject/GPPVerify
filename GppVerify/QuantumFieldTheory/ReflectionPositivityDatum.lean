@@ -62,8 +62,8 @@ theorem cauchy_schwarz (v w : V) :
     have hexp : ∀ t : ℝ, D.B (v + t • w) (v + t • w) =
         D.B v v + 2 * t * D.B v w := by
       intro t
-      rw [D.add_left, add_right, add_right, D.smul_left, D.smul_left,
-        smul_right, hw, D.symm w v]
+      simp only [D.add_left, add_right D, D.smul_left, smul_right D,
+        D.symm w v, hw]
       ring
     by_contra h
     push_neg at h
@@ -79,8 +79,8 @@ theorem cauchy_schwarz (v w : V) :
     have hexp : ∀ t : ℝ, D.B (v + t • w) (v + t • w) =
         D.B v v + 2 * t * D.B v w + t ^ 2 * D.B w w := by
       intro t
-      rw [D.add_left, add_right, add_right, D.smul_left, D.smul_left,
-        smul_right, D.symm w v]
+      simp only [D.add_left, add_right D, D.smul_left, smul_right D,
+        D.symm w v]
       ring
     set t : ℝ := -D.B v w / D.B w w with ht
     have := hquad t
