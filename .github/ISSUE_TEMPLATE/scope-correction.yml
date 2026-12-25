@@ -1,0 +1,25 @@
+name: Scope correction
+
+description: A statement is wrong, vacuous, weaker than its name, or stronger than its proof
+title: "[scope] "
+labels: ["documentation"]
+body:
+  - type: input
+    id: declaration
+    attributes:
+      label: File and declaration
+      placeholder: GppVerify/.../File.lean, theorem_name
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong with the stated scope?
+    validations:
+      required: true
+  - type: textarea
+    id: correct-scope
+    attributes:
+      label: Exact scope you believe is correct
+    validations:
+      required: true
