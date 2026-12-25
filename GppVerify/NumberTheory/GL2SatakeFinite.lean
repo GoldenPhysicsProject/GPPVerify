@@ -49,62 +49,35 @@ theorem coeff_recurrence (α β : ℂ) (k : ℕ) :
     coeff α β (k + 2) =
       (α + β) * coeff α β (k + 1) - α * β * coeff α β k := rfl
 
+/-- Sum factorisation: `S (k+1) = α^{k+1} + β * S k` where
+`S k = ∑_{j=0}^k α^{k-j} β^j`. -/
+theorem sum_succ_factor (α β : ℂ) (k : ℕ) :
+    (∑ j ∈ Finset.range (k + 2), α ^ (k + 1 - j) * β ^ j) =
+      α ^ (k + 1) + β * ∑ j ∈ Finset.range (k + 1), α ^ (k - j) * β ^ j := by
+  rw [Finset.sum_range_succ', Finset.mul_sum]
+  simp only [Nat.add_zero, pow_zero, mul_one]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro j _
+  ring
+
 /-- **Closed form:** `coeff α β k = ∑_{j=0}^k α^{k-j} β^j`, the
 character of the `(k+1)`-dimensional representation of the dual group
 evaluated at `diag(α, β)`. -/
 theorem coeff_eq_sum (α β : ℂ) (k : ℕ) :
     coeff α β k = ∑ j ∈ Finset.range (k + 1), α ^ (k - j) * β ^ j := by
-  induction k using Nat.strong_induction_on with
-  | _ k ih =>
-    match k with
-    | 0 => simp [coeff]
-    | 1 => simp [coeff, Finset.sum_range_succ]
-    | (k + 2) =>
-      rw [coeff_recurrence, ih (k + 1) (by omega), ih k (by omega)]
-      rw [Finset.mul_sum, Finset.mul_sum]
-      rw [Finset.sum_range_succ]
-      have h1 : (α + β) * ∑ j ∈ Finset.range (k + 2), α ^ (k + 1 - j) * β ^ j
-          = ∑ j ∈ Finset.range (k + 2), α ^ (k + 2 - j) * β ^ j +
-            ∑ j ∈ Finset.range (k + 2), α ^ (k + 1 - j) * β ^ (j + 1) := by
-        rw [Finset.mul_sum, Finset.sum_add_distrib]
-        apply Finset.sum_congr rfl
-        intro j hj
-        have hjk : j ≤ k + 1 := by
-          have := Finset.mem_range.1 hj; omega
-        have e1 : α * (α ^ (k + 1 - j) * β ^ j) = α ^ (k + 2 - j) * β ^ j := by
-          rw [← pow_succ']
-          congr 2
-          omega
-        have e2 : β * (α ^ (k + 1 - j) * β ^ j) =
-            α ^ (k + 1 - j) * β ^ (j + 1) := by ring
-        rw [add_mul, e1, e2]
-      have h2 : α * β * ∑ j ∈ Finset.range (k + 1), α ^ (k - j) * β ^ j
-          = ∑ j ∈ Finset.range (k + 2), α ^ (k + 1 - j) * β ^ (j + 1)
-            - α ^ (k + 2) := by
-        rw [Finset.mul_sum]
-        have hshift : ∑ j ∈ Finset.range (k + 2), α ^ (k + 1 - j) * β ^ (j + 1)
-            = α ^ (k + 1) * β +
-              ∑ j ∈ Finset.range (k + 1), α ^ (k - j) * β ^ (j + 2) := by
-          rw [Finset.sum_range_succ']
-          simp only [Nat.add_zero, pow_zero, mul_one]
-          congr 1
-          apply Finset.sum_congr rfl
-          intro j _
-          congr 2 <;> omega
-        rw [hshift]
-        have hterm : ∀ j ∈ Finset.range (k + 1),
-            α * β * (α ^ (k - j) * β ^ j) = α ^ (k - j) * β ^ (j + 2)
-              - (if j = 0 then α ^ (k + 2) - α ^ (k + 1) * β else 0) := by
-          intro j hj
-          by_cases hj0 : j = 0
-          · simp [hj0]; ring
-          · simp [hj0]; ring
-        rw [Finset.sum_congr rfl hterm, Finset.sum_sub_distrib]
-        simp [Finset.sum_ite_eq, Finset.mem_range]
-        ring
-      rw [h1, h2]
-      simp only [Nat.add_sub_cancel]
-      ring
+  induction k using Nat.twoStepInduction with
+  | zero => simp [coeff]
+  | one => simp [coeff, Finset.sum_range_succ]
+  | more k ihk ihk1 =>
+    rw [coeff_recurrence, ihk1, ihk]
+    have h1 := sum_succ_factor α β (k + 1)
+    have h2 := sum_succ_factor α β k
+    -- Goal: (α+β) S(k+1) - αβ S k = S(k+2); substitute both factorisations.
+    have hS : (∑ j ∈ Finset.range (k + 2 + 1), α ^ (k + 2 - j) * β ^ j) =
+        α ^ (k + 2) + β * ∑ j ∈ Finset.range (k + 2), α ^ (k + 1 - j) * β ^ j := h1
+    rw [hS, h2]
+    ring
 
 /-- **Temperedness bound (Ramanujan shape):** tempered Satake parameters
 give `|α + β| ≤ 2`, hence Hecke eigenvalue at most `2√p`. -/
