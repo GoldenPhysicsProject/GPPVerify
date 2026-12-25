@@ -79,8 +79,8 @@ theorem adelicL2Regularization_iff :
     AdelicL2Regularization ↔ PeterWeylK1 ∧ SpectrumDiscreteK1 := Iff.rfl
 
 /-- Character functions have unit modulus pointwise. PROVED. -/
-theorem charFun_norm (χ : K1Character) (x : K1) : ‖charFun χ x‖ = 1 := by
-  simp [charFun]
+theorem charFun_norm (χ : K1Character) (x : K1) : ‖charFun χ x‖ = 1 :=
+  Circle.norm_coe (χ x)
 
 /-- **Trace-class / Hilbert–Schmidt core, finite form (PROVED).**
 A finite-rank kernel's Hilbert–Schmidt energy is the finite sum of squared
@@ -91,7 +91,7 @@ theorem gram_form_nonneg {n : ℕ} (a : Fin n → ℂ) :
     0 ≤ ∑ i : Fin n, ‖a i‖ ^ 2 := by
   apply Finset.sum_nonneg
   intro i _
-  positivity
+  exact pow_nonneg (norm_nonneg _) 2
 
 /-- Finite Bessel core: for an orthonormal family in a Hilbert space, the
 sum of squared coefficients is bounded by the squared norm. This is
@@ -101,7 +101,7 @@ theorem bessel_finite {ι : Type*} {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℂ E] {v : ι → E} (hv : Orthonormal ℂ v)
     (s : Finset ι) (x : E) :
     ∑ i ∈ s, ‖inner ℂ (v i) x‖ ^ 2 ≤ ‖x‖ ^ 2 :=
-  hv.sum_inner_products_le s x
+  hv.sum_inner_products_le (s := s) (x := x)
 
 /-- **L² constraint, precise conditional form (PROVED).**
 If a nonzero vector is an eigenvector of a norm-preserving operator, its
@@ -118,7 +118,7 @@ theorem eigenvalue_unimodular_of_isometry
     rw [h, norm_smul] at this
     exact this
   have hv' : ‖v‖ ≠ 0 := norm_ne_zero_iff.mpr hv
-  exact (mul_eq_right₀ hv').mp (by rw [h1, mul_one])
+  exact (mul_eq_right₀ hv').mp h1
 
 theorem l2_constraint_core (s : ℂ) (h : starRingEnd ℂ s = 1 - s) :
     s.re = 1 / 2 :=
@@ -138,15 +138,20 @@ theorem antipodal_involutive {z : ℂ} (hz : z ≠ 0) :
 
 theorem antipodal_no_fixed {z : ℂ} (hz : z ≠ 0) : antipodal z ≠ z := by
   intro h
+  have hconj : starRingEnd ℂ z ≠ 0 := by
+    intro hc
+    apply hz
+    have := congr_arg (starRingEnd ℂ) hc
+    simpa using this
   have h2 : z * starRingEnd ℂ z = -1 := by
-    have : antipodal z * starRingEnd ℂ z = -1 := by
-      simp [antipodal, hz]
-    rwa [h] at this
-  have hnorm : ‖z‖ ^ 2 = -1 := by
-    have := congr_arg (fun w : ℂ => ‖w‖) h2
-    simp [norm_mul] at this
-    nlinarith [this]
-  nlinarith [sq_nonneg ‖z‖]
+    have hmul : antipodal z * starRingEnd ℂ z = -1 :=
+      div_mul_cancel₀ (-1) hconj
+    rwa [h] at hmul
+  have hns : Complex.normSq z = -1 := by
+    have hre := congr_arg Complex.re h2
+    simpa [Complex.mul_conj] using hre
+  have hnn := Complex.normSq_nonneg z
+  linarith
 
 /-- **Flux dictionary consequence (PROVED).** If the flux dictionary
 `FluxBound ↔ ARP` holds and `FluxBound` holds, then every nontrivial zero
@@ -155,7 +160,7 @@ itself (`open_flux_bound_iff_arp`, now a precise Prop) is the open step. -/
 theorem rh_of_flux_dictionary
     (hdict : FluxBound ↔ GppArithmeticReflection.ArithmeticReflectionPositivity)
     (hflux : FluxBound) :
-    ∀ ρ ∈ nontrivialZeros, ρ.re = 1 / 2 :=
+    ∀ ρ ∈ GppWeilCriterion.nontrivialZeros, ρ.re = 1 / 2 :=
   GppGwefAssembly.rh_of_arp (hdict.mp hflux)
 
 /-- Finite-window restriction (PROVED): a bound on `[2,12]` restricts to any
