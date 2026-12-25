@@ -64,7 +64,7 @@ theorem psi_sub_theta_div_tendsto_zero :
       linarith
     rw [hlogx]
     field_simp
-    rw [Real.mul_self_sqrt hx.le]
+    rw [Real.sq_sqrt hx.le]
     ring
   exact squeeze_zero_norm' hbound hlim
 
