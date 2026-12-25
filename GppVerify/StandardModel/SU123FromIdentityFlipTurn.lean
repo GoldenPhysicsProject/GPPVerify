@@ -77,6 +77,11 @@ def conjMat {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) 
 @[simp] theorem conjMat_apply {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (i j : Fin n) :
     conjMat A i j = starRingEnd ℂ (A i j) := rfl
 
+/-- Membership in `SU(n)` from unitarity and determinant 1. -/
+theorem memSU {n : ℕ} {A : Matrix (Fin n) (Fin n) ℂ}
+    (hU : A * star A = 1) (hdet : A.det = 1) : A ∈ SU n :=
+  ⟨Matrix.mem_unitaryGroup_iff.mpr hU, hdet⟩
+
 /-- Generator (adjoint) count arithmetic: `n^2 - 1`. The identification of
 this number with the real dimension of traceless Hermitian matrices is
 `open_generatorDimension` below. -/
@@ -103,17 +108,15 @@ theorem su1_trivial (A : SU 1) : A = 1 := by
   apply Subtype.ext
   ext i j
   fin_cases i; fin_cases j
-  have hdet := A.2.2
+  have hdet : A.1.det = 1 := A.2.2
   rw [Matrix.det_fin_one] at hdet
-  simp [hdet]
+  simpa using hdet
 
 /-! ## Centre scalars: the flip and the turn -/
 
 /-- Scalar matrix `ζ • I` lies in `SU(n)` when `ζ^n = 1` and `|ζ| = 1`. -/
 def scalarSU {n : ℕ} (ζ : ℂ) (hζ : ζ ^ n = 1) (habs : ‖ζ‖ = 1) : SU n :=
-  ⟨ζ • 1, by
-    constructor
-    · rw [Matrix.mem_unitaryGroup_iff]
+  ⟨ζ • 1, memSU (by
       have hstar : star (ζ • (1 : Matrix (Fin n) (Fin n) ℂ)) = (starRingEnd ℂ ζ) • 1 := by
         simp [Matrix.star_smul]
       rw [hstar, Matrix.smul_mul, Matrix.mul_smul, Matrix.mul_one]
@@ -121,8 +124,8 @@ def scalarSU {n : ℕ} (ζ : ℂ) (hζ : ζ ^ n = 1) (habs : ‖ζ‖ = 1) : SU 
       have : ζ * starRingEnd ℂ ζ = 1 := by
         rw [Complex.mul_conj]
         simp [Complex.normSq_eq_norm_sq, habs]
-      rw [this, one_smul]
-    · rw [Matrix.det_smul, Matrix.det_one, Fintype.card_fin, hζ, mul_one]⟩
+      rw [this, one_smul]) (by
+      rw [Matrix.det_smul, Matrix.det_one, Fintype.card_fin, hζ, mul_one])⟩
 
 /-- Scalar matrices are central in `SU(n)`. -/
 theorem scalarSU_central {n : ℕ} (ζ : ℂ) (hζ : ζ ^ n = 1) (habs : ‖ζ‖ = 1)
@@ -137,30 +140,36 @@ theorem flip_mem_su2 : (-1 : ℂ) ^ 2 = 1 ∧ ‖(-1 : ℂ)‖ = 1 ∧
   intro h
   have := congrArg (fun A : SU 2 => A.1 0 0) h
   simp [scalarSU] at this
+  norm_num at this
 
 /-- The turn: `ω = -1/2 + i√3/2` satisfies `ω^3 = 1`, `ω ≠ 1`, `|ω| = 1`,
 so `ω • I` is a nontrivial centre element of `SU(3)` of order 3. -/
 theorem turn_mem_su3 :
     ∃ ω : ℂ, ω ^ 3 = 1 ∧ ω ≠ 1 ∧ ‖ω‖ = 1 ∧
       ∀ (h3 : ω ^ 3 = 1) (habs : ‖ω‖ = 1), (scalarSU ω h3 habs : SU 3) ≠ 1 := by
+  have hquad : (⟨-1 / 2, Real.sqrt 3 / 2⟩ : ℂ) ^ 2 + ⟨-1 / 2, Real.sqrt 3 / 2⟩ + 1 = 0 := by
+    apply Complex.ext <;>
+      simp [pow_two, Complex.mul_re, Complex.mul_im,
+        Real.sq_sqrt (show (0:ℝ) ≤ 3 by norm_num)] <;> norm_num
+  have him_pos : (0:ℝ) < Real.sqrt 3 / 2 := by positivity
   refine ⟨⟨-1 / 2, Real.sqrt 3 / 2⟩, ?_, ?_, ?_, ?_⟩
-  · apply Complex.ext <;>
-      simp [pow_succ, Complex.mul_re, Complex.mul_im] <;>
-      norm_num [Real.sq_sqrt (show (0:ℝ) ≤ 3 by norm_num)] <;> ring_nf <;>
-      norm_num [Real.sq_sqrt (show (0:ℝ) ≤ 3 by norm_num)]
+  · linear_combination (⟨-1 / 2, Real.sqrt 3 / 2⟩ - 1 : ℂ) * hquad
   · intro h
     have him := congrArg Complex.im h
-    simp at him
-    positivity
-  · rw [Complex.norm_eq_abs, Complex.abs]
-    simp [Complex.normSq, Real.sq_sqrt (show (0:ℝ) ≤ 3 by norm_num)]
-    norm_num
+    simp only [Complex.one_im] at him
+    linarith
+  · have hsq : ‖(⟨-1 / 2, Real.sqrt 3 / 2⟩ : ℂ)‖ ^ 2 = 1 := by
+      rw [← Complex.normSq_eq_norm_sq]
+      simp [Complex.normSq, Real.sq_sqrt (show (0:ℝ) ≤ 3 by norm_num)]
+      norm_num
+    nlinarith [norm_nonneg (⟨-1 / 2, Real.sqrt 3 / 2⟩ : ℂ)]
   · intro h3 habs h
     have h00 := congrArg (fun A : SU 3 => A.1 0 0) h
-    simp [scalarSU] at h00
+    simp only [scalarSU, Matrix.smul_apply, Matrix.one_apply_eq, smul_eq_mul, mul_one,
+      OneMemClass.coe_one, Matrix.one_apply_eq] at h00
     have him := congrArg Complex.im h00
-    simp at him
-    positivity
+    simp only [Complex.one_im] at him
+    linarith
 
 /-! ## 2: the flip — SU(2) is pseudoreal -/
 
@@ -169,19 +178,21 @@ Proof: `star A` and `adjugate A` are both left inverses of `A`
 (unitary, resp. determinant 1), hence equal; read off entries. -/
 theorem su2_form (A : SU 2) :
     A.1 1 0 = -starRingEnd ℂ (A.1 0 1) ∧ A.1 1 1 = starRingEnd ℂ (A.1 0 0) := by
-  have hunit : A.1 * star A.1 = 1 := A.2.1.1
+  have hunit : star A.1 * A.1 = 1 := A.2.1.1
   have hdet : A.1.det = 1 := A.2.2
-  have hadj : Matrix.adjugate A.1 * A.1 = 1 := by
-    rw [Matrix.adjugate_mul, hdet, one_smul]
+  have hadj : A.1 * Matrix.adjugate A.1 = 1 := by
+    rw [Matrix.mul_adjugate, hdet, one_smul]
   have heq : star A.1 = Matrix.adjugate A.1 := by
-    calc star A.1 = (Matrix.adjugate A.1 * A.1) * star A.1 := by rw [hadj, Matrix.one_mul]
-      _ = Matrix.adjugate A.1 * (A.1 * star A.1) := by rw [Matrix.mul_assoc]
-      _ = Matrix.adjugate A.1 := by rw [hunit, Matrix.mul_one]
+    calc star A.1 = star A.1 * (A.1 * Matrix.adjugate A.1) := by rw [hadj, Matrix.mul_one]
+      _ = (star A.1 * A.1) * Matrix.adjugate A.1 := by rw [Matrix.mul_assoc]
+      _ = Matrix.adjugate A.1 := by rw [hunit, Matrix.one_mul]
   have h10 := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 1 0) heq
   have h11 := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 1 1) heq
   rw [Matrix.adjugate_fin_two] at h10 h11
   simp [Matrix.star_apply] at h10 h11
-  exact ⟨h10, h11⟩
+  refine ⟨?_, h11⟩
+  rw [← h10]
+  simp
 
 /-- The trace of an `SU(2)` matrix is real: `tr A = a + conj a`. -/
 theorem su2_trace_real (A : SU 2) : (A.1.trace).im = 0 := by
@@ -203,67 +214,61 @@ theorem su2_pseudoreal (A : SU 2) : J2 * A.1 = conjMat A.1 * J2 := by
 
 /-- `SU(2)` is nonabelian: explicit witnesses `diag(i, -i)` and `J`. -/
 theorem su2_nonabelian : ∃ A B : SU 2, A * B ≠ B * A := by
-  let A : SU 2 := ⟨!![Complex.I, 0; 0, -Complex.I], by
-    constructor
-    · rw [Matrix.mem_unitaryGroup_iff]
+  let A : SU 2 := ⟨!![Complex.I, 0; 0, -Complex.I], memSU (by
       ext i j
       fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply]
-    · rw [Matrix.det_fin_two_of]
-      simp⟩
-  let B : SU 2 := ⟨J2, by
-    constructor
-    · rw [Matrix.mem_unitaryGroup_iff]
+        simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply]) (by
+      rw [Matrix.det_fin_two_of]
+      simp)⟩
+  let B : SU 2 := ⟨J2, memSU (by
       ext i j
       fin_cases i <;> fin_cases j <;>
-        simp [J2, Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply]
-    · rw [J2, Matrix.det_fin_two_of]
-      norm_num⟩
+        simp [J2, Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply]) (by
+      rw [J2, Matrix.det_fin_two_of]
+      norm_num)⟩
   refine ⟨A, B, ?_⟩
   intro h
   have h01 := congrArg (fun M : SU 2 => M.1 0 1) h
   simp [A, B, J2, Matrix.mul_apply, Fin.sum_univ_two] at h01
+  have := congrArg Complex.im h01
+  simp at this
 
 /-! ## 3: the turn — SU(3) is complex -/
 
 /-- `SU(3)` is nonabelian: `diag(i, -i, 1)` and the signed swap of the
 first two coordinates do not commute. -/
 theorem su3_nonabelian : ∃ A B : SU 3, A * B ≠ B * A := by
-  let A : SU 3 := ⟨!![Complex.I, 0, 0; 0, -Complex.I, 0; 0, 0, 1], by
-    constructor
-    · rw [Matrix.mem_unitaryGroup_iff]
+  let A : SU 3 := ⟨!![Complex.I, 0, 0; 0, -Complex.I, 0; 0, 0, 1], memSU (by
       ext i j
       fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.star_apply]
-    · rw [Matrix.det_fin_three]
-      simp⟩
-  let B : SU 3 := ⟨!![0, 1, 0; -1, 0, 0; 0, 0, 1], by
-    constructor
-    · rw [Matrix.mem_unitaryGroup_iff]
+        simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.star_apply]) (by
+      rw [Matrix.det_fin_three]
+      simp)⟩
+  let B : SU 3 := ⟨!![0, 1, 0; -1, 0, 0; 0, 0, 1], memSU (by
       ext i j
       fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.star_apply]
-    · rw [Matrix.det_fin_three]
-      norm_num⟩
+        simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.star_apply]) (by
+      rw [Matrix.det_fin_three]
+      norm_num)⟩
   refine ⟨A, B, ?_⟩
   intro h
   have h01 := congrArg (fun M : SU 3 => M.1 0 1) h
   simp [A, B, Matrix.mul_apply, Fin.sum_univ_three] at h01
+  have := congrArg Complex.im h01
+  simp at this
 
 /-- The witness `A = diag(i, i, -1) ∈ SU(3)` whose conjugate has a
 different trace. -/
 def su3Witness : SU 3 :=
-  ⟨Matrix.diagonal ![Complex.I, Complex.I, -1], by
-    constructor
-    · rw [Matrix.mem_unitaryGroup_iff]
+  ⟨Matrix.diagonal ![Complex.I, Complex.I, -1], memSU (by
       rw [Matrix.star_diagonal, Matrix.diagonal_mul_diagonal]
       ext i j
       by_cases hij : i = j
       · subst hij
         fin_cases i <;> simp [Matrix.diagonal]
-      · simp [Matrix.diagonal, hij, Ne.symm hij]
-    · rw [Matrix.det_diagonal]
-      simp [Fin.prod_univ_three]⟩
+      · simp [Matrix.diagonal, hij, Ne.symm hij]) (by
+      rw [Matrix.det_diagonal]
+      simp [Fin.prod_univ_three])⟩
 
 theorem su3Witness_trace : su3Witness.1.trace = -1 + 2 * Complex.I := by
   rw [su3Witness, Matrix.trace_diagonal]
@@ -272,8 +277,8 @@ theorem su3Witness_trace : su3Witness.1.trace = -1 + 2 * Complex.I := by
 
 theorem conj_su3Witness_trace : (conjMat su3Witness.1).trace = -1 - 2 * Complex.I := by
   have h : (conjMat su3Witness.1).trace = starRingEnd ℂ su3Witness.1.trace := by
-    rw [Matrix.trace]
-    simp [Matrix.diag, Finset.sum_conj]
+    rw [Matrix.trace, Matrix.trace]
+    exact (map_sum (starRingEnd ℂ) (fun i => su3Witness.1 i i) Finset.univ).symm
   rw [h, su3Witness_trace]
   simp [map_add, map_mul]
   ring
@@ -285,10 +290,12 @@ complex, not pseudoreal. Contrast `su2_pseudoreal`. -/
 theorem su3_conjugation_outer :
     ¬ ∃ U : SU 3, U.1 * su3Witness.1 * (U⁻¹).1 = conjMat su3Witness.1 := by
   rintro ⟨U, hU⟩
-  have hUU : U.1 * (U⁻¹).1 = 1 := U.2.1.1
+  have hUU : (U⁻¹).1 * U.1 = 1 := U.2.1.1
   have htrace : (U.1 * su3Witness.1 * (U⁻¹).1).trace = su3Witness.1.trace := by
-    rw [Matrix.trace_mul_comm U.1 (su3Witness.1 * (U⁻¹).1), ← Matrix.mul_assoc,
-      hUU, Matrix.one_mul]
+    calc (U.1 * su3Witness.1 * (U⁻¹).1).trace
+        = ((U⁻¹).1 * (U.1 * su3Witness.1)).trace := Matrix.trace_mul_comm _ _
+      _ = (((U⁻¹).1 * U.1) * su3Witness.1).trace := by rw [Matrix.mul_assoc]
+      _ = su3Witness.1.trace := by rw [hUU, Matrix.one_mul]
   rw [hU, conj_su3Witness_trace, su3Witness_trace] at htrace
   have him := congrArg Complex.im htrace
   simp at him
@@ -302,11 +309,11 @@ theorem prime_gt_three_mod_six {p : ℕ} (hp : p.Prime) (h3 : 3 < p) :
     p % 6 = 1 ∨ p % 6 = 5 := by
   have h2 : ¬ 2 ∣ p := by
     intro hd
-    have := (Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp hd
+    have := (Nat.prime_dvd_prime_iff_eq Nat.prime_two hp).mp hd
     omega
   have h3' : ¬ 3 ∣ p := by
     intro hd
-    have := (Nat.prime_dvd_prime_iff_eq hp (by norm_num)).mp hd
+    have := (Nat.prime_dvd_prime_iff_eq (by norm_num) hp).mp hd
     omega
   omega
 
@@ -316,11 +323,11 @@ theorem prime_gt_five_mod_ten {p : ℕ} (hp : p.Prime) (h5 : 5 < p) :
     p % 10 = 1 ∨ p % 10 = 3 ∨ p % 10 = 7 ∨ p % 10 = 9 := by
   have h2 : ¬ 2 ∣ p := by
     intro hd
-    have := (Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp hd
+    have := (Nat.prime_dvd_prime_iff_eq Nat.prime_two hp).mp hd
     omega
   have h5' : ¬ 5 ∣ p := by
     intro hd
-    have := (Nat.prime_dvd_prime_iff_eq hp (by norm_num)).mp hd
+    have := (Nat.prime_dvd_prime_iff_eq (by norm_num) hp).mp hd
     omega
   omega
 
@@ -330,7 +337,9 @@ theorem residue_pairs : (1 + 9 = 10) ∧ (3 + 7 = 10) := ⟨rfl, rfl⟩
 are prime and `p > 3`, then `6 ∣ p + 1`. -/
 theorem twin_centre {p : ℕ} (hp : p.Prime) (hp2 : (p + 2).Prime) (h3 : 3 < p) :
     6 ∣ p + 1 := by
-  rcases prime_gt_three_mod_six hp h3 with h | h <;> omega
+  rcases prime_gt_three_mod_six hp h3 with h | h
+  · omega
+  · exact ⟨(p + 1) / 6, by omega⟩
 
 /-! ## Named open statements (exact scope, not proved here) -/
 
@@ -340,7 +349,7 @@ def tracelessHermitian (n : ℕ) : Submodule ℝ (Matrix (Fin n) (Fin n) ℂ) wh
   add_mem' := by
     rintro A B ⟨hA, htA⟩ ⟨hB, htB⟩
     exact ⟨hA.add hB, by rw [Matrix.trace_add, htA, htB, add_zero]⟩
-  zero_mem' := ⟨Matrix.isHermitian_zero, by simp⟩
+  zero_mem' := ⟨by simp [Matrix.IsHermitian], by simp⟩
   smul_mem' := by
     rintro r A ⟨hA, htA⟩
     constructor
