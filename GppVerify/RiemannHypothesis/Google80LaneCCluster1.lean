@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Daniel Toupin (with AI assistance: Turbo, Google-80 lane C)
 -/
 import GppVerify.RiemannHypothesis.IntervalEnclosure
-import GppVerify.Upstream.DigammaVerticalBounds4
+import GppVerify.RiemannHypothesis.RhoBarEnclosure
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Tactic
 
@@ -53,97 +53,29 @@ interval-arithmetic and digamma-enclosure imports. In the tree,
 `GppPacketPairing.rhoBar 0 = Re ψ(1/4) - log π` by definition of `rhoBar`
 (`zq 0 = 1/4`) and `GppPacketPairing.rhoBar_zero` gives
 `rhoBar 0 = -γ - π/2 - 3 log 2 - log π`; hence `thresholdConstant` below is
-`thresholdConstant`. That identification is cited, not re-proved here, to keep the
-import closure light; the interval arithmetic itself is proved here. -/
+`-rhoBar 0`. The enclosure used is the in-tree `GppRho.mem_rhoI` at `t = 0`
+(imported from `RhoBarEnclosure`); the threshold comparisons are proved here. -/
 
 /-- `thresholdConstant` in digamma form: `-(Re ψ(1/4) - log π)`. -/
 noncomputable def thresholdConstant : ℝ :=
   -((Complex.digamma ((1 / 4 : ℝ) : ℂ)).re - Real.log Real.pi)
 
-/-- Enclosure of `log π` (as in `GppRho.logPiI`). -/
-def logPiI : Ivl :=
-  ⟨(logI (3141592 / 1000000)).lo, (logI (3141593 / 1000000)).hi⟩
-
-theorem mem_logPiI : Mem (Real.log Real.pi) logPiI := by
-  have h1 := mem_logI (q := 3141592 / 1000000) (by norm_num) (by norm_num)
-  have h2 := mem_logI (q := 3141593 / 1000000) (by norm_num) (by norm_num)
-  constructor
-  · refine le_trans h1.1 ?_
-    refine Real.log_le_log (by positivity) ?_
-    norm_num only [Rat.cast_div, Rat.cast_ofNat]
-    linarith [Real.pi_gt_d6]
-  · refine le_trans ?_ h2.2
-    refine Real.log_le_log (by positivity) ?_
-    norm_num only [Rat.cast_div, Rat.cast_ofNat]
-    linarith [Real.pi_lt_d6]
-
-/-- Fourth-order digamma approximant at `a = 1/4`, `b = 0`, `M = 4`
-(as in `GppRho.rhoG4I 0`). -/
-def rhoG4I0 : Ivl :=
-  subI (addI (scaleI (1 / 2) (logI ((15 / 4) ^ 2)))
-      (constI (((15 / 4) ^ 2) / (((15 / 4) ^ 2) ^ 2) / 24)))
-    (constI (∑ k ∈ Finset.range 4, (1 / 4 + k) / ((1 / 4 + k) ^ 2)))
-
-/-- Node enclosure of `Re ψ(1/4) - log π` (as in `GppRho.rhoI 0`). -/
-def rhoI0 : Ivl :=
-  widenI (subI rhoG4I0 logPiI) (1 / 1000)
+/-- Node enclosure of `Re ψ(1/4) - log π`: the in-tree `GppRho.rhoI 0`
+(fourth-order digamma enclosure at `M = 16`, widened by `1/1000000`),
+imported rather than duplicated. -/
+def rhoI0 : Ivl := GppRho.rhoI 0
 
 theorem mem_rhoI0 : Mem ((Complex.digamma ((1 / 4 : ℝ) : ℂ)).re - Real.log Real.pi) rhoI0 := by
-  have hG4 : Mem (Real.log ((15 / 4 : ℝ) ^ 2) / 2
-        + ((15 / 4 : ℝ) ^ 2) / (((15 / 4 : ℝ) ^ 2) ^ 2) / 24
-        - ∑ k ∈ Finset.range 4, (1 / 4 + k) / ((1 / 4 + k) ^ 2))
-      rhoG4I0 := by
-    have h := mem_subI (mem_addI (mem_scaleI (1 / 2)
-        (mem_logI (q := (15 / 4) ^ 2) (by norm_num) (by norm_num)))
-      (mem_constI (((15 / 4) ^ 2) / (((15 / 4) ^ 2) ^ 2) / 24)))
-      (mem_constI (∑ k ∈ Finset.range 4, (1 / 4 + k) / ((1 / 4 + k) ^ 2)))
-    have heq : Real.log ((15 / 4 : ℝ) ^ 2) / 2
-          + ((15 / 4 : ℝ) ^ 2) / (((15 / 4 : ℝ) ^ 2) ^ 2) / 24
-          - ∑ k ∈ Finset.range 4, (1 / 4 + k) / ((1 / 4 + k) ^ 2)
-        = ((1 / 2 : ℚ) : ℝ) * Real.log (((15 / 4) ^ 2 : ℚ) : ℝ)
-          + ((((15 / 4) ^ 2) / (((15 / 4) ^ 2) ^ 2) / 24 : ℚ) : ℝ)
-          - ((∑ k ∈ Finset.range 4, (1 / 4 + k) / ((1 / 4 + k) ^ 2) : ℚ) : ℝ) := by
-      simp only [Rat.cast_sum, Rat.cast_div, Rat.cast_pow, Rat.cast_add,
-        Rat.cast_ofNat, Rat.cast_natCast, Rat.cast_one]
-      congr 1
-      · congr 1
-        · ring
-        · norm_num
-      · apply Finset.sum_congr rfl
-        intro k _
-        push_cast
-        ring
-    rw [heq]
-    exact h
-  have hdig := Complex.re_digamma_mem_Icc4 (a := 1 / 4) (by norm_num) (0 : ℝ) 4 (by norm_num)
-  refine mem_widenI (mem_subI hG4 mem_logPiI) ?_
-  have hdig' : |(Complex.digamma ⟨1 / 4, (0 : ℝ)⟩).re
-        - (Real.log ((15 / 4 : ℝ) ^ 2) / 2
-          + ((15 / 4 : ℝ) ^ 2) / (((15 / 4 : ℝ) ^ 2) ^ 2) / 24
-          - ∑ k ∈ Finset.range 4, (1 / 4 + k) / ((1 / 4 + k) ^ 2))|
-      ≤ 1 / (32 * (15 / 4 : ℝ) ^ 4) := by
-    refine le_trans (le_of_eq ?_) hdig
-    congr 2
-    · congr 1
-      apply Complex.ext <;> simp
-    · norm_num
-      ring_nf
-      simp [Finset.sum_congr]
-  have heq : ((Complex.digamma ((1 / 4 : ℝ) : ℂ)).re - Real.log Real.pi)
-      - (Real.log ((15 / 4 : ℝ) ^ 2) / 2
-        + ((15 / 4 : ℝ) ^ 2) / (((15 / 4 : ℝ) ^ 2) ^ 2) / 24
-        - ∑ k ∈ Finset.range 4, (1 / 4 + k) / ((1 / 4 + k) ^ 2)
-        - Real.log Real.pi)
-      = (Complex.digamma ⟨1 / 4, (0 : ℝ)⟩).re
-        - (Real.log ((15 / 4 : ℝ) ^ 2) / 2
-          + ((15 / 4 : ℝ) ^ 2) / (((15 / 4 : ℝ) ^ 2) ^ 2) / 24
-          - ∑ k ∈ Finset.range 4, (1 / 4 + k) / ((1 / 4 + k) ^ 2)) := by
-    have h1 : ((1 / 4 : ℝ) : ℂ) = ⟨1 / 4, (0 : ℝ)⟩ := by
-      apply Complex.ext <;> simp
-    rw [h1]
-    ring
-  rw [heq]
-  refine le_trans hdig' (by norm_num)
+  have h := GppRho.mem_rhoI (t := 0) (by norm_num [Set.mem_Icc])
+  have heq : GppPacketPairing.rhoBar ((0 : ℚ) : ℝ)
+      = (Complex.digamma ((1 / 4 : ℝ) : ℂ)).re - Real.log Real.pi := by
+    simp only [Rat.cast_zero]
+    unfold GppPacketPairing.rhoBar
+    have hz : GppArchimedeanFrequencySplit.zq 0 = ((1 / 4 : ℝ) : ℂ) := by
+      apply Complex.ext <;> simp [GppArchimedeanFrequencySplit.zq]
+    rw [hz]
+  rw [heq] at h
+  exact h
 
 /-- The two rational interval comparisons, in one kernel computation:
 `(logI 210).hi + 1/40 < -rhoI0.hi` and `-rhoI0.lo < (logI 2310).lo`. -/
