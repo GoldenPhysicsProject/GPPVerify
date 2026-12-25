@@ -149,12 +149,9 @@ theorem turn_mem_su3 :
     ∃ ω : ℂ, ω ^ 3 = 1 ∧ ω ≠ 1 ∧ ‖ω‖ = 1 ∧
       ∀ (h3 : ω ^ 3 = 1) (habs : ‖ω‖ = 1), (scalarSU ω h3 habs : SU 3) ≠ 1 := by
   have hquad : (⟨-1 / 2, Real.sqrt 3 / 2⟩ : ℂ) ^ 2 + ⟨-1 / 2, Real.sqrt 3 / 2⟩ + 1 = 0 := by
+    have h3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
     apply Complex.ext <;>
-      simp [pow_two, Complex.mul_re, Complex.mul_im] <;>
-      first
-        | ring
-        | linear_combination (-1 / 4 : ℝ) *
-            Real.sq_sqrt (show (0:ℝ) ≤ 3 by norm_num)
+      simp [pow_two, Complex.mul_re, Complex.mul_im] <;> linarith [h3]
   have him_pos : (0:ℝ) < Real.sqrt 3 / 2 := by positivity
   refine ⟨⟨-1 / 2, Real.sqrt 3 / 2⟩, ?_, ?_, ?_, ?_⟩
   · linear_combination (⟨-1 / 2, Real.sqrt 3 / 2⟩ - 1 : ℂ) * hquad
