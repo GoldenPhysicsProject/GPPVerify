@@ -41,7 +41,8 @@ theorem centre_growth_of_threshold {N : ℕ} {c : ℝ}
   rw [le_div_iff₀ hs]
   have hsq : Real.sqrt N * Real.sqrt N = N :=
     Real.mul_self_sqrt (by positivity)
-  nlinarith [hθ, hsq, hs]
+  rw [mul_assoc, hsq]
+  exact hθ
 
 end GppChebyshevThresholdConjectureFinite
 
