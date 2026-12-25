@@ -30,7 +30,7 @@ theorem complex_counterterm_full {σ C : ℂ} {L : ℝ} (hL : L ≠ 0)
     simp
   rw [Complex.norm_exp] at hnorm
   have hre : ((1 - 2 * σ) * L + C).re = 0 :=
-    Real.exp_eq_one_iff.mp hnorm
+    (Real.exp_eq_one_iff _).mp hnorm
   simp at hre
   field_simp
   linarith [hre, hL]
