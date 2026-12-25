@@ -76,6 +76,11 @@ lemma residue_simple_pole (c : ℂ) (z z0 : ℂ) (h : z ≠ z0) :
 
 /-- The celestial amplitude has a branch cut along the shadow line.
     Gap: requires celestial amplitude theory (not in Mathlib). -/
+-- Stub-campaign 2026-12-24: exact statement `CelestialAmplitudeHasCut A`
+-- (jump discontinuity of a candidate amplitude), satisfiability, and the
+-- theorem that a continuous candidate has no jump are in
+-- `ShadowCutDiscontinuity.lean`.  This stub remains: no physical celestial
+-- amplitude `A` is defined in the tree to prove it for.
 theorem open_celestial_amplitude_has_cut : True := trivial
 
 -- Stub `open_disc_equals_loop_integrand` retired 2026-12-17: duplicate
@@ -99,6 +104,11 @@ theorem open_celestial_amplitude_has_cut : True := trivial
 
     Proved clean: disc_formula, shadow_involution, shadow_cut_identity.
     Infrastructure gap: celestial amplitude theory, unitarity cuts. -/
+-- Stub-campaign 2026-12-24: exact statement `ShadowDiscontinuityEq A loop`,
+-- its implication of the cut claim, uniqueness of the loop integrand, and
+-- the continuous-amplitude falsifier are proved in
+-- `ShadowCutDiscontinuity.lean`.  This stub remains: neither the physical
+-- amplitude nor the loop integrand is defined in the tree.
 theorem open_shadow_discontinuity :
     -- Disc(celestial amplitude) = shadow transform jump = loop integrand
     True := trivial

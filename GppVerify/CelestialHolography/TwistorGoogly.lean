@@ -67,6 +67,14 @@ theorem schubert_dim_sum : 0 + 1 + 2 + 2 + 3 + 4 = (12 : ℕ) := by norm_num
 
 /-! ## Twistor geometry stubs retained for source traceability -/
 
+-- Stub-campaign 2026-12-24: the algebraic foundations for the four stubs
+-- below are built in `TwistorIncidenceCohomology.lean` — incidence algebra
+-- with null-separation iff twistor lines intersect, multiplicative Cech
+-- cocycles with gauge-invariant triviality on lines (Ward data), the
+-- additive Cech H¹ quotient, and O(k) homogeneity weights (ASD/SD at -4).
+-- The stubs remain: twistor space as a complex manifold, holomorphic
+-- bundles, and sheaf cohomology of ℙ³ are the machinery still to build.
+
 /-- Penrose correspondence: open/library-external here. -/
 theorem open_penrose_correspondence : True := trivial
 
@@ -88,6 +96,11 @@ theorem shadow_as_grassmannian_involution :
     ∀ (Δ : ℤ), 2 - (2 - Δ) = Δ := fun _ => by ring
 
 /-- **Open hypothesis**: the physical googly transform equals celestial shadow. -/
+-- Stub-campaign 2026-12-24: exact statement `GooglyIsShadow G` and the
+-- separation proof that helicity flip alone does not imply it are in
+-- `CelestialIdentificationProps.lean`.  This stub remains: the geometric
+-- googly transform is not constructed, and the identification is the
+-- research claim.
 theorem open_googly_is_shadow : True := trivial
 
 /-! ## Holography -/

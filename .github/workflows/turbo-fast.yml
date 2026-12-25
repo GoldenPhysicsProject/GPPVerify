@@ -20,9 +20,18 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
+<<<<<<< HEAD
       # Front: su123-from-123 (Daniel 2026-12-25)
       MODULES: >-
         GppVerify.StandardModel.SU123FromIdentityFlipTurn
+=======
+      # Front: stub-campaign-celestial-1224 (celestial/twistor stub group)
+      MODULES: >-
+        GppVerify.CelestialHolography.Link6LoopInputs
+        GppVerify.CelestialHolography.ShadowCutDiscontinuity
+        GppVerify.CelestialHolography.TwistorIncidenceCohomology
+        GppVerify.CelestialHolography.CelestialIdentificationProps
+>>>>>>> origin/turbo/stub-campaign-celestial-1224
 
     steps:
       - uses: actions/checkout@v4
