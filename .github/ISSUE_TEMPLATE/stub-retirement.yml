@@ -1,0 +1,25 @@
+name: Stub retirement proposal
+
+description: Propose proving one of the named open_... stubs
+title: "[stub] "
+labels: ["enhancement", "help wanted"]
+body:
+  - type: input
+    id: stub
+    attributes:
+      label: Stub name
+      placeholder: open_...
+    validations:
+      required: true
+  - type: textarea
+    id: statement
+    attributes:
+      label: Exact statement you intend to prove
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: Proof plan and where it sits in the tree
+    validations:
+      required: true
