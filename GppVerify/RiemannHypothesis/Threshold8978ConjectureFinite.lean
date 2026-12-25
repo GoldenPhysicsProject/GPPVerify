@@ -22,13 +22,13 @@ noncomputable section
 namespace GppThreshold8978ConjectureFinite
 
 theorem threshold_8978_of_bounds
-    (hlog : Real.log 8978 < 9.1026)
-    (hlog1 : Real.log 8979 < 9.1027)
-    (hsqrt : Real.sqrt 8978 < 94.7524) :
+    (hlog : Real.log 8978 < 9.102533)
+    (hlog1 : Real.log 8979 < 9.102645)
+    (hsqrt : Real.sqrt 8978 < 94.752309) :
     Real.log (8978 + 1) + 2 * Real.sqrt 8978 * Real.log 8978
       ≤ (Real.log 2 - 1 / 2) * 8978 := by
   have hterm : 2 * Real.sqrt 8978 * Real.log 8978
-      ≤ 2 * 94.7524 * 9.1026 := by
+      ≤ 2 * 94.752309 * 9.102533 := by
     apply mul_le_mul _ hlog.le
       (Real.log_nonneg (by norm_num)) (by positivity)
     linarith [hsqrt]
