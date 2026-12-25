@@ -20,9 +20,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: su123-from-123 (Daniel 2026-12-25)
+      # Front: google80-laneC-1225 (2026-12-25)
       MODULES: >-
-        GppVerify.StandardModel.SU123FromIdentityFlipTurn
+        GppVerify.RiemannHypothesis.Google80LaneCCluster1
 
     steps:
       - uses: actions/checkout@v4
