@@ -1,0 +1,25 @@
+{
+  "name": "GPPVerify (Lean 4)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "leanprover.lean4"
+      ],
+      "settings": {
+        "lean4.alwaysAskBeforeInstallingLeanVersions": false
+      }
+    }
+  },
+  "postCreateCommand": "curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none && export PATH=\"$HOME/.elan/bin:$PATH\" && lake exe cache get",
+  "postStartCommand": "export PATH=\"$HOME/.elan/bin:$PATH\" && lean --version",
+  "remoteUser": "vscode",
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb",
+    "storage": "32gb"
+  }
+}
