@@ -29,7 +29,6 @@ theorem concrete_separation {F S N σ : ℝ}
     S * |σ - 1 / 2| ≤ |F| := by
   rw [hS]
   convert hF using 1
-  ring
 
 end GppConcreteSeparationConjectureFinite
 
