@@ -215,6 +215,7 @@ theorem zitter_rate_closed (m c hbar : ℝ) :
   simp [GppComptonZitterBeatBridge.restBeatRate,
     GppComptonZitterBeatBridge.positiveRestPhaseRate,
     GppComptonZitterBeatBridge.negativeRestPhaseRate]
+  ring
 
 /-- Its period is `π ℏ / (m c²)` whenever the rate is nonzero. -/
 theorem zitter_period_closed {m c hbar : ℝ}
@@ -223,7 +224,6 @@ theorem zitter_period_closed {m c hbar : ℝ}
       Real.pi * hbar / (m * c ^ 2) := by
   rw [zitter_rate_closed]
   field_simp
-  ring
 
 /-- Two fold steps return the label: `h` alternation has period two at
 label level (`zitter_h_alternation` is the one-step statement). -/
@@ -383,7 +383,7 @@ theorem danielCPT_real_form (ψ : Carrier) :
   refine ⟨(2 : ℂ)⁻¹ • (ψ + danielCPT ψ),
     (2 : ℂ)⁻¹ • (-Complex.I) • (ψ - danielCPT ψ), ?_, ?_, ?_⟩
   · rw [danielCPT_smul, danielCPT_add, danielCPT_sq,
-      show (starRingEnd ℂ) (2 : ℂ)⁻¹ = (2 : ℂ)⁻¹ by simp]
+      show (starRingEnd ℂ) (2 : ℂ)⁻¹ = (2 : ℂ)⁻¹ by simp [starRingEnd_apply]]
     simp [smul_add, add_comm]
   · rw [danielCPT_smul, danielCPT_smul]
     have hsub : danielCPT (ψ - danielCPT ψ) =
@@ -393,9 +393,11 @@ theorem danielCPT_real_form (ψ : Carrier) :
         rw [danielCPT_add, danielCPT_smul, danielCPT_sq]
         simp
       simpa [sub_eq_add_neg, neg_smul, one_smul] using h
-    rw [hsub, show (starRingEnd ℂ) (2 : ℂ)⁻¹ = (2 : ℂ)⁻¹ by simp,
-      show (starRingEnd ℂ) (-Complex.I) = Complex.I by simp]
-    simp [smul_smul, mul_neg, neg_smul, mul_comm]
+    rw [hsub, show (starRingEnd ℂ) (2 : ℂ)⁻¹ = (2 : ℂ)⁻¹ by simp [starRingEnd_apply],
+      show (starRingEnd ℂ) (-Complex.I) = Complex.I by simp,
+      smul_smul, smul_smul, smul_neg, ← neg_smul]
+    congr 1
+    ring
   · ext l
     simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     field_simp
