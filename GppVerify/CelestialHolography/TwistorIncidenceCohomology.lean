@@ -1,6 +1,5 @@
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Mathlib.Data.Complex.Basic
 import Mathlib.Tactic
 
 /-!
@@ -421,8 +420,7 @@ theorem homogeneous_inv {k : ℤ} {F : Twistor → ℂ}
     Homogeneous (-k) (fun Z => (F Z)⁻¹) := by
   intro c hc Z
   show (F (c • Z.1, c • Z.2))⁻¹ = c ^ (-k) * (F Z)⁻¹
-  rw [hF c hc Z, mul_inv, ← zpow_neg]
-  ring
+  rw [hF c hc Z, mul_inv, ← zpow_neg, mul_comm]
 
 /-- **ASD weight datum, as a precise proposition**: an additive cocycle over
 a cover of twistor space, each of whose components is homogeneous of degree

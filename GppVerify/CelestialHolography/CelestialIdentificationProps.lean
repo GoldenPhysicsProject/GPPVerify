@@ -86,7 +86,7 @@ theorem celestialPartition_eq_zeta_of_restriction {ι : Type*}
     {β : ℝ} (hβ : 1 < β) :
     celestialPartition energy β = riemannZeta (β : ℂ) := by
   obtain ⟨e, he⟩ := h
-  rw [celestialPartition, e.symm.tsum_eq,
+  rw [celestialPartition, e.tsum_eq,
     ← bostConnesPartition_eq_zeta hβ, bostConnesPartition]
   apply tsum_congr
   intro n

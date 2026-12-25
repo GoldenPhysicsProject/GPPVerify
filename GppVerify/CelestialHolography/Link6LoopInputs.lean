@@ -1,6 +1,5 @@
 import GppVerify.CelestialHolography.Link6
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
 
 /-!
@@ -131,7 +130,7 @@ theorem adlerBardeen_partial_sum {corr : ℕ → ℝ}
 /-- In particular the total correction through any loop order `N ≥ 2`,
 written as one-loop plus the higher-loop tail, has vanishing tail. -/
 theorem adlerBardeen_tail_vanishes {corr : ℕ → ℝ}
-    (h : AdlerBardeenNonrenorm corr) {N : ℕ} (hN : 2 ≤ N) :
+    (h : AdlerBardeenNonrenorm corr) {N : ℕ} (_hN : 2 ≤ N) :
     ∑ n ∈ Finset.Icc 2 N, corr n = 0 := by
   apply Finset.sum_eq_zero
   intro n hn
