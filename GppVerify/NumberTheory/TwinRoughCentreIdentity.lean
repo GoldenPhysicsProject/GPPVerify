@@ -53,20 +53,18 @@ theorem rough_centre_identity (M : Finset ℕ) (a b : ℕ → ℤ)
       M.card - ∑ m ∈ M, a m - ∑ m ∈ M, b m + ∑ m ∈ M, a m * b m := by
   have hsum : ∑ m ∈ M, (1 - a m) * (1 - b m) =
       4 * (M.filter (fun m => a m = -1 ∧ b m = -1)).card := by
-    rw [Finset.sum_filter]
-    rw [Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro m hm
-    rw [indicator_eq (a m) (b m) (ha m hm) (hb m hm)]
-    by_cases h : a m = -1 ∧ b m = -1 <;> simp [h]
+    rw [Finset.sum_congr rfl (g := fun m =>
+      if a m = -1 ∧ b m = -1 then (4 : ℤ) else 0)
+      (fun m hm => indicator_eq (a m) (b m) (ha m hm) (hb m hm))]
+    rw [← Finset.sum_filter]
+    simp [Finset.sum_const, nsmul_eq_mul, mul_comm]
   have hexp : ∑ m ∈ M, (1 - a m) * (1 - b m) =
       M.card - ∑ m ∈ M, a m - ∑ m ∈ M, b m + ∑ m ∈ M, a m * b m := by
     rw [Finset.sum_congr rfl (g := fun m => 1 - a m - b m + a m * b m)
       (fun m _ => by ring)]
     rw [Finset.sum_add_distrib, Finset.sum_sub_distrib,
       Finset.sum_sub_distrib]
-    simp [Finset.sum_const, nsmul_eq_mul]
-    ring
+    simp [Finset.sum_const]
   rw [← hsum, hexp]
 
 /-- **Parity barrier, exact form:** the identity determines the twin
@@ -80,7 +78,8 @@ theorem parity_model_prediction (M : Finset ℕ) (a b : ℕ → ℤ)
     (hb : ∀ m ∈ M, b m = 1 ∨ b m = -1)
     (hSm : ∑ m ∈ M, a m = 0) (hSp : ∑ m ∈ M, b m = 0)
     (hSprod : ∑ m ∈ M, a m * b m = 0) :
-    4 * (M.filter (fun m => a m = -1 ∧ b m = -1)).card = M.card := by
+    (4 * (M.filter (fun m => a m = -1 ∧ b m = -1)).card : ℤ) =
+      M.card := by
   rw [rough_centre_identity M a b ha hb, hSm, hSp, hSprod]
   simp
 
