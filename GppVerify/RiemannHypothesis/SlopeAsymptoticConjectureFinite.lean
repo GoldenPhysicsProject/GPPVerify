@@ -29,7 +29,8 @@ theorem coefficient_eventually_pos {N : ℝ} (hN : Real.exp 2 < N) :
     0 < Real.log N - 2 := by
   have h : Real.log (Real.exp 2) < Real.log N :=
     Real.log_lt_log (Real.exp_pos 2) hN
-  rwa [Real.log_exp] at h
+  rw [Real.log_exp] at h
+  linarith [h]
 
 end GppSlopeAsymptoticConjectureFinite
 
