@@ -219,7 +219,7 @@ theorem zitter_rate_closed (m c hbar : ℝ) :
 
 /-- Its period is `π ℏ / (m c²)` whenever the rate is nonzero. -/
 theorem zitter_period_closed {m c hbar : ℝ}
-    (h : 2 * m * c ^ 2 / hbar ≠ 0) :
+    (_h : 2 * m * c ^ 2 / hbar ≠ 0) :
     2 * Real.pi / GppComptonZitterBeatBridge.restBeatRate m c hbar =
       Real.pi * hbar / (m * c ^ 2) := by
   rw [zitter_rate_closed]
