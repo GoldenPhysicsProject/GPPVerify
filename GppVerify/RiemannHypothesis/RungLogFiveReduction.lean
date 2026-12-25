@@ -130,7 +130,9 @@ theorem primeSide_autocorr_eq_five {g : ℝ → ℝ}
       simp only [Pi.add_apply]
       unfold primeCosFive rungOnePrimeCos
       ring
-    rw [e, integral_add ((i2.const_mul _).add (i3.const_mul _))
+    rw [e]
+    simp only [Pi.add_apply]
+    rw [integral_add ((i2.const_mul _).add (i3.const_mul _))
         (i4.const_mul _),
       integral_add (i2.const_mul _) (i3.const_mul _),
       integral_const_mul, integral_const_mul, integral_const_mul]

@@ -30,7 +30,7 @@ theorem additive_rat_linear {C : ℝ → ℝ}
     have h := hadd 0 0
     simp at h
     linarith [h]
-  let φ : ℝ →+ ℝ := ⟨C, h0, hadd⟩
+  let φ : ℝ →+ ℝ := { toFun := C, map_zero' := h0, map_add' := hadd }
   have h := map_rat_smul φ q (1 : ℝ)
   simp [φ] at h
   rw [h]
