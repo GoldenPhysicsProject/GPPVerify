@@ -100,7 +100,7 @@ theorem lovelock_coeff_unique
       linarith [h2]
     have key : (b' - b) * (G i₁ j₁ * g i₂ j₂ - G i₂ j₂ * g i₁ j₁)
         = 0 := by
-      linear_combination -(G i₂ j₂) * e1 + (G i₁ j₁) * e2
+      linear_combination (G i₂ j₂) * e1 - (G i₁ j₁) * e2
     rcases mul_eq_zero.mp key with hz | hz
     · exact absurd hz hdb
     · exact hz

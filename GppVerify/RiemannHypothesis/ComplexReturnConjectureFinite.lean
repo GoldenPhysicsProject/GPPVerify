@@ -29,11 +29,11 @@ theorem complex_return_centre {σ : ℂ} {L : ℝ} (hL : L ≠ 0)
     simp
   rw [Complex.norm_exp] at hnorm
   have hre : ((1 - 2 * σ) * L).re = 0 := by
-    have h1 := Real.exp_eq_one_iff.mp hnorm
-    exact h1
+    have h1 : Real.exp (((1 - 2 * σ) * L).re) = Real.exp 0 := by
+      rw [Real.exp_zero]; exact hnorm
+    exact Real.exp_injective h1
   simp at hre
-  have : (1 - 2 * σ.re) * L = 0 := by linarith [hre]
-  rcases mul_eq_zero.mp this with h1 | h1
+  rcases hre with h1 | h1
   · linarith [h1]
   · exact absurd h1 hL
 
@@ -41,7 +41,9 @@ theorem phase_alone_not_centre :
     ∃ σ : ℂ, σ.re ≠ 1 / 2 ∧
       (Complex.exp ((1 - 2 * σ) * 1)).im = 0 := by
   refine ⟨0, by simp, ?_⟩
-  simp [Complex.exp_ofReal_re, Complex.exp_ofReal_im]
+  have hexp : Complex.exp (1 : ℂ) = ((Real.exp 1 : ℝ) : ℂ) := by
+    rw [Complex.ofReal_exp]; norm_num
+  simp [hexp]
 
 end GppComplexReturnConjectureFinite
 
