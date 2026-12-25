@@ -32,15 +32,17 @@ theorem primeCoeff_seven_maximal
     primeCoeff p ≤ primeCoeff 7 := by
   have hp2 : 2 ≤ p := hp.two_le
   by_cases hple : p ≤ 7
-  · interval_cases p <;> norm_num at hp ⊢
+  · interval_cases p <;> norm_num at hp
     · exact le_of_lt (lt_trans primeCoeff_two_lt_three
         (lt_trans primeCoeff_three_lt_five primeCoeff_five_lt_seven))
     · exact le_of_lt (lt_trans primeCoeff_three_lt_five
         primeCoeff_five_lt_seven)
     · exact le_of_lt primeCoeff_five_lt_seven
+    · exact le_refl _
   · have hp11 : 11 ≤ p := by
-      have h := hp.two_le
-      omega
+      by_contra hlt
+      push_neg at hlt
+      interval_cases p <;> norm_num at hp
     have hexp : Real.exp 2 < 11 := by
       have h1 : Real.exp 2 = Real.exp 1 ^ 2 := by
         rw [← Real.exp_nat_mul]

@@ -131,9 +131,13 @@ theorem primeSide_autocorr_eq_five {g : ℝ → ℝ}
       unfold primeCosFive rungOnePrimeCos
       ring
     rw [e]
-    have step1 := integral_add' ((i2.const_mul _).add (i3.const_mul _))
-      (i4.const_mul _)
-    have step2 := integral_add' (i2.const_mul _) (i3.const_mul _)
+    have step1 := integral_add'
+      ((i2.const_mul (2 * Real.log 2 / Real.sqrt 2)).add
+        (i3.const_mul (2 * Real.log 3 / Real.sqrt 3)))
+      (i4.const_mul (Real.log 2))
+    have step2 := integral_add'
+      (i2.const_mul (2 * Real.log 2 / Real.sqrt 2))
+      (i3.const_mul (2 * Real.log 3 / Real.sqrt 3))
     exact step1.trans (by
       rw [step2, integral_const_mul, integral_const_mul,
         integral_const_mul])
