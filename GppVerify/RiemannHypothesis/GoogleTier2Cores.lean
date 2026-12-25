@@ -78,7 +78,8 @@ theorem gram_trace_eq_sum_normSq (A : Matrix m n ℂ) :
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Matrix.mul_apply]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [Matrix.conjTranspose_apply, ← Complex.normSq_eq_conj_mul_self]
+  rw [Matrix.conjTranspose_apply]
+  exact Complex.normSq_eq_conj_mul_self.symm
 
 /-- **Finite Gram matrix is PSD with nonnegative trace.** `Aᴴ * A` is positive
 semidefinite and its trace is a nonnegative real. Finite scope only: no
@@ -154,8 +155,7 @@ theorem cross_term_bound {ι : Type*} (s : Finset ι) (x y : ι → ℝ) :
     intro i _
     have h := sq_nonneg (|x i| - |y i|)
     have habs : |2 * (x i * y i)| = 2 * |x i| * |y i| := by
-      rw [abs_mul, abs_mul]
-      norm_num
+      simp only [abs_mul, abs_two]
       ring
     rw [habs]
     nlinarith [sq_abs (x i), sq_abs (y i)]
