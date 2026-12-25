@@ -154,7 +154,7 @@ theorem turn_mem_su3 :
       first
         | ring
         | linear_combination (-1 / 4 : ℝ) *
-            Real.mul_self_sqrt (show (0:ℝ) ≤ 3 by norm_num)
+            Real.sq_sqrt (show (0:ℝ) ≤ 3 by norm_num)
   have him_pos : (0:ℝ) < Real.sqrt 3 / 2 := by positivity
   refine ⟨⟨-1 / 2, Real.sqrt 3 / 2⟩, ?_, ?_, ?_, ?_⟩
   · linear_combination (⟨-1 / 2, Real.sqrt 3 / 2⟩ - 1 : ℂ) * hquad
@@ -195,7 +195,7 @@ theorem su2_form (A : SU 2) :
   have h11 := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 1 1) heq
   rw [Matrix.adjugate_fin_two] at h10 h11
   simp [Matrix.star_apply] at h10 h11
-  refine ⟨by linear_combination -h10, ?_⟩
+  refine ⟨by linear_combination h10, ?_⟩
   have := congrArg (starRingEnd ℂ) h11
   simpa using this
 
@@ -360,8 +360,6 @@ def tracelessHermitian (n : ℕ) : Submodule ℝ (Matrix (Fin n) (Fin n) ℂ) wh
     constructor
     · have h := hA.smul (k := (r : ℂ)) (by simp [IsSelfAdjoint, Complex.conj_ofReal])
       convert h using 1
-      ext i j
-      simp [Matrix.smul_apply, Complex.real_smul]
     · rw [Matrix.trace_smul, htA, smul_zero]
 
 /-- OPEN (formalization): the generator space has real dimension
