@@ -29,7 +29,7 @@ theorem log_factor_beats {N K : ℝ} (hN : Real.exp 1 ≤ N)
     (hK : 0 ≤ K) :
     K * Real.sqrt N ≤ K * Real.sqrt N * Real.log N := by
   have hlog : 1 ≤ Real.log N := by
-    rw [Real.le_log_iff_exp_le (by positivity)]
+    rw [Real.le_log_iff_exp_le (lt_of_lt_of_le (Real.exp_pos 1) hN)]
     exact hN
   have hs : 0 ≤ K * Real.sqrt N :=
     mul_nonneg hK (Real.sqrt_nonneg N)
