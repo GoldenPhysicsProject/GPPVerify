@@ -1,0 +1,41 @@
+{
+  "title": "GPPVerify: Lean 4 formalization of shadow holography, Which Way Is Forward, and the holographic layers (Golden Physics Project)",
+  "upload_type": "software",
+  "description": "A Lean 4 + Mathlib library of kernel-checked theorems formalizing the Golden Physics Project: shadow holography with s = \u0394 in the d = 1 celestial theory under the d = 2 celestial sphere, Which Way Is Forward with its three-label parity structure, and the holographic layers between them. Every merge to main is gated on the full root lake build; the only axioms in the tree are Lean's three standard ones. The named open work is listed as open_ stubs in the README ledger.",
+  "creators": [
+    {
+      "name": "Toupin, Daniel",
+      "orcid": "0009-0003-7682-9579"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formalization",
+    "Riemann hypothesis",
+    "celestial holography",
+    "shadow transform",
+    "Which Way Is Forward",
+    "parity",
+    "CPT",
+    "holography"
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24673943",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.24673853",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.25560227",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}
