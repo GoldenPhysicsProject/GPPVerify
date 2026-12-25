@@ -37,11 +37,11 @@ theorem cutoffSum_ge_theta_div_sqrt (N : ℕ) :
   have hsqrt : Real.sqrt p ≤ Real.sqrt N := Real.sqrt_le_sqrt hpN
   have hrpow : (p : ℝ) ^ (-(1 / 2) : ℝ) = 1 / Real.sqrt p := by
     rw [Real.rpow_neg (by positivity : (0 : ℝ) ≤ p),
-      ← Real.sqrt_eq_rpow]
+      ← Real.sqrt_eq_rpow, one_div]
   rw [hrpow]
   by_cases hp0 : p = 0
   · subst hp0
-    simp at hp
+    norm_num at hp
   have hsp : 0 < Real.sqrt p :=
     Real.sqrt_pos.mpr (by exact_mod_cast hp.2.pos)
   have hsN : 0 < Real.sqrt N :=
