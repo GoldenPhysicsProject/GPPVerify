@@ -25,6 +25,8 @@ Three entry points, each a single file:
 2. [`GppVerify/StandardModel/HalfFlipProposition.lean`](GppVerify/StandardModel/HalfFlipProposition.lean) — the half-flip: shadow reversal of celestial spin, paired-transpose trace invariance, and no-enactment, each axiom-audited in-file.
 3. The open-stub ledger below — every result the library does **not** yet have, named.
 
+Grouped stub issues: [#903 celestial / twistor](https://github.com/GoldenPhysicsProject/GPPVerify/issues/903) · [#904 gravity / quantum foundations](https://github.com/GoldenPhysicsProject/GPPVerify/issues/904) · [#905 number theory](https://github.com/GoldenPhysicsProject/GPPVerify/issues/905) · [#906 RH / spectral](https://github.com/GoldenPhysicsProject/GPPVerify/issues/906). Questions and discussion: [Discussions](https://github.com/GoldenPhysicsProject/GPPVerify/discussions). Try it in the browser: open this repo in a Codespace — the [devcontainer](.devcontainer/devcontainer.json) installs Lean and fetches the Mathlib cache.
+
 ### The 52 open stubs, grouped
 
 A stub is `theorem open_… : True := trivial`: it asserts nothing, carries a doc
