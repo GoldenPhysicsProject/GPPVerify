@@ -215,7 +215,6 @@ theorem zitter_rate_closed (m c hbar : ℝ) :
   simp [GppComptonZitterBeatBridge.restBeatRate,
     GppComptonZitterBeatBridge.positiveRestPhaseRate,
     GppComptonZitterBeatBridge.negativeRestPhaseRate]
-  ring
 
 /-- Its period is `π ℏ / (m c²)` whenever the rate is nonzero. -/
 theorem zitter_period_closed {m c hbar : ℝ}
@@ -259,8 +258,8 @@ def incidenceFibreOverGr (K : GppGrassmannianGr24.Gr24) :
     {p : Incidence // incidenceToGr p = K} ≃ {v // v ∈ K.1} where
   toFun p := ⟨p.1.1.1, by
     have h := p.1.2
-    rw [incidenceToGr] at p
-    simpa [p.2] using h⟩
+    rw [show p.1.1.2 = K from p.2] at h
+    exact h⟩
   invFun v := ⟨⟨(v.1, K), v.2⟩, rfl⟩
   left_inv p := by
     apply Subtype.ext
@@ -275,8 +274,8 @@ def incidenceFibreOverTwistor (v : GppGrassmannianGr24.Ambient) :
       {K : GppGrassmannianGr24.Gr24 // v ∈ K.1} where
   toFun p := ⟨p.1.1.2, by
     have h := p.1.2
-    rw [incidenceToTwistor] at p
-    simpa [p.2] using h⟩
+    rw [show p.1.1.1 = v from p.2] at h
+    exact h⟩
   invFun K := ⟨⟨(v, K.1), K.2⟩, rfl⟩
   left_inv p := by
     apply Subtype.ext
@@ -316,14 +315,14 @@ def negP6 (p : GppGrassmannianGooglyDecomposition.P6) :
 
 open GppGrassmannianGooglyDecomposition in
 /-- Self-dual part `(p + *p) / 2`. -/
-def sdPart (p : GppGrassmannianGooglyDecomposition.P6) :
+noncomputable def sdPart (p : GppGrassmannianGooglyDecomposition.P6) :
     GppGrassmannianGooglyDecomposition.P6 :=
   ⟨(p.p01 + p.p23) / 2, (p.p02 - p.p13) / 2, (p.p03 + p.p12) / 2,
    (p.p12 + p.p03) / 2, (p.p13 - p.p02) / 2, (p.p23 + p.p01) / 2⟩
 
 open GppGrassmannianGooglyDecomposition in
 /-- Anti-self-dual part `(p - *p) / 2`. -/
-def asdPart (p : GppGrassmannianGooglyDecomposition.P6) :
+noncomputable def asdPart (p : GppGrassmannianGooglyDecomposition.P6) :
     GppGrassmannianGooglyDecomposition.P6 :=
   ⟨(p.p01 - p.p23) / 2, (p.p02 + p.p13) / 2, (p.p03 - p.p12) / 2,
    (p.p12 - p.p03) / 2, (p.p13 + p.p02) / 2, (p.p23 - p.p01) / 2⟩
@@ -383,8 +382,9 @@ theorem danielCPT_real_form (ψ : Carrier) :
       ψ = a + Complex.I • b := by
   refine ⟨(2 : ℂ)⁻¹ • (ψ + danielCPT ψ),
     (2 : ℂ)⁻¹ • (-Complex.I) • (ψ - danielCPT ψ), ?_, ?_, ?_⟩
-  · rw [danielCPT_smul, danielCPT_add, danielCPT_sq]
-    simp [add_comm]
+  · rw [danielCPT_smul, danielCPT_add, danielCPT_sq,
+      show (starRingEnd ℂ) (2 : ℂ)⁻¹ = (2 : ℂ)⁻¹ by simp]
+    simp [smul_add, add_comm]
   · rw [danielCPT_smul, danielCPT_smul]
     have hsub : danielCPT (ψ - danielCPT ψ) =
         -(ψ - danielCPT ψ) := by
@@ -393,14 +393,13 @@ theorem danielCPT_real_form (ψ : Carrier) :
         rw [danielCPT_add, danielCPT_smul, danielCPT_sq]
         simp
       simpa [sub_eq_add_neg, neg_smul, one_smul] using h
-    rw [hsub]
-    simp [smul_smul]
-    rw [show (starRingEnd ℂ) (2 : ℂ)⁻¹ = (2 : ℂ)⁻¹ by simp,
+    rw [hsub, show (starRingEnd ℂ) (2 : ℂ)⁻¹ = (2 : ℂ)⁻¹ by simp,
       show (starRingEnd ℂ) (-Complex.I) = Complex.I by simp]
-    simp [smul_smul, mul_neg, neg_smul]
+    simp [smul_smul, mul_neg, neg_smul, mul_comm]
   · ext l
     simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     field_simp
+    rw [Complex.I_sq]
     ring
 
 /-- The CPT-fixed set is nonzero: the constant state is fixed. -/
@@ -512,16 +511,16 @@ theorem sky_polarization_sign_gauge_invariant
     GppPolarizationGaugeCocycle.quarterTurn_not_gaugeTransition he,
     GppPolarizationSelectorNoGo.no_canonical_polarization_selector⟩
   rw [hqt, skyForm_gauge_scaling, skyForm_quarterTurn_self]
-  apply mul_pos (pow_pos (abs_pos.mpr hc) 2 |>.trans_eq (sq_abs c).symm)
+  apply mul_pos (pow_pos (abs_pos.mpr hc) 2 |>.trans_eq (sq_abs c))
   have hne : e 0 ≠ 0 ∨ e 1 ≠ 0 := by
     by_contra h
     push_neg at h
     exact he (funext fun i => by fin_cases i <;> simp [h.1, h.2])
   rcases hne with h0 | h1
   · exact add_pos_of_pos_of_nonneg (pow_pos (abs_pos.mpr h0) 2 |>.trans_eq
-      (sq_abs _).symm) (sq_nonneg _)
+      (sq_abs _)) (sq_nonneg _)
   · exact add_pos_of_nonneg_of_pos (sq_nonneg _)
-      (pow_pos (abs_pos.mpr h1) 2 |>.trans_eq (sq_abs _).symm)
+      (pow_pos (abs_pos.mpr h1) 2 |>.trans_eq (sq_abs _))
 
 end GppGoogleCluster4
 
