@@ -268,6 +268,11 @@ theorem null_cone_quadric (t x y z : ℝ) :
 
 /-- Bost–Connes system is the restriction of the celestial Hilbert space
     to the prime sublattice; Z_BC(β) = ζ(β). -/
+-- Stub-campaign 2026-12-24: `Z_BC(β) = ζ(β)` for `β > 1` is proved and the
+-- celestial restriction is stated exactly as `CelestialPrimeRestriction`
+-- (eigenbasis with `log n` energies), with the conditional partition-sum
+-- closure, in `CelestialIdentificationProps.lean`.  This stub remains: the
+-- celestial Hilbert space and its eigenbasis are not constructed.
 theorem open_bost_connes_celestial_restriction : True := trivial
 
 end GppHolographicChain
