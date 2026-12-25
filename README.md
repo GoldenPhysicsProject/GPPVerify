@@ -2,7 +2,7 @@
 
 [![Build](https://github.com/GoldenPhysicsProject/GPPVerify/actions/workflows/build.yml/badge.svg)](https://github.com/GoldenPhysicsProject/GPPVerify/actions/workflows/build.yml) [![Blueprint](https://github.com/GoldenPhysicsProject/GPPVerify/actions/workflows/blueprint.yml/badge.svg)](https://github.com/GoldenPhysicsProject/GPPVerify/actions/workflows/blueprint.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![Site](https://img.shields.io/badge/site-lean.goldenphysics.org-gold.svg)](https://lean.goldenphysics.org)
 
-The Golden Physics Project's Lean 4 + Mathlib library: **1,924 modules, 15,263
+The Golden Physics Project's Lean 4 + Mathlib library: **1,945 modules, 15,596
 kernel-checked theorems, 0 sorries, 0 custom axioms.** Every merge to `main` is gated
 on the full `lake build`; the only axioms in the tree are Lean's three standard ones
 (propext, Classical.choice, Quot.sound).
@@ -14,7 +14,7 @@ Contributions, corrections, and independent audits are welcome: see [CONTRIBUTIN
 | | |
 |---|---|
 | Toolchain | Lean `v4.35.0` (`lean-toolchain`) + Mathlib (pinned in `lakefile.toml`) |
-| Scale | 1,924 modules · 15,263 kernel-checked theorems · 0 sorries · 0 custom axioms · 52 named `open_…` stubs |
+| Scale | 1,945 modules · 15,596 kernel-checked theorems · 0 sorries · 0 custom axioms · 31 named `open_…` stubs |
 | Verify | `lake exe cache get && lake build`, then `lake env lean scripts/check_axioms.lean` (`#print axioms` on the flagship theorems) |
 | Counts | `python3 scripts/sync_published_counts.py` recomputes every published count from the tree and fails on drift |
 | Site | https://lean.goldenphysics.org — plain-language overview, live counts, blueprint |
@@ -27,7 +27,7 @@ Three entry points, each a single file:
 
 Grouped stub issues: [#903 celestial / twistor](https://github.com/GoldenPhysicsProject/GPPVerify/issues/903) · [#904 gravity / quantum foundations](https://github.com/GoldenPhysicsProject/GPPVerify/issues/904) · [#905 number theory](https://github.com/GoldenPhysicsProject/GPPVerify/issues/905) · [#906 RH / spectral](https://github.com/GoldenPhysicsProject/GPPVerify/issues/906). Questions and discussion: [Discussions](https://github.com/GoldenPhysicsProject/GPPVerify/discussions). Try it in the browser: open this repo in a Codespace — the [devcontainer](.devcontainer/devcontainer.json) installs Lean and fetches the Mathlib cache.
 
-### The 52 open stubs, grouped
+### The 31 open stubs, grouped
 
 A stub is `theorem open_… : True := trivial`: it asserts nothing, carries a doc
 comment naming the exact mathematics that will fill it, and is retired by proving
@@ -37,9 +37,9 @@ ledger grouped by where the work sits.
 | Area | Stubs |
 |---|---|
 | Celestial / twistor | `open_bost_connes_celestial_restriction`, `open_capper_duff_one_loop`, `open_adler_bardeen_nonrenorm`, `open_celestial_amplitude_has_cut`, `open_shadow_discontinuity`, `open_penrose_correspondence`, `open_penrose_ward_transform`, `open_asd_cohomology`, `open_sd_cohomology`, `open_googly_is_shadow` |
-| Gravity / quantum foundations | `open_lovelock_theorem`, `open_einstein_uniqueness_from_shadow`, `open_gleason_uniqueness`, `open_wightman_w1`–`open_wightman_w6`, `open_os_reconstruction`, `open_cpt_theorem`, `open_spin_statistics`, `open_yang_mills_mass_gap`, `open_yang_mills_existence` |
-| Number theory | `open_bsd_rank_formula_gap`, `open_parity_conjecture_gap`, `open_thm_logconcave`, `open_thm_spectral_moment_inversion`, `open_cor_s2_xi_derivative`, `open_cor_li_criterion` |
-| RH / spectral | `open_K_trace_class`, `open_peter_weyl_K1`, `open_plancherel_K1`, `open_spectrum_discrete_K1`, `open_adelic_l2_regularization`, `open_sarith_inner`, `open_flux_eq_bdry_orbit_trace`, `open_bt_sigma`, `open_c1_full_trace_space`, `open_flux_bound`, `open_flux_bound_iff_arp`, `open_flux_bound_finite_seed`, `open_zeta_logderiv_majorant`, `open_flux_bound_finite_class`, `open_families_in_class`, `open_flux_bound_finite_instances`, `open_graviton_zero_identification`, `open_l2_constraint`, `open_xi_zero_is_normalizable_1d_state`, `open_archimedean_phase_synchronization`, `open_arithmetic_ward_identity`, `open_penrose_antipodal_from_hodge` |
+| Gravity / quantum foundations | `open_einstein_uniqueness_from_shadow`, `open_yang_mills_mass_gap`, `open_yang_mills_existence` |
+| Number theory | `open_bsd_rank_formula_gap`, `open_parity_conjecture_gap` |
+| RH / spectral | `open_K_trace_class`, `open_peter_weyl_K1`, `open_plancherel_K1`, `open_spectrum_discrete_K1`, `open_adelic_l2_regularization`, `open_flux_eq_bdry_orbit_trace`, `open_bt_sigma`, `open_c1_full_trace_space`, `open_flux_bound`, `open_archimedean_phase_synchronization`, `open_arithmetic_ward_identity`, `open_penrose_antipodal_from_hodge`, `open_graviton_zero_identification`, `open_l2_constraint`, `open_xi_zero_is_normalizable_1d_state`, `open_window_disjoint_shift` |
 
 The library formalizes **shadow holography**: one involution, the shadow Δ ↦ d − Δ,
 whose fixed line at d = 1 is Re s = ½. Built whole in the tree is the d = 1 celestial
@@ -129,7 +129,7 @@ specific, named step, and both are recorded here.
 
 ## What is here
 
-The library holds 1,924 Lean modules. Each major directory carries its own
+The library holds 1,945 Lean modules. Each major directory carries its own
 README with the map of that layer; this section is the index of them.
 
 - **The dictionary itself.** Shadow/functional-equation identification, dilation-unitarity
@@ -299,18 +299,18 @@ Blueprint: `pip install leanblueprint && cd blueprint && leanblueprint build`. T
 
 | Directory | Files | Contents |
 |---|---|---|
-| `GppVerify/RiemannHypothesis/` | 1,190 | [the RH programme](GppVerify/RiemannHypothesis/README.md): functional equation, Tate layer, explicit formula, Weil positivity reductions, certificates |
-| `GppVerify/CelestialHolography/` | 348 | [the celestial side](GppVerify/CelestialHolography/README.md): shadow transform, principal series, Penrose and ambitwistor geometry |
-| `GppVerify/StandardModel/` | 148 | [the Standard Model sector](GppVerify/StandardModel/README.md): CPT and orientation, charge, Pati–Salam |
-| `GppVerify/QuantumGravity/` | 53 | [quantum gravity](GppVerify/QuantumGravity/README.md): causal diamonds, equator thermodynamics, Fisher geometry |
+| `GppVerify/RiemannHypothesis/` | 1,195 | [the RH programme](GppVerify/RiemannHypothesis/README.md): functional equation, Tate layer, explicit formula, Weil positivity reductions, certificates |
+| `GppVerify/CelestialHolography/` | 355 | [the celestial side](GppVerify/CelestialHolography/README.md): shadow transform, principal series, Penrose and ambitwistor geometry |
+| `GppVerify/StandardModel/` | 149 | [the Standard Model sector](GppVerify/StandardModel/README.md): CPT and orientation, charge, Pati–Salam |
+| `GppVerify/QuantumGravity/` | 57 | [quantum gravity](GppVerify/QuantumGravity/README.md): causal diamonds, equator thermodynamics, Fisher geometry |
 | `GppVerify/NoGo/` | 26 | no-go theorems: routes closed, with the failing step located |
-| `GppVerify/GeneralRelativity/` | 20 | causal diamonds and boundary charges in GR form |
-| `GppVerify/NumberTheory/` | 25 | zeta values, Euler sums, BSD point counts, shadow Euler identities |
+| `GppVerify/GeneralRelativity/` | 21 | causal diamonds and boundary charges in GR form |
+| `GppVerify/NumberTheory/` | 27 | zeta values, Euler sums, BSD point counts, shadow Euler identities |
 | `GppVerify/ThreadWeilParity/` | 16 | the Weil parity thread |
 | `GppVerify/Upstream/` | 35 | [Mathlib staging](GppVerify/Upstream/README.md) |
 | `GppVerify/Analysis/` | 11 | Landau and Pringsheim theory for Dirichlet series |
 | `GppVerify/Cosmology/` | 5 | cosmological sectors |
-| `GppVerify/QuantumInformation/` | 4 | quantum information sectors |
+| `GppVerify/QuantumInformation/` | 5 | quantum information sectors |
 | `GppVerify/QuantumFieldTheory/` | 12 | QFT sectors |
 | `GppVerify/ThreadS/`, `ThreadHT/`, `ThreadWeilSemibound/` | 2 | self-contained research threads |
 | `GppVerify/Certificates/`, `StringTheory/`, `YangMills/` | 19 | single-file sectors |

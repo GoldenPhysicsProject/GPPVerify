@@ -20,9 +20,16 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: google-tier1-cores (2026-12-25)
+      # Front: google80 landing2 C F nextkills (2026-12-25)
       MODULES: >-
-        GppVerify.RiemannHypothesis.GoogleTier1Cores
+        GppVerify.RiemannHypothesis.Google80LaneCCluster1
+        GppVerify.StandardModel.GoogleCluster4TwistorSM
+        GppVerify.RiemannHypothesis.FiniteAbelianCharacterCompleteness
+        GppVerify.QuantumInformation.GleasonHardDirectionCore
+        GppVerify.CelestialHolography.SheafWardP3Core
+        GppVerify.CelestialHolography.CelestialAmplitudeCutCore
+        GppVerify.NumberTheory.BakerLinearFormsLogsCore
+        GppVerify.RiemannHypothesis.HankelLiFiniteCore
 
     steps:
       - uses: actions/checkout@v4

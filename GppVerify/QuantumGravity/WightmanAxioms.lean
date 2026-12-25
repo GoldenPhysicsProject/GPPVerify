@@ -15,9 +15,15 @@ The framework derives each of the 6 Wightman axioms from three inputs:
 3. Peter-Weyl decomposition of L²(Gr(2,4))
 
 The framework's claim is that no physical postulate enters. Here only the
-arithmetic geometry checks are proved; the Wightman/QFT statements remain labelled
-`open_` stubs until the homogeneous-space, twistor, spectral and operator
-infrastructure exists.
+arithmetic geometry checks are proved.  The nine `True` stubs that stood
+here (`open_wightman_w1`–`w6`, `open_os_reconstruction`, `open_cpt_theorem`,
+`open_spin_statistics`) were replaced 2026-12-24 by precise definitions in
+`QuantumGravity/WightmanDefinitions.lean` (`GppWightman.W1`–`W6`,
+`WightmanAxioms`, `OSAxioms`, `OSReconstructionStatement`, `CPTStatement`,
+`SpinStatisticsStatement`) with proved consequences of each axiom.  None of
+that proves the derivation from `Gr(2,4)`: that remains the core
+identification claim, and it needs the homogeneous-space, twistor, spectral
+and operator infrastructure named below.
 
 ## Provable arithmetic facts (proved below)
 - Gr(2,4) = SU(4)/S(U(2)×U(2)) has complex dimension 4
@@ -73,80 +79,65 @@ theorem dim_sun (n : ℕ) (hn : 1 ≤ n) : n^2 - 1 + 1 = n^2 := by
 /-- The instance the file actually uses: dim(SU(4)) = 15. -/
 theorem dim_su_four : 4^2 - 1 = (15 : ℕ) := by norm_num
 
-/-! ## Wightman axioms as Lean axioms -/
+/-! ## Wightman axioms: precise definitions live in WightmanDefinitions.lean
 
-/-- W1: Hilbert space from L²(Gr(2,4), dμ_Gr) with vacuum Ω = vol^{-1/2}
-    SOURCE: wightman_paper.tex, thm:w1
-    PROOF: Haar existence + compactness of Gr(2,4) + Peter-Weyl trivial rep appears once.
--/
-theorem open_wightman_w1 : True := trivial
+The stubs `open_wightman_w1` … `open_wightman_w6` that stood here were
+replaced 2026-12-24 by `GppWightman.W1` … `GppWightman.W6` and the bundle
+`GppWightman.WightmanAxioms` (QuantumGravity/WightmanDefinitions.lean),
+with proved consequences (W2 vacuum-expectation invariance, W3 nonnegative
+energy/causality, W4 pointwise commutation, W5 closed-span membership,
+W6 vanishing under a zero seminorm).  The axioms as *definitions* are now
+written; what is the named target, for any theory, is that they hold — and in
+particular the source paper's derivation of each from `Gr(2,4)` geometry
+(wightman_paper.tex, thm:w1–thm:w6) is the named target:
 
-/-- W2: Poincaré covariance from P ↪ SU(2,2) acting through the conformal/twistor
-    construction on (a real form of) Gr(2,4)
-    SOURCE: wightman_paper.tex, thm:w2
-    PROOF: Penrose transform intertwines SU(2,2) action with conformal action on fields.
-    LIBRARY GAP (known mathematics, absent from Mathlib): Penrose transform / twistor spaces not in Mathlib. -/
-theorem open_wightman_w2 : True := trivial
+- W1 (Hilbert space `L²(Gr(2,4), dμ_Haar)`, vacuum `Ω = vol^{-1/2}`):
+  needs Haar measure on the homogeneous space and Peter–Weyl (trivial
+  representation once), neither in Mathlib for `SU(4)/S(U(2)×U(2))`.
+- W2 (Poincaré covariance via `P ↪ SU(2,2)` and the Penrose transform;
+  `SU(2,2)` and `SU(4)` are different real forms, not nested): needs the
+  Penrose transform / twistor spaces, absent from Mathlib.
+- W3 (spectrum condition from forward-tube analyticity): needs complex
+  geometry of twistor space, absent from Mathlib.
+- W4 (locality from twistor non-incidence for spacelike-separated points):
+  needs twistor geometry and sheaf cohomology, absent from Mathlib.
+- W5 (cyclicity from Peter–Weyl irreducibility + Penrose surjectivity):
+  needs Peter–Weyl on the homogeneous space and operator algebra.
+- W6 (temperedness from elliptic regularity on compact `Gr(2,4)`):
+  needs the spectral/polynomial bounds feeding the `W6` seminorm estimate.
 
-/-- W3: Spectrum condition from forward-tube analyticity of Penrose transform
-    SOURCE: wightman_paper.tex, thm:w3
-    PROOF: PT_+ maps to forward tube; Mellin integration over ω>0 forces spec ⊂ V̄_+.
-    LIBRARY GAP (known mathematics, absent from Mathlib): Complex geometry of twistor space not in Mathlib. -/
-theorem open_wightman_w3 : True := trivial
-
-/-- W4: Locality from twistor non-incidence for spacelike-separated x,y
-    SOURCE: wightman_paper.tex, thm:w4
-    PROOF: x,y spacelike ↔ L_x ∩ L_y = ∅ ↔ Penrose propagator holomorphic ↔
-           commutator = contour integral of holomorphic function = 0.
-    LIBRARY GAP (known mathematics, absent from Mathlib): Twistor geometry + sheaf cohomology not in Mathlib. -/
-theorem open_wightman_w4 : True := trivial
-
-/-- W5: Cyclicity of vacuum from Peter-Weyl irreducibility + Penrose surjectivity
-    SOURCE: wightman_paper.tex, thm:w5
-    PROOF: Field operators connect trivial sector to all PW sectors; Schur's lemma closes.
-    LIBRARY GAP (known mathematics, absent from Mathlib): Peter-Weyl on SU(4)/S(U(2)×U(2)) + operator algebra not in Mathlib. -/
-theorem open_wightman_w5 : True := trivial
-
-/-- W6: Temperedness from elliptic regularity on compact Gr(2,4)
-    SOURCE: wightman_paper.tex, thm:w6
-    PROOF: Spectrum condition + polynomial bounds from PW + elliptic regularity → tempered.
--/
-theorem open_wightman_w6 : True := trivial
-
--- Stub `open_wightman_all_six` retired 2026-12-17: duplicate registration
--- of W1-W6 above.
-
-/-! ## Connection to Riemann Hypothesis -/
+Stub `open_wightman_all_six` retired 2026-12-17: duplicate registration
+of W1-W6 above. -/
 
 -- Stub `open_haar_selfduality_unifies_rh_and_wightman` retired 2026-12-17:
 -- speculative unification; functional-equation symmetry alone is not RH,
 -- and W1-W6 carry their own named obligations above.
 
-/-- OS reconstruction: Wightman ← Osterwalder-Schrader axioms -/
-theorem open_os_reconstruction : True := trivial
+-- OS reconstruction: stub `open_os_reconstruction` replaced 2026-12-24 by
+-- `GppWightman.OSReconstructionStatement` (WightmanDefinitions.lean), with
+-- `OSAxioms`/`ReflectionPositive` defined and diagonal nonnegativity proved.
+-- The reconstruction theorem itself (Osterwalder–Schrader 1973/75) is a
+-- known theorem to formalize, the named target here.
 -- SOURCE: wightman_paper.tex (background)
 
-/-- CPT theorem follows from W1-W6.
-
-    **"Derivable from" is doing a great deal of work here** (noted 2026-09-02). The
-    implication *is* Jost's theorem — a major result of axiomatic QFT resting on analytic
-    continuation of Wightman functions to the extended tube and the Bargmann–Hall–Wightman
-    theorem — not a corollary anyone reads off W1–W6. And W1–W6 are themselves
-    stubs, so the antecedent is unavailable too.
-
-    LIBRARY GAP (both halves are known mathematics): Wightman axioms, the extended tube, BHW,
-    and Jost's theorem, none in Mathlib. Recorded so that nobody schedules this as "one line
-    once W1–W6 land". -/
-theorem open_cpt_theorem : True := trivial
+-- CPT theorem: stub `open_cpt_theorem` replaced 2026-12-24 by
+-- `GppWightman.CPTStatement` with `CPTOperator` defined and conjugation of
+-- vacuum expectations proved (WightmanDefinitions.lean).
+--
+-- **"Derivable from W1-W6" is doing a great deal of work** (noted 2026-09-02).
+-- The implication *is* Jost's theorem — a major result of axiomatic QFT
+-- resting on analytic continuation of Wightman functions to the extended
+-- tube and the Bargmann–Hall–Wightman theorem — not a corollary anyone
+-- reads off W1–W6.  Known mathematics, absent from Mathlib; recorded so
+-- nobody schedules this as "one line once W1–W6 land".
 -- SOURCE: Streater-Wightman, PCT, Spin and Statistics, and All That, Thm 4-3.
 
-/-- Spin-statistics theorem follows from W1-W6.
-
-    Same caveat as `open_cpt_theorem`: the implication is the spin-statistics theorem itself,
-    which is the substance of Streater–Wightman ch. 4, not a step after W1–W6.
-
-    LIBRARY GAP: known mathematics, absent from Mathlib. -/
-theorem open_spin_statistics : True := trivial
+-- Spin-statistics: stub `open_spin_statistics` replaced 2026-12-24 by
+-- `GppWightman.SpinStatisticsStatement` with `HasStatistics` defined and
+-- the even/odd parity conclusions (commutation/anticommutation) proved
+-- (WightmanDefinitions.lean).  Same caveat as CPT: the implication is the
+-- spin-statistics theorem itself, the substance of Streater–Wightman ch. 4,
+-- not a step after W1–W6.  Known mathematics, absent from Mathlib.
 -- SOURCE: Streater-Wightman, PCT, Spin and Statistics, and All That, Thm 4-10.
 
 -- Stub `open_wightman_summary` retired 2026-10-08. A summary stub asserted nothing; the module docstring and the declarations above carry the content.

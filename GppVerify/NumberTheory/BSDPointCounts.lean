@@ -150,15 +150,26 @@ theorem hasse_bound_neg4x_thirteen : tracePairingGen 13 (-4) 0 ^ 2 ≤ 4 * 13 :=
 /-- BSD rank formula (open in general): ord_{s=1} L(E,s) = rank E(ℚ).
     Source: On the Nature of Nature monograph, BSD chapter, "What We Prove" (via modularity
     and Kolyvagin's theorem for analytic rank ≤ 1).
-    NOTE: requires the full analytic continuation of L(E,s), modularity,
-    Gross-Zagier heights, and Kolyvagin's Euler-system bound on Sha — none
-    of which exist in Mathlib. Left as an honestly-labeled gap. -/
+    NOTE: as stated, for a general E, this is the Birch–Swinnerton-Dyer
+    conjecture itself: open. The known theorem is the analytic-rank ≤ 1 case
+    (modularity + Gross–Zagier + Kolyvagin: analytic rank 0 or 1 implies
+    algebraic rank equal to it and Sha finite); formalizing even that case
+    requires the analytic continuation of L(E,s), modularity, Gross–Zagier
+    heights, and Kolyvagin's Euler-system bound on Sha — none of which exist
+    in Mathlib. The finite point counts above are the decidable layer.
+    Left as an honestly-labeled gap. -/
 theorem open_bsd_rank_formula_gap : True := trivial
 
 /-- Parity conjecture: (-1)^(rank E(ℚ)) = w_E, the global root number.
     Source: On the Nature of Nature monograph, BSD chapter, proof from Haar self-duality of
     the local root number and the Cassels-Tate pairing on Selmer groups.
--/
+    NOTE: as stated, for a general E, this is open. What is a theorem is the
+    Selmer parity statement (-1)^(dim Sel_p) = w_E (Dokchitser–Dokchitser–
+    Maistret–Morgan); rank parity follows from it when Sha is finite (the
+    Cassels–Tate pairing then pairs Sha[p^∞] with itself nondegenerately),
+    and in particular in analytic rank ≤ 1 by the BSD theorem above.
+    Finiteness of Sha in general is open, and none of Selmer groups, root
+    numbers, or Sha exist in Mathlib. Left as an honestly-labeled gap. -/
 theorem open_parity_conjecture_gap : True := trivial
 
 end GppBSD

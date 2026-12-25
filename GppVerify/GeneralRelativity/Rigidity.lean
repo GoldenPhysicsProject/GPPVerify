@@ -55,11 +55,16 @@ lemma graviton_shadow_dimension : (2 : ℤ) - 2 = 0 := by decide
 -- §2  Infrastructure axioms
 -- ============================================================
 
-/-- Lovelock (1971): in d=4, G_{μν} + Λg_{μν} is the unique divergence-free
-    symmetric tensor from g_{μν} at most second order in derivatives.
-    Gap: differential geometry infrastructure re-verified absent in Mathlib 4.33.1
-    (2026-09-01: no Ricci curvature anywhere in the tree). -/
-theorem open_lovelock_theorem : True := trivial
+-- Lovelock (1971): in d=4, G_{μν} + Λg_{μν} is the unique divergence-free
+-- symmetric tensor from g_{μν} at most second order in derivatives.
+-- Stub `open_lovelock_theorem` replaced 2026-12-24 by the precise statement
+-- `GppLovelock.LovelockStatement` (GeneralRelativity/LovelockStatement.lean),
+-- relative to an explicit `MetricData` interface, with the proved algebraic
+-- core there (symmetry/divergence of the conclusion form, coefficient
+-- uniqueness, and vanishing of alternating 5-index arrays in dimension 4).
+-- The theorem itself is the named target: instantiating `MetricData` with real
+-- Lorentzian differential geometry (absent from Mathlib) and proving the
+-- statement for that instance is the remaining known-theorem obligation.
 
 
 

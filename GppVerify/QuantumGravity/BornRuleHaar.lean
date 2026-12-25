@@ -65,12 +65,17 @@ lemma haar_circle_uniform :
 -- after Fujisaki's lemma `GppIdeleQ.compactSpace_A1_quotient`.
 
 
-/-- Uniqueness: the Born rule is the unique probability measure on projective
-    Hilbert space invariant under U(H).
-    Gap: Gleason's theorem re-verified absent in Mathlib 4.33.1 (2026-09-01).
-    Grep trap: `grep Gleason` returns 3 files, all his *topology* result on projective /
-    extremally disconnected spaces. Different theorem, same surname. -/
-theorem open_gleason_uniqueness : True := trivial
+-- Gleason's theorem (1957): frame functions in dimension ≥ 3 come from
+-- density operators.  Stub `open_gleason_uniqueness` replaced 2026-12-24 by
+-- the precise finite-dimensional statement `GppGleason.GleasonStatement`
+-- (QuantumGravity/GleasonStatement.lean), with the converse direction
+-- (density operator ⟹ frame function) and uniqueness of the density
+-- operator proved there.  Gleason's theorem itself is the named target; the hard
+-- direction (frame function ⟹ density operator) is the remaining
+-- known-theorem obligation.  Note the old stub's phrasing (unique
+-- U(H)-invariant probability measure) was not Gleason's theorem.
+-- Grep trap: `grep Gleason` in Mathlib returns his *topology* result on
+-- projective / extremally disconnected spaces. Different theorem.
 
 -- ============================================================
 -- §3  Main lemma (lem:born-rule-haar)
@@ -78,7 +83,7 @@ theorem open_gleason_uniqueness : True := trivial
 
 -- Stub `open_born_rule_from_haar` retired 2026-12-17: duplicate and misstated
 -- (Haar measure alone does not force the Born rule); the named machinery gap
--- is `open_gleason_uniqueness` above.
+-- is `GppGleason.GleasonStatement` (GleasonStatement.lean).
 
 end GppBorn
 
@@ -86,4 +91,3 @@ end GppBorn
 #check @GppBorn.haar_probability
 #check @GppBorn.born_normalization
 #check @GppBorn.haar_circle_uniform
-#check @GppBorn.open_gleason_uniqueness

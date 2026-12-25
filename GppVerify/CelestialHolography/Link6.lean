@@ -73,10 +73,18 @@ namespace GppLink6
     Π(Q) = c_{4D} × Q⁴ × (Weyl structure) / (16π²).
     The exact Q⁴/Q⁴ = 1 cancellation in the dressed propagator G·Π·G = Π(Q)/Q⁴
     gives: one-loop celestial OPE coefficient = κ₀ × c_{4D}^Weyl. -/
+-- Stub-campaign 2026-12-24: precise proposition `CapperDuffOneLoop` and its
+-- proved consequences (Q⁴ cancellation, decomposition of link6) are in
+-- `Link6LoopInputs.lean`.  This stub remains: deriving that proposition for
+-- the actual graviton self-energy is the external QFT input.
 theorem open_capper_duff_one_loop : True := trivial
 
 /-- Adler-Bardeen (1969): the trace anomaly is one-loop exact.
     All n ≥ 2 loop corrections to the TT OPE central charge vanish. -/
+-- Stub-campaign 2026-12-24: precise proposition `AdlerBardeenNonrenorm`
+-- and the collapse of finite loop sums to the one-loop term are proved in
+-- `Link6LoopInputs.lean`.  This stub remains: one-loop exactness of the
+-- actual trace anomaly is the external QFT input.
 theorem open_adler_bardeen_nonrenorm : True := trivial
 
 -- ============================================================
