@@ -64,8 +64,8 @@ Hilbert space `H` whose eigenvalue at every zero state `e_ρ` is
 integral `∫ (f * f̃)(t) U_t dt`, which is not constructed in the tree: `U_t`
 is only strongly continuous, so the Bochner integral of the operator-valued
 integrand does not apply) and whose diagonal sum over the basis `e_ρ` is
-`traceAutocorr f`. Not proved here; `trace_eq_weil_iff_simple` is proved for
-the diagonal sum itself. -/
+`traceAutocorr f`. `trace_eq_weil_iff_simple` is proved for
+the diagonal sum itself; this identification is the named open statement. -/
 def SmearedTraceIdentification (_hL : OnLine) : Prop :=
   ∃ U : Test → (H →L[ℂ] H), ∀ f : Test,
     (∀ ρ : Zero, U f (lp.single 2 ρ (1 : ℂ)) =
