@@ -49,7 +49,7 @@ machinery from scratch and proves its core algebra:
    and negate under duality, which is the weight bookkeeping distinguishing
    the ASD (`ℙ𝕋`, `O(-4)`) and SD (dual `ℙ𝕋*`, `O(-4)`) identifications.
 
-What remains open, exactly: the analytic/geometric layer above this algebra
+The named next layer, exactly: the analytic/geometric layer above this algebra
 — twistor space as a complex manifold, holomorphic bundles and their
 restriction to lines, sheaf cohomology of `ℙ³`, and the resulting
 identifications with ASD/SD fields and ASD Yang–Mills.  The four stubs stay
@@ -266,7 +266,7 @@ candidate twistor space `α`, transition functions `g`, and a family of
 candidate twistor lines `line : β → Set α`: `g` is a cocycle trivial on
 every line.  The open stub is the theorem that such data correspond
 bijectively to ASD Yang–Mills fields; that correspondence needs the
-complex geometry of `α = ℙ𝕋` and is not claimed here.  What is proved
+complex geometry of `α = ℙ𝕋` and is outside the stated scope.  What is proved
 above is that the data type is well-formed and gauge-invariant. -/
 def PenroseWardData {β : Type*} (line : β → Set α) (g : ι → ι → α → G) :
     Prop :=

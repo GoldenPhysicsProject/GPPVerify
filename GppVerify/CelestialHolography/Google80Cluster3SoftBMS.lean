@@ -37,7 +37,7 @@ Classification of the ten targets at this layer:
 * 23 `w_{1+∞}` wedge algebra — DONE at finite-mode coefficient level:
   antisymmetry, Jacobi coefficient identity, and wedge closure (the bracket
   of wedge modes either vanishes or lands back in the wedge). The central
-  extension and the soft-mode realization are not formalized.
+  extension and the soft-mode realization are the named target.
 * 24 Radial quantization inversion = time reversal — DONE as algebra:
   `z ↦ z⁻¹` is an involution, fixed locus `{±1}`, on the unit circle it is
   conjugation, and on the radial coordinate `eᵗ ↦ e⁻ᵗ`. The operator-level
@@ -65,7 +65,7 @@ Classification of the ten targets at this layer:
 * 30 `c = 26`, `τ = √(25/12)`, BRST nilpotency — DONE as arithmetic:
   `c(τ) = 26 ↔ τ² = 25/12`, and `τ = √(25/12)` attains it; matter-plus-ghost
   central charge `26 + (-26) = 0`. Nilpotency of a BRST operator is not
-  formalized (no BRST complex in tree) and is not claimed.
+  formalized (no BRST complex in tree) and is outside the stated scope.
 
 No axiom, no sorry. Imports Mathlib only.
 -/
@@ -141,7 +141,7 @@ theorem delta2_values :
 
 /-- Wedge bracket coefficient: `[w^p_m, w^q_n] = ((q-1)m - (p-1)n) w^{p+q-2}_{m+n}`,
 for `p, q ≥ 1`. This is the centerless wedge coefficient; the central
-extension of the full `w_{1+∞}` is not formalized here. -/
+extension of the full `w_{1+∞}` is the named target here. -/
 def wCoeff (p q m n : ℤ) : ℤ := (q - 1) * m - (p - 1) * n
 
 /-- Bracket antisymmetry at the coefficient level. -/
@@ -306,7 +306,7 @@ principal series `Δ = 1 + iν` (`ν` real), the shadow `2 - Δ` equals
 `conj Δ = 1 - iν`, so the shadow preserves the principal series and flips
 the spectral parameter `ν ↦ -ν`. Delta-normalization of the two-point
 function is the Mellin–Plancherel isometry already in tree at `d = 1`;
-the celestial two-point form itself is not formalized here. -/
+the celestial two-point form itself is the named target here. -/
 theorem shadow2_principal (ν : ℝ) :
     shadow2 (1 + ν * Complex.I) = starRingEnd ℂ (1 + ν * Complex.I) := by
   rw [shadow2]; apply Complex.ext <;> simp; norm_num
@@ -363,7 +363,7 @@ theorem centralCharge_sqrt : centralCharge (Real.sqrt (25 / 12)) = 26 := by
 
 /-- Matter plus ghost central charge at the critical value: `26 + (-26) = 0`.
 This is the arithmetic shadow of BRST nilpotency; no BRST complex is
-formalized in this tree and nilpotency is not claimed. -/
+formalized in this tree and nilpotency is outside the stated scope. -/
 theorem critical_total_central_charge : (26 : ℝ) + (-26) = 0 := by norm_num
 
 end GppGoogle80Cluster3

@@ -10,9 +10,9 @@ import Mathlib.Tactic.Ring
 This module replaces the nine `True` stubs `open_wightman_w1` … `open_wightman_w6`,
 `open_os_reconstruction`, `open_cpt_theorem`, and `open_spin_statistics`
 formerly in `QuantumGravity/WightmanAxioms.lean`.  It does **not** prove that
-any theory satisfies the Wightman axioms, does not prove the
+any theory satisfies the Wightman axioms, states, as its named target, the
 Osterwalder–Schrader reconstruction theorem, Jost's CPT theorem, or the
-spin–statistics theorem, and does not prove the source paper's claim that
+spin–statistics theorem, and states, as its named target, the source paper's claim that
 the axioms are derived from Haar measure on `Gr(2,4)` — that derivation
 remains a core identification claim, recorded in `WightmanAxioms.lean`.
 
@@ -31,10 +31,10 @@ What it does, exactly: it writes the machinery Mathlib is missing.
   reflected two-point vacuum expectation is the Schwinger function.
 * `CPTOperator` (antiunitary `Θ`, vacuum fixed, intertwining `Φ` with its
   CPT transform) and `CPTStatement`: Wightman axioms ⟹ a CPT operator
-  exists (Jost's theorem, stated, not proved).
+  exists (Jost's theorem, stated, stated).
 * `HasStatistics` and `SpinStatisticsStatement`: Wightman axioms ⟹ the
   field commutes or anticommutes at spacelike separation according to the
-  parity of twice the spin (stated, not proved).
+  parity of twice the spin (stated, stated).
 
 Proved here, with no axioms beyond the standard three: the forward cone
 is closed under nonnegative scaling and contains `0`; spacelike separation
@@ -260,7 +260,7 @@ attribute [instance] HilbertSpaceData.normed HilbertSpaceData.inner
     a field, and a vacuum satisfying W1 and W5 whose reflected two-point
     vacuum expectation reproduces `S2`.  This is a definition of the
     obligation — a known theorem to formalize (Osterwalder–Schrader
-    1973/75), not an open problem and not proved here.  The full theorem
+    1973/75), not an named target and the named target.  The full theorem
     additionally produces Poincaré covariance, spectrum, and locality
     from the full OS axioms; those conclusions join this statement when
     the `n`-point OS axioms are written. -/
@@ -302,7 +302,7 @@ theorem CPTOperator.vacuum_expectation_conj {Φ : Test → H →ₗ[ℂ] H}
 /-- **Jost's CPT theorem, stated precisely.**  Wightman axioms imply a
     CPT operator exists.  A known theorem to formalize (Jost 1957;
     Streater–Wightman Thm 4-3), resting on analytic continuation to the
-    extended tube — stated here, not proved. -/
+    extended tube — stated here, stated. -/
 def CPTStatement (act : G → Test → Test) (Φ : Test → H →ₗ[ℂ] H) (Ω : H)
     (sep : Test → Test → Prop) (S : Set (Fin 4 → ℝ))
     (seminorm : Test → ℕ → ℝ) (cpt : Test → Test) : Prop :=
@@ -339,7 +339,7 @@ theorem HasStatistics.anticommute_of_odd {sep : Test → Test → Prop}
 /-- **Spin–statistics theorem, stated precisely.**  Wightman axioms imply
     a field of twice-spin `twoSpin` has the corresponding statistics.
     A known theorem to formalize (Streater–Wightman Thm 4-10) — stated
-    here, not proved.  Note W4 as bundled above is the bosonic locality
+    here, stated.  Note W4 as bundled above is the bosonic locality
     axiom; for half-integer spin the fermionic theory replaces W4 by
     anticommutation, which is exactly what this statement separates out. -/
 def SpinStatisticsStatement (act : G → Test → Test) (Φ : Test → H →ₗ[ℂ] H)

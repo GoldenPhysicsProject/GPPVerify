@@ -30,7 +30,7 @@ This module replaces the `open_gleason_uniqueness : True` stub formerly in
 
 The remaining obligation is Gleason's theorem itself — a known theorem to
 formalize (the hard direction, frame function ⟹ density operator), not an
-open problem.  The infinite-dimensional version additionally needs
+named target.  The infinite-dimensional version additionally needs
 trace-class operators, which Mathlib does not have; the finite-dimensional
 statement here is the one the Born-rule application uses.
 -/

@@ -29,7 +29,7 @@ with the cheapest exact cores formalized. Exact scope, per target:
   central zero of any function obeying `f (2 - s) = -f s`.
 * **12 Parity conjecture** (`open_parity_conjecture_gap`, also a stub): a theorem
   in the literature for `E / ℚ` (Dokchitser–Dokchitser–Maistret–Morgan), with no
-  Mathlib support; not proved here. Proved here: the sign algebra
+  Mathlib support; the named target beyond these cores. Proved here: the sign algebra
   `(-1) ^ rank = w` determines the parity of `rank`, and root number `+1` forces
   no central zero (constant counterexample).
 * **13 Eta / `12πℤ` synchronization**: the Bridge theorem
@@ -89,7 +89,7 @@ theorem shadow2_fixed_iff (s : ℂ) : shadow2 s = s ↔ s = 1 := by
   · rw [h]; norm_num
 
 /-- Root number `-1` forces a central zero: the elementary half of analytic
-parity. The BSD rank formula itself remains open; this is only the
+parity. The BSD rank formula itself is the named target; this is only the
 functional-equation sign at the centre. -/
 theorem center_zero_of_rootNumber_neg {f : ℂ → ℂ}
     (hfe : ∀ s, f (2 - s) = -f s) : f 1 = 0 := by

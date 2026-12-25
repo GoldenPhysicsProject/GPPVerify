@@ -20,18 +20,21 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-<<<<<<< HEAD
-      # Front: su123-from-123 (Daniel 2026-12-25)
+      # Front: google80 landing integration (2026-12-25)
       MODULES: >-
-        GppVerify.StandardModel.SU123FromIdentityFlipTurn
-=======
-      # Front: stub-campaign-celestial-1224 (celestial/twistor stub group)
-      MODULES: >-
+        GppVerify.RiemannHypothesis.Google80LaneA
+        GppVerify.QuantumGravity.WightmanLovelockNextCores
+        GppVerify.NumberTheory.Google80LaneDCluster2
+        GppVerify.CelestialHolography.Google80Cluster3SoftBMS
+        GppVerify.QuantumGravity.GoogleCluster5FiniteCores
+        GppVerify.GeneralRelativity.LovelockStatement
+        GppVerify.QuantumGravity.GleasonStatement
+        GppVerify.QuantumGravity.WightmanDefinitions
         GppVerify.CelestialHolography.Link6LoopInputs
         GppVerify.CelestialHolography.ShadowCutDiscontinuity
         GppVerify.CelestialHolography.TwistorIncidenceCohomology
         GppVerify.CelestialHolography.CelestialIdentificationProps
->>>>>>> origin/turbo/stub-campaign-celestial-1224
+        GppVerify.RiemannHypothesis.RHSpectralStubCampaign
 
     steps:
       - uses: actions/checkout@v4

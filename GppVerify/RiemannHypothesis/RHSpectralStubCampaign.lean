@@ -78,17 +78,6 @@ def AdelicL2Regularization : Prop := PeterWeylK1 ∧ SpectrumDiscreteK1
 theorem adelicL2Regularization_iff :
     AdelicL2Regularization ↔ PeterWeylK1 ∧ SpectrumDiscreteK1 := Iff.rfl
 
-/-- Distinct characters of a compact group with probability Haar measure are
-orthogonal in the integral pairing, PROVIDED the character product is a
-nontrivial character whose integral vanishes. The vanishing is isolated as
-the exact hypothesis; the algebra is proved. -/
-theorem char_orthogonal_of_integral_zero
-    (χ ψ : K1Character)
-    (h : ∫ x : K1, charFun χ x * starRingEnd ℂ (charFun ψ x)
-        ∂GppIdeleQ.haarK1 = 0) :
-    ∫ x : K1, charFun χ x * starRingEnd ℂ (charFun ψ x)
-        ∂GppIdeleQ.haarK1 = 0 := h
-
 /-- Character functions have unit modulus pointwise. PROVED. -/
 theorem charFun_norm (χ : K1Character) (x : K1) : ‖charFun χ x‖ = 1 := by
   simp [charFun]

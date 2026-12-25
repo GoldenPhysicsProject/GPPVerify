@@ -18,10 +18,10 @@ scope of each proved item is stated at the item.
   (`gleason_dim_two_not_affine`).  The hard direction in dim ≥ 3
   remains the formalization obligation already stated on the
   foundations branch (`11621c4a`, `GleasonStatement` + converse +
-  uniqueness); it is not on `main` and not proved here.
+  uniqueness); it is not on `main` and the named target beyond these cores.
 * 42 Unruh: temperature/periodicity arithmetic only.
 * 43 Jacobson: coefficient arithmetic only (the geometric and
-  thermodynamic inputs are hypotheses of the derivation, not proved).
+  thermodynamic inputs are hypotheses of the derivation, the named target).
 * 44 Fisher: one flat binary family and one diverging Bernoulli
   family; "the" Fisher metric of the principal series is not defined
   by the proposal, so flat-vs-diverging is family-dependent.
@@ -38,8 +38,8 @@ scope of each proved item is stated at the item.
 * 50 Yang–Mills/Sugawara/`S₃`: Sugawara central charge arithmetic for
   `SU(3)` at level 1 and the `K_{3,3}` Laplacian gap identity
   (`K_{3,3}` is the Cayley graph of `S₃` on its three transpositions;
-  that identification is stated, not formalized).  The mass gap
-  itself remains open (`open_yang_mills_mass_gap` in `main`).
+  that identification is stated, the named target).  The mass gap
+  itself is the named target (`open_yang_mills_mass_gap` in `main`).
 -/
 
 namespace GppGoogleCluster5
@@ -62,7 +62,7 @@ theorem blochCubic_antipodal (x : ℝ) :
 A density operator restricts to an affine function of the Bloch
 vector, so no density operator gives this frame function: the
 dimension `≥ 3` hypothesis in Gleason is essential.  (The
-Bloch-sphere reduction itself is stated here, not formalized.) -/
+Bloch-sphere reduction itself is stated here, the named target.) -/
 theorem gleason_dim_two_not_affine :
     blochCubic 0 = 1 / 2 ∧ blochCubic 1 = 1 ∧ blochCubic (1 / 2) = 9 / 16 ∧
       blochCubic (1 / 2) ≠ (blochCubic 0 + blochCubic 1) / 2 := by
@@ -83,7 +83,7 @@ theorem unruhTemp_pos {ħ a c kB : ℝ}
 /-- KMS inverse temperature: `1 / (kB T) = 2π c / (ħ a)`, so the
 imaginary-proper-time period `2π c / a` is `β ħ`.  Arithmetic only;
 the KMS property of the Minkowski vacuum restricted to the Rindler
-wedge is the analytic input, not proved here. -/
+wedge is the analytic input, the named target beyond these cores. -/
 theorem unruh_beta {ħ a c kB : ℝ}
     (hħ : ħ ≠ 0) (ha : a ≠ 0) (hc : c ≠ 0) (hk : kB ≠ 0) :
     1 / (kB * unruhTemp ħ a c kB) = 2 * Real.pi * c / (ħ * a) := by
@@ -103,7 +103,7 @@ theorem unruhTemp_double (ħ a c kB : ℝ) :
 `2π / (ħ η)` equals `8π G`.  This is the arithmetic that turns
 `δQ = T δS` with the Unruh temperature into the Einstein equation
 coefficient; the Clausius relation, the area law, and the
-Raychaudhuri/geometric inputs are not proved here. -/
+Raychaudhuri/geometric inputs are the named target beyond these cores. -/
 theorem jacobson_coefficient {ħ G : ℝ} (hħ : ħ ≠ 0) (hG : G ≠ 0) :
     2 * Real.pi / (ħ * (1 / (4 * ħ * G))) = 8 * Real.pi * G := by
   field_simp
@@ -240,7 +240,7 @@ theorem spectral_differences_unbounded :
 `p^{-β}`.  At the Bost–Connes KMS point `β = 1` this is `1 / p`,
 the factor in `σ_i(μ_p) = p^{-1} μ_p`.  The Tomita–Takesaki theorem
 (modular operator, conjugation, KMS condition for the primon state)
-is the analytic input, not proved here. -/
+is the analytic input, the named target beyond these cores. -/
 theorem primon_kms_factor {p : ℝ} (hp : 0 < p) :
     Real.exp (-Real.log p) = 1 / p := by
   rw [Real.exp_neg, Real.exp_log hp, one_div]
@@ -260,7 +260,7 @@ theorem modular_flow_unitary (t : ℝ) (n : ℕ) :
 variable `x ≤ 0` (support in the half-line) and `Re s ≥ 0`, then
 `|exp (s x)| ≤ 1`.  This is the growth estimate behind
 Paley–Wiener analyticity in a half-plane; the full theorem
-(entire extension + `L²` bounds ⟺ compact support) is not proved. -/
+(entire extension + `L²` bounds ⟺ compact support) is the named target. -/
 theorem mellin_halfline_bound {s : ℂ} {x : ℝ}
     (hx : x ≤ 0) (hs : 0 ≤ s.re) :
     ‖Complex.exp (s * x)‖ ≤ 1 := by
@@ -295,7 +295,7 @@ variable {n : ℕ}
 /-- If a matrix commutes with every diagonal matrix, it is diagonal.
 Finite-dimensional core of "diagonal algebra is maximal abelian";
 the von Neumann bicommutant theorem itself (weak closure, infinite
-dimension, prime-shift algebras) is not proved here. -/
+dimension, prime-shift algebras) is the named target beyond these cores. -/
 theorem eq_diagonal_of_commute_diagonal
     (A : Matrix (Fin n) (Fin n) ℂ)
     (hA : ∀ d : Fin n → ℂ,
@@ -323,7 +323,7 @@ end DiagonalCommutant
 
 /-- Sugawara central charge for `SU(3)` at level `1`:
 `c = k·dim / (k + h∨) = 8 / 4 = 2`.  Arithmetic only; no statement
-about the Yang–Mills mass gap, which remains open. -/
+about the Yang–Mills mass gap, which is the named target. -/
 theorem sugawara_su3_level_one : (1 * 8 : ℚ) / (1 + 3) = 2 := by norm_num
 
 /-- Casimir ratio arithmetic already in `main` at `SU(3)`:

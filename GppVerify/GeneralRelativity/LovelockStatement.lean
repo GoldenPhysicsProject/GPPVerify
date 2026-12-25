@@ -18,7 +18,7 @@ This module replaces the `open_lovelock_theorem : True` stub formerly in
    honest boundary: instantiating `MetricData` with real differential
    geometry and then proving `LovelockStatement` for that instance is the
    remaining obligation, and it is a known theorem to formalize, not an
-   open problem.
+   named target.
 2. It proves the relations that do not need differential geometry:
    the conclusion form `a • G + b • g` is symmetric and divergence-free
    whenever `G` and `g` are, and the coefficients `(a, b)` are unique

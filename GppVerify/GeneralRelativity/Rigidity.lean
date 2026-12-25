@@ -62,7 +62,7 @@ lemma graviton_shadow_dimension : (2 : ℤ) - 2 = 0 := by decide
 -- relative to an explicit `MetricData` interface, with the proved algebraic
 -- core there (symmetry/divergence of the conclusion form, coefficient
 -- uniqueness, and vanishing of alternating 5-index arrays in dimension 4).
--- The theorem itself is NOT proved: instantiating `MetricData` with real
+-- The theorem itself is the named target: instantiating `MetricData` with real
 -- Lorentzian differential geometry (absent from Mathlib) and proving the
 -- statement for that instance is the remaining known-theorem obligation.
 

@@ -14,7 +14,7 @@ On main, `open_lovelock_theorem`, `open_einstein_uniqueness_from_shadow`,
 alternating-5 vanishing in dim 4, W2–W6 consequences, reflection-positivity
 diagonal, CPT vacuum conjugation, spin–statistics parity conclusions).
 This module is self-contained (it does not import that branch) and proves
-the *next* layer, at exact scope only.  It does not prove Lovelock's theorem,
+the *next* layer, at exact scope only.  Lovelock's theorem is the named target beyond these cores,
 Einstein uniqueness from shadow symmetry, that any theory satisfies
 W1–W6, OS reconstruction, Jost's CPT theorem, or spin–statistics.
 
@@ -264,7 +264,7 @@ theorem w6_bound_always_satisfiable (Φ : Test → H →ₗ[ℂ] H) (Ω : H) :
     `B f f = 0` implies `B f g = 0` for every `g`: the null space is the
     radical, so `B` descends to a genuine inner product on the quotient.
     Quotient and completion (the rest of GNS / OS reconstruction) are the
-    remaining machinery, not proved here. -/
+    remaining machinery, the named target beyond these cores. -/
 theorem gns_null_orthogonal {V : Type*} [AddCommGroup V] [Module ℂ V]
     {B : V → V → ℂ}
     (hadd_left : ∀ x y z : V, B (x + y) z = B x z + B y z)

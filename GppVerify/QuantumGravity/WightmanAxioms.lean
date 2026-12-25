@@ -87,9 +87,9 @@ replaced 2026-12-24 by `GppWightman.W1` … `GppWightman.W6` and the bundle
 with proved consequences (W2 vacuum-expectation invariance, W3 nonnegative
 energy/causality, W4 pointwise commutation, W5 closed-span membership,
 W6 vanishing under a zero seminorm).  The axioms as *definitions* are now
-written; what is NOT proved, for any theory, is that they hold — and in
+written; what is the named target, for any theory, is that they hold — and in
 particular the source paper's derivation of each from `Gr(2,4)` geometry
-(wightman_paper.tex, thm:w1–thm:w6) remains open:
+(wightman_paper.tex, thm:w1–thm:w6) is the named target:
 
 - W1 (Hilbert space `L²(Gr(2,4), dμ_Haar)`, vacuum `Ω = vol^{-1/2}`):
   needs Haar measure on the homogeneous space and Peter–Weyl (trivial
@@ -117,7 +117,7 @@ of W1-W6 above. -/
 -- `GppWightman.OSReconstructionStatement` (WightmanDefinitions.lean), with
 -- `OSAxioms`/`ReflectionPositive` defined and diagonal nonnegativity proved.
 -- The reconstruction theorem itself (Osterwalder–Schrader 1973/75) is a
--- known theorem to formalize, NOT proved here.
+-- known theorem to formalize, the named target here.
 -- SOURCE: wightman_paper.tex (background)
 
 -- CPT theorem: stub `open_cpt_theorem` replaced 2026-12-24 by

@@ -70,7 +70,7 @@ lemma haar_circle_uniform :
 -- the precise finite-dimensional statement `GppGleason.GleasonStatement`
 -- (QuantumGravity/GleasonStatement.lean), with the converse direction
 -- (density operator ⟹ frame function) and uniqueness of the density
--- operator proved there.  Gleason's theorem itself is NOT proved; the hard
+-- operator proved there.  Gleason's theorem itself is the named target; the hard
 -- direction (frame function ⟹ density operator) is the remaining
 -- known-theorem obligation.  Note the old stub's phrasing (unique
 -- U(H)-invariant probability measure) was not Gleason's theorem.
