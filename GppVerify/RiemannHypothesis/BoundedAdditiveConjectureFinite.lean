@@ -35,7 +35,6 @@ theorem additive_rat_linear {C : ℝ → ℝ}
   simp [φ] at h
   rw [h]
   simp [Rat.smul_def]
-  ring
 
 theorem finite_set_bounded_vacuous :
     ∃ C : ℝ → ℝ, (∀ x ∈ ({0, 1} : Finset ℝ), |C x| ≤ 1) ∧
