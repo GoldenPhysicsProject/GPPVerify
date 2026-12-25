@@ -23,6 +23,7 @@ namespace GppThreshold16668023ConjectureFinite
 theorem threshold_16668023_of_bounds
     (hlog : Real.log 16668023 < 16.62900266)
     (hlog1 : Real.log 16668024 < 16.62900272)
+    (hlog2 : (0.69314718055 : ℝ) < Real.log 2)
     (hsqrt : Real.sqrt 16668023 < 4082.64901749) :
     Real.log (16668023 + 1) + 2 * Real.sqrt 16668023 * Real.log 16668023
       ≤ (Real.log 2 - 137 / 200) * 16668023 := by
@@ -32,7 +33,7 @@ theorem threshold_16668023_of_bounds
       (Real.log_nonneg (by norm_num)) (by positivity)
     linarith [hsqrt]
   norm_num only [Nat.cast_ofNat]
-  linarith [hlog1, hterm, Real.log_two_gt_d9]
+  linarith [hlog1, hterm, hlog2]
 
 end GppThreshold16668023ConjectureFinite
 

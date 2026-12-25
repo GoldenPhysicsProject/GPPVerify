@@ -23,6 +23,7 @@ namespace GppThreshold38240722ConjectureFinite
 theorem threshold_38240722_of_bounds
     (hlog : Real.log 38240722 < 17.45941153)
     (hlog1 : Real.log 38240723 < 17.45941156)
+    (hlog2 : (0.69314718055 : ℝ) < Real.log 2)
     (hsqrt : Real.sqrt 38240722 < 6183.90831110) :
     Real.log (38240722 + 1) + 2 * Real.sqrt 38240722 * Real.log 38240722
       ≤ (Real.log 2 - 11 / 16) * 38240722 := by
@@ -32,7 +33,7 @@ theorem threshold_38240722_of_bounds
       (Real.log_nonneg (by norm_num)) (by positivity)
     linarith [hsqrt]
   norm_num only [Nat.cast_ofNat]
-  linarith [hlog1, hterm, Real.log_two_gt_d9]
+  linarith [hlog1, hterm, hlog2]
 
 end GppThreshold38240722ConjectureFinite
 

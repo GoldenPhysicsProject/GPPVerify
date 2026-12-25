@@ -23,6 +23,7 @@ namespace GppThreshold5588116ConjectureFinite
 theorem threshold_5588116_of_bounds
     (hlog : Real.log 5588116 < 15.53615276)
     (hlog1 : Real.log 5588117 < 15.53615294)
+    (hlog2 : (0.69314718055 : ℝ) < Real.log 2)
     (hsqrt : Real.sqrt 5588116 < 2363.91962639) :
     Real.log (5588116 + 1) + 2 * Real.sqrt 5588116 * Real.log 5588116
       ≤ (Real.log 2 - 17 / 25) * 5588116 := by
@@ -32,7 +33,7 @@ theorem threshold_5588116_of_bounds
       (Real.log_nonneg (by norm_num)) (by positivity)
     linarith [hsqrt]
   norm_num only [Nat.cast_ofNat]
-  linarith [hlog1, hterm, Real.log_two_gt_d9]
+  linarith [hlog1, hterm, hlog2]
 
 end GppThreshold5588116ConjectureFinite
 
