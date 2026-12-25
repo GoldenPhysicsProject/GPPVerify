@@ -27,7 +27,7 @@ zeros `ρ ≠ 0`, the truncated Li coefficient is
   which is the finite falsifier direction.
 
 Scope, exactly: finite sets, finite orders.  The passage `S ↑` all zeros
-(convergence of `λₙ`, Li's criterion itself) is not claimed.
+(convergence of `λₙ`, Li's criterion itself) is outside the stated scope.
 -/
 
 namespace GppGoogle80.HankelLi

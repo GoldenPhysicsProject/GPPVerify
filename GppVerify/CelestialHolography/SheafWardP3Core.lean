@@ -30,7 +30,7 @@ statement and names the analytic remainder exactly.
 a schema over bundle/connection types with named predicates
 (holomorphic, trivial-on-lines, ASD, corresponds).  Instantiating it for
 actual holomorphic bundles on `P³` requires sheaf/holomorphic-bundle
-machinery not in Mathlib and is not claimed.
+machinery not in Mathlib and is outside the stated scope.
 -/
 
 namespace GppGoogle80.SheafWard

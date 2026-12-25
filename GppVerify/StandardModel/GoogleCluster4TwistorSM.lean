@@ -60,7 +60,7 @@ standalone); nothing below re-derives that identification.
   `GppWWIFNewCPT.zitter_h_alternation` exist. Proved here: the rate in
   closed form and its period. The tiny-box-with-light dynamics
   (position oscillation, amplitude `ℏ/(2mc)` as a Dirac expectation) is
-  not formalized; no theorem below claims it.
+  outside the stated scope.
 * **35 Klein quadric double fibration `Gr(2,4)`: conditional.**
   Done: Plücker relation, frame covariance, projective googly exchange
   preserving the quadric, `Gr24` complement involution, Klein-spinor

@@ -22,7 +22,7 @@ into `C`, which is allowed to depend on the full tuple `α`) and integer
 coefficients `β` of height `H = ∑ |βᵢ|`, a nonzero linear form satisfies
 `|∑ βᵢ log αᵢ| ≥ exp (-C n α H)`.  The theorem itself (Baker 1966,
 effective via auxiliary functions / zero estimates) is not in Mathlib and
-is not claimed.
+is outside the stated scope.
 
 **Applications proved from the bound.**  Assuming `BakerBound C`:
 * prime-log separation: `|m log p + n log q| ≥ exp (-C 2 ![p,q] (|m|+|n|))`

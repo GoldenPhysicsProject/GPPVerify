@@ -20,21 +20,16 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: google80 landing integration (2026-12-25)
+      # Front: google80 landing2 C F nextkills (2026-12-25)
       MODULES: >-
-        GppVerify.RiemannHypothesis.Google80LaneA
-        GppVerify.QuantumGravity.WightmanLovelockNextCores
-        GppVerify.NumberTheory.Google80LaneDCluster2
-        GppVerify.CelestialHolography.Google80Cluster3SoftBMS
-        GppVerify.QuantumGravity.GoogleCluster5FiniteCores
-        GppVerify.GeneralRelativity.LovelockStatement
-        GppVerify.QuantumGravity.GleasonStatement
-        GppVerify.QuantumGravity.WightmanDefinitions
-        GppVerify.CelestialHolography.Link6LoopInputs
-        GppVerify.CelestialHolography.ShadowCutDiscontinuity
-        GppVerify.CelestialHolography.TwistorIncidenceCohomology
-        GppVerify.CelestialHolography.CelestialIdentificationProps
-        GppVerify.RiemannHypothesis.RHSpectralStubCampaign
+        GppVerify.RiemannHypothesis.Google80LaneCCluster1
+        GppVerify.StandardModel.GoogleCluster4TwistorSM
+        GppVerify.RiemannHypothesis.FiniteAbelianCharacterCompleteness
+        GppVerify.QuantumInformation.GleasonHardDirectionCore
+        GppVerify.CelestialHolography.SheafWardP3Core
+        GppVerify.CelestialHolography.CelestialAmplitudeCutCore
+        GppVerify.NumberTheory.BakerLinearFormsLogsCore
+        GppVerify.RiemannHypothesis.HankelLiFiniteCore
 
     steps:
       - uses: actions/checkout@v4

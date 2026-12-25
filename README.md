@@ -1,6 +1,6 @@
 # GPPVerify
 
-The Golden Physics Project's Lean 4 + Mathlib library: **1,934 modules, 15,464
+The Golden Physics Project's Lean 4 + Mathlib library: **1,942 modules, 15,573
 kernel-checked theorems, 0 sorries, 0 custom axioms.** Every merge to `main` is gated
 on the full `lake build`; the only axioms in the tree are Lean's three standard ones
 (propext, Classical.choice, Quot.sound).
@@ -123,7 +123,7 @@ specific, named step, and both are recorded here.
 
 ## What is here
 
-The library holds 1,934 Lean modules. Each major directory carries its own
+The library holds 1,942 Lean modules. Each major directory carries its own
 README with the map of that layer; this section is the index of them.
 
 - **The dictionary itself.** Shadow/functional-equation identification, dilation-unitarity
@@ -293,18 +293,18 @@ Blueprint: `pip install leanblueprint && cd blueprint && leanblueprint build`. T
 
 | Directory | Files | Contents |
 |---|---|---|
-| `GppVerify/RiemannHypothesis/` | 1,189 | [the RH programme](GppVerify/RiemannHypothesis/README.md): functional equation, Tate layer, explicit formula, Weil positivity reductions, certificates |
-| `GppVerify/CelestialHolography/` | 353 | [the celestial side](GppVerify/CelestialHolography/README.md): shadow transform, principal series, Penrose and ambitwistor geometry |
-| `GppVerify/StandardModel/` | 148 | [the Standard Model sector](GppVerify/StandardModel/README.md): CPT and orientation, charge, Pati–Salam |
+| `GppVerify/RiemannHypothesis/` | 1,192 | [the RH programme](GppVerify/RiemannHypothesis/README.md): functional equation, Tate layer, explicit formula, Weil positivity reductions, certificates |
+| `GppVerify/CelestialHolography/` | 355 | [the celestial side](GppVerify/CelestialHolography/README.md): shadow transform, principal series, Penrose and ambitwistor geometry |
+| `GppVerify/StandardModel/` | 149 | [the Standard Model sector](GppVerify/StandardModel/README.md): CPT and orientation, charge, Pati–Salam |
 | `GppVerify/QuantumGravity/` | 57 | [quantum gravity](GppVerify/QuantumGravity/README.md): causal diamonds, equator thermodynamics, Fisher geometry |
 | `GppVerify/NoGo/` | 26 | no-go theorems: routes closed, with the failing step located |
 | `GppVerify/GeneralRelativity/` | 21 | causal diamonds and boundary charges in GR form |
-| `GppVerify/NumberTheory/` | 26 | zeta values, Euler sums, BSD point counts, shadow Euler identities |
+| `GppVerify/NumberTheory/` | 27 | zeta values, Euler sums, BSD point counts, shadow Euler identities |
 | `GppVerify/ThreadWeilParity/` | 16 | the Weil parity thread |
 | `GppVerify/Upstream/` | 35 | [Mathlib staging](GppVerify/Upstream/README.md) |
 | `GppVerify/Analysis/` | 11 | Landau and Pringsheim theory for Dirichlet series |
 | `GppVerify/Cosmology/` | 5 | cosmological sectors |
-| `GppVerify/QuantumInformation/` | 4 | quantum information sectors |
+| `GppVerify/QuantumInformation/` | 5 | quantum information sectors |
 | `GppVerify/QuantumFieldTheory/` | 12 | QFT sectors |
 | `GppVerify/ThreadS/`, `ThreadHT/`, `ThreadWeilSemibound/` | 2 | self-contained research threads |
 | `GppVerify/Certificates/`, `StringTheory/`, `YangMills/` | 19 | single-file sectors |

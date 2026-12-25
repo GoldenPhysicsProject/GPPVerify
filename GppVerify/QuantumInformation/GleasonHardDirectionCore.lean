@@ -52,7 +52,7 @@ structure IsDensity (d : ℕ) (A : Matrix (Fin d) (Fin d) ℝ) : Prop where
   trace_eq_one : A.trace = 1
 
 /-- **Gleason hard direction (named open statement).**  For `d ≥ 3`, every
-frame function is the quadratic form of a density matrix.  Not proved
+frame function is the quadratic form of a density matrix.  The named target
 here; the finite cores below are the easy direction, uniqueness, and the
 necessity of `d ≥ 3`. -/
 def GleasonHardDirection (d : ℕ) : Prop :=
