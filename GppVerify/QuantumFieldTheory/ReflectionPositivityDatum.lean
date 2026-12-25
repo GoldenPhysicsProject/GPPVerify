@@ -62,9 +62,8 @@ theorem cauchy_schwarz (v w : V) :
     have hexp : ∀ t : ℝ, D.B (v + t • w) (v + t • w) =
         D.B v v + 2 * t * D.B v w := by
       intro t
-      rw [D.add_left, add_right, add_right, D.smul_left, smul_right,
-        smul_right, hw]
-      simp [D.symm w v]
+      rw [D.add_left, add_right, add_right, D.smul_left, D.smul_left,
+        smul_right, hw, D.symm w v]
       ring
     by_contra h
     push_neg at h
@@ -80,9 +79,8 @@ theorem cauchy_schwarz (v w : V) :
     have hexp : ∀ t : ℝ, D.B (v + t • w) (v + t • w) =
         D.B v v + 2 * t * D.B v w + t ^ 2 * D.B w w := by
       intro t
-      rw [D.add_left, add_right, add_right, D.smul_left, smul_right,
-        smul_right]
-      simp [D.symm w v]
+      rw [D.add_left, add_right, add_right, D.smul_left, D.smul_left,
+        smul_right, D.symm w v]
       ring
     set t : ℝ := -D.B v w / D.B w w with ht
     have := hquad t
@@ -98,7 +96,7 @@ theorem null_iff_radical (v : V) :
     D.B v v = 0 ↔ ∀ w, D.B v w = 0 := by
   constructor
   · intro hv w
-    have h := D.cauchy_schwarz v w
+    have h := cauchy_schwarz D v w
     rw [hv, zero_mul] at h
     exact pow_eq_zero_iff (by norm_num : (2 : ℕ) ≠ 0) |>.1
       (le_antisymm h (sq_nonneg _))
