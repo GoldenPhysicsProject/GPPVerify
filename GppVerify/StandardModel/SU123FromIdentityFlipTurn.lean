@@ -1,6 +1,7 @@
 import Mathlib.Tactic
 import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.LinearAlgebra.Matrix.Adjugate
+import Mathlib.LinearAlgebra.Matrix.Hermitian
 import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-!
@@ -118,7 +119,7 @@ theorem su1_trivial (A : SU 1) : A = 1 := by
 def scalarSU {n : ℕ} (ζ : ℂ) (hζ : ζ ^ n = 1) (habs : ‖ζ‖ = 1) : SU n :=
   ⟨ζ • 1, memSU (by
       have hstar : star (ζ • (1 : Matrix (Fin n) (Fin n) ℂ)) = (starRingEnd ℂ ζ) • 1 := by
-        simp [Matrix.star_smul]
+        simp [star_smul]
       rw [hstar, Matrix.smul_mul, Matrix.mul_smul, Matrix.mul_one]
       rw [smul_smul]
       have : ζ * starRingEnd ℂ ζ = 1 := by
@@ -149,8 +150,11 @@ theorem turn_mem_su3 :
       ∀ (h3 : ω ^ 3 = 1) (habs : ‖ω‖ = 1), (scalarSU ω h3 habs : SU 3) ≠ 1 := by
   have hquad : (⟨-1 / 2, Real.sqrt 3 / 2⟩ : ℂ) ^ 2 + ⟨-1 / 2, Real.sqrt 3 / 2⟩ + 1 = 0 := by
     apply Complex.ext <;>
-      simp [pow_two, Complex.mul_re, Complex.mul_im,
-        Real.sq_sqrt (show (0:ℝ) ≤ 3 by norm_num)] <;> norm_num
+      simp [pow_two, Complex.mul_re, Complex.mul_im] <;>
+      first
+        | ring
+        | linear_combination (-1 / 4 : ℝ) *
+            Real.mul_self_sqrt (show (0:ℝ) ≤ 3 by norm_num)
   have him_pos : (0:ℝ) < Real.sqrt 3 / 2 := by positivity
   refine ⟨⟨-1 / 2, Real.sqrt 3 / 2⟩, ?_, ?_, ?_, ?_⟩
   · linear_combination (⟨-1 / 2, Real.sqrt 3 / 2⟩ - 1 : ℂ) * hquad
@@ -160,8 +164,9 @@ theorem turn_mem_su3 :
     linarith
   · have hsq : ‖(⟨-1 / 2, Real.sqrt 3 / 2⟩ : ℂ)‖ ^ 2 = 1 := by
       rw [← Complex.normSq_eq_norm_sq]
-      simp [Complex.normSq, Real.sq_sqrt (show (0:ℝ) ≤ 3 by norm_num)]
-      norm_num
+      simp [Complex.normSq]
+      linear_combination (1 / 4 : ℝ) *
+        Real.mul_self_sqrt (show (0:ℝ) ≤ 3 by norm_num)
     nlinarith [norm_nonneg (⟨-1 / 2, Real.sqrt 3 / 2⟩ : ℂ)]
   · intro h3 habs h
     have h00 := congrArg (fun A : SU 3 => A.1 0 0) h
@@ -190,9 +195,9 @@ theorem su2_form (A : SU 2) :
   have h11 := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 1 1) heq
   rw [Matrix.adjugate_fin_two] at h10 h11
   simp [Matrix.star_apply] at h10 h11
-  refine ⟨?_, h11⟩
-  rw [← h10]
-  simp
+  refine ⟨by linear_combination -h10, ?_⟩
+  have := congrArg (starRingEnd ℂ) h11
+  simpa using this
 
 /-- The trace of an `SU(2)` matrix is real: `tr A = a + conj a`. -/
 theorem su2_trace_real (A : SU 2) : (A.1.trace).im = 0 := by
@@ -232,6 +237,7 @@ theorem su2_nonabelian : ∃ A B : SU 2, A * B ≠ B * A := by
   simp [A, B, J2, Matrix.mul_apply, Fin.sum_univ_two] at h01
   have := congrArg Complex.im h01
   simp at this
+  norm_num at this
 
 /-! ## 3: the turn — SU(3) is complex -/
 
@@ -256,17 +262,16 @@ theorem su3_nonabelian : ∃ A B : SU 3, A * B ≠ B * A := by
   simp [A, B, Matrix.mul_apply, Fin.sum_univ_three] at h01
   have := congrArg Complex.im h01
   simp at this
+  norm_num at this
 
 /-- The witness `A = diag(i, i, -1) ∈ SU(3)` whose conjugate has a
 different trace. -/
 def su3Witness : SU 3 :=
   ⟨Matrix.diagonal ![Complex.I, Complex.I, -1], memSU (by
-      rw [Matrix.star_diagonal, Matrix.diagonal_mul_diagonal]
       ext i j
-      by_cases hij : i = j
-      · subst hij
-        fin_cases i <;> simp [Matrix.diagonal]
-      · simp [Matrix.diagonal, hij, Ne.symm hij]) (by
+      fin_cases i <;> fin_cases j <;>
+        simp [Matrix.diagonal, Matrix.mul_apply, Fin.sum_univ_three,
+          Matrix.star_apply]) (by
       rw [Matrix.det_diagonal]
       simp [Fin.prod_univ_three])⟩
 
@@ -280,8 +285,7 @@ theorem conj_su3Witness_trace : (conjMat su3Witness.1).trace = -1 - 2 * Complex.
     rw [Matrix.trace, Matrix.trace]
     exact (map_sum (starRingEnd ℂ) (fun i => su3Witness.1 i i) Finset.univ).symm
   rw [h, su3Witness_trace]
-  simp [map_add, map_mul]
-  ring
+  apply Complex.ext <;> simp [map_add, map_mul]
 
 /-- Charge conjugation is **outer** for SU(3): no `U ∈ SU(3)` conjugates
 the witness to its entrywise conjugate, because conjugation preserves
@@ -338,7 +342,8 @@ are prime and `p > 3`, then `6 ∣ p + 1`. -/
 theorem twin_centre {p : ℕ} (hp : p.Prime) (hp2 : (p + 2).Prime) (h3 : 3 < p) :
     6 ∣ p + 1 := by
   rcases prime_gt_three_mod_six hp h3 with h | h
-  · omega
+  · have h2 := prime_gt_three_mod_six hp2 (by omega)
+    omega
   · exact ⟨(p + 1) / 6, by omega⟩
 
 /-! ## Named open statements (exact scope, not proved here) -/
