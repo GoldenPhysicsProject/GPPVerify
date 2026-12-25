@@ -60,6 +60,8 @@ them instead of nothing.
 
 namespace GppTwistorIncidence
 
+open scoped Matrix
+
 /-! ## 1. Incidence: the algebraic Penrose correspondence -/
 
 /-- A (complexified) spacetime point: a `2×2` complex matrix.  The Hermitian
@@ -193,7 +195,7 @@ def IsCocycle (g : ι → ι → α → G) : Prop :=
     g i j x * g j k x = g i k x
 
 /-- The identity transition functions are a cocycle (the trivial bundle). -/
-theorem isCocycle_one : IsCocycle U (fun _ _ _ => 1) := by
+theorem isCocycle_one : IsCocycle (G := G) U (fun _ _ _ => (1 : G)) := by
   intro i j k x _ _ _
   simp
 
@@ -307,7 +309,7 @@ theorem isAddCocycle_coboundary (h : ι → α → ℂ) :
 theorem addCocycle_self {f : ι → ι → α → ℂ} (hf : IsAddCocycle U f)
     (i : ι) {x : α} (hx : x ∈ U i) : f i i x = 0 := by
   have h := hf i i i x hx hx hx
-  linarith
+  linear_combination h
 
 /-- Additive cocycles are antisymmetric across overlaps:
 `f j i x = - f i j x`. -/
@@ -316,7 +318,7 @@ theorem addCocycle_antisymm {f : ι → ι → α → ℂ} (hf : IsAddCocycle U 
     f j i x = - f i j x := by
   have h := hf i j i x hi hj hi
   rw [addCocycle_self U hf i hi] at h
-  linarith
+  linear_combination h
 
 /-- The type of additive Čech 1-cocycles over the cover `U`. -/
 def AddCocycle : Type _ :=
@@ -334,7 +336,7 @@ theorem cohomologous_symm {f g : AddCocycle U}
     (h : Cohomologous U f g) : Cohomologous U g f := by
   obtain ⟨h, hh⟩ := h
   exact ⟨fun i x => - h i x, fun i j x hi hj => by
-    rw [← hh i j x hi hj]; ring⟩
+    linear_combination -(hh i j x hi hj)⟩
 
 theorem cohomologous_trans {f g k : AddCocycle U}
     (h₁ : Cohomologous U f g) (h₂ : Cohomologous U g k) :
@@ -344,7 +346,7 @@ theorem cohomologous_trans {f g k : AddCocycle U}
   exact ⟨fun i x => h i x + h' i x, fun i j x hi hj => by
     have e1 := hh i j x hi hj
     have e2 := hh' i j x hi hj
-    linarith⟩
+    linear_combination e1 + e2⟩
 
 /-- The coboundary equivalence relation on cocycles, as a `Setoid`. -/
 def cechSetoid : Setoid (AddCocycle U) where
@@ -382,7 +384,7 @@ theorem cechH1_eq_zero_iff (f : AddCocycle U) :
   · rintro ⟨h, hh⟩
     apply Quotient.sound
     exact ⟨h, fun i j x hi hj => by
-      rw [hh i j x hi hj]; simp; ring⟩
+      rw [hh i j x hi hj]; simp⟩
 
 end Cohomology
 
@@ -402,6 +404,7 @@ theorem homogeneous_mul {k l : ℤ} {F G : Twistor → ℂ}
     (hF : Homogeneous k F) (hG : Homogeneous l G) :
     Homogeneous (k + l) (fun Z => F Z * G Z) := by
   intro c hc Z
+  show F (c • Z.1, c • Z.2) * G (c • Z.1, c • Z.2) = c ^ (k + l) * (F Z * G Z)
   rw [hF c hc Z, hG c hc Z, zpow_add₀ hc]
   ring
 
@@ -417,6 +420,7 @@ theorem homogeneous_inv {k : ℤ} {F : Twistor → ℂ}
     (hF : Homogeneous k F) :
     Homogeneous (-k) (fun Z => (F Z)⁻¹) := by
   intro c hc Z
+  show (F (c • Z.1, c • Z.2))⁻¹ = c ^ (-k) * (F Z)⁻¹
   rw [hF c hc Z, mul_inv, ← zpow_neg]
   ring
 

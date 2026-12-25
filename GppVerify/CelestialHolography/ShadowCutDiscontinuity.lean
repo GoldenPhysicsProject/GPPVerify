@@ -135,7 +135,7 @@ theorem continuous_no_jump {f : ℂ → ℂ} (hf : Continuous f) (x : ℝ) :
 across the whole real axis.  It is not analytic and is not proposed as an
 amplitude; its role is to prove `CelestialAmplitudeHasCut` is satisfiable,
 i.e. the proposition has content in both directions. -/
-def signIm (z : ℂ) : ℂ :=
+noncomputable def signIm (z : ℂ) : ℂ :=
   if 0 < z.im then 1 else if z.im < 0 then -1 else 0
 
 /-- `signIm` has jump `2` at every real point: for `ε > 0`,
@@ -151,6 +151,7 @@ theorem signIm_hasJump (x : ℝ) : HasJump signIm x := by
     have hneg : ¬ (0 : ℝ) < -ε := by linarith
     have hneg' : -ε < (0 : ℝ) := by linarith
     simp [discAt, signIm, him1, him2, hε, hneg, hneg']
+    norm_num
   exact tendsto_const_nhds.congr' hev.symm
 
 /-- Hence `CelestialAmplitudeHasCut` is satisfiable. -/
