@@ -3,6 +3,10 @@ import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+import Mathlib.Analysis.Calculus.SmoothSeries
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.SpecialFunctions.Log.Summable
 
 
 /-!
@@ -41,13 +45,28 @@ Zeta Function at Glueball Celestial Weights via Products over the Riemann Zeros*
    `open_cor_xi_geomean_inequality`) were retired 2026-10-08. The *unconditional* statements are
    not claimed: they are equivalent in strength to RH.
 
-9. **`open_thm_logconcave`** (thm:logconcave) — AXIOM: log-concavity.
+9. **`shadowLogSum_strictConcaveOn`**, **`shadowLogTsum_strictConcaveOn_of_formula`**
+   (thm:logconcave) — strict concavity of `φ(u) = ∑ log(1 + u/γ²)`, finite form
+   unconditional, infinite form given `ShadowProductFormula`, with
+   `φ'(u) = ∑' 1/(γ²+u)`, `φ''(u) = -∑' 1/(γ²+u)²` and the identification
+   `φ(u) = log(ξ(1/2+√u)/ξ(1/2))`. Retired `open_thm_logconcave` 2026-12-24.
 
-10. **`open_thm_spectral_moment_inversion`** (thm:inversion) — AXIOM: spectral moments from ξ.
+10. **`shadowLogSum_hasSum_moments`**, **`shadowLogTsum_hasSum_moments_of_formula`**
+    (thm:inversion) — spectral moments as Taylor coefficients of `φ`, finite
+    form unconditional, infinite form given the product formula.
+    Retired `open_thm_spectral_moment_inversion` 2026-12-24.
 
-11. **`open_cor_li_criterion`** (cor:li) — AXIOM: Li's criterion via ξ-derivatives.
+11. **`s2_xi_derivative_of_formula`** (cor:s2) — `S₂ = ξ''(1/2)/(2ξ(1/2))`
+    given the product formula and differentiability of `xi`, `deriv xi`.
+    Retired `open_cor_s2_xi_derivative` 2026-12-24.
 
-12. **`open_prop_ratio_identity`** (prop:ratio) — AXIOM: ratio product identities.
+12. **`liCoeffTwoFin_pos_and_eq`**, **`liCoeffTwo_pos_and_eq_of_formula`**
+    (cor:li) — the second Li coefficient `λ₂ = 4S₂ - R`, `0 < R ≤ 3S₄`,
+    finite form unconditional, infinite form given the product formula.
+    Retired `open_cor_li_criterion` 2026-12-24. The full Li criterion
+    (`λₙ > 0 ∀n ↔ RH`) is not claimed.
+
+13. **`open_prop_ratio_identity`** (prop:ratio) — AXIOM: ratio product identities.
 
 ### Dependency map
 
@@ -484,7 +503,7 @@ theorem xi_gt_at_half_of_shadow_prod {xi : ℝ → ℝ} {ι : Type*} [DecidableE
 -- §4  SPECTRAL CONSEQUENCES — AXIOMS
 -- ============================================================
 
-/-- **thm:logconcave** (Toupin 2026, Theorem 6.1).
+/- **thm:logconcave** (Toupin 2026, Theorem 6.1).
     The function φ(u) = log(ξ(1/2 + √u) / ξ(1/2)) is strictly concave in u ≥ 0:
     φ'(u) = Σ_{γ > 0} 1/(γ² + u) > 0
     φ''(u) = -Σ_{γ > 0} 1/(γ² + u)² < 0
@@ -498,8 +517,13 @@ theorem xi_gt_at_half_of_shadow_prod {xi : ℝ → ℝ} {ι : Type*} [DecidableE
     `open_thm_universal_shadow_product` in the variable `u = (s-1/2)²`, which is blocked
     on RH.** Convergence of `∑ 1/γ²` is in fact a classical unconditional fact (it follows
     from the Riemann–von Mangoldt zero-counting bound); listing it as the obstruction while
-    omitting RH pointed a future session at the easier of the two and hid the real one. -/
-theorem open_thm_logconcave : True := trivial
+    omitting RH pointed a future session at the easier of the two and hid the real one.
+
+    **Closed 2026-12-24**: the stub `open_thm_logconcave` is retired; the finite form is
+    `shadowLogSum_strictConcaveOn` and the conditional infinite form is
+    `shadowLogTsum_strictConcaveOn_of_formula` (with `φ'`, `φ''` formulas), in the section
+    "Closing the spectral stubs" below. The unconditional identification with `ξ` remains
+    exactly the product formula hypothesis. -/
 
 /-! ### The log-concavity derivatives, proved
 
@@ -798,7 +822,820 @@ theorem geomean_of_formula {xi : ℂ → ℂ} {g : ℕ → ℝ} (h : ShadowProdu
   nlinarith
 
 
-/-- **thm:inversion** (Toupin 2026, Theorem 6.5).
+/-! ## Closing the spectral stubs (2026-12-24)
+
+The four stubs `open_thm_logconcave`, `open_thm_spectral_moment_inversion`,
+`open_cor_s2_xi_derivative` and `open_cor_li_criterion` are retired below in the
+same style as the product stubs above: the finite truncations are proved
+unconditionally, and the infinite statements are proved **given**
+`h : ShadowProductFormula xi g` (plus, for the `ξ''` form, differentiability of
+`xi` and of `deriv xi`, which the actual completed zeta function satisfies).
+The hypothesis `h` is RH-strength (see `rho_one_sub_rho_eq_iff_critical`); it is
+never asserted. What is proved here is the analysis that was previously parked
+inside the stubs: summability of `∑ 1/γ²` from the product, termwise
+differentiation of `φ(u) = ∑ log(1 + u/γ²)`, strict concavity, the Taylor
+(moment-inversion) expansion, `S₂ = ξ''(1/2)/(2ξ(1/2))`, and the second Li
+coefficient with an explicit `O(S₄)` remainder. -/
+
+/-- `φ(u) = ∑' n, log(1 + u/γ_n²)`, the infinite form of `shadowLogSum`. Under
+    `ShadowProductFormula` this is `log(ξ(1/2+√u)/ξ(1/2))` for `u ≥ 0`
+    (`shadowLogTsum_eq_log_ratio_of_formula`). -/
+noncomputable def shadowLogTsum (g : ℕ → ℝ) (u : ℝ) : ℝ :=
+  ∑' n, Real.log (1 + u / (g n) ^ 2)
+
+/-- The `2m`-th spectral moment `S_{2m} = ∑' n, (1/γ_n²)^m`. -/
+noncomputable def spectralMoment (g : ℕ → ℝ) (m : ℕ) : ℝ :=
+  ∑' n, (1 / (g n) ^ 2) ^ m
+
+/-- Finite spectral moment `S_{2m}^{(S)} = ∑_{j ∈ S} (1/γ_j²)^m`. -/
+noncomputable def spectralMomentFin {ι : Type*} (S : Finset ι) (g : ι → ℝ) (m : ℕ) : ℝ :=
+  ∑ j ∈ S, (1 / (g j) ^ 2) ^ m
+
+/-- The second Li coefficient in ordinate form,
+    `λ₂ = ∑' n, 4γ_n²/(γ_n² + 1/4)²` (pairing `ρ = 1/2 + iγ` with its conjugate
+    in `∑_ρ (1 - (1 - 1/ρ)²)`). -/
+noncomputable def liCoeffTwo (g : ℕ → ℝ) : ℝ :=
+  ∑' n, 4 * (g n) ^ 2 / ((g n) ^ 2 + 1 / 4) ^ 2
+
+/-- Finite second Li coefficient. -/
+noncomputable def liCoeffTwoFin {ι : Type*} (S : Finset ι) (g : ι → ℝ) : ℝ :=
+  ∑ j ∈ S, 4 * (g j) ^ 2 / ((g j) ^ 2 + 1 / 4) ^ 2
+
+/-- Each summand of `φ` is strictly concave on `u ≥ 0`: `log` is strictly
+    concave and `u ↦ 1 + u/c` is affine with positive values there. -/
+lemma strictConcaveOn_log_one_add_div {c : ℝ} (hc : 0 < c) :
+    StrictConcaveOn ℝ (Set.Ici 0) (fun u => Real.log (1 + u / c)) := by
+  refine ⟨convex_Ici 0, ?_⟩
+  intro x hx y hy hxy a b ha hb hab
+  have hx0 : (0 : ℝ) ≤ x := hx
+  have hy0 : (0 : ℝ) ≤ y := hy
+  have hx1 : (0 : ℝ) < 1 + x / c := by positivity
+  have hy1 : (0 : ℝ) < 1 + y / c := by positivity
+  have hne : 1 + x / c ≠ 1 + y / c := by
+    intro hcon
+    apply hxy
+    have h2 : x / c = y / c := by linarith
+    exact mul_right_cancel₀ hc.ne' ((div_eq_div_iff hc.ne' hc.ne').mp h2)
+  have h := strictConcaveOn_log_Ioi.2 hx1 hy1 hne ha hb hab
+  have hmid : a * (1 + x / c) + b * (1 + y / c) = 1 + (a * x + b * y) / c := by
+    have hc' : c ≠ 0 := hc.ne'
+    have h1 : a * (1 + x / c) + b * (1 + y / c) = (a + b) + (a * x + b * y) / c := by
+      field_simp
+      ring
+    rw [h1, hab]
+  simpa [smul_eq_mul, hmid] using h
+
+/-- **thm:logconcave, finite form.** The truncated
+    `φ_S(u) = ∑_{j ∈ S} log(1 + u/γ_j²)` is strictly concave on `u ≥ 0`
+    whenever `S` is nonempty and no ordinate vanishes. Unconditional. -/
+theorem shadowLogSum_strictConcaveOn {ι : Type*} (S : Finset ι) (g : ι → ℝ)
+    (hg : ∀ j ∈ S, g j ≠ 0) (hS : S.Nonempty) :
+    StrictConcaveOn ℝ (Set.Ici 0) (shadowLogSum S g) := by
+  refine ⟨convex_Ici 0, ?_⟩
+  intro x hx y hy hxy a b ha hb hab
+  have step : ∀ j ∈ S,
+      a * Real.log (1 + x / (g j) ^ 2) + b * Real.log (1 + y / (g j) ^ 2)
+        < Real.log (1 + (a * x + b * y) / (g j) ^ 2) := by
+    intro j hj
+    have hne : g j ≠ 0 := hg j hj
+    have h := (strictConcaveOn_log_one_add_div (c := (g j) ^ 2)
+      (by positivity)).2 hx hy hxy ha hb hab
+    simpa [smul_eq_mul] using h
+  have hsum := Finset.sum_lt_sum_of_nonempty hS step
+  unfold shadowLogSum
+  simpa [smul_eq_mul, Finset.mul_sum, Finset.sum_add_distrib] using hsum
+
+/-- The real product at `a = 1`, packaged as a `HasProd` over `ℝ`. -/
+lemma hasProd_one_add_inv_sq_of_formula {xi : ℂ → ℂ} {g : ℕ → ℝ}
+    (h : ShadowProductFormula xi g) :
+    ∃ x : ℝ, 1 ≤ x ∧ HasProd (fun n => 1 + 1 / (g n) ^ 2) x := by
+  obtain ⟨x, _hx, ht⟩ := real_hasProd_limit (shadow_hasProd_real h 1)
+  simp only [one_pow] at ht
+  refine ⟨x, ?_, ht⟩
+  have hle : (∏ n ∈ (∅ : Finset ℕ), (1 + 1 / (g n) ^ 2)) ≤ x := by
+    refine le_of_tendsto_of_tendsto tendsto_const_nhds ht ?_
+    filter_upwards [Filter.eventually_ge_atTop (∅ : Finset ℕ)] with T _hT
+    simpa using Finset.prod_le_prod_of_subset_of_one_le₀ (Finset.empty_subset T)
+      (fun n _ => le_trans zero_le_one (one_le_shadow_factor 1 (g n)))
+      (fun n _ _ => one_le_shadow_factor 1 (g n))
+  simpa using hle
+
+/-- `∑ log(1 + 1/γ_n²)` converges under the product formula: the partial sums
+    are `log` of partial products, each bounded by the full product. -/
+lemma summable_log_one_add_inv_sq_of_formula {xi : ℂ → ℂ} {g : ℕ → ℝ}
+    (h : ShadowProductFormula xi g) :
+    Summable fun n => Real.log (1 + 1 / (g n) ^ 2) := by
+  obtain ⟨x, hx1, hprod⟩ := hasProd_one_add_inv_sq_of_formula h
+  have hprod_le : ∀ S : Finset ℕ, ∏ n ∈ S, (1 + 1 / (g n) ^ 2) ≤ x := by
+    intro S
+    refine le_of_tendsto_of_tendsto tendsto_const_nhds hprod ?_
+    filter_upwards [Filter.eventually_ge_atTop S] with T hT
+    simpa using Finset.prod_le_prod_of_subset_of_one_le₀ hT
+      (fun n _ => le_trans zero_le_one (one_le_shadow_factor 1 (g n)))
+      (fun n _ _ => one_le_shadow_factor 1 (g n))
+  refine summable_of_sum_le (c := Real.log x)
+    (fun n => Real.log_nonneg (by simpa using one_le_shadow_factor 1 (g n))) (fun S => ?_)
+  calc ∑ n ∈ S, Real.log (1 + 1 / (g n) ^ 2)
+      = Real.log (∏ n ∈ S, (1 + 1 / (g n) ^ 2)) :=
+        (Real.log_prod (fun n _ =>
+          ne_of_gt (lt_of_lt_of_le one_pos (by simpa using one_le_shadow_factor 1 (g n))))).symm
+    _ ≤ Real.log x :=
+        Real.log_le_log
+          (Finset.prod_pos (fun n _ =>
+            lt_of_lt_of_le one_pos (by simpa using one_le_shadow_factor 1 (g n))))
+          (hprod_le S)
+
+/-- For `0 ≤ t ≤ 1`, `t ≤ 2 log(1 + t)`: from `log(1 + t) ≥ t/(1 + t) ≥ t/2`. -/
+lemma le_two_mul_log_one_add {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    t ≤ 2 * Real.log (1 + t) := by
+  have h1 : Real.log (1 / (1 + t)) ≤ 1 / (1 + t) - 1 :=
+    Real.log_le_sub_one_of_pos (by positivity)
+  rw [Real.log_div one_ne_zero (by positivity : (1 + t) ≠ 0), Real.log_one] at h1
+  have h2 : (1 : ℝ) / (1 + t) - 1 = -(t / (1 + t)) := by field_simp; ring
+  rw [h2] at h1
+  have h3 : t / 2 ≤ t / (1 + t) := by
+    rw [le_div_iff₀ (by positivity : (0 : ℝ) < 1 + t)]
+    nlinarith [mul_nonneg ht0 (show (0 : ℝ) ≤ 1 - t by linarith)]
+  linarith
+
+/-- **`∑ 1/γ_n²` converges under the product formula.** This is the classical
+    convergence of the second spectral moment, here derived from the product
+    itself rather than from zero-counting. -/
+lemma summable_inv_sq_of_formula {xi : ℂ → ℂ} {g : ℕ → ℝ}
+    (h : ShadowProductFormula xi g) :
+    Summable fun n => 1 / (g n) ^ 2 := by
+  obtain ⟨x, _hx1, hprod⟩ := hasProd_one_add_inv_sq_of_formula h
+  have htend : Filter.Tendsto (fun n => 1 / (g n) ^ 2) Filter.atTop (nhds 0) := by
+    have hlogtend := (summable_log_one_add_inv_sq_of_formula h).tendsto_atTop_zero
+    have hexp := (Real.continuous_exp.tendsto (0 : ℝ)).comp hlogtend
+    simp only [Real.exp_zero] at hexp
+    have hfac : Filter.Tendsto (fun n => 1 + 1 / (g n) ^ 2) Filter.atTop (nhds 1) := by
+      refine hexp.congr (fun n => ?_)
+      simp only [Function.comp_apply]
+      exact Real.exp_log (by positivity)
+    have h1 := hfac.sub_const 1
+    simpa only [add_sub_cancel_left, sub_self] using h1
+  have hev : ∀ᶠ n in Filter.atTop,
+      ‖1 / (g n) ^ 2‖ ≤ 2 * Real.log (1 + 1 / (g n) ^ 2) := by
+    filter_upwards [htend.eventually_le_const (by norm_num : (0 : ℝ) < 1)] with n hn
+    have ht0 : (0 : ℝ) ≤ 1 / (g n) ^ 2 := by positivity
+    rw [Real.norm_eq_abs, abs_of_nonneg ht0]
+    exact le_two_mul_log_one_add ht0 hn
+  have hlog2 := (summable_log_one_add_inv_sq_of_formula h).mul_left (2 : ℝ)
+  exact hlog2.of_norm_bounded_eventually_nat hev
+
+/-- Every spectral moment `S_{2m}`, `m ≥ 1`, converges under the product
+    formula: eventually `1/γ_n² ≤ 1`, so `(1/γ_n²)^m ≤ 1/γ_n²`. -/
+lemma summable_spectralMoment_of_formula {xi : ℂ → ℂ} {g : ℕ → ℝ}
+    (h : ShadowProductFormula xi g) {m : ℕ} (hm : 1 ≤ m) :
+    Summable fun n => (1 / (g n) ^ 2) ^ m := by
+  have htend : Filter.Tendsto (fun n => 1 / (g n) ^ 2) Filter.atTop (nhds 0) :=
+    (summable_inv_sq_of_formula h).tendsto_atTop_zero
+  refine (summable_inv_sq_of_formula h).of_norm_bounded_eventually_nat ?_
+  filter_upwards [htend.eventually_le_const (by norm_num : (0 : ℝ) < 1)] with n hn
+  have ht0 : (0 : ℝ) ≤ 1 / (g n) ^ 2 := by positivity
+  rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+  exact pow_le_of_le_one ht0 hn (by omega)
+
+/-- The ordinates are bounded away from zero under the product formula:
+    `1/γ_n² → 0` and each term is positive, so `∑`-boundedness gives a uniform
+    bound `1/γ_n² ≤ C`. Packaged as: some `δ > 0` has `δ ≤ (g n)²` for all `n`,
+    which is what termwise differentiation on a neighbourhood of `0` needs. -/
+lemma exists_pos_le_sq_of_formula {xi : ℂ → ℂ} {g : ℕ → ℝ}
+    (h : ShadowProductFormula xi g) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ n, δ ≤ (g n) ^ 2 := by
+  have htend : Filter.Tendsto (fun n => 1 / (g n) ^ 2) Filter.atTop (nhds 0) :=
+    (summable_inv_sq_of_formula h).tendsto_atTop_zero
+  obtain ⟨C, hC⟩ := htend.isBoundedUnder_le
+  -- `C` bounds `1/γ_n²` eventually; enlarge to bound every term.
+  obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp hC
+  classical
+  set C' := max (max C 1) (∑ n ∈ Finset.range N, 1 / (g n) ^ 2) with hC'
+  have hC'pos : 0 < C' := lt_of_lt_of_le one_pos (le_max_of_le_left (le_max_right C 1))
+  have hbound : ∀ n, 1 / (g n) ^ 2 ≤ C' := by
+    intro n
+    by_cases hn : n < N
+    · refine le_trans ?_ (le_max_right _ _)
+      exact Finset.single_le_sum (f := fun i => 1 / (g i) ^ 2)
+        (fun i _ => by positivity) (Finset.mem_range.mpr hn)
+    · exact le_trans (hN n (Nat.le_of_not_lt hn))
+        (le_max_of_le_left (le_max_left C 1))
+  refine ⟨1 / C', div_pos one_pos hC'pos, fun n => ?_⟩
+  have hne : g n ≠ 0 := (h.1 n).ne'
+  have hgn : (0 : ℝ) < (g n) ^ 2 := by positivity
+  rw [div_le_iff₀ hC'pos]
+  have h1 : 1 / (g n) ^ 2 ≤ C' := hbound n
+  rw [div_le_iff₀ hgn] at h1
+  linarith [h1]
+
+/-- `∑ log(1 + u/γ_n²)` converges for every `u ≥ 0` under the product formula,
+    since `0 ≤ log(1 + u/γ_n²) ≤ u/γ_n²`. -/
+lemma summable_log_shadow_of_formula {xi : ℂ → ℂ} {g : ℕ → ℝ}
+    (h : ShadowProductFormula xi g) {u : ℝ} (hu : 0 ≤ u) :
+    Summable fun n => Real.log (1 + u / (g n) ^ 2) := by
+  refine ((summable_inv_sq_of_formula h).mul_left u).of_norm_bounded (fun n => ?_)
+  have hne : g n ≠ 0 := (h.1 n).ne'
+  have hgn : (0 : ℝ) < (g n) ^ 2 := by positivity
+  have hterm : (0 : ℝ) ≤ u / (g n) ^ 2 := by positivity
+  rw [Real.norm_eq_abs, abs_of_nonneg (Real.log_nonneg (by linarith [hterm]))]
+  calc Real.log (1 + u / (g n) ^ 2) ≤ u / (g n) ^ 2 := by
+        have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 1 + u / (g n) ^ 2 by positivity)
+        linarith
+    _ = u * (1 / (g n) ^ 2) := by ring
+
+/-- Termwise derivative of one summand of `φ`, at any `u > -γ²`. -/
+lemma hasDerivAt_log_one_add_div_sq {γ u : ℝ} (hγ : γ ≠ 0) (hu : -γ ^ 2 < u) :
+    HasDerivAt (fun v => Real.log (1 + v / γ ^ 2)) (1 / (γ ^ 2 + u)) u := by
+  have hγ2 : (0 : ℝ) < γ ^ 2 := by positivity
+  have hpos : (0 : ℝ) < 1 + u / γ ^ 2 := by
+    rw [show (1 : ℝ) + u / γ ^ 2 = (γ ^ 2 + u) / γ ^ 2 by field_simp]
+    exact div_pos (by linarith) hγ2
+  have h1 : HasDerivAt (fun v : ℝ => 1 + v / γ ^ 2) (1 / γ ^ 2) u := by
+    simpa using ((hasDerivAt_id u).div_const (γ ^ 2)).const_add 1
+  refine (h1.log hpos.ne').congr_deriv ?_
+  have hγ2' : γ ^ 2 ≠ 0 := hγ2.ne'
+  have hden : γ ^ 2 + u ≠ 0 := by linarith [hu]
+  field_simp
+
+/-- **`φ'(u) = ∑' n, 1/(γ_n² + u)` for `u ≥ 0`, under the product formula.**
+    Termwise differentiation on `Ioi (-δ/2)`, where `δ ≤ γ_n²` uniformly, with
+    derivative bound `2/γ_n²`. -/
+theorem hasDerivAt_shadowLogTsum_of_formula {xi : ℂ → ℂ} {g : ℕ → ℝ}
+    (h : ShadowProductFormula xi g) {u : ℝ} (hu : 0 ≤ u) :
+    HasDerivAt (shadowLogTsum g) (∑' n, 1 / ((g n) ^ 2 + u)) u := by
+  obtain ⟨δ, hδ, hδg⟩ := exists_pos_le_sq_of_formula h
+  have hg0 : ∀ n, g n ≠ 0 := fun n => (h.1 n).ne'
+  refine hasDerivAt_tsum_of_isPreconnected
+    (u := fun n => 2 * (1 / (g n) ^ 2)) (t := Set.Ioi (-δ / 2))
+    ((summable_inv_sq_of_formula h).mul_left 2) isOpen_Ioi isPreconnected_Ioi
+    (fun n v hv => hasDerivAt_log_one_add_div_sq (hg0 n) (by
+      have hv' : -δ / 2 < v := hv
+      have := hδg n
+      linarith))
+    (fun n v hv => ?_) (show (0 : ℝ) ∈ Set.Ioi (-δ / 2) by simp only [Set.mem_Ioi]; linarith)
+    (by simp) (show u ∈ Set.Ioi (-δ / 2) by simp only [Set.mem_Ioi]; linarith)
+  have hv' : -δ / 2 < v := hv
+  have hne : g n ≠ 0 := hg0 n
+  have hgn : (0 : ℝ) < (g n) ^ 2 := by positivity
+  have hden : (g n) ^ 2 / 2 ≤ (g n) ^ 2 + v := by
+    have := hδg n
+    linarith
+  have hpos : (0 : ℝ) < (g n) ^ 2 + v := by
+    have := hδg n
+    linarith
+  have hne : g n ≠ 0 := hg0 n
+  rw [Real.norm_eq_abs, abs_of_nonneg (by positivity : (0 : ℝ) ≤ 1 / ((g n) ^ 2 + v))]
+  calc 1 / ((g n) ^ 2 + v) ≤ 1 / ((g n) ^ 2 / 2) :=
+        one_div_le_one_div_of_le (by positivity) hden
+    _ = 2 * (1 / (g n) ^ 2) := by
+        have hne : g n ≠ 0 := hg0 n
+        field_simp
+
+/-- **`φ''(u) = -∑' n, 1/(γ_n² + u)²` for `u ≥ 0`, under the product formula**,
+    as the derivative of the `φ'` series. In particular `φ''(u) < 0`. -/
+theorem hasDerivAt_shadowLogTsum_deriv_of_formula {xi : ℂ → ℂ} {g : ℕ → ℝ}
+    (h : ShadowProductFormula xi g) {u : ℝ} (hu : 0 ≤ u) :
+    HasDerivAt (fun v => ∑' n, 1 / ((g n) ^ 2 + v))
+      (∑' n, -(1 / ((g n) ^ 2 + u) ^ 2)) u := by
+  obtain ⟨δ, hδ, hδg⟩ := exists_pos_le_sq_of_formula h
+  have hg0 : ∀ n, g n ≠ 0 := fun n => (h.1 n).ne'
+  refine hasDerivAt_tsum_of_isPreconnected
+    (u := fun n => 4 * (1 / (g n) ^ 2) ^ 2) (t := Set.Ioi (-δ / 2))
+    (g := fun n v => 1 / ((g n) ^ 2 + v))
+    (g' := fun n v => -(1 / ((g n) ^ 2 + v) ^ 2))
+    ((summable_spectralMoment_of_formula h (m := 2) (by norm_num)).mul_left 4)
+    isOpen_Ioi isPreconnected_Ioi
+    (fun n v hv => ?_) (fun n v hv => ?_)
+    (show (0 : ℝ) ∈ Set.Ioi (-δ / 2) by simp only [Set.mem_Ioi]; linarith)
+    (by simpa using summable_spectralMoment_of_formula h (m := 1) (by norm_num))
+    (show u ∈ Set.Ioi (-δ / 2) by simp only [Set.mem_Ioi]; linarith)
+  · have hv' : -δ / 2 < v := hv
+    have hne : g n ≠ 0 := hg0 n
+    have hgn : (0 : ℝ) < (g n) ^ 2 := by positivity
+    have hpos : (0 : ℝ) < (g n) ^ 2 + v := by
+      have := hδg n
+      linarith
+    have h1 : HasDerivAt (fun w : ℝ => (g n) ^ 2 + w) 1 v := by
+      simpa using (hasDerivAt_id v).const_add ((g n) ^ 2)
+    have h2 : HasDerivAt (fun w : ℝ => ((g n) ^ 2 + w)⁻¹)
+        (-1 / ((g n) ^ 2 + v) ^ 2) v := h1.inv hpos.ne'
+    simpa [neg_div, one_div] using h2
+  · have hv' : -δ / 2 < v := hv
+    have hne : g n ≠ 0 := hg0 n
+    have hgn : (0 : ℝ) < (g n) ^ 2 := by positivity
+    have hden : (g n) ^ 2 / 2 ≤ (g n) ^ 2 + v := by
+      have := hδg n
+      linarith
+    have hpos : (0 : ℝ) < (g n) ^ 2 + v := by
+      have := hδg n
+      linarith
+    have hne : g n ≠ 0 := hg0 n
+    rw [Real.norm_eq_abs, abs_neg,
+      abs_of_nonneg (by positivity : (0 : ℝ) ≤ 1 / ((g n) ^ 2 + v) ^ 2)]
+    calc 1 / ((g n) ^ 2 + v) ^ 2 ≤ 1 / ((g n) ^ 2 / 2) ^ 2 :=
+          one_div_le_one_div_of_le (by positivity)
+            (pow_le_pow_left₀ (by positivity) hden 2)
+      _ = 4 * (1 / (g n) ^ 2) ^ 2 := by
+          have hne : g n ≠ 0 := hg0 n
+          field_simp
+          ring
+
+/-- **thm:logconcave, conditional form.** Under the product formula,
+    `φ(u) = ∑' n, log(1 + u/γ_n²)` is strictly concave on `u ≥ 0`. Each
+    summand is strictly concave (`strictConcaveOn_log_one_add_div`) and the
+    inequality survives the sum, strict already at the first ordinate. -/
+theorem shadowLogTsum_strictConcaveOn_of_formula {xi : ℂ → ℂ} {g : ℕ → ℝ}
+    (h : ShadowProductFormula xi g) :
+    StrictConcaveOn ℝ (Set.Ici 0) (shadowLogTsum g) := by
+  refine ⟨convex_Ici 0, ?_⟩
+  intro x hx y hy hxy a b ha hb hab
+  have hx0 : (0 : ℝ) ≤ x := hx
+  have hy0 : (0 : ℝ) ≤ y := hy
+  have hmid0 : (0 : ℝ) ≤ a * x + b * y := by positivity
+  have step : ∀ n,
+      a * Real.log (1 + x / (g n) ^ 2) + b * Real.log (1 + y / (g n) ^ 2)
+        ≤ Real.log (1 + (a * x + b * y) / (g n) ^ 2) := by
+    intro n
+    have hne : g n ≠ 0 := (h.1 n).ne'
+    have hle := (strictConcaveOn_log_one_add_div (c := (g n) ^ 2)
+      (by positivity)).concaveOn.2 hx hy ha.le hb.le hab
+    simpa [smul_eq_mul] using hle
+  have step0 :
+      a * Real.log (1 + x / (g 0) ^ 2) + b * Real.log (1 + y / (g 0) ^ 2)
+        < Real.log (1 + (a * x + b * y) / (g 0) ^ 2) := by
+    have hne : g 0 ≠ 0 := (h.1 0).ne'
+    have hlt := (strictConcaveOn_log_one_add_div (c := (g 0) ^ 2)
+      (by positivity)).2 hx hy hxy ha hb hab
+    simpa [smul_eq_mul] using hlt
+  have hsumm_left : Summable fun n =>
+      a * Real.log (1 + x / (g n) ^ 2) + b * Real.log (1 + y / (g n) ^ 2) :=
+    ((summable_log_shadow_of_formula h hx0).mul_left a).add
+      ((summable_log_shadow_of_formula h hy0).mul_left b)
+  have hsumm_right : Summable fun n => Real.log (1 + (a * x + b * y) / (g n) ^ 2) :=
+    summable_log_shadow_of_formula h hmid0
+  have hlt := Summable.tsum_lt_tsum step step0 hsumm_left hsumm_right
+  have hleft : a * shadowLogTsum g x + b * shadowLogTsum g y
+      = ∑' n, (a * Real.log (1 + x / (g n) ^ 2)
+          + b * Real.log (1 + y / (g n) ^ 2)) := by
+    unfold shadowLogTsum
+    rw [← tsum_mul_left, ← tsum_mul_left, ← Summable.tsum_add
+      ((summable_log_shadow_of_formula h hx0).mul_left a)
+      ((summable_log_shadow_of_formula h hy0).mul_left b)]
+  rw [smul_eq_mul, smul_eq_mul, hleft]
+  exact hlt
+
+/-- Under the product formula, `φ(u)` is the log of the normalised value:
+    for `u ≥ 0`, with `a = √u`,
+    `φ(u) = log ((ξ(1/2 + a)/ξ(1/2)).re)`, the ratio being the real number
+    `∏' n, (1 + u/γ_n²) ≥ 1`. This is the identification of `φ` with
+    `log(ξ(1/2 + √u)/ξ(1/2))` in thm:logconcave. -/
+theorem shadowLogTsum_eq_log_ratio_of_formula {xi : ℂ → ℂ} {g : ℕ → ℝ}
+    (h : ShadowProductFormula xi g) {u : ℝ} (hu : 0 ≤ u) :
+    shadowLogTsum g u
+      = Real.log ((xi (1 / 2 + (Real.sqrt u : ℂ)) / xi (1 / 2)).re) := by
+  obtain ⟨x, hx, ht⟩ := real_hasProd_limit (shadow_hasProd_real h (Real.sqrt u))
+  have hsq : Real.sqrt u ^ 2 = u := Real.sq_sqrt hu
+  rw [hsq] at ht
+  have hprod : HasProd (fun n => 1 + u / (g n) ^ 2) x := ht
+  have hx1 : (1 : ℝ) ≤ x := by
+    have hle : (∏ n ∈ (∅ : Finset ℕ), (1 + u / (g n) ^ 2)) ≤ x := by
+      refine le_of_tendsto_of_tendsto tendsto_const_nhds hprod ?_
+      filter_upwards [Filter.eventually_ge_atTop (∅ : Finset ℕ)] with T _hT
+      simpa using Finset.prod_le_prod_of_subset_of_one_le₀ (Finset.empty_subset T)
+        (fun n _ => le_trans zero_le_one (by
+          rw [← hsq]; exact one_le_shadow_factor (Real.sqrt u) (g n)))
+        (fun n _ _ => by rw [← hsq]; exact one_le_shadow_factor (Real.sqrt u) (g n))
+    simpa using hle
+  have hexp : Real.exp (shadowLogTsum g u) = x := by
+    unfold shadowLogTsum
+    rw [Real.rexp_tsum_eq_tprod (fun n =>
+      lt_of_lt_of_le one_pos (by
+        have : (0 : ℝ) ≤ u / (g n) ^ 2 := by positivity
+        linarith)) (summable_log_shadow_of_formula h hu)]
+    exact hprod.tprod_eq
+  have hre : (xi (1 / 2 + (Real.sqrt u : ℂ)) / xi (1 / 2)).re = x := by
+    rw [hx]; simp
+  rw [hre, ← hexp, Real.log_exp]
+
+
+
+/-- One summand's Taylor expansion: for `|u| < γ²`,
+    `log(1 + u/γ²) = ∑' k, (-1)^k (1/γ²)^(k+1) u^(k+1)/(k+1)`. -/
+lemma hasSum_log_one_add_div_sq {γ u : ℝ} (hu : |u| < γ ^ 2) :
+    HasSum (fun k : ℕ => (-1) ^ k * (1 / γ ^ 2) ^ (k + 1) * u ^ (k + 1) / (k + 1))
+      (Real.log (1 + u / γ ^ 2)) := by
+  have hc : (0 : ℝ) < γ ^ 2 := lt_of_le_of_lt (abs_nonneg u) hu
+  have hx : |(-u / γ ^ 2)| < 1 := by
+    rw [abs_div, abs_neg, abs_of_pos hc, div_lt_one hc]
+    exact hu
+  have h := (Real.hasSum_pow_div_log_of_abs_lt_one hx).neg
+  simp only [neg_neg] at h
+  have h2 : HasSum (fun k : ℕ => (-1) ^ k * (1 / γ ^ 2) ^ (k + 1) * u ^ (k + 1) / ((k : ℝ) + 1))
+      (Real.log (1 - -u / γ ^ 2)) := h.congr_fun (fun k => ?_)
+  · have hval : Real.log (1 - -u / γ ^ 2) = Real.log (1 + u / γ ^ 2) := by
+      congr 1
+      field_simp
+      ring
+    rwa [hval] at h2
+  · have hk : ((k : ℝ) + 1) ≠ 0 := by positivity
+    field_simp
+    rw [neg_pow]
+    ring
+
+/-- **thm:inversion, finite form.** For `|u|` below every `γ_j²`, the truncated
+    `φ_S(u)` is the moment series
+    `∑' k, (-1)^k S_{2(k+1)}^{(S)} u^(k+1)/(k+1)`; i.e. every finite spectral
+    moment is recoverable from the Taylor coefficients of `φ_S` at `0`:
+    `S_{2(k+1)}^{(S)} = (-1)^k (k+1) [u^(k+1)] φ_S`. Unconditional. -/
+theorem shadowLogSum_hasSum_moments {ι : Type*} (S : Finset ι) (g : ι → ℝ)
+    {u : ℝ} (hu : ∀ j ∈ S, |u| < (g j) ^ 2) :
+    HasSum (fun k : ℕ => (-1) ^ k * spectralMomentFin S g (k + 1)
+        * u ^ (k + 1) / (k + 1))
+      (shadowLogSum S g u) := by
+  classical
+  induction S using Finset.induction with
+  | empty =>
+      simp [shadowLogSum, spectralMomentFin]
+  | @insert j S hj ih =>
+      have huj : |u| < (g j) ^ 2 := hu j (Finset.mem_insert_self j S)
+      have huS : ∀ i ∈ S, |u| < (g i) ^ 2 :=
+        fun i hi => hu i (Finset.mem_insert_of_mem hi)
+      have hsum := (hasSum_log_one_add_div_sq huj).add (ih huS)
+      have h2 : HasSum (fun k : ℕ => (-1) ^ k * spectralMomentFin (insert j S) g (k + 1)
+            * u ^ (k + 1) / ((k : ℝ) + 1))
+          (Real.log (1 + u / (g j) ^ 2) + shadowLogSum S g u) :=
+        hsum.congr_fun (fun k => ?_)
+      · have hval : Real.log (1 + u / (g j) ^ 2) + shadowLogSum S g u
+            = shadowLogSum (insert j S) g u := by
+          simp [shadowLogSum, Finset.sum_insert hj]
+        rwa [hval] at h2
+      · simp only [spectralMomentFin, Finset.sum_insert hj]
+        ring
+
+/-- **thm:inversion, conditional form.** Under the product formula there is a
+    neighbourhood of `0` on which
+    `φ(u) = ∑' k, (-1)^k S_{2(k+1)} u^(k+1)/(k+1)`,
+    with `S_{2m} = ∑' n, (1/γ_n²)^m` the full spectral moments. The double
+    series is absolutely summable there (`|u|/γ_n² ≤ 1/2` uniformly, since the
+    ordinates are bounded away from `0`), so the two orders of summation agree. -/
+theorem shadowLogTsum_hasSum_moments_of_formula {xi : ℂ → ℂ} {g : ℕ → ℝ}
+    (h : ShadowProductFormula xi g) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ u : ℝ, |u| < δ →
+      HasSum (fun k : ℕ => (-1) ^ k * spectralMoment g (k + 1)
+          * u ^ (k + 1) / (k + 1))
+        (shadowLogTsum g u) := by
+  obtain ⟨δ, hδ, hδg⟩ := exists_pos_le_sq_of_formula h
+  refine ⟨δ / 2, by positivity, fun u hu => ?_⟩
+  -- The double-series terms.
+  set a : ℕ → ℕ → ℝ := fun n k =>
+    (-1) ^ k * (1 / (g n) ^ 2) ^ (k + 1) * u ^ (k + 1) / (k + 1) with ha
+  have hγ : ∀ n, |u| < (g n) ^ 2 := by
+    intro n
+    have := hδg n
+    linarith [hu, abs_nonneg u]
+  have hper_n : ∀ n, HasSum (a n) (Real.log (1 + u / (g n) ^ 2)) :=
+    fun n => hasSum_log_one_add_div_sq (hγ n)
+  have hper_k : ∀ k, HasSum (fun n => a n k)
+      ((-1) ^ k * spectralMoment g (k + 1) * u ^ (k + 1) / (k + 1)) := by
+    intro k
+    have hsumm : Summable fun n => (1 / (g n) ^ 2) ^ (k + 1) :=
+      summable_spectralMoment_of_formula h (by omega)
+    have h1 := hsumm.hasSum.mul_left ((-1) ^ k * u ^ (k + 1) / (k + 1))
+    have h2 : HasSum (fun n => a n k)
+        ((-1) ^ k * u ^ (k + 1) / ((k : ℝ) + 1) * ∑' n, (1 / (g n) ^ 2) ^ (k + 1)) :=
+      h1.congr_fun (fun n => ?_)
+    · have hval : (-1) ^ k * u ^ (k + 1) / (k + 1)
+          * (∑' n, (1 / (g n) ^ 2) ^ (k + 1))
+          = (-1) ^ k * spectralMoment g (k + 1) * u ^ (k + 1) / (k + 1) := by
+        unfold spectralMoment
+        ring
+      rwa [hval] at h2
+    · simp only [ha]
+      ring
+  -- Absolute summability of the double series.
+  have hsumm_uncurry : Summable (Function.uncurry a) := by
+    have hbound_summ : Summable fun p : ℕ × ℕ =>
+        (|u| * (1 / (g p.1) ^ 2)) * (1 / 2 : ℝ) ^ p.2 :=
+      Summable.mul_of_nonneg
+        ((summable_inv_sq_of_formula h).mul_left |u|)
+        (summable_geometric_of_lt_one (by norm_num) (by norm_num))
+        (fun n => by positivity) (fun k => by positivity)
+    refine hbound_summ.of_norm_bounded (fun p => ?_)
+    obtain ⟨n, k⟩ := p
+    have hg0n : g n ≠ 0 := (h.1 n).ne'
+    have hgn : (0 : ℝ) < (g n) ^ 2 := by positivity
+    have hratio : |u| / (g n) ^ 2 ≤ 1 / 2 := by
+      rw [div_le_iff₀ hgn]
+      have := hδg n
+      linarith [hu]
+    have hnorm : ‖a n k‖
+        = (1 / (g n) ^ 2) * |u| * (|u| / (g n) ^ 2) ^ k / ((k : ℝ) + 1) := by
+      have h1 : ‖a n k‖
+          = (1 / (g n) ^ 2) ^ (k + 1) * |u| ^ (k + 1) / ((k : ℝ) + 1) := by
+        simp [ha, Real.norm_eq_abs,
+          abs_of_pos (show (0 : ℝ) < (k : ℝ) + 1 by positivity)]
+      rw [h1]
+      congr 1
+      have hswap : (1 / (g n) ^ 2) * |u| = |u| / (g n) ^ 2 := by ring
+      calc (1 / (g n) ^ 2) ^ (k + 1) * |u| ^ (k + 1)
+          = ((1 / (g n) ^ 2) * |u|) ^ (k + 1) := by rw [mul_pow]
+        _ = (|u| / (g n) ^ 2) ^ (k + 1) := by rw [hswap]
+        _ = (1 / (g n) ^ 2) * |u| * (|u| / (g n) ^ 2) ^ k := by
+            rw [pow_succ', ← hswap]
+    show ‖a n k‖ ≤ (|u| * (1 / (g n) ^ 2)) * (1 / 2 : ℝ) ^ k
+    rw [hnorm]
+    have hk1 : (1 : ℝ) ≤ (k : ℝ) + 1 := by
+      have : (0 : ℝ) ≤ k := by positivity
+      linarith
+    calc (1 / (g n) ^ 2) * |u| * (|u| / (g n) ^ 2) ^ k / ((k : ℝ) + 1)
+        ≤ (1 / (g n) ^ 2) * |u| * (1 / 2 : ℝ) ^ k := by
+          rw [div_le_iff₀ (by positivity : (0 : ℝ) < (k : ℝ) + 1)]
+          have hpow : (|u| / (g n) ^ 2) ^ k ≤ (1 / 2 : ℝ) ^ k :=
+            pow_le_pow_left₀ (by positivity) hratio k
+          nlinarith [mul_nonneg (show (0 : ℝ) ≤ (1 / (g n) ^ 2) * |u| by positivity)
+            (show (0 : ℝ) ≤ (1 / 2 : ℝ) ^ k by positivity),
+            mul_le_mul_of_nonneg_left hpow
+              (show (0 : ℝ) ≤ (1 / (g n) ^ 2) * |u| by positivity)]
+      _ = (|u| * (1 / (g n) ^ 2)) * (1 / 2 : ℝ) ^ k := by ring
+  -- Sum in the two orders.
+  have hsum_n : HasSum (fun n => Real.log (1 + u / (g n) ^ 2))
+      (∑' p : ℕ × ℕ, Function.uncurry a p) :=
+    hsumm_uncurry.hasSum.prod_fiberwise hper_n
+  have hsum_k : HasSum (fun k : ℕ => (-1) ^ k * spectralMoment g (k + 1)
+        * u ^ (k + 1) / (k + 1))
+      (∑' p : ℕ × ℕ, Function.uncurry a p) := by
+    have hswap : HasSum (fun p : ℕ × ℕ => a p.2 p.1)
+        (∑' p : ℕ × ℕ, Function.uncurry a p) := by
+      have h1 := hsumm_uncurry.hasSum
+      rw [← (Equiv.prodComm ℕ ℕ).hasSum_iff] at h1
+      exact h1
+    exact hswap.prod_fiberwise hper_k
+  have htsum : shadowLogTsum g u = ∑' p : ℕ × ℕ, Function.uncurry a p :=
+    hsum_n.tsum_eq
+  rw [htsum]
+  exact hsum_k
+
+/-- **cor:s2, finite form.** `φ_S'(0) = S₂^{(S)} = ∑_{j ∈ S} 1/γ_j²`.
+    Unconditional; immediate from `hasDerivAt_shadowLogSum`. -/
+theorem deriv_shadowLogSum_zero {ι : Type*} (S : Finset ι) (g : ι → ℝ)
+    (hg : ∀ j ∈ S, g j ≠ 0) :
+    deriv (shadowLogSum S g) 0 = spectralMomentFin S g 1 := by
+  rw [(hasDerivAt_shadowLogSum S g hg le_rfl).deriv]
+  simp [spectralMomentFin]
+
+/-- **cor:s2, conditional form.** Under the product formula,
+    `φ'(0) = S₂ = ∑' n, 1/γ_n²`. -/
+theorem deriv_shadowLogTsum_zero_of_formula {xi : ℂ → ℂ} {g : ℕ → ℝ}
+    (h : ShadowProductFormula xi g) :
+    deriv (shadowLogTsum g) 0 = spectralMoment g 1 := by
+  rw [(hasDerivAt_shadowLogTsum_of_formula h le_rfl).deriv]
+  simp [spectralMoment]
+
+/-- **cor:s2, the `ξ''` form.** Under the product formula, and assuming `xi`
+    and `deriv xi` are differentiable (true for the completed zeta function,
+    which is entire), `ξ'(1/2) = 0` and
+    `S₂ = ξ''(1/2)/(2ξ(1/2))`, stated as the HasSum identity
+    `∑' n, 1/γ_n² = ξ''(1/2)/(2ξ(1/2))` in `ℂ`.
+    Proof: on the real line `ξ(1/2 + a) = ξ(1/2)·exp(φ(a²))`; differentiating
+    twice at `a = 0` gives `ξ(1/2)·2φ'(0) = ξ(1/2)·2S₂`, and the real second
+    derivative of the restriction is the complex `ξ''(1/2)`. -/
+theorem s2_xi_derivative_of_formula {xi : ℂ → ℂ} {g : ℕ → ℝ}
+    (h : ShadowProductFormula xi g)
+    (hxi : Differentiable ℂ xi) (hxi' : Differentiable ℂ (deriv xi)) :
+    deriv xi (1 / 2) = 0 ∧
+      HasSum (fun n => ((1 / (g n) ^ 2 : ℝ) : ℂ))
+        (deriv (deriv xi) (1 / 2) / (2 * xi (1 / 2))) := by
+  -- `F a = exp (φ (a²))`, the real normalised value.
+  set F : ℝ → ℝ := fun a => Real.exp (shadowLogTsum g (a ^ 2)) with hF
+  have hψ : ∀ u : ℝ, 0 ≤ u →
+      HasDerivAt (shadowLogTsum g) (∑' n, 1 / ((g n) ^ 2 + u)) u :=
+    fun u hu => hasDerivAt_shadowLogTsum_of_formula h hu
+  have hFderiv : ∀ a : ℝ, HasDerivAt F
+      (F a * (2 * a * (∑' n, 1 / ((g n) ^ 2 + a ^ 2)))) a := by
+    intro a
+    have h1 : HasDerivAt (fun v : ℝ => shadowLogTsum g (v ^ 2))
+        ((∑' n, 1 / ((g n) ^ 2 + a ^ 2)) * (2 * a)) a := by
+      have hcomp := (hψ (a ^ 2) (by positivity)).comp a (hasDerivAt_pow 2 a)
+      refine hcomp.congr_deriv ?_
+      simp
+    have h2 := h1.exp
+    refine h2.congr_deriv ?_
+    simp [hF]
+    ring
+  have hderivF : deriv F = fun a => F a * (2 * a * (∑' n, 1 / ((g n) ^ 2 + a ^ 2))) :=
+    funext fun a => (hFderiv a).deriv
+  -- Second derivative of `F` at `0` is `2 S₂`.
+  have hF0 : F 0 = 1 := by simp [hF, shadowLogTsum]
+  have hψ0 : (∑' n, 1 / ((g n) ^ 2 + (0 : ℝ) ^ 2)) = spectralMoment g 1 := by
+    simp [spectralMoment]
+  have hψcont : HasDerivAt (fun v : ℝ => ∑' n, 1 / ((g n) ^ 2 + v))
+      (∑' n, -(1 / ((g n) ^ 2 + (0 : ℝ)) ^ 2)) 0 :=
+    hasDerivAt_shadowLogTsum_deriv_of_formula h le_rfl
+  have hsecond : HasDerivAt (deriv F) (2 * spectralMoment g 1) 0 := by
+    rw [hderivF]
+    have hA : HasDerivAt F 0 0 := by
+      have := hFderiv 0
+      simpa using this
+    have hB : HasDerivAt (fun a : ℝ => 2 * a * (∑' n, 1 / ((g n) ^ 2 + a ^ 2)))
+        (2 * spectralMoment g 1) 0 := by
+      have hψa : HasDerivAt (fun a : ℝ => ∑' n, 1 / ((g n) ^ 2 + a ^ 2))
+          ((∑' n, -(1 / ((g n) ^ 2 + (0 : ℝ)) ^ 2)) * 0) 0 := by
+        have hpow : HasDerivAt (fun v : ℝ => v ^ 2) 0 0 := by
+          simpa using hasDerivAt_pow 2 (0 : ℝ)
+        have hψcont' : HasDerivAt (fun v : ℝ => ∑' n, 1 / ((g n) ^ 2 + v))
+            (∑' n, -(1 / ((g n) ^ 2 + (0 : ℝ)) ^ 2)) ((fun v : ℝ => v ^ 2) 0) := by
+          simpa using hψcont
+        exact hψcont'.comp (h := fun v : ℝ => v ^ 2) 0 hpow
+      have hprod := ((hasDerivAt_id (0 : ℝ)).const_mul 2).mul hψa
+      refine hprod.congr_deriv ?_
+      simp [spectralMoment]
+    have hprod := hA.mul hB
+    refine hprod.congr_deriv ?_
+    simp [hF0]
+  -- The real restriction `G a = ξ(1/2 + a) = ξ(1/2) · F a`.
+  set G : ℝ → ℂ := fun a => xi (1 / 2 + (a : ℂ)) with hG
+  have hGeq : ∀ a : ℝ, G a = xi (1 / 2) * (F a : ℂ) := by
+    intro a
+    obtain ⟨x, hx, _ht⟩ := real_hasProd_limit (shadow_hasProd_real h a)
+    have hexp : F a = x := by
+      have hlog := shadowLogTsum_eq_log_ratio_of_formula h (u := a ^ 2) (by positivity)
+      rw [Real.sqrt_sq_eq_abs] at hlog
+      -- `φ(a²) = log x` where the ratio at `|a|` equals the ratio at `a`
+      -- (same product factors), and `x ≥ 1`.
+      have hx1 : (1 : ℝ) ≤ x := by
+        obtain ⟨x', hx', hx'1⟩ := one_le_of_real_hasProd
+          (fun n => one_le_shadow_factor a (g n)) (shadow_hasProd_real h a)
+        have hxx : x = x' := by
+          have : ((x : ℂ)) = (x' : ℂ) := by rw [← hx, ← hx']
+          exact_mod_cast this
+        rw [hxx]; exact hx'1
+      have hre : (xi (1 / 2 + ((|a| : ℝ) : ℂ)) / xi (1 / 2)).re = x := by
+        have hprod_a := shadow_hasProd_real h a
+        have hprod_abs := shadow_hasProd_real h |a|
+        simp only [sq_abs] at hprod_abs
+        have hEq : xi (1 / 2 + ((|a| : ℝ) : ℂ)) / xi (1 / 2)
+            = xi (1 / 2 + (a : ℂ)) / xi (1 / 2) :=
+          hprod_abs.unique hprod_a
+        rw [hEq, hx]; simp
+      rw [hre] at hlog
+      show Real.exp (shadowLogTsum g (a ^ 2)) = x
+      rw [hlog, Real.exp_log (by linarith)]
+    show xi (1 / 2 + (a : ℂ)) = xi (1 / 2) * (F a : ℂ)
+    rw [hexp, ← hx, ← mul_div_assoc]
+    exact (mul_div_cancel_left₀ _ h.2.1).symm
+  have hderivG : deriv G = fun a => xi (1 / 2) * ((deriv F a : ℝ) : ℂ) := by
+    funext a
+    have h1 : HasDerivAt (fun v : ℝ => xi (1 / 2) * (F v : ℂ))
+        (xi (1 / 2) * ((F a * (2 * a * (∑' n, 1 / ((g n) ^ 2 + a ^ 2))) : ℝ) : ℂ)) a :=
+      ((hFderiv a).ofReal_comp).const_mul (xi (1 / 2))
+    have h2 : (fun v : ℝ => xi (1 / 2) * (F v : ℂ)) = G :=
+      funext fun v => (hGeq v).symm
+    rw [h2] at h1
+    rw [h1.deriv, congrFun hderivF a]
+  have hsecondG : HasDerivAt (deriv G) (xi (1 / 2) * ((2 * spectralMoment g 1 : ℝ) : ℂ)) 0 := by
+    rw [hderivG]
+    exact (hsecond.ofReal_comp).const_mul (xi (1 / 2))
+  -- Complex side: `deriv G a = ξ'(1/2 + a)`, second derivative `ξ''(1/2)`.
+  have hderivG' : deriv G = fun a : ℝ => deriv xi (1 / 2 + (a : ℂ)) := by
+    funext a
+    have h1 : HasDerivAt G (deriv xi (1 / 2 + (a : ℂ))) a := by
+      have hshift := ((hxi (1 / 2 + (a : ℂ))).hasDerivAt).comp (a : ℂ)
+        ((hasDerivAt_id (a : ℂ)).const_add (1 / 2 : ℂ))
+      simpa [hG] using hshift.comp_ofReal
+    exact h1.deriv
+  have hsecondG' : HasDerivAt (deriv G) (deriv (deriv xi) (1 / 2)) 0 := by
+    rw [hderivG']
+    have hshift := ((hxi' (1 / 2 + ((0 : ℝ) : ℂ))).hasDerivAt).comp ((0 : ℝ) : ℂ)
+      ((hasDerivAt_id ((0 : ℝ) : ℂ)).const_add (1 / 2 : ℂ))
+    simpa using hshift.comp_ofReal
+  have hxi'_half : deriv xi (1 / 2) = 0 := by
+    have h1 : deriv G 0 = xi (1 / 2) * ((deriv F 0 : ℝ) : ℂ) := by rw [hderivG]
+    have h2 : deriv G 0 = deriv xi (1 / 2) := by
+      rw [hderivG']; simp
+    have hF'0 : deriv F 0 = 0 := by
+      rw [hderivF]; simp
+    rw [hF'0] at h1
+    simp at h1
+    rw [← h2, h1]
+  refine ⟨hxi'_half, ?_⟩
+  have heq : deriv (deriv xi) (1 / 2)
+      = xi (1 / 2) * ((2 * spectralMoment g 1 : ℝ) : ℂ) := by
+    rw [← hsecondG'.deriv, hsecondG.deriv]
+  have hsumm : Summable fun n => ((1 / (g n) ^ 2 : ℝ) : ℂ) :=
+    Complex.summable_ofReal.mpr (summable_inv_sq_of_formula h)
+  have hval : (∑' n, ((1 / (g n) ^ 2 : ℝ) : ℂ))
+      = deriv (deriv xi) (1 / 2) / (2 * xi (1 / 2)) := by
+    rw [← Complex.ofReal_tsum (fun n => 1 / (g n) ^ 2)]
+    have hS2 : (∑' n, 1 / (g n) ^ 2) = spectralMoment g 1 := by simp [spectralMoment]
+    rw [hS2, heq]
+    push_cast
+    field_simp [h.2.1]
+    exact (mul_div_cancel_right₀ _ h.2.1).symm
+  have hsum := hsumm.hasSum
+  rw [hval] at hsum
+  exact hsum
+
+/-- The Li summand identity, termwise:
+    `4γ²/(γ² + 1/4)² = 4/γ² - (2γ² + 1/4)/(γ²(γ² + 1/4)²)`,
+    with remainder term between `0` and `3/γ⁴`. -/
+lemma li_term_eq {γ : ℝ} (hγ : γ ≠ 0) :
+    4 * γ ^ 2 / (γ ^ 2 + 1 / 4) ^ 2
+      = 4 * (1 / γ ^ 2) - (2 * γ ^ 2 + 1 / 4) / (γ ^ 2 * (γ ^ 2 + 1 / 4) ^ 2) := by
+  field_simp
+  ring
+
+lemma li_remainder_nonneg (γ : ℝ) :
+    0 ≤ (2 * γ ^ 2 + 1 / 4) / (γ ^ 2 * (γ ^ 2 + 1 / 4) ^ 2) := by positivity
+
+lemma li_remainder_le {γ : ℝ} (hγ : γ ≠ 0) :
+    (2 * γ ^ 2 + 1 / 4) / (γ ^ 2 * (γ ^ 2 + 1 / 4) ^ 2) ≤ 3 * (1 / γ ^ 2) ^ 2 := by
+  have hγ2 : (0 : ℝ) < γ ^ 2 := by positivity
+  rw [div_le_iff₀ (by positivity : (0 : ℝ) < γ ^ 2 * (γ ^ 2 + 1 / 4) ^ 2)]
+  have h1 : 3 * (1 / γ ^ 2) ^ 2 * (γ ^ 2 * (γ ^ 2 + 1 / 4) ^ 2)
+      = 3 * (γ ^ 2 + 1 / 4) ^ 2 / γ ^ 2 := by field_simp
+  rw [h1, le_div_iff₀ hγ2]
+  nlinarith [sq_nonneg (γ ^ 2), hγ2]
+
+/-- **cor:li, finite form.** The truncated second Li coefficient is positive
+    (for nonempty `S`, no vanishing ordinate) and
+    `λ₂^{(S)} = 4S₂^{(S)} - R_S` with `0 ≤ R_S ≤ 3S₄^{(S)}` explicit.
+    Unconditional. -/
+theorem liCoeffTwoFin_pos_and_eq {ι : Type*} (S : Finset ι) (g : ι → ℝ)
+    (hg : ∀ j ∈ S, g j ≠ 0) (hS : S.Nonempty) :
+    0 < liCoeffTwoFin S g ∧
+      ∃ R : ℝ, 0 ≤ R ∧ R ≤ 3 * spectralMomentFin S g 2 ∧
+        liCoeffTwoFin S g = 4 * spectralMomentFin S g 1 - R := by
+  refine ⟨?_, ∑ j ∈ S, (2 * (g j) ^ 2 + 1 / 4) / ((g j) ^ 2 * ((g j) ^ 2 + 1 / 4) ^ 2),
+    Finset.sum_nonneg (fun j _ => li_remainder_nonneg (g j)), ?_, ?_⟩
+  · unfold liCoeffTwoFin
+    refine Finset.sum_pos (fun j hj => by
+      have hne : g j ≠ 0 := hg j hj
+      positivity) hS
+  · unfold spectralMomentFin
+    rw [Finset.mul_sum]
+    exact Finset.sum_le_sum (fun j hj => li_remainder_le (hg j hj))
+  · unfold liCoeffTwoFin spectralMomentFin
+    rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl (fun j hj => by
+      rw [li_term_eq (hg j hj)]
+      simp only [pow_one])
+
+/-- **cor:li, conditional form.** Under the product formula the second Li
+    coefficient `λ₂ = ∑' n, 4γ_n²/(γ_n² + 1/4)²` converges, is positive, and
+    `λ₂ = 4S₂ - R` with `0 < R ≤ 3S₄` — i.e. `λ₂ = 2ξ''(1/2)/ξ(1/2) + O(S₄)`
+    with the `O(S₄)` term explicit and signed, once `s2_xi_derivative_of_formula`
+    is applied. This is the `λ₂` instance of Li's criterion
+    (`λₙ > 0` for all `n` iff RH); the full criterion is not claimed here. -/
+theorem liCoeffTwo_pos_and_eq_of_formula {xi : ℂ → ℂ} {g : ℕ → ℝ}
+    (h : ShadowProductFormula xi g) :
+    0 < liCoeffTwo g ∧
+      ∃ R : ℝ, 0 < R ∧ R ≤ 3 * spectralMoment g 2 ∧
+        liCoeffTwo g = 4 * spectralMoment g 1 - R := by
+  have hg0 : ∀ n, g n ≠ 0 := fun n => (h.1 n).ne'
+  have hsumm_R : Summable fun n =>
+      (2 * (g n) ^ 2 + 1 / 4) / ((g n) ^ 2 * ((g n) ^ 2 + 1 / 4) ^ 2) :=
+    ((summable_spectralMoment_of_formula h (m := 2) (by norm_num)).mul_left 3).of_nonneg_of_le
+      (fun n => li_remainder_nonneg (g n)) (fun n => li_remainder_le (hg0 n))
+  have hsumm_li : Summable fun n => 4 * (g n) ^ 2 / ((g n) ^ 2 + 1 / 4) ^ 2 := by
+    have h1 : Summable fun n => 4 * (1 / (g n) ^ 2)
+        - (2 * (g n) ^ 2 + 1 / 4) / ((g n) ^ 2 * ((g n) ^ 2 + 1 / 4) ^ 2) :=
+      ((summable_inv_sq_of_formula h).mul_left 4).sub hsumm_R
+    exact h1.congr (fun n => (li_term_eq (hg0 n)).symm)
+  refine ⟨?_, ∑' n, (2 * (g n) ^ 2 + 1 / 4) / ((g n) ^ 2 * ((g n) ^ 2 + 1 / 4) ^ 2),
+    ?_, ?_, ?_⟩
+  · unfold liCoeffTwo
+    have hlt := Summable.tsum_lt_tsum (i := 0) (f := fun _ : ℕ => (0 : ℝ))
+      (fun n => by
+        have hne : g n ≠ 0 := hg0 n
+        positivity)
+      (show (0 : ℝ) < 4 * (g 0) ^ 2 / ((g 0) ^ 2 + 1 / 4) ^ 2 by
+        have hne : g 0 ≠ 0 := hg0 0
+        positivity)
+      summable_zero hsumm_li
+    simpa only [tsum_zero] using hlt
+  · have hlt := Summable.tsum_lt_tsum (i := 0) (f := fun _ : ℕ => (0 : ℝ))
+      (fun n => li_remainder_nonneg (g n))
+      (show (0 : ℝ) < (2 * (g 0) ^ 2 + 1 / 4)
+          / ((g 0) ^ 2 * ((g 0) ^ 2 + 1 / 4) ^ 2) by
+        have hne : g 0 ≠ 0 := hg0 0
+        positivity)
+      summable_zero hsumm_R
+    simpa only [tsum_zero] using hlt
+  · unfold spectralMoment
+    rw [← tsum_mul_left]
+    exact Summable.tsum_le_tsum (fun n => li_remainder_le (hg0 n)) hsumm_R
+      ((summable_spectralMoment_of_formula h (m := 2) (by norm_num)).mul_left 3)
+  · unfold liCoeffTwo spectralMoment
+    have h1 : (∑' n, 4 * (g n) ^ 2 / ((g n) ^ 2 + 1 / 4) ^ 2)
+        = ∑' n, (4 * (1 / (g n) ^ 2)
+          - (2 * (g n) ^ 2 + 1 / 4) / ((g n) ^ 2 * ((g n) ^ 2 + 1 / 4) ^ 2)) :=
+      tsum_congr (fun n => li_term_eq (hg0 n))
+    rw [h1, Summable.tsum_sub ((summable_inv_sq_of_formula h).mul_left 4) hsumm_R,
+      ← tsum_mul_left]
+    simp only [pow_one]
+
+
+/- **thm:inversion** (Toupin 2026, Theorem 6.5).
     Spectral moment inversion: every complete spectral moment
     `S_{2m} = Σ_{γ_ρ > 0} γ_ρ^{-2m}`
     is recoverable as a Taylor coefficient:
@@ -809,14 +1646,23 @@ theorem geomean_of_formula {xi : ℂ → ℂ} {g : ℕ → ℝ} (h : ShadowProdu
     The coefficient matrix is a generalized Vandermonde — non-singular for distinct
     positive coupling values.
 
-    Gap: requires `open_thm_universal_shadow_product` + Taylor expansion. -/
-theorem open_thm_spectral_moment_inversion : True := trivial
+    Gap: requires `open_thm_universal_shadow_product` + Taylor expansion.
 
-/-- **cor:s2** (Toupin 2026, Corollary 6.6).
+    **Closed 2026-12-24**: the stub `open_thm_spectral_moment_inversion` is retired; the
+    finite form is `shadowLogSum_hasSum_moments` and the conditional infinite form is
+    `shadowLogTsum_hasSum_moments_of_formula`, above. -/
+
+/- **cor:s2** (Toupin 2026, Corollary 6.6).
     The second spectral moment equals the second derivative of log ξ at 1/2:
     `S₂ = Σ_{γ > 0} γ^{-2} = ξ''(1/2) / (2 · ξ(1/2))`.
-    Gap: requires `open_thm_spectral_moment_inversion` + functional equation ξ'(1/2) = 0. -/
-theorem open_cor_s2_xi_derivative : True := trivial
+    Gap: requires `open_thm_spectral_moment_inversion` + functional equation ξ'(1/2) = 0.
+
+    **Closed 2026-12-24**: the stub `open_cor_s2_xi_derivative` is retired;
+    `s2_xi_derivative_of_formula` proves `ξ'(1/2) = 0` and `S₂ = ξ''(1/2)/(2ξ(1/2))`
+    given the product formula and differentiability of `xi` and `deriv xi`, above.
+    Note the stated `S₂` here is `∑_{γ>0} γ^{-2}`; with `φ'(0) = S₂` and
+    `ξ(1/2+a)/ξ(1/2) = exp(φ(a²))`, the second derivative is `2S₂`, giving the
+    formula as written. -/
 
 /-- **prop:ratio** (Toupin 2026, Proposition 6.8), as a *proved implication*.
 
@@ -865,13 +1711,19 @@ theorem su3_master_of_universal_product
     xi (1/2 + 1/4) / xi (1/2) = P (1/4) :=
   hP (1/4)
 
-/-- **cor:li** (Toupin 2026, Corollary 6.9).
+/- **cor:li** (Toupin 2026, Corollary 6.9).
     Li's criterion via ξ-derivatives: under RH, the second Li coefficient is
     `λ₂ = Σ_{γ > 0} 4γ² / (γ² + 1/4)² = 2·ξ''(1/2)/ξ(1/2) + O(S₄)`.
     Li's criterion (RH ↔ λₙ > 0 for all n ≥ 1) becomes an explicit family
     of positivity conditions on ξ-derivatives at s = 1/2.
-    Gap: requires `open_cor_s2_xi_derivative` + `open_thm_spectral_moment_inversion`. -/
-theorem open_cor_li_criterion : True := trivial
+    Gap: requires `open_cor_s2_xi_derivative` + `open_thm_spectral_moment_inversion`.
+
+    **Closed 2026-12-24**: the stub `open_cor_li_criterion` is retired;
+    `liCoeffTwo_pos_and_eq_of_formula` proves `λ₂ > 0` and `λ₂ = 4S₂ - R` with
+    `0 < R ≤ 3S₄` given the product formula (so `λ₂ = 2ξ''(1/2)/ξ(1/2) - R` by
+    `s2_xi_derivative_of_formula`), and `liCoeffTwoFin_pos_and_eq` is the
+    unconditional finite form, above. The full Li criterion for all `n` is a
+    known theorem whose formalization is not claimed here. -/
 
 -- ============================================================
 -- §5  MAIN THEOREM ASSEMBLY
@@ -888,8 +1740,12 @@ theorem open_cor_li_criterion : True := trivial
 
     Product part (2026-10-08): the universal product is the `Prop` `ShadowProductFormula`; the
     Δ-form, main identity, SU(3) case, critical-line form, minimum and geometric-mean inequality
-    are proved *given* it (`*_of_formula`). Still open stubs: `open_thm_logconcave`,
-    `open_thm_spectral_moment_inversion`, `open_cor_s2_xi_derivative`, `open_cor_li_criterion`. -/
+    are proved *given* it (`*_of_formula`).
+
+    Spectral part (2026-12-24): log-concavity, moment inversion, `S₂ = ξ''(1/2)/(2ξ(1/2))`
+    and the second Li coefficient are proved in finite form unconditionally and in infinite
+    form given the same product formula. No `open_…` stubs remain in this file; the
+    unconditional statements remain exactly as strong as the product formula hypothesis. -/
 -- Stub `open_shadow_euler_summary` retired 2026-10-08. A summary stub asserted nothing; the module docstring and the declarations above carry the content.
 
 end GppShadowEuler
@@ -902,4 +1758,14 @@ end GppShadowEuler
 #check @GppShadowEuler.coupling_numerator_nonzero
 #check @GppShadowEuler.shadow_euler_of_formula
 #check @GppShadowEuler.su3_master_of_formula
-#check @GppShadowEuler.open_cor_li_criterion
+#check @GppShadowEuler.shadowLogTsum_strictConcaveOn_of_formula
+#check @GppShadowEuler.shadowLogTsum_hasSum_moments_of_formula
+#check @GppShadowEuler.s2_xi_derivative_of_formula
+#check @GppShadowEuler.liCoeffTwo_pos_and_eq_of_formula
+#print axioms GppShadowEuler.shadowLogSum_strictConcaveOn
+#print axioms GppShadowEuler.shadowLogTsum_strictConcaveOn_of_formula
+#print axioms GppShadowEuler.shadowLogSum_hasSum_moments
+#print axioms GppShadowEuler.shadowLogTsum_hasSum_moments_of_formula
+#print axioms GppShadowEuler.s2_xi_derivative_of_formula
+#print axioms GppShadowEuler.liCoeffTwoFin_pos_and_eq
+#print axioms GppShadowEuler.liCoeffTwo_pos_and_eq_of_formula
