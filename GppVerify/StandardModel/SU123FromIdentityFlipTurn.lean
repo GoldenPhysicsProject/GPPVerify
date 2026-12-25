@@ -33,10 +33,11 @@ matrices, no axioms beyond the standard three:
   conjugation is an outer automorphism. Fundamental dimension 3,
   generators `3^2 - 1 = 8`.
 
-Centre scalars in general: `ζ • I ∈ SU(n)` iff `ζ^n = 1` (with `|ζ| = 1`),
-and scalar matrices are central. So the centre of `SU(n)` contains the
-cyclic group of `n`-th roots of unity; the flip (order 2) and the turn
-(order 3) are its first two nontrivial instances.
+Centre scalars in general: `ζ • I ∈ SU(n)` when `ζ^n = 1` and `|ζ| = 1`
+(sufficiency is what is proved here), and those scalar matrices are
+central. The flip `-I ∈ SU(2)` and the turn `ω • I ∈ SU(3)` with
+`ω^3 = 1`, `ω ≠ 1`, are proved nontrivial centre elements; their scalar
+parameters have orders 2 and 3 respectively.
 
 Arithmetic side, also proved: primes `p > 3` lie in residues `{1, 5}` mod 6
 and primes `p > 5` in `{1, 3, 7, 9}` mod 10 (the four families, two
@@ -44,14 +45,14 @@ conjugate pairs `1+9 = 3+7 = 10`); twin primes `p, p+2 > 3` wrap a centre
 `p + 1` divisible by `6 = 2 * 3`. The special primes 2 and 3 are exactly
 the ones excluded from the residue families.
 
-## What is NOT proved here (named, not hidden)
+## Named open targets (exact scope)
 
 * `open_generatorDimension`: `finrank ℝ (traceless Hermitian n×n) = n^2 - 1`
   as a formal dimension theorem. The arithmetic `n^2 - 1` and its values
   `0, 3, 8` are proved; the finrank identification is stated exactly and
   left as a named open formalization target.
 * `open_su2DoubleCoverSO3`: the adjoint double cover `SU(2) → SO(3)` with
-  kernel `{±I}`, stated exactly, not formalized here.
+  kernel `{±I}`, stated exactly as a named open formalization target.
 * The physics claim that nature's gauge group is forced to be
   `U(1) × SU(2) × SU(3)` *because* 1, 2, 3 are identity, flip, turn.
   That is a conjecture about physics, not a theorem of mathematics, and
@@ -343,7 +344,7 @@ theorem twin_centre {p : ℕ} (hp : p.Prime) (hp2 : (p + 2).Prime) (h3 : 3 < p) 
     omega
   · exact ⟨(p + 1) / 6, by omega⟩
 
-/-! ## Named open statements (exact scope, not proved here) -/
+/-! ## Named open statements (exact scope) -/
 
 /-- Traceless Hermitian matrices: the generator space of `SU(n)`. -/
 def tracelessHermitian (n : ℕ) : Submodule ℝ (Matrix (Fin n) (Fin n) ℂ) where
