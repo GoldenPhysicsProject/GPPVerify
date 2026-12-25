@@ -25,7 +25,7 @@ namespace GppLogLittleOSqrtConjectureFinite
 
 theorem log_isLittleO_sqrt :
     Real.log =o[atTop] fun x => Real.sqrt x := by
-  have h := Real.isLittleO_log_rpow_atTop (show (0:ℝ) < 1 / 2 by norm_num)
+  have h := isLittleO_log_rpow_atTop (show (0:ℝ) < 1 / 2 by norm_num)
   refine h.congr' EventuallyEq.rfl ?_
   filter_upwards [eventually_ge_atTop (0:ℝ)] with x hx
   rw [Real.sqrt_eq_rpow]
