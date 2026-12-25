@@ -23,7 +23,7 @@ noncomputable section
 namespace GppThresholdThousandConjectureFinite
 
 theorem log_thousand_lt_seven : Real.log 1000 < 7 := by
-  rw [Real.log_lt_iff_exp_lt (by norm_num)]
+  rw [Real.log_lt_iff_lt_exp (by norm_num)]
   have h1 : Real.exp 7 = Real.exp 1 ^ 7 := by
     rw [← Real.exp_nat_mul]
     norm_num
@@ -36,7 +36,7 @@ theorem log_thousand_lt_seven : Real.log 1000 < 7 := by
   linarith [h3]
 
 theorem log_thousand_one_lt_seven : Real.log 1001 < 7 := by
-  rw [Real.log_lt_iff_exp_lt (by norm_num)]
+  rw [Real.log_lt_iff_lt_exp (by norm_num)]
   have h1 : Real.exp 7 = Real.exp 1 ^ 7 := by
     rw [← Real.exp_nat_mul]
     norm_num
@@ -57,7 +57,7 @@ theorem threshold_thousand :
       rw [show (1024 : ℝ) = 32 ^ 2 by norm_num]
       exact Real.sqrt_sq (by norm_num)
     rwa [h2] at h
-  have hlog2 : (0.69 : ℝ) < Real.log 2 := Real.log_two_gt_d9
+  have hlog2 : (0.69 : ℝ) < Real.log 2 := by linarith [Real.log_two_gt_d9]
   have hlog1000pos : 0 ≤ Real.log 1000 :=
     Real.log_nonneg (by norm_num)
   have hcast : ((1000 : ℕ) : ℝ) = 1000 := by norm_num
