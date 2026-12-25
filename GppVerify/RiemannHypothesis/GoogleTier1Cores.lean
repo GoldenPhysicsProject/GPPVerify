@@ -102,6 +102,7 @@ def ConjectureRHImpliesNymanBeurlingDense : Prop :=
 
 variable {Z : Type*} [Fintype Z] [DecidableEq Z]
 
+omit [DecidableEq Z] in
 /-- Positivity on the `τ`-invariant sector is unconditional: if `v ∘ τ = v`
 and `m ≥ 0`, then `Q(v) = Σ m_z |v_z|² ≥ 0`, mirror pairs or not. -/
 theorem reflectionForm_nonneg_of_invariant (τ : Z → Z) (m : Z → ℝ)
@@ -137,9 +138,12 @@ theorem norm_one_sub_inv_le_one_iff {ρ : ℂ} (hρ : ρ ≠ 0) :
     rw [sub_div, div_self hρ]
   have hsq1 : ‖ρ - 1‖ ^ 2 = (ρ.re - 1) ^ 2 + ρ.im ^ 2 := by
     rw [Complex.sq_norm, Complex.normSq_apply]
-    simp
+    simp only [Complex.sub_re, Complex.one_re, Complex.sub_im, Complex.one_im,
+      sub_zero]
+    ring
   have hsq2 : ‖ρ‖ ^ 2 = ρ.re ^ 2 + ρ.im ^ 2 := by
     rw [Complex.sq_norm, Complex.normSq_apply]
+    ring
   rw [e, norm_div, div_le_one (norm_pos_iff.mpr hρ)]
   constructor
   · intro h
@@ -148,7 +152,7 @@ theorem norm_one_sub_inv_le_one_iff {ρ : ℂ} (hρ : ρ ≠ 0) :
     nlinarith
   · intro h
     by_contra hlt
-    push_neg at hlt
+    rw [not_le] at hlt
     have h2 := pow_lt_pow_left₀ hlt (norm_nonneg _) (two_ne_zero)
     rw [hsq1, hsq2] at h2
     nlinarith
