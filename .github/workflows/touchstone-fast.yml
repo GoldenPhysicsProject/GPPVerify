@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: polarization gauge cocycle
+      # Front: foundations PNT statement + reflection positivity datum
       MODULES: >-
-        GppVerify.RiemannHypothesis.PrimeReturnNorm
+        GppVerify.NumberTheory.PrimeNumberTheoremStatement GppVerify.QuantumFieldTheory.ReflectionPositivityDatum
 
     steps:
       - uses: actions/checkout@v4
