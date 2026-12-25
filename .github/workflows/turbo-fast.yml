@@ -20,11 +20,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: stub-closing-ob6 (Discovery 4 front)
+      # Front: su123-from-123 (Daniel 2026-12-25)
       MODULES: >-
-        GppVerify.RiemannHypothesis.RHProofStructure
-        GppVerify.RiemannHypothesis.TwoSpaceForm
-        GppVerify.RiemannHypothesis.ShiftPresentation
+        GppVerify.StandardModel.SU123FromIdentityFlipTurn
 
     steps:
       - uses: actions/checkout@v4
