@@ -120,13 +120,16 @@ theorem primeSide_autocorr_eq_five {g : ℝ → ℝ}
         + Real.log 2 *
           (∫ r : ℝ, ‖hline g r‖ ^ 2 * Real.cos (r * Real.log 4)) := by
     have e : (fun r : ℝ => ‖hline g r‖ ^ 2 * primeCosFive r) =
-        fun r => (2 * Real.log 2 / Real.sqrt 2) *
-            (‖hline g r‖ ^ 2 * Real.cos (r * Real.log 2))
-          + (2 * Real.log 3 / Real.sqrt 3) *
-            (‖hline g r‖ ^ 2 * Real.cos (r * Real.log 3))
-          + Real.log 2 *
-            (‖hline g r‖ ^ 2 * Real.cos (r * Real.log 4)) := by
-      funext r; unfold primeCosFive rungOnePrimeCos; ring
+        (fun r => (2 * Real.log 2 / Real.sqrt 2) *
+            (‖hline g r‖ ^ 2 * Real.cos (r * Real.log 2)))
+          + (fun r => (2 * Real.log 3 / Real.sqrt 3) *
+            (‖hline g r‖ ^ 2 * Real.cos (r * Real.log 3)))
+          + (fun r => Real.log 2 *
+            (‖hline g r‖ ^ 2 * Real.cos (r * Real.log 4))) := by
+      funext r
+      simp only [Pi.add_apply]
+      unfold primeCosFive rungOnePrimeCos
+      ring
     rw [e, integral_add ((i2.const_mul _).add (i3.const_mul _))
         (i4.const_mul _),
       integral_add (i2.const_mul _) (i3.const_mul _),

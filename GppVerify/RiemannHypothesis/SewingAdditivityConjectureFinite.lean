@@ -37,7 +37,10 @@ theorem additive_nat_multiple {C : ℝ → ℝ}
   intro n
   induction n with
   | zero =>
-      simp [hadd 0 0]
+      have h := hadd 0 0
+      simp only [add_zero] at h
+      simp
+      linarith [h]
   | succ k ih =>
       have h1 : ((k + 1 : ℕ) : ℝ) * x = k * x + x := by
         push_cast
