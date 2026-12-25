@@ -180,7 +180,7 @@ LLMS = REPO / "llms.txt"
 # "1,571 modules, 12,048 kernel-checked theorems, 0 sorries, 0 custom axioms" (the README
 # wraps the line, llms.txt adds a `> ` quote marker, CITATION.cff says "proved theorems").
 CLAIM_THEOREMS = re.compile(
-    r"([\d,]+)( modules,\s+(?:> )?)([\d,]+)(\s+(?:kernel-checked|proved) theorems)"
+    r"([\d,]+)( modules(?:,|\s+·)\s+(?:> )?)([\d,]+)(\s+(?:kernel-checked|proved) theorems)"
 )
 CLAIM_AXIOMS = re.compile(r"\b\d+( custom axioms)")
 

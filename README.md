@@ -1,16 +1,20 @@
 # GPPVerify
 
+[![Build](https://github.com/GoldenPhysicsProject/GPPVerify/actions/workflows/build.yml/badge.svg)](https://github.com/GoldenPhysicsProject/GPPVerify/actions/workflows/build.yml) [![Blueprint](https://github.com/GoldenPhysicsProject/GPPVerify/actions/workflows/blueprint.yml/badge.svg)](https://github.com/GoldenPhysicsProject/GPPVerify/actions/workflows/blueprint.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![Site](https://img.shields.io/badge/site-lean.goldenphysics.org-gold.svg)](https://lean.goldenphysics.org)
+
 The Golden Physics Project's Lean 4 + Mathlib library: **1,921 modules, 15,240
 kernel-checked theorems, 0 sorries, 0 custom axioms.** Every merge to `main` is gated
 on the full `lake build`; the only axioms in the tree are Lean's three standard ones
 (propext, Classical.choice, Quot.sound).
+
+Contributions, corrections, and independent audits are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Open stubs are listed below and are the current work queue.
 
 ## Quick audit
 
 | | |
 |---|---|
 | Toolchain | Lean `v4.35.0` (`lean-toolchain`) + Mathlib (pinned in `lakefile.toml`) |
-| Scale | 1,918 modules · 15,195 kernel-checked theorems · 0 sorries · 0 custom axioms · 52 named `open_…` stubs |
+| Scale | 1,921 modules · 15,240 kernel-checked theorems · 0 sorries · 0 custom axioms · 52 named `open_…` stubs |
 | Verify | `lake exe cache get && lake build`, then `lake env lean scripts/check_axioms.lean` (`#print axioms` on the flagship theorems) |
 | Counts | `python3 scripts/sync_published_counts.py` recomputes every published count from the tree and fails on drift |
 | Site | https://lean.goldenphysics.org — plain-language overview, live counts, blueprint |
