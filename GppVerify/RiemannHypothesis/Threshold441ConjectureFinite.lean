@@ -67,13 +67,9 @@ theorem threshold_441_kill :
     ¬ Real.log (441 + 1) + 2 * Real.sqrt 441 * Real.log 441
       ≤ (Real.log 2 - 1 / 10) * 441 := by
   intro hle
-  have hsqrt : Real.sqrt (441 : ℝ) = 21 := by
-    rw [show (441 : ℝ) = 21 ^ 2 by norm_num]
-    exact Real.sqrt_sq (by norm_num)
   have hlog442 : Real.log 441 < Real.log 442 :=
     Real.log_lt_log (by norm_num) (by norm_num)
   norm_num only [Nat.cast_ofNat] at hle
-  rw [hsqrt] at hle
   linarith [hle, log441_gt, hlog442, Real.log_two_lt_d9]
 
 end GppThreshold441ConjectureFinite
