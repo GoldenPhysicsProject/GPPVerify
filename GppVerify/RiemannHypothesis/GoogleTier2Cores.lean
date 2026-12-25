@@ -58,7 +58,7 @@ independent of the window; by R5 that input is zero-location information.
 -/
 
 open Finset Matrix
-open scoped ComplexConjugate
+open scoped ComplexConjugate ComplexOrder
 
 namespace GppGoogleTier2
 
@@ -173,7 +173,8 @@ theorem cross_term_bound {ι : Type*} (s : Finset ι) (x y : ι → ℝ) :
 union of two finite windows is the sum over the windows, with no cross term.
 Cross terms appear only when the windows overlap or the datum is split, as
 in `quad_add_split`. -/
-theorem quad_union_disjoint {ι : Type*} {s t : Finset ι} (h : Disjoint s t)
+theorem quad_union_disjoint {ι : Type*} [DecidableEq ι] {s t : Finset ι}
+    (h : Disjoint s t)
     (x : ι → ℝ) : quad (s ∪ t) x = quad s x + quad t x :=
   Finset.sum_union h
 
