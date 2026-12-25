@@ -30,11 +30,7 @@ theorem log443_lt : Real.log 443 < 6.095 := by
     norm_num
   have h2 : Real.log (443 / 450 : ℝ) ≤ -7 / 450 := by
     have h := Real.log_le_sub_one_of_pos
-      (show (0 : ℝ) < 450 / 443 by norm_num)
-    have h3 : Real.log (450 / 443 : ℝ) = -Real.log (443 / 450) := by
-      rw [← Real.log_inv]
-      norm_num
-    rw [h3] at h
+      (show (0 : ℝ) < 443 / 450 by norm_num)
     linarith [h]
   linarith [log450_lt, h1, h2]
 
@@ -45,11 +41,7 @@ theorem log444_lt : Real.log 444 < 6.097 := by
     norm_num
   have h2 : Real.log (444 / 450 : ℝ) ≤ -6 / 450 := by
     have h := Real.log_le_sub_one_of_pos
-      (show (0 : ℝ) < 450 / 444 by norm_num)
-    have h3 : Real.log (450 / 444 : ℝ) = -Real.log (444 / 450) := by
-      rw [← Real.log_inv]
-      norm_num
-    rw [h3] at h
+      (show (0 : ℝ) < 444 / 450 by norm_num)
     linarith [h]
   linarith [log450_lt, h1, h2]
 
