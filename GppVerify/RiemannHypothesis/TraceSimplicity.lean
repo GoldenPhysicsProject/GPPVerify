@@ -66,7 +66,7 @@ is only strongly continuous, so the Bochner integral of the operator-valued
 integrand does not apply) and whose diagonal sum over the basis `e_ρ` is
 `traceAutocorr f`. Not proved here; `trace_eq_weil_iff_simple` is proved for
 the diagonal sum itself. -/
-def SmearedTraceIdentification (hL : OnLine) : Prop :=
+def SmearedTraceIdentification (_hL : OnLine) : Prop :=
   ∃ U : Test → (H →L[ℂ] H), ∀ f : Test,
     (∀ ρ : Zero, U f (lp.single 2 ρ (1 : ℂ)) =
       (‖spectralTransform f.1 ρ‖ ^ 2 : ℂ) • lp.single 2 ρ (1 : ℂ)) ∧
@@ -95,7 +95,7 @@ theorem weilForm_autocorr_eq_tsum {f : ℝ → ℝ} (hf : IsTestFunction f) (hL 
   have h := (GppExplicitFormulaAssembly.explicit_formula_zeroSum hf).2
   have hcast : ((∑' ρ : Zero, (zeroMult ρ : ℝ) * ‖spectralTransform f ρ‖ ^ 2 : ℝ) : ℂ) =
       (weilForm (autocorr f) : ℂ) := by
-    rw [Complex.ofReal_tsum (summable_sq hf hL), ← h]
+    rw [Complex.ofReal_tsum, ← h]
     exact tsum_congr fun ρ => (term_eq hf hL ρ).symm
   exact (Complex.ofReal_injective hcast).symm
 
@@ -116,7 +116,7 @@ theorem weilForm_sub_traceAutocorr {f : ℝ → ℝ} (hf : IsTestFunction f) (hL
     weilForm (autocorr f) - traceAutocorr f =
       ∑' ρ : Zero, ((zeroMult ρ : ℝ) - 1) * ‖spectralTransform f ρ‖ ^ 2 := by
   rw [weilForm_autocorr_eq_tsum hf hL, traceAutocorr,
-    ← tsum_sub (summable_sq hf hL) (summable_trace_terms hf hL)]
+    ← ((summable_sq hf hL).hasSum.sub (summable_trace_terms hf hL).hasSum).tsum_eq]
   exact tsum_congr fun ρ => by ring
 
 /-- A test function whose transform does not vanish at a given zero
@@ -148,8 +148,10 @@ theorem trace_eq_weil_iff_simple (hL : OnLine) :
       · exact pow_pos (norm_pos_iff.mpr hfne) 2
     have hle : ((zeroMult ρ0 : ℝ) - 1) * ‖spectralTransform f.1 ρ0‖ ^ 2 ≤
         ∑' ρ : Zero, ((zeroMult ρ : ℝ) - 1) * ‖spectralTransform f.1 ρ‖ ^ 2 :=
-      le_tsum (summable_diff_terms f.2 hL) ρ0
-        (fun ρ _ => diff_term_nonneg f.1 ρ)
+      by
+        have hsum := (summable_diff_terms f.2 hL).sum_le_tsum {ρ0}
+          (fun ρ _ => diff_term_nonneg f.1 ρ)
+        simpa using hsum
     have hdiff := weilForm_sub_traceAutocorr f.2 hL
     rw [← h f, sub_self] at hdiff
     linarith
