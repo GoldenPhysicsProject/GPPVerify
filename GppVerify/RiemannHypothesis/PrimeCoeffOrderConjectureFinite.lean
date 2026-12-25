@@ -35,7 +35,8 @@ theorem primeCoeff_sq {p : ℝ} (hp : 0 < p) :
 theorem primeCoeff_pos {p : ℝ} (hp : 1 < p) :
     0 < primeCoeff p := by
   unfold primeCoeff
-  positivity
+  exact div_pos (mul_pos (by norm_num) (Real.log_pos hp))
+    (Real.sqrt_pos.mpr (lt_trans zero_lt_one hp))
 
 theorem primeCoeff_two_lt_three :
     primeCoeff 2 < primeCoeff 3 := by

@@ -80,6 +80,7 @@ theorem cos_freq_annihilator (v : ℝ) (hv : Real.log 2 ≤ |v|) :
   have h0 := (mul_eq_zero.1 h).resolve_left hpi
   refine Eq.trans (integral_congr_ae
     (Filter.Eventually.of_forall fun r => ?_)) h0
+  dsimp only
   rw [mul_comm v r]
   ring
 
@@ -111,7 +112,7 @@ theorem exists_ecorrWeight_freq_not_ae_rhoBar (v : ℝ)
     intro h
     rw [h] at hv
     simp at hv
-    exact absurd hv (by positivity : ¬ Real.log 2 ≤ 0)
+    exact absurd hv (not_le.mpr (Real.log_pos (by norm_num : (1 : ℝ) < 2)))
   refine ⟨?_, ?_, ?_⟩
   · rw [ecorrWeight_iff_annihilator]
     · intro f
@@ -158,7 +159,9 @@ theorem exists_ecorrWeight_freq_not_ae_rhoBar (v : ℝ)
     have hmeas : volume (Set.Ioo (0 : ℝ) (1 / (2 * |v|))) ≠ 0 := by
       simp only [Real.volume_Ioo, ne_eq, sub_eq_zero]
       have hvabs : 0 < |v| := abs_pos.mpr hv0
-      exact ne_of_gt (by positivity)
+      have hpos : 0 < 1 / (2 * |v|) :=
+        one_div_pos.mpr (mul_pos (by norm_num) hvabs)
+      exact ne_of_gt (by simpa using hpos)
     have hsub : Set.Ioo (0 : ℝ) (1 / (2 * |v|)) ⊆
         {r | ¬ ((fun r => rhoBar r + Real.cos (v * r)) r = rhoBar r)} :=
       fun r hr => hne r hr

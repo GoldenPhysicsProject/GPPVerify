@@ -96,7 +96,6 @@ theorem primeSide_eq_two_three_four {f : ℝ → ℝ} {L : ℝ}
   simp [Finset.sum_range_succ, vonMangoldt_apply_one,
     vonMangoldt_apply_prime Nat.prime_two,
     vonMangoldt_apply_prime Nat.prime_three, hΛ4, hsqrt4]
-  ring
 
 /-- **The prime side in frequency form** below `log 5`. -/
 theorem primeSide_autocorr_eq_five {g : ℝ → ℝ}
@@ -120,11 +119,18 @@ theorem primeSide_autocorr_eq_five {g : ℝ → ℝ}
           (∫ r : ℝ, ‖hline g r‖ ^ 2 * Real.cos (r * Real.log 3))
         + Real.log 2 *
           (∫ r : ℝ, ‖hline g r‖ ^ 2 * Real.cos (r * Real.log 4)) := by
-    rw [← integral_const_mul, ← integral_const_mul, ← integral_const_mul,
-      ← integral_add (i2.const_mul _) (i3.const_mul _),
-      ← integral_add ((i2.const_mul _).add (i3.const_mul _))
-        (i4.const_mul _)]
-    congr 1; funext r; unfold primeCosFive rungOnePrimeCos; ring
+    have e : (fun r : ℝ => ‖hline g r‖ ^ 2 * primeCosFive r) =
+        fun r => (2 * Real.log 2 / Real.sqrt 2) *
+            (‖hline g r‖ ^ 2 * Real.cos (r * Real.log 2))
+          + (2 * Real.log 3 / Real.sqrt 3) *
+            (‖hline g r‖ ^ 2 * Real.cos (r * Real.log 3))
+          + Real.log 2 *
+            (‖hline g r‖ ^ 2 * Real.cos (r * Real.log 4)) := by
+      funext r; unfold primeCosFive rungOnePrimeCos; ring
+    rw [e, integral_add ((i2.const_mul _).add (i3.const_mul _))
+        (i4.const_mul _),
+      integral_add (i2.const_mul _) (i3.const_mul _),
+      integral_const_mul, integral_const_mul, integral_const_mul]
   rw [hsum]
   ring
 
