@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: polarization gauge cocycle
+      # Front: twin rough-centre identity
       MODULES: >-
-        GppVerify.RiemannHypothesis.PrimeReturnNorm
+        GppVerify.NumberTheory.TwinRoughCentreIdentity
 
     steps:
       - uses: actions/checkout@v4
