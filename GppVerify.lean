@@ -3162,6 +3162,7 @@ import GppVerify.CelestialHolography.CptFixesGoogly
 import GppVerify.CelestialHolography.TwistorVersionGooglyCorrection
 import GppVerify.CelestialHolography.CptCarrierParent
 import GppVerify.RiemannHypothesis.VacuumGlobalCompat
+import GppVerify.RiemannHypothesis.FiniteAutocorrelation
 import GppVerify.StandardModel.SU123FromIdentityFlipTurn
 import GppVerify.RiemannHypothesis.GoogleTier1Cores
 import GppVerify.RiemannHypothesis.LogPartnerJordanExclusion
