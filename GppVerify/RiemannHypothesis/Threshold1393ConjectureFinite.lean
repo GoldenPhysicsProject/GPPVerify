@@ -24,7 +24,7 @@ namespace GppThreshold1393ConjectureFinite
 theorem threshold_1393_of_log7 (h7 : Real.log 7 < 1.94591) :
     Real.log (1393 + 1) + 2 * Real.sqrt 1393 * Real.log 1393
       ≤ (Real.log 2 - 3 / 10) * 1393 := by
-  have h1400 : Real.log (1400 : ℝ) < 7.2443 := by
+  have h1400 : Real.log (1400 : ℝ) < 7.24425 := by
     have h : Real.log (1400 : ℝ)
         = 3 * Real.log 2 + 2 * Real.log 5 + Real.log 7 := by
       have h2 : (1400 : ℝ) = 2 ^ 3 * 5 ^ 2 * 7 := by norm_num
