@@ -139,7 +139,7 @@ theorem fluxDefect_autocorr_eq_mirror (f : ℝ → ℝ) (W : ℝ) :
 missing, and kept as named hypotheses of the paper argument, not assumed anywhere: (H1) the
 Hankel/trace pairing is the Weil form, the windowed form of R4, and the compactly supported
 replacement for the Gaussian datum of F1. RH-strength; ARP OPEN; RH OPEN. -/
-theorem open_flux_bound_iff_arp : True := trivial
+def open_flux_bound_iff_arp : Prop := GppFluxBound.FluxBound ↔ GppArithmeticReflection.ArithmeticReflectionPositivity
 
 /-! ## Round 5: the certified finite companion (seed datum)
 
@@ -178,7 +178,7 @@ def FluxBoundFiniteSeed : Prop :=
 to `T₀ = 1132490.66` (DATA), GW-EF-1, Rosser's explicit `N(T)` and an explicit zero-free region;
 none of these external inputs is in the tree, so it is parked as a named stub. Finite-window
 only: it says nothing about (FLUX-BOUND) or RH, which remain OPEN. -/
-theorem open_flux_bound_finite_seed : True := trivial
+def open_flux_bound_finite_seed : Prop := FluxBoundFiniteSeed
 
 /-! ## Round 7A: the general-datum finite-window certificate over the class `𝒞`
 
@@ -290,7 +290,7 @@ assembly `log 2π + (π/2)|cot| + |ψ(5/2 - iξ)| + |ζ'/ζ(5/2 - iξ)|`, each p
 digamma constant summed correctly (`π/2 + 1/5 + 1/75 = 1.78413`) the total is `5.48154 ≤ 5.49`.
 LIBRARY GAP: the Binet–Hermite digamma bound and the cotangent identity are not assembled in
 Mathlib. Not RH-strength. -/
-theorem open_zeta_logderiv_majorant : True := trivial
+def open_zeta_logderiv_majorant : Prop := ZetaLogDerivMajorant7A
 
 /-- **(HC) from Lemma M, PROVED.** If Lemma M holds and the majorant integrand is integrable,
 then every datum satisfies (HC) with `Arch = e^{-4} ‖L_K‖_arch`: on `w ≥ 2`,
@@ -384,7 +384,7 @@ def FluxBoundFiniteClass7A : Prop :=
 `MuseResearch/round7a-smooth-datum-certificate-2026-11-10.md` (`8647765`) from the (I0) zero
 list (DATA), windowed R4 with Lemma A, Rosser 1941 and Kadiri 2005. LIBRARY GAP: none of those
 inputs is in the tree or Mathlib. Finite windows only; (FLUX-BOUND) and RH stay OPEN. -/
-theorem open_flux_bound_finite_class : True := trivial
+def open_flux_bound_finite_class : Prop := FluxBoundFiniteClass7A
 
 /-- The centred Gaussian packet `K_a(u) = e^{-a u²}` (the GW-EF sheet's F1 family). -/
 noncomputable def gaussPacket7A (a : ℝ) (u : ℝ) : ℝ := Real.exp (-a * u ^ 2)
@@ -407,7 +407,7 @@ def FamiliesInClass7A : Prop :=
 from `L_a(λ) = √(π/a) e^{λ²/(4a)}`, the bumps from the closed form `S_κ` with explicit
 `A(κ)`). LIBRARY GAP: the Gaussian Laplace closed form is in Mathlib
 (`integral_cexp_quadratic`) but the strip estimates are not assembled here. -/
-theorem open_families_in_class : True := trivial
+def open_families_in_class : Prop := FamiliesInClass7A
 
 /-- **Round-7A certified instances, named, not asserted.** On `[2, 12]`: the Gaussian packet
 `a = 1/2` has `|D| ≤ 0.876031` (corrected Lemma M constant; the note prints `0.8638517`), and
@@ -421,6 +421,6 @@ def FluxBoundFiniteInstances7A : Prop :=
 /-- OPEN (round-7A instances): `FluxBoundFiniteInstances7A`. Proved on paper from the general
 theorem plus the per-family constants (note S2.3, S3.4); the measured suprema are `0.2383792`
 and `0.0163792`. LIBRARY GAP: the general theorem's external inputs. Finite windows only. -/
-theorem open_flux_bound_finite_instances : True := trivial
+def open_flux_bound_finite_instances : Prop := FluxBoundFiniteInstances7A
 
 end GppFluxBound
