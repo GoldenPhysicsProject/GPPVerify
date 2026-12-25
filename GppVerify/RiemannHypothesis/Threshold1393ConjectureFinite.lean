@@ -42,12 +42,7 @@ theorem threshold_1393_of_log7 (h7 : Real.log 7 < 1.94591) :
       norm_num
     have h2 : Real.log (1393 / 1400 : ℝ) ≤ -7 / 1400 := by
       have h := Real.log_le_sub_one_of_pos
-        (show (0 : ℝ) < 1400 / 1393 by norm_num)
-      have h3 : Real.log (1400 / 1393 : ℝ)
-          = -Real.log (1393 / 1400) := by
-        rw [← Real.log_inv]
-        norm_num
-      rw [h3] at h
+        (show (0 : ℝ) < 1393 / 1400 by norm_num)
       linarith [h]
     linarith [h1400, h1, h2]
   have h1394 : Real.log 1394 < 7.2400 := by
@@ -57,12 +52,7 @@ theorem threshold_1393_of_log7 (h7 : Real.log 7 < 1.94591) :
       norm_num
     have h2 : Real.log (1394 / 1400 : ℝ) ≤ -6 / 1400 := by
       have h := Real.log_le_sub_one_of_pos
-        (show (0 : ℝ) < 1400 / 1394 by norm_num)
-      have h3 : Real.log (1400 / 1394 : ℝ)
-          = -Real.log (1394 / 1400) := by
-        rw [← Real.log_inv]
-        norm_num
-      rw [h3] at h
+        (show (0 : ℝ) < 1394 / 1400 by norm_num)
       linarith [h]
     linarith [h1400, h1, h2]
   have hsqrt : Real.sqrt (1393 : ℝ) < 37.323 := by

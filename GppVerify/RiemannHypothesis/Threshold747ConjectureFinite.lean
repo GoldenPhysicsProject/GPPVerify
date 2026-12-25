@@ -21,7 +21,7 @@ noncomputable section
 
 namespace GppThreshold747ConjectureFinite
 
-theorem log750_lt : Real.log 750 < 6.621 := by
+theorem log750_lt : Real.log 750 < 6.6201 := by
   have h : Real.log (750 : ℝ)
       = Real.log 2 + Real.log 3 + 3 * Real.log 5 := by
     have h2 : (750 : ℝ) = 2 * 3 * 5 ^ 3 := by norm_num
@@ -40,11 +40,7 @@ theorem log747_lt : Real.log 747 < 6.617 := by
     norm_num
   have h2 : Real.log (747 / 750 : ℝ) ≤ -3 / 750 := by
     have h := Real.log_le_sub_one_of_pos
-      (show (0 : ℝ) < 750 / 747 by norm_num)
-    have h3 : Real.log (750 / 747 : ℝ) = -Real.log (747 / 750) := by
-      rw [← Real.log_inv]
-      norm_num
-    rw [h3] at h
+      (show (0 : ℝ) < 747 / 750 by norm_num)
     linarith [h]
   linarith [log750_lt, h1, h2]
 
@@ -55,11 +51,7 @@ theorem log748_lt : Real.log 748 < 6.618 := by
     norm_num
   have h2 : Real.log (748 / 750 : ℝ) ≤ -2 / 750 := by
     have h := Real.log_le_sub_one_of_pos
-      (show (0 : ℝ) < 750 / 748 by norm_num)
-    have h3 : Real.log (750 / 748 : ℝ) = -Real.log (748 / 750) := by
-      rw [← Real.log_inv]
-      norm_num
-    rw [h3] at h
+      (show (0 : ℝ) < 748 / 750 by norm_num)
     linarith [h]
   linarith [log750_lt, h1, h2]
 

@@ -37,12 +37,7 @@ theorem log3051_lt : Real.log 3051 < 8.0233 := by
     norm_num
   have h2 : Real.log (3051 / 3072 : ℝ) ≤ -21 / 3072 := by
     have h := Real.log_le_sub_one_of_pos
-      (show (0 : ℝ) < 3072 / 3051 by norm_num)
-    have h3 : Real.log (3072 / 3051 : ℝ)
-        = -Real.log (3051 / 3072) := by
-      rw [← Real.log_inv]
-      norm_num
-    rw [h3] at h
+      (show (0 : ℝ) < 3051 / 3072 by norm_num)
     linarith [h]
   linarith [log3072_lt, h1, h2]
 
@@ -53,12 +48,7 @@ theorem log3052_lt : Real.log 3052 < 8.0237 := by
     norm_num
   have h2 : Real.log (3052 / 3072 : ℝ) ≤ -20 / 3072 := by
     have h := Real.log_le_sub_one_of_pos
-      (show (0 : ℝ) < 3072 / 3052 by norm_num)
-    have h3 : Real.log (3072 / 3052 : ℝ)
-        = -Real.log (3052 / 3072) := by
-      rw [← Real.log_inv]
-      norm_num
-    rw [h3] at h
+      (show (0 : ℝ) < 3052 / 3072 by norm_num)
     linarith [h]
   linarith [log3072_lt, h1, h2]
 
