@@ -43,7 +43,9 @@ theorem phase_alone_not_centre :
   refine ⟨0, by simp, ?_⟩
   have hexp : Complex.exp (1 : ℂ) = ((Real.exp 1 : ℝ) : ℂ) := by
     rw [Complex.ofReal_exp]; norm_num
-  simp [hexp]
+  have harg : (1 - 2 * (0 : ℂ)) * 1 = 1 := by norm_num
+  rw [harg, hexp]
+  exact Complex.ofReal_im _
 
 end GppComplexReturnConjectureFinite
 
