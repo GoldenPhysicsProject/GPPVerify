@@ -1,7 +1,7 @@
 import Mathlib.Tactic
 import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.Data.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-!
 # U(1), SU(2), SU(3) from 1, 2, 3: identity, flip, turn
