@@ -20,13 +20,13 @@ noncomputable section
 namespace GppThreshold1105733ConjectureFinite
 
 theorem threshold_1105733_of_bounds
-    (hlog : Real.log 1105733 < 13.9161)
-    (hlog1 : Real.log 1105734 < 13.9161)
-    (hsqrt : Real.sqrt 1105733 < 1051.539) :
+    (hlog : Real.log 1105733 < 13.916020)
+    (hlog1 : Real.log 1105734 < 13.916020)
+    (hsqrt : Real.sqrt 1105733 < 1051.538397) :
     Real.log (1105733 + 1) + 2 * Real.sqrt 1105733 * Real.log 1105733
       ≤ (Real.log 2 - 2 / 3) * 1105733 := by
   have hterm : 2 * Real.sqrt 1105733 * Real.log 1105733
-      ≤ 2 * 1051.539 * 13.9161 := by
+      ≤ 2 * 1051.538397 * 13.916020 := by
     apply mul_le_mul _ hlog.le
       (Real.log_nonneg (by norm_num)) (by positivity)
     linarith [hsqrt]

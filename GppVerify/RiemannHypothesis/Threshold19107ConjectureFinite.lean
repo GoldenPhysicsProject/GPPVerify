@@ -21,13 +21,13 @@ noncomputable section
 namespace GppThreshold19107ConjectureFinite
 
 theorem threshold_19107_of_bounds
-    (hlog : Real.log 19107 < 9.8563)
-    (hlog1 : Real.log 19108 < 9.8564)
-    (hsqrt : Real.sqrt 19107 < 138.225) :
+    (hlog : Real.log 19107 < 9.857811)
+    (hlog1 : Real.log 19108 < 9.857863)
+    (hsqrt : Real.sqrt 19107 < 138.228073) :
     Real.log (19107 + 1) + 2 * Real.sqrt 19107 * Real.log 19107
       ≤ (Real.log 2 - 11 / 20) * 19107 := by
   have hterm : 2 * Real.sqrt 19107 * Real.log 19107
-      ≤ 2 * 138.225 * 9.8563 := by
+      ≤ 2 * 138.228073 * 9.857811 := by
     apply mul_le_mul _ hlog.le
       (Real.log_nonneg (by norm_num)) (by positivity)
     linarith [hsqrt]
