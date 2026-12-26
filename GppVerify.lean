@@ -3170,6 +3170,7 @@ import GppVerify.CelestialHolography.Link6LoopInputs
 import GppVerify.CelestialHolography.ShadowCutDiscontinuity
 import GppVerify.CelestialHolography.TwistorIncidenceCohomology
 import GppVerify.GeneralRelativity.LovelockStatement
+import GppVerify.GeneralRelativity.LovelockAlgebraicCore
 import GppVerify.NumberTheory.Google80LaneDCluster2
 import GppVerify.QuantumGravity.GleasonStatement
 import GppVerify.QuantumGravity.GoogleCluster5FiniteCores
@@ -3188,3 +3189,4 @@ import GppVerify.StandardModel.GoogleCluster4TwistorSM
 import GppVerify.RiemannHypothesis.GoogleTier1Cores
 import GppVerify.RiemannHypothesis.LogPartnerJordanExclusion
 import GppVerify.RiemannHypothesis.TraceSimplicity
+import GppVerify.RiemannHypothesis.KacDeterminantLevelTwo
