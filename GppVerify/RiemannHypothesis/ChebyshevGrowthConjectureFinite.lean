@@ -23,7 +23,7 @@ noncomputable section
 
 namespace GppChebyshevGrowthConjectureFinite
 
-theorem theta_div_sqrt_ge (N : ℕ) (hN : 0 < N) :
+theorem theta_div_sqrt_ge (N : ℕ) (_hN : 0 < N) :
     (N * Real.log 2 - Real.log (N + 1) - 2 * Real.sqrt N * Real.log N)
         / Real.sqrt N
       ≤ Chebyshev.theta N / Real.sqrt N := by

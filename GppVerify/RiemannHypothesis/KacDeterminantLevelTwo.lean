@@ -103,7 +103,7 @@ theorem gram_posDef_iff (c h : ℝ) :
 `c ≤ 1`: determinant sign is forced. The temperedness
 boundary is not a convention; it is this sign. -/
 theorem kacDet_neg_of_neg_weight {c h : ℝ}
-    (hc : c ≤ 1) (hh : h < 0) (hsmall : -1 / 4 < h) :
+    (hc : c ≤ 1) (hh : h < 0) (_hsmall : -1 / 4 < h) :
     kacDet c h < 0 ∨ gram11 c h ≤ 0 := by
   by_cases hg : gram11 c h ≤ 0
   · exact Or.inr hg
@@ -111,7 +111,7 @@ theorem kacDet_neg_of_neg_weight {c h : ℝ}
     rw [kacDet_eq]
     have hg' : 0 < 4 * h + c / 2 := not_le.mp hg
     have hquad : 0 < 16 * h ^ 2 + (2 * c - 10) * h + c := by
-      nlinarith [hc, hh, hsmall, hg', sq_nonneg (h + 1 / 4),
+      nlinarith [hc, hh, _hsmall, hg', sq_nonneg (h + 1 / 4),
         sq_nonneg (4 * h - 1), mul_pos (by linarith : (0:ℝ) < 1 - c + 1)
           (by linarith : (0:ℝ) < h + 1 / 2)]
     have : 2 * h < 0 := by linarith

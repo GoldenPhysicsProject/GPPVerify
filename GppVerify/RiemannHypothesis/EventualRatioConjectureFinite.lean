@@ -22,7 +22,7 @@ namespace GppEventualRatioConjectureFinite
 
 theorem eventual_threshold_room {c ε : ℝ}
     (hc : c < Real.log 2) (hε : ε ≤ Real.log 2 - c) :
-    ε + c ≤ Real.log 2 := by linarith
+    ε + c ≤ Real.log 2 := by linarith [hc, hε]
 
 theorem exists_room_pos {c : ℝ} (hc : c < Real.log 2) :
     ∃ ε > 0, ε ≤ Real.log 2 - c :=
