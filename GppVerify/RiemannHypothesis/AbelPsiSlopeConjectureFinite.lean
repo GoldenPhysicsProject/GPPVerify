@@ -21,8 +21,8 @@ noncomputable section
 namespace GppAbelPsiSlopeConjectureFinite
 
 theorem abel_psi_net {psi excess c x : ℝ}
-    (hpsi : c * x ≤ psi) (hexcess : excess ≤ psi - c * x) :
-    c * x ≤ psi - excess := by linarith [hpsi, hexcess]
+    (_hpsi : c * x ≤ psi) (hexcess : excess ≤ psi - c * x) :
+    c * x ≤ psi - excess := by linarith [_hpsi, hexcess]
 
 theorem excess_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
