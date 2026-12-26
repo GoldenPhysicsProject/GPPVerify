@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppPrimeZetaThresholdWindowConjectureFinite
 
-theorem prime_zeta_threshold_window {converges diverges : Prop}
-    (h : converges ∨ diverges) :
-    converges ∨ diverges :=
-  h
-
 theorem threshold_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppPrimeZetaThresholdWindowConjectureFinite
 
 end
 
-#print axioms GppPrimeZetaThresholdWindowConjectureFinite.prime_zeta_threshold_window
 #print axioms GppPrimeZetaThresholdWindowConjectureFinite.threshold_room

@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppSlopeExplicitUpperConjectureFinite
 
-theorem slope_explicit_upper {slope bound : ℝ}
-    (h : slope ≤ bound) :
-    slope ≤ bound :=
-  h
-
 theorem slope_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppSlopeExplicitUpperConjectureFinite
 
 end
 
-#print axioms GppSlopeExplicitUpperConjectureFinite.slope_explicit_upper
 #print axioms GppSlopeExplicitUpperConjectureFinite.slope_room

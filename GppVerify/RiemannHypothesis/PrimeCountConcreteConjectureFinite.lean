@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppPrimeCountConcreteConjectureFinite
 
-theorem prime_count_net {bound pi : ℝ}
-    (h : bound ≤ pi) :
-    bound ≤ pi :=
-  h
-
 theorem concrete_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppPrimeCountConcreteConjectureFinite
 
 end
 
-#print axioms GppPrimeCountConcreteConjectureFinite.prime_count_net
 #print axioms GppPrimeCountConcreteConjectureFinite.concrete_room

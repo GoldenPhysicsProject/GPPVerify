@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppMertensExcessPrimeSumConjectureFinite
 
-theorem mertens_excess_prime_sum {excess bound : ℝ}
-    (h : excess ≤ bound) :
-    excess ≤ bound :=
-  h
-
 theorem prime_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppMertensExcessPrimeSumConjectureFinite
 
 end
 
-#print axioms GppMertensExcessPrimeSumConjectureFinite.mertens_excess_prime_sum
 #print axioms GppMertensExcessPrimeSumConjectureFinite.prime_room

@@ -20,11 +20,6 @@ noncomputable section
 
 namespace GppFTCSlopeIdentityConjectureFinite
 
-theorem ftc_slope_net {slope main const error : ℝ}
-    (h : main + const - error ≤ slope) :
-    main + const - error ≤ slope :=
-  h
-
 theorem const_absorbed {main const ε : ℝ}
     (hconst : -ε ≤ const) :
     main - ε ≤ main + const := by linarith
@@ -33,5 +28,4 @@ end GppFTCSlopeIdentityConjectureFinite
 
 end
 
-#print axioms GppFTCSlopeIdentityConjectureFinite.ftc_slope_net
 #print axioms GppFTCSlopeIdentityConjectureFinite.const_absorbed

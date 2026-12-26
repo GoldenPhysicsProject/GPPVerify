@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppPrimeCountExplicitConjectureFinite
 
-theorem prime_count_explicit {count cutoff : ℝ}
-    (h : count ≤ cutoff) :
-    count ≤ cutoff :=
-  h
-
 theorem count_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppPrimeCountExplicitConjectureFinite
 
 end
 
-#print axioms GppPrimeCountExplicitConjectureFinite.prime_count_explicit
 #print axioms GppPrimeCountExplicitConjectureFinite.count_room

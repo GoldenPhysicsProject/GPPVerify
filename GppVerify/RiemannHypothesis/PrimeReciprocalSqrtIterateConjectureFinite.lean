@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppPrimeReciprocalSqrtIterateConjectureFinite
 
-theorem prime_reciprocal_sqrt_iterate {k block : ℝ}
-    (h : k / 4 ≤ block) :
-    k / 4 ≤ block :=
-  h
-
 theorem iterate_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppPrimeReciprocalSqrtIterateConjectureFinite
 
 end
 
-#print axioms GppPrimeReciprocalSqrtIterateConjectureFinite.prime_reciprocal_sqrt_iterate
 #print axioms GppPrimeReciprocalSqrtIterateConjectureFinite.iterate_room

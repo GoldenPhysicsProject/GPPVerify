@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppHigherKThreeSubsetConjectureFinite
 
-theorem higher_subset_bound {excess K m : ℝ}
-    (h : excess ≤ K * (Real.log m) ^ 2) :
-    excess ≤ K * (Real.log m) ^ 2 :=
-  h
-
 theorem higher_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppHigherKThreeSubsetConjectureFinite
 
 end
 
-#print axioms GppHigherKThreeSubsetConjectureFinite.higher_subset_bound
 #print axioms GppHigherKThreeSubsetConjectureFinite.higher_room

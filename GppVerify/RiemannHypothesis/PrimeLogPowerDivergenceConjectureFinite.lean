@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppPrimeLogPowerDivergenceConjectureFinite
 
-theorem prime_log_power_divergence {s K : ℝ}
-    (h : K ≤ s) :
-    K ≤ s :=
-  h
-
 theorem divergence_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppPrimeLogPowerDivergenceConjectureFinite
 
 end
 
-#print axioms GppPrimeLogPowerDivergenceConjectureFinite.prime_log_power_divergence
 #print axioms GppPrimeLogPowerDivergenceConjectureFinite.divergence_room

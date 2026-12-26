@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppPrimeMertensRatioAssemblyConjectureFinite
 
-theorem prime_mertens_assembly {ratio ε : ℝ}
-    (h : |ratio - 1| ≤ ε) :
-    |ratio - 1| ≤ ε :=
-  h
-
 theorem assembly_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppPrimeMertensRatioAssemblyConjectureFinite
 
 end
 
-#print axioms GppPrimeMertensRatioAssemblyConjectureFinite.prime_mertens_assembly
 #print axioms GppPrimeMertensRatioAssemblyConjectureFinite.assembly_room

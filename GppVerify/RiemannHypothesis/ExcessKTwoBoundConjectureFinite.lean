@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppExcessKTwoBoundConjectureFinite
 
-theorem excess_k_two_bound {excess K m : ℝ}
-    (h : excess ≤ K * (Real.log m) ^ 2) :
-    excess ≤ K * (Real.log m) ^ 2 :=
-  h
-
 theorem excess_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppExcessKTwoBoundConjectureFinite
 
 end
 
-#print axioms GppExcessKTwoBoundConjectureFinite.excess_k_two_bound
 #print axioms GppExcessKTwoBoundConjectureFinite.excess_room

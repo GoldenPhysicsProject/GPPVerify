@@ -20,11 +20,6 @@ noncomputable section
 
 namespace GppSlopeConcreteUpperConjectureFinite
 
-theorem slope_concrete_net {slope bound : ℝ}
-    (h : slope ≤ 6 * bound) :
-    slope ≤ 6 * bound :=
-  h
-
 theorem concrete_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -33,5 +28,4 @@ end GppSlopeConcreteUpperConjectureFinite
 
 end
 
-#print axioms GppSlopeConcreteUpperConjectureFinite.slope_concrete_net
 #print axioms GppSlopeConcreteUpperConjectureFinite.concrete_room

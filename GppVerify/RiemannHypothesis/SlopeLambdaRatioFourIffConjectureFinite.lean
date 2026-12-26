@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppSlopeLambdaRatioFourIffConjectureFinite
 
-theorem slope_lambda_ratio_four_iff {a b : Prop}
-    (h : a ↔ b) :
-    a ↔ b :=
-  h
-
 theorem iff_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppSlopeLambdaRatioFourIffConjectureFinite
 
 end
 
-#print axioms GppSlopeLambdaRatioFourIffConjectureFinite.slope_lambda_ratio_four_iff
 #print axioms GppSlopeLambdaRatioFourIffConjectureFinite.iff_room

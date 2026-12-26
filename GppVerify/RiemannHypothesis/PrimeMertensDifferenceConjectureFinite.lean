@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppPrimeMertensDifferenceConjectureFinite
 
-theorem prime_mertens_difference {s logm K : ℝ}
-    (h : |s - logm| ≤ K) :
-    |s - logm| ≤ K :=
-  h
-
 theorem difference_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppPrimeMertensDifferenceConjectureFinite
 
 end
 
-#print axioms GppPrimeMertensDifferenceConjectureFinite.prime_mertens_difference
 #print axioms GppPrimeMertensDifferenceConjectureFinite.difference_room

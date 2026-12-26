@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppPrimeLogSquaredThreeHalfBoundConjectureFinite
 
-theorem prime_log_squared_three_half_bound {s K : ℝ}
-    (h : s ≤ K) :
-    s ≤ K :=
-  h
-
 theorem bound_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppPrimeLogSquaredThreeHalfBoundConjectureFinite
 
 end
 
-#print axioms GppPrimeLogSquaredThreeHalfBoundConjectureFinite.prime_log_squared_three_half_bound
 #print axioms GppPrimeLogSquaredThreeHalfBoundConjectureFinite.bound_room

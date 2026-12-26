@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppMertensExcessProductBoundConjectureFinite
 
-theorem mertens_excess_product_bound {product bound : ℝ}
-    (h : product ≤ bound) :
-    product ≤ bound :=
-  h
-
 theorem product_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppMertensExcessProductBoundConjectureFinite
 
 end
 
-#print axioms GppMertensExcessProductBoundConjectureFinite.mertens_excess_product_bound
 #print axioms GppMertensExcessProductBoundConjectureFinite.product_room

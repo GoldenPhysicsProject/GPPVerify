@@ -23,14 +23,8 @@ namespace GppPNTThetaInputConjectureFinite
 theorem pnt_input_room {a c : ℝ} (ha : a < 4 * c) (hc : c < 1) :
     a < 4 := by linarith
 
-theorem pnt_input_net {slope main E : ℝ}
-    (h : main - E ≤ slope) :
-    main - E ≤ slope :=
-  h
-
 end GppPNTThetaInputConjectureFinite
 
 end
 
 #print axioms GppPNTThetaInputConjectureFinite.pnt_input_room
-#print axioms GppPNTThetaInputConjectureFinite.pnt_input_net

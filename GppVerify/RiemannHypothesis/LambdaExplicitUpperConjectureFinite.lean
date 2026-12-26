@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppLambdaExplicitUpperConjectureFinite
 
-theorem lambda_explicit_upper {lambda bound : ℝ}
-    (h : lambda ≤ bound) :
-    lambda ≤ bound :=
-  h
-
 theorem lambda_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppLambdaExplicitUpperConjectureFinite
 
 end
 
-#print axioms GppLambdaExplicitUpperConjectureFinite.lambda_explicit_upper
 #print axioms GppLambdaExplicitUpperConjectureFinite.lambda_room

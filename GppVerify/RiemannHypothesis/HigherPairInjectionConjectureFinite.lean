@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppHigherPairInjectionConjectureFinite
 
-theorem higher_injection_bound {sum bound : ℝ}
-    (h : sum ≤ bound) :
-    sum ≤ bound :=
-  h
-
 theorem injection_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppHigherPairInjectionConjectureFinite
 
 end
 
-#print axioms GppHigherPairInjectionConjectureFinite.higher_injection_bound
 #print axioms GppHigherPairInjectionConjectureFinite.injection_room

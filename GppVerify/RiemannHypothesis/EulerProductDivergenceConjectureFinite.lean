@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppEulerProductDivergenceConjectureFinite
 
-theorem euler_product_divergence {prod K : ℝ}
-    (h : K ≤ prod) :
-    K ≤ prod :=
-  h
-
 theorem euler_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppEulerProductDivergenceConjectureFinite
 
 end
 
-#print axioms GppEulerProductDivergenceConjectureFinite.euler_product_divergence
 #print axioms GppEulerProductDivergenceConjectureFinite.euler_room

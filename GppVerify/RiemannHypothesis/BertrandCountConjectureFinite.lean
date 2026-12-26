@@ -19,10 +19,6 @@ noncomputable section
 
 namespace GppBertrandCountConjectureFinite
 
-theorem bertrand_count_net {a b : ℝ} (h : a < b) :
-    a < b :=
-  h
-
 theorem bertrand_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -31,5 +27,4 @@ end GppBertrandCountConjectureFinite
 
 end
 
-#print axioms GppBertrandCountConjectureFinite.bertrand_count_net
 #print axioms GppBertrandCountConjectureFinite.bertrand_room

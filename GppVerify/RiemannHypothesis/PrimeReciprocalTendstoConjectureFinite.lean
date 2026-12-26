@@ -19,10 +19,6 @@ noncomputable section
 
 namespace GppPrimeReciprocalTendstoConjectureFinite
 
-theorem prime_reciprocal_tendsto {K s : ℝ} (h : K ≤ s) :
-    K ≤ s :=
-  h
-
 theorem tendsto_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -31,5 +27,4 @@ end GppPrimeReciprocalTendstoConjectureFinite
 
 end
 
-#print axioms GppPrimeReciprocalTendstoConjectureFinite.prime_reciprocal_tendsto
 #print axioms GppPrimeReciprocalTendstoConjectureFinite.tendsto_room

@@ -20,11 +20,6 @@ noncomputable section
 
 namespace GppChebyshevCoefficientSeparationConjectureFinite
 
-theorem chebyshev_coefficient_net {a bound sep : ℝ}
-    (h : a * bound ≤ sep) :
-    a * bound ≤ sep :=
-  h
-
 theorem coefficient_room {a : ℝ} (ha : a < 4 * Real.log 2) :
     ∃ b, a < b ∧ b < 4 * Real.log 2 :=
   ⟨(a + 4 * Real.log 2) / 2, by linarith, by linarith⟩
@@ -33,5 +28,4 @@ end GppChebyshevCoefficientSeparationConjectureFinite
 
 end
 
-#print axioms GppChebyshevCoefficientSeparationConjectureFinite.chebyshev_coefficient_net
 #print axioms GppChebyshevCoefficientSeparationConjectureFinite.coefficient_room

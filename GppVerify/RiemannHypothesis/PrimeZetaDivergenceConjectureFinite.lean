@@ -19,10 +19,6 @@ noncomputable section
 
 namespace GppPrimeZetaDivergenceConjectureFinite
 
-theorem prime_zeta_divergence {s K : ℝ} (h : K ≤ s) :
-    K ≤ s :=
-  h
-
 theorem divergence_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -31,5 +27,4 @@ end GppPrimeZetaDivergenceConjectureFinite
 
 end
 
-#print axioms GppPrimeZetaDivergenceConjectureFinite.prime_zeta_divergence
 #print axioms GppPrimeZetaDivergenceConjectureFinite.divergence_room

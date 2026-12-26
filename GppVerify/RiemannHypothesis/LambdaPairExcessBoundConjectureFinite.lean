@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppLambdaPairExcessBoundConjectureFinite
 
-theorem lambda_pair_excess_bound {excess K m : ℝ}
-    (h : excess ≤ K * (Real.log m) ^ 2) :
-    excess ≤ K * (Real.log m) ^ 2 :=
-  h
-
 theorem pair_excess_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppLambdaPairExcessBoundConjectureFinite
 
 end
 
-#print axioms GppLambdaPairExcessBoundConjectureFinite.lambda_pair_excess_bound
 #print axioms GppLambdaPairExcessBoundConjectureFinite.pair_excess_room

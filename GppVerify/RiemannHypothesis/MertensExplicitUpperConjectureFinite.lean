@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppMertensExplicitUpperConjectureFinite
 
-theorem mertens_explicit_upper {s bound : ℝ}
-    (h : s ≤ bound) :
-    s ≤ bound :=
-  h
-
 theorem mertens_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppMertensExplicitUpperConjectureFinite
 
 end
 
-#print axioms GppMertensExplicitUpperConjectureFinite.mertens_explicit_upper
 #print axioms GppMertensExplicitUpperConjectureFinite.mertens_room

@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppPsiThetaDiffConjectureFinite
 
-theorem psi_theta_diff_bound {psi theta K x : ℝ}
-    (h : psi - theta ≤ K * Real.sqrt x * Real.log x) :
-    psi - theta ≤ K * Real.sqrt x * Real.log x :=
-  h
-
 theorem diff_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppPsiThetaDiffConjectureFinite
 
 end
 
-#print axioms GppPsiThetaDiffConjectureFinite.psi_theta_diff_bound
 #print axioms GppPsiThetaDiffConjectureFinite.diff_room

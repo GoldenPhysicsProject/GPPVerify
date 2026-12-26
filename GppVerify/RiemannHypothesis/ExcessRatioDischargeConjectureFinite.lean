@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppExcessRatioDischargeConjectureFinite
 
-theorem excess_ratio_bound {ratio ε : ℝ}
-    (h : ratio ≤ ε) :
-    ratio ≤ ε :=
-  h
-
 theorem ratio_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppExcessRatioDischargeConjectureFinite
 
 end
 
-#print axioms GppExcessRatioDischargeConjectureFinite.excess_ratio_bound
 #print axioms GppExcessRatioDischargeConjectureFinite.ratio_room

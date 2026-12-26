@@ -19,10 +19,6 @@ noncomputable section
 
 namespace GppPrimeCountTendstoConjectureFinite
 
-theorem prime_tendsto_net {K pi : ℝ} (h : K ≤ pi) :
-    K ≤ pi :=
-  h
-
 theorem tendsto_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -31,5 +27,4 @@ end GppPrimeCountTendstoConjectureFinite
 
 end
 
-#print axioms GppPrimeCountTendstoConjectureFinite.prime_tendsto_net
 #print axioms GppPrimeCountTendstoConjectureFinite.tendsto_room

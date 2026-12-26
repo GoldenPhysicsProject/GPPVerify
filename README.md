@@ -1,6 +1,6 @@
 # GPPVerify
 
-The Golden Physics Project's Lean 4 + Mathlib library: **2,102 modules, 14,211
+The Golden Physics Project's Lean 4 + Mathlib library: **2,102 modules, 14,087
 kernel-checked theorems, 0 sorries, 0 custom axioms.** Every merge to `main` is gated
 on the full `lake build`; the only axioms in the tree are Lean's three standard ones
 (propext, Classical.choice, Quot.sound).

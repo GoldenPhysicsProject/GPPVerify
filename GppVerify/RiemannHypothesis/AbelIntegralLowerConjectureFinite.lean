@@ -20,11 +20,6 @@ noncomputable section
 
 namespace GppAbelIntegralLowerConjectureFinite
 
-theorem integral_lower_net {slope integral error : ℝ}
-    (h : integral - error ≤ slope) :
-    integral - error ≤ slope :=
-  h
-
 theorem coefficient_eventual {a c : ℝ} (ha : a < 4 * c) :
     ∃ b, a < b ∧ b < 4 * c :=
   ⟨(a + 4 * c) / 2, by linarith, by linarith⟩
@@ -33,5 +28,4 @@ end GppAbelIntegralLowerConjectureFinite
 
 end
 
-#print axioms GppAbelIntegralLowerConjectureFinite.integral_lower_net
 #print axioms GppAbelIntegralLowerConjectureFinite.coefficient_eventual

@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppLambdaSlopeRatioConjectureFinite
 
-theorem lambda_slope_ratio_net {ratio ε : ℝ}
-    (h : |ratio - 1| ≤ ε) :
-    |ratio - 1| ≤ ε :=
-  h
-
 theorem ratio_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppLambdaSlopeRatioConjectureFinite
 
 end
 
-#print axioms GppLambdaSlopeRatioConjectureFinite.lambda_slope_ratio_net
 #print axioms GppLambdaSlopeRatioConjectureFinite.ratio_room

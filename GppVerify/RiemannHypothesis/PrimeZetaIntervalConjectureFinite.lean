@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppPrimeZetaIntervalConjectureFinite
 
-theorem prime_zeta_interval {interval ε : ℝ}
-    (h : interval < ε) :
-    interval < ε :=
-  h
-
 theorem interval_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppPrimeZetaIntervalConjectureFinite
 
 end
 
-#print axioms GppPrimeZetaIntervalConjectureFinite.prime_zeta_interval
 #print axioms GppPrimeZetaIntervalConjectureFinite.interval_room

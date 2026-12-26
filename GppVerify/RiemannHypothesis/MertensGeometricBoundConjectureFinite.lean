@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppMertensGeometricBoundConjectureFinite
 
-theorem mertens_geometric_bound {s bound : ℝ}
-    (h : s ≤ bound) :
-    s ≤ bound :=
-  h
-
 theorem geometric_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppMertensGeometricBoundConjectureFinite
 
 end
 
-#print axioms GppMertensGeometricBoundConjectureFinite.mertens_geometric_bound
 #print axioms GppMertensGeometricBoundConjectureFinite.geometric_room

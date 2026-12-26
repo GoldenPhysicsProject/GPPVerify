@@ -20,11 +20,6 @@ noncomputable section
 
 namespace GppLambdaSeparationPNTConjectureFinite
 
-theorem lambda_separation_net {a bound sep : ℝ}
-    (h : a * bound ≤ sep) :
-    a * bound ≤ sep :=
-  h
-
 theorem separation_room {a : ℝ} (ha : a < 4) :
     ∃ b, a < b ∧ b < 4 :=
   ⟨(a + 4) / 2, by linarith, by linarith⟩
@@ -33,5 +28,4 @@ end GppLambdaSeparationPNTConjectureFinite
 
 end
 
-#print axioms GppLambdaSeparationPNTConjectureFinite.lambda_separation_net
 #print axioms GppLambdaSeparationPNTConjectureFinite.separation_room

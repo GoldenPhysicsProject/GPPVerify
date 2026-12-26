@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppLambdaReindexDischargeConjectureFinite
 
-theorem lambda_reindex_discharge {lambdaSum slope K m : ℝ}
-    (h : lambdaSum ≤ slope + K * (Real.log m) ^ 2) :
-    lambdaSum ≤ slope + K * (Real.log m) ^ 2 :=
-  h
-
 theorem discharge_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppLambdaReindexDischargeConjectureFinite
 
 end
 
-#print axioms GppLambdaReindexDischargeConjectureFinite.lambda_reindex_discharge
 #print axioms GppLambdaReindexDischargeConjectureFinite.discharge_room

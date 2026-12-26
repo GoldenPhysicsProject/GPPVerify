@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppPsiThetaSqrtBoundConjectureFinite
 
-theorem psi_theta_sqrt_bound {diff thetaSqrt logx : ℝ}
-    (h : diff ≤ thetaSqrt * logx) :
-    diff ≤ thetaSqrt * logx :=
-  h
-
 theorem sqrt_bound_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppPsiThetaSqrtBoundConjectureFinite
 
 end
 
-#print axioms GppPsiThetaSqrtBoundConjectureFinite.psi_theta_sqrt_bound
 #print axioms GppPsiThetaSqrtBoundConjectureFinite.sqrt_bound_room

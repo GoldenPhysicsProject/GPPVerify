@@ -19,10 +19,6 @@ noncomputable section
 
 namespace GppPrimeFiveQuarterBoundConjectureFinite
 
-theorem prime_five_quarter_bound {s K : ℝ} (h : s ≤ K) :
-    s ≤ K :=
-  h
-
 theorem five_quarter_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -31,5 +27,4 @@ end GppPrimeFiveQuarterBoundConjectureFinite
 
 end
 
-#print axioms GppPrimeFiveQuarterBoundConjectureFinite.prime_five_quarter_bound
 #print axioms GppPrimeFiveQuarterBoundConjectureFinite.five_quarter_room

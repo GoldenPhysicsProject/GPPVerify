@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppPsiThetaRatioConjectureFinite
 
-theorem psi_theta_ratio_net {ratio ε : ℝ}
-    (h : |ratio - 1| ≤ ε) :
-    |ratio - 1| ≤ ε :=
-  h
-
 theorem ratio_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppPsiThetaRatioConjectureFinite
 
 end
 
-#print axioms GppPsiThetaRatioConjectureFinite.psi_theta_ratio_net
 #print axioms GppPsiThetaRatioConjectureFinite.ratio_room

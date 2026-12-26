@@ -19,10 +19,6 @@ noncomputable section
 
 namespace GppPsiTendstoConjectureFinite
 
-theorem psi_tendsto_net {K psi : ℝ} (h : K ≤ psi) :
-    K ≤ psi :=
-  h
-
 theorem tendsto_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -31,5 +27,4 @@ end GppPsiTendstoConjectureFinite
 
 end
 
-#print axioms GppPsiTendstoConjectureFinite.psi_tendsto_net
 #print axioms GppPsiTendstoConjectureFinite.tendsto_room

@@ -19,10 +19,6 @@ noncomputable section
 
 namespace GppPrimeSquareExplicitConjectureFinite
 
-theorem prime_square_explicit {s : ℝ} (h : s ≤ 1) :
-    s ≤ 1 :=
-  h
-
 theorem square_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -31,5 +27,4 @@ end GppPrimeSquareExplicitConjectureFinite
 
 end
 
-#print axioms GppPrimeSquareExplicitConjectureFinite.prime_square_explicit
 #print axioms GppPrimeSquareExplicitConjectureFinite.square_room

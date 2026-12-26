@@ -20,11 +20,6 @@ noncomputable section
 
 namespace GppSlopeAsymptoticConjectureFinite
 
-theorem separation_coefficient_four {F N σ : ℝ}
-    (hF : 4 * Real.sqrt N * (Real.log N - 2) * |σ - 1 / 2| ≤ |F|) :
-    4 * Real.sqrt N * (Real.log N - 2) * |σ - 1 / 2| ≤ |F| :=
-  hF
-
 theorem coefficient_eventually_pos {N : ℝ} (hN : Real.exp 2 < N) :
     0 < Real.log N - 2 := by
   have h : Real.log (Real.exp 2) < Real.log N :=
@@ -36,5 +31,4 @@ end GppSlopeAsymptoticConjectureFinite
 
 end
 
-#print axioms GppSlopeAsymptoticConjectureFinite.separation_coefficient_four
 #print axioms GppSlopeAsymptoticConjectureFinite.coefficient_eventually_pos

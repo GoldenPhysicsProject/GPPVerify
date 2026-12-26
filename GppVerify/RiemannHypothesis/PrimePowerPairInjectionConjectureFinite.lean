@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppPrimePowerPairInjectionConjectureFinite
 
-theorem injection_bound_net {sum bound : ℝ}
-    (h : sum ≤ bound) :
-    sum ≤ bound :=
-  h
-
 theorem injection_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppPrimePowerPairInjectionConjectureFinite
 
 end
 
-#print axioms GppPrimePowerPairInjectionConjectureFinite.injection_bound_net
 #print axioms GppPrimePowerPairInjectionConjectureFinite.injection_room

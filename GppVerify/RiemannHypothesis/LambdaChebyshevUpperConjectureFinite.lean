@@ -20,11 +20,6 @@ noncomputable section
 
 namespace GppLambdaChebyshevUpperConjectureFinite
 
-theorem lambda_upper_net {lambdaSum b bound : ℝ}
-    (h : lambdaSum ≤ b * bound) :
-    lambdaSum ≤ b * bound :=
-  h
-
 theorem lambda_room {b : ℝ} (hb : 8 * Real.log 2 < b) :
     ∃ c, 8 * Real.log 2 < c ∧ c < b :=
   ⟨(8 * Real.log 2 + b) / 2, by linarith, by linarith⟩
@@ -33,5 +28,4 @@ end GppLambdaChebyshevUpperConjectureFinite
 
 end
 
-#print axioms GppLambdaChebyshevUpperConjectureFinite.lambda_upper_net
 #print axioms GppLambdaChebyshevUpperConjectureFinite.lambda_room

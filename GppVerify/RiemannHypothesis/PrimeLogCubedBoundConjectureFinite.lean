@@ -19,10 +19,6 @@ noncomputable section
 
 namespace GppPrimeLogCubedBoundConjectureFinite
 
-theorem prime_log_cubed_bound {s K : ℝ} (h : s ≤ K) :
-    s ≤ K :=
-  h
-
 theorem log_cubed_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -31,5 +27,4 @@ end GppPrimeLogCubedBoundConjectureFinite
 
 end
 
-#print axioms GppPrimeLogCubedBoundConjectureFinite.prime_log_cubed_bound
 #print axioms GppPrimeLogCubedBoundConjectureFinite.log_cubed_room

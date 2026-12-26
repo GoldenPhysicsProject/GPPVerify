@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppEulerProductThresholdConjectureFinite
 
-theorem euler_product_threshold {converges diverges : Prop}
-    (h : converges ∨ diverges) :
-    converges ∨ diverges :=
-  h
-
 theorem threshold_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppEulerProductThresholdConjectureFinite
 
 end
 
-#print axioms GppEulerProductThresholdConjectureFinite.euler_product_threshold
 #print axioms GppEulerProductThresholdConjectureFinite.threshold_room

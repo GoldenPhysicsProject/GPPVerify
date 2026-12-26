@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppLambdaMertensPrimePlusConjectureFinite
 
-theorem lambda_mertens_prime_plus {lambda prime K : ℝ}
-    (h : lambda ≤ prime + K) :
-    lambda ≤ prime + K :=
-  h
-
 theorem prime_plus_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppLambdaMertensPrimePlusConjectureFinite
 
 end
 
-#print axioms GppLambdaMertensPrimePlusConjectureFinite.lambda_mertens_prime_plus
 #print axioms GppLambdaMertensPrimePlusConjectureFinite.prime_plus_room

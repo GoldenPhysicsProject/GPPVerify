@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppChebyshevSlopeUpperEightLogTwoConjectureFinite
 
-theorem slope_upper_net {slope a bound : ℝ}
-    (h : slope ≤ a * bound) :
-    slope ≤ a * bound :=
-  h
-
 theorem slope_room {a : ℝ} (ha : 8 * Real.log 2 < a) :
     ∃ b, 8 * Real.log 2 < b ∧ b < a :=
   ⟨(8 * Real.log 2 + a) / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppChebyshevSlopeUpperEightLogTwoConjectureFinite
 
 end
 
-#print axioms GppChebyshevSlopeUpperEightLogTwoConjectureFinite.slope_upper_net
 #print axioms GppChebyshevSlopeUpperEightLogTwoConjectureFinite.slope_room

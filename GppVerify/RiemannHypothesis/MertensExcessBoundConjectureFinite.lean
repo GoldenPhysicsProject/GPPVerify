@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppMertensExcessBoundConjectureFinite
 
-theorem mertens_excess_bound {excess K : ℝ}
-    (h : excess ≤ K) :
-    excess ≤ K :=
-  h
-
 theorem excess_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppMertensExcessBoundConjectureFinite
 
 end
 
-#print axioms GppMertensExcessBoundConjectureFinite.mertens_excess_bound
 #print axioms GppMertensExcessBoundConjectureFinite.excess_room

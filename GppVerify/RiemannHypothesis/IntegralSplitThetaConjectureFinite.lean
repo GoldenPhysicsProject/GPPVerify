@@ -20,11 +20,6 @@ noncomputable section
 
 namespace GppIntegralSplitThetaConjectureFinite
 
-theorem split_theta_net {slope main const : ℝ}
-    (h : main + const ≤ slope) :
-    main + const ≤ slope :=
-  h
-
 theorem eventual_coefficient {a c : ℝ} (ha : a < 4 * c) :
     ∃ b, a < b ∧ b < 4 * c :=
   ⟨(a + 4 * c) / 2, by linarith, by linarith⟩
@@ -33,5 +28,4 @@ end GppIntegralSplitThetaConjectureFinite
 
 end
 
-#print axioms GppIntegralSplitThetaConjectureFinite.split_theta_net
 #print axioms GppIntegralSplitThetaConjectureFinite.eventual_coefficient

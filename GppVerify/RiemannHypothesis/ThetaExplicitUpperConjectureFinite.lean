@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppThetaExplicitUpperConjectureFinite
 
-theorem theta_explicit_upper {theta bound : ℝ}
-    (h : theta ≤ bound) :
-    theta ≤ bound :=
-  h
-
 theorem theta_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppThetaExplicitUpperConjectureFinite
 
 end
 
-#print axioms GppThetaExplicitUpperConjectureFinite.theta_explicit_upper
 #print axioms GppThetaExplicitUpperConjectureFinite.theta_room

@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppBertrandIntervalMertensConjectureFinite
 
-theorem bertrand_interval_mertens {s bound : ℝ}
-    (h : bound ≤ s) :
-    bound ≤ s :=
-  h
-
 theorem bertrand_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppBertrandIntervalMertensConjectureFinite
 
 end
 
-#print axioms GppBertrandIntervalMertensConjectureFinite.bertrand_interval_mertens
 #print axioms GppBertrandIntervalMertensConjectureFinite.bertrand_room

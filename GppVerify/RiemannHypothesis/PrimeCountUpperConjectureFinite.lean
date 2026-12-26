@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppPrimeCountUpperConjectureFinite
 
-theorem prime_count_upper_net {pi m : ℝ}
-    (h : pi ≤ 3 * m) :
-    pi ≤ 3 * m :=
-  h
-
 theorem upper_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppPrimeCountUpperConjectureFinite
 
 end
 
-#print axioms GppPrimeCountUpperConjectureFinite.prime_count_upper_net
 #print axioms GppPrimeCountUpperConjectureFinite.upper_room

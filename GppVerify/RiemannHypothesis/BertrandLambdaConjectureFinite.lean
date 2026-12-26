@@ -19,10 +19,6 @@ noncomputable section
 
 namespace GppBertrandLambdaConjectureFinite
 
-theorem bertrand_lambda_net {a b : ℝ} (h : a < b) :
-    a < b :=
-  h
-
 theorem lambda_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -31,5 +27,4 @@ end GppBertrandLambdaConjectureFinite
 
 end
 
-#print axioms GppBertrandLambdaConjectureFinite.bertrand_lambda_net
 #print axioms GppBertrandLambdaConjectureFinite.lambda_room

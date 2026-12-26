@@ -20,11 +20,6 @@ noncomputable section
 
 namespace GppThetaIntegrabilitySlopeConjectureFinite
 
-theorem integrability_net {slope main E : ℝ}
-    (h : main - E ≤ slope) :
-    main - E ≤ slope :=
-  h
-
 theorem constant_absorbed {main E ε : ℝ}
     (hE : E ≤ ε) :
     main - ε ≤ main - E := by linarith
@@ -33,5 +28,4 @@ end GppThetaIntegrabilitySlopeConjectureFinite
 
 end
 
-#print axioms GppThetaIntegrabilitySlopeConjectureFinite.integrability_net
 #print axioms GppThetaIntegrabilitySlopeConjectureFinite.constant_absorbed

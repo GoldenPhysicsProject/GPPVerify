@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppPNTPsiThetaUnconditionalConjectureFinite
 
-theorem pnt_psi_theta_net {psiRatio thetaRatio diffRatio : ℝ}
-    (h : thetaRatio = psiRatio - diffRatio) :
-    thetaRatio = psiRatio - diffRatio :=
-  h
-
 theorem unconditional_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppPNTPsiThetaUnconditionalConjectureFinite
 
 end
 
-#print axioms GppPNTPsiThetaUnconditionalConjectureFinite.pnt_psi_theta_net
 #print axioms GppPNTPsiThetaUnconditionalConjectureFinite.unconditional_room

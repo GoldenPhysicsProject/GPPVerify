@@ -19,10 +19,6 @@ noncomputable section
 
 namespace GppEulerProductTendstoConjectureFinite
 
-theorem euler_product_tendsto {prod L : ℝ} (h : prod ≤ L) :
-    prod ≤ L :=
-  h
-
 theorem euler_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -31,5 +27,4 @@ end GppEulerProductTendstoConjectureFinite
 
 end
 
-#print axioms GppEulerProductTendstoConjectureFinite.euler_product_tendsto
 #print axioms GppEulerProductTendstoConjectureFinite.euler_room

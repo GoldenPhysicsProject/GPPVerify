@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppMertensDifferenceBoundConjectureFinite
 
-theorem mertens_difference_net {s logm bound : ℝ}
-    (h : |s - logm| ≤ bound) :
-    |s - logm| ≤ bound :=
-  h
-
 theorem difference_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppMertensDifferenceBoundConjectureFinite
 
 end
 
-#print axioms GppMertensDifferenceBoundConjectureFinite.mertens_difference_net
 #print axioms GppMertensDifferenceBoundConjectureFinite.difference_room

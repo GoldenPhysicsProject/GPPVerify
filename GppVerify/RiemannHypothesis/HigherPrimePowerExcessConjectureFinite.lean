@@ -20,11 +20,6 @@ noncomputable section
 
 namespace GppHigherPrimePowerExcessConjectureFinite
 
-theorem higher_excess_net {excess K m : ℝ}
-    (h : excess ≤ K * Real.log m) :
-    excess ≤ K * Real.log m :=
-  h
-
 theorem excess_absorbed {main excess ε : ℝ}
     (h : excess ≤ ε) :
     main - ε ≤ main - excess := by linarith
@@ -33,5 +28,4 @@ end GppHigherPrimePowerExcessConjectureFinite
 
 end
 
-#print axioms GppHigherPrimePowerExcessConjectureFinite.higher_excess_net
 #print axioms GppHigherPrimePowerExcessConjectureFinite.excess_absorbed

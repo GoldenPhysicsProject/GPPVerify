@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppEulerLogTendstoConjectureFinite
 
-theorem euler_log_tendsto {logprod L : ℝ}
-    (h : logprod ≤ L) :
-    logprod ≤ L :=
-  h
-
 theorem euler_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppEulerLogTendstoConjectureFinite
 
 end
 
-#print axioms GppEulerLogTendstoConjectureFinite.euler_log_tendsto
 #print axioms GppEulerLogTendstoConjectureFinite.euler_room

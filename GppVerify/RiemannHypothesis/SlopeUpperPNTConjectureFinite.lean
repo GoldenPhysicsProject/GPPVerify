@@ -23,14 +23,8 @@ theorem slope_upper_room {a : ℝ} (ha : 4 < a) :
     ∃ c, 1 < c ∧ 4 * c < a := by
   refine ⟨(1 + a / 4) / 2, by linarith, by linarith⟩
 
-theorem slope_upper_net {slope main const : ℝ}
-    (h : slope ≤ main + const) :
-    slope ≤ main + const :=
-  h
-
 end GppSlopeUpperPNTConjectureFinite
 
 end
 
 #print axioms GppSlopeUpperPNTConjectureFinite.slope_upper_room
-#print axioms GppSlopeUpperPNTConjectureFinite.slope_upper_net

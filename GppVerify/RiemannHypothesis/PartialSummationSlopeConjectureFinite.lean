@@ -20,11 +20,6 @@ noncomputable section
 
 namespace GppPartialSummationSlopeConjectureFinite
 
-theorem partial_summation_coefficient {c F N σ : ℝ}
-    (hF : 4 * c * Real.sqrt N * (Real.log N - 2) * |σ - 1 / 2| ≤ |F|) :
-    4 * c * Real.sqrt N * (Real.log N - 2) * |σ - 1 / 2| ≤ |F| :=
-  hF
-
 theorem four_c_limit {ε : ℝ} (hε : 0 < ε) :
     ∃ c, c < Real.log 2 ∧ 4 * c > 4 * Real.log 2 - ε := by
   obtain ⟨c, hc1, hc2⟩ := exists_between
@@ -35,5 +30,4 @@ end GppPartialSummationSlopeConjectureFinite
 
 end
 
-#print axioms GppPartialSummationSlopeConjectureFinite.partial_summation_coefficient
 #print axioms GppPartialSummationSlopeConjectureFinite.four_c_limit

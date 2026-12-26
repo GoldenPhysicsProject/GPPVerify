@@ -20,11 +20,6 @@ noncomputable section
 
 namespace GppWPrimeThetaIntegrabilityConjectureFinite
 
-theorem wprime_theta_net {slope main E : ℝ}
-    (h : main - E ≤ slope) :
-    main - E ≤ slope :=
-  h
-
 theorem eventual_absorb {main E ε : ℝ} (hE : E ≤ ε) :
     main - ε ≤ main - E := by linarith
 
@@ -32,5 +27,4 @@ end GppWPrimeThetaIntegrabilityConjectureFinite
 
 end
 
-#print axioms GppWPrimeThetaIntegrabilityConjectureFinite.wprime_theta_net
 #print axioms GppWPrimeThetaIntegrabilityConjectureFinite.eventual_absorb

@@ -19,10 +19,6 @@ noncomputable section
 
 namespace GppPrimeMertensRatioUpperConjectureFinite
 
-theorem prime_mertens_upper {ratio : ℝ} (h : ratio ≤ 2) :
-    ratio ≤ 2 :=
-  h
-
 theorem upper_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -31,5 +27,4 @@ end GppPrimeMertensRatioUpperConjectureFinite
 
 end
 
-#print axioms GppPrimeMertensRatioUpperConjectureFinite.prime_mertens_upper
 #print axioms GppPrimeMertensRatioUpperConjectureFinite.upper_room

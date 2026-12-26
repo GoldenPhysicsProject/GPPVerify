@@ -20,11 +20,6 @@ noncomputable section
 
 namespace GppSeparationConcreteCoefficientConjectureFinite
 
-theorem separation_concrete_net {bound sep : ℝ}
-    (h : 2 * bound ≤ sep) :
-    2 * bound ≤ sep :=
-  h
-
 theorem concrete_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -33,5 +28,4 @@ end GppSeparationConcreteCoefficientConjectureFinite
 
 end
 
-#print axioms GppSeparationConcreteCoefficientConjectureFinite.separation_concrete_net
 #print axioms GppSeparationConcreteCoefficientConjectureFinite.concrete_room

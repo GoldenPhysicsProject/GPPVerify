@@ -19,10 +19,6 @@ noncomputable section
 
 namespace GppEulerProductBoundConjectureFinite
 
-theorem euler_product_bound {prod K : ℝ} (h : prod ≤ K) :
-    prod ≤ K :=
-  h
-
 theorem euler_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -31,5 +27,4 @@ end GppEulerProductBoundConjectureFinite
 
 end
 
-#print axioms GppEulerProductBoundConjectureFinite.euler_product_bound
 #print axioms GppEulerProductBoundConjectureFinite.euler_room

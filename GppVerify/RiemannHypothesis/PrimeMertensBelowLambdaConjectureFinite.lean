@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppPrimeMertensBelowLambdaConjectureFinite
 
-theorem prime_mertens_below_lambda {prime lambda : ℝ}
-    (h : prime ≤ lambda) :
-    prime ≤ lambda :=
-  h
-
 theorem below_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppPrimeMertensBelowLambdaConjectureFinite
 
 end
 
-#print axioms GppPrimeMertensBelowLambdaConjectureFinite.prime_mertens_below_lambda
 #print axioms GppPrimeMertensBelowLambdaConjectureFinite.below_room

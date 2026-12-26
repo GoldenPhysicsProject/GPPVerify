@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppMertensPairSplitConjectureFinite
 
-theorem mertens_pair_split {total prime excess : ℝ}
-    (h : total = prime + excess) :
-    total = prime + excess :=
-  h
-
 theorem split_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppMertensPairSplitConjectureFinite
 
 end
 
-#print axioms GppMertensPairSplitConjectureFinite.mertens_pair_split
 #print axioms GppMertensPairSplitConjectureFinite.split_room

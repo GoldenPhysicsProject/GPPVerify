@@ -19,10 +19,6 @@ noncomputable section
 
 namespace GppThetaTendstoConjectureFinite
 
-theorem theta_tendsto_net {K theta : ℝ} (h : K ≤ theta) :
-    K ≤ theta :=
-  h
-
 theorem tendsto_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -31,5 +27,4 @@ end GppThetaTendstoConjectureFinite
 
 end
 
-#print axioms GppThetaTendstoConjectureFinite.theta_tendsto_net
 #print axioms GppThetaTendstoConjectureFinite.tendsto_room

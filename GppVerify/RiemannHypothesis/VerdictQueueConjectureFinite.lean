@@ -20,11 +20,6 @@ noncomputable section
 
 namespace GppVerdictQueueConjectureFinite
 
-theorem verdict_queue_net {slope main E : ℝ}
-    (h : main - E ≤ slope) :
-    main - E ≤ slope :=
-  h
-
 theorem queue_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -33,5 +28,4 @@ end GppVerdictQueueConjectureFinite
 
 end
 
-#print axioms GppVerdictQueueConjectureFinite.verdict_queue_net
 #print axioms GppVerdictQueueConjectureFinite.queue_room

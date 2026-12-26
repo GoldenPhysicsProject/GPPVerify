@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppPrimeLogPowerZetaTendstoConjectureFinite
 
-theorem prime_log_power_zeta_tendsto {s L : ℝ}
-    (h : s ≤ L) :
-    s ≤ L :=
-  h
-
 theorem zeta_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppPrimeLogPowerZetaTendstoConjectureFinite
 
 end
 
-#print axioms GppPrimeLogPowerZetaTendstoConjectureFinite.prime_log_power_zeta_tendsto
 #print axioms GppPrimeLogPowerZetaTendstoConjectureFinite.zeta_room

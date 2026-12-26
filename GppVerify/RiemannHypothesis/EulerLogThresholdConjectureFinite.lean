@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppEulerLogThresholdConjectureFinite
 
-theorem euler_log_threshold {converges diverges : Prop}
-    (h : converges ∨ diverges) :
-    converges ∨ diverges :=
-  h
-
 theorem threshold_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppEulerLogThresholdConjectureFinite
 
 end
 
-#print axioms GppEulerLogThresholdConjectureFinite.euler_log_threshold
 #print axioms GppEulerLogThresholdConjectureFinite.threshold_room

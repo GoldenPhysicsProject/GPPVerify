@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppDyadicReciprocalLowerConjectureFinite
 
-theorem dyadic_reciprocal_lower {s bound : ℝ}
-    (h : bound ≤ s) :
-    bound ≤ s :=
-  h
-
 theorem dyadic_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppDyadicReciprocalLowerConjectureFinite
 
 end
 
-#print axioms GppDyadicReciprocalLowerConjectureFinite.dyadic_reciprocal_lower
 #print axioms GppDyadicReciprocalLowerConjectureFinite.dyadic_room

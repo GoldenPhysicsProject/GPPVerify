@@ -20,11 +20,6 @@ noncomputable section
 
 namespace GppEventualCoefficientFourCConjectureFinite
 
-theorem eventual_four_c_net {slope main const E : ℝ}
-    (h : main + const - E ≤ slope) :
-    main + const - E ≤ slope :=
-  h
-
 theorem separation_room {a c : ℝ} (ha : a < 4 * c) :
     ∃ b, a < b ∧ b < 4 * c :=
   ⟨(a + 4 * c) / 2, by linarith, by linarith⟩
@@ -33,5 +28,4 @@ end GppEventualCoefficientFourCConjectureFinite
 
 end
 
-#print axioms GppEventualCoefficientFourCConjectureFinite.eventual_four_c_net
 #print axioms GppEventualCoefficientFourCConjectureFinite.separation_room

@@ -23,14 +23,8 @@ theorem lambda_slope_identification {lambdaSlope primeSlope excess : ℝ}
     (h : lambdaSlope = primeSlope + excess) :
     primeSlope = lambdaSlope - excess := by linarith
 
-theorem lambda_excess_bound {excess K m : ℝ}
-    (h : excess ≤ K * (Real.log m) ^ 2) :
-    excess ≤ K * (Real.log m) ^ 2 :=
-  h
-
 end GppLambdaSlopeIdentificationConjectureFinite
 
 end
 
 #print axioms GppLambdaSlopeIdentificationConjectureFinite.lambda_slope_identification
-#print axioms GppLambdaSlopeIdentificationConjectureFinite.lambda_excess_bound

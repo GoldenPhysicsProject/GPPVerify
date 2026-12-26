@@ -19,10 +19,6 @@ noncomputable section
 
 namespace GppPrimeRpowBoundConjectureFinite
 
-theorem prime_rpow_bound {s K : ℝ} (h : s ≤ K) :
-    s ≤ K :=
-  h
-
 theorem rpow_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -31,5 +27,4 @@ end GppPrimeRpowBoundConjectureFinite
 
 end
 
-#print axioms GppPrimeRpowBoundConjectureFinite.prime_rpow_bound
 #print axioms GppPrimeRpowBoundConjectureFinite.rpow_room

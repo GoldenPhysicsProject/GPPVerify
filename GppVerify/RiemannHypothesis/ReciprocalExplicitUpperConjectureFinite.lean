@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppReciprocalExplicitUpperConjectureFinite
 
-theorem reciprocal_explicit_upper {s bound : ℝ}
-    (h : s ≤ bound) :
-    s ≤ bound :=
-  h
-
 theorem reciprocal_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppReciprocalExplicitUpperConjectureFinite
 
 end
 
-#print axioms GppReciprocalExplicitUpperConjectureFinite.reciprocal_explicit_upper
 #print axioms GppReciprocalExplicitUpperConjectureFinite.reciprocal_room

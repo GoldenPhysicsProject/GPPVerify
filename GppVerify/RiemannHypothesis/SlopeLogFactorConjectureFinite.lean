@@ -20,11 +20,6 @@ noncomputable section
 
 namespace GppSlopeLogFactorConjectureFinite
 
-theorem separation_log_factor {F N σ K : ℝ}
-    (hF : K * Real.sqrt N * Real.log N * |σ - 1 / 2| ≤ |F|) :
-    K * Real.sqrt N * Real.log N * |σ - 1 / 2| ≤ |F| :=
-  hF
-
 theorem log_factor_beats {N K : ℝ} (hN : Real.exp 1 ≤ N)
     (hK : 0 ≤ K) :
     K * Real.sqrt N ≤ K * Real.sqrt N * Real.log N := by
@@ -39,5 +34,4 @@ end GppSlopeLogFactorConjectureFinite
 
 end
 
-#print axioms GppSlopeLogFactorConjectureFinite.separation_log_factor
 #print axioms GppSlopeLogFactorConjectureFinite.log_factor_beats

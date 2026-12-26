@@ -19,10 +19,6 @@ noncomputable section
 
 namespace GppMertensTendstoConjectureFinite
 
-theorem mertens_tendsto_net {K s : ℝ} (h : K ≤ s) :
-    K ≤ s :=
-  h
-
 theorem tendsto_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -31,5 +27,4 @@ end GppMertensTendstoConjectureFinite
 
 end
 
-#print axioms GppMertensTendstoConjectureFinite.mertens_tendsto_net
 #print axioms GppMertensTendstoConjectureFinite.tendsto_room

@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppMertensPrimeLambdaDifferenceConjectureFinite
 
-theorem mertens_prime_lambda_difference
-    {lambda prime K : ℝ} (h : |lambda - prime| ≤ K) :
-    |lambda - prime| ≤ K :=
-  h
-
 theorem difference_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppMertensPrimeLambdaDifferenceConjectureFinite
 
 end
 
-#print axioms GppMertensPrimeLambdaDifferenceConjectureFinite.mertens_prime_lambda_difference
 #print axioms GppMertensPrimeLambdaDifferenceConjectureFinite.difference_room

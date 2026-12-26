@@ -19,10 +19,6 @@ noncomputable section
 
 namespace GppLogRpowBoundConjectureFinite
 
-theorem log_rpow_bound {logx bound : ℝ} (h : logx ≤ bound) :
-    logx ≤ bound :=
-  h
-
 theorem log_rpow_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -31,5 +27,4 @@ end GppLogRpowBoundConjectureFinite
 
 end
 
-#print axioms GppLogRpowBoundConjectureFinite.log_rpow_bound
 #print axioms GppLogRpowBoundConjectureFinite.log_rpow_room

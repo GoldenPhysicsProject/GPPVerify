@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppEulerLogDivergenceConjectureFinite
 
-theorem euler_log_divergence {logprod K : ℝ}
-    (h : K ≤ logprod) :
-    K ≤ logprod :=
-  h
-
 theorem euler_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppEulerLogDivergenceConjectureFinite
 
 end
 
-#print axioms GppEulerLogDivergenceConjectureFinite.euler_log_divergence
 #print axioms GppEulerLogDivergenceConjectureFinite.euler_room

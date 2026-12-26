@@ -19,10 +19,6 @@ noncomputable section
 
 namespace GppSlopeTendstoConjectureFinite
 
-theorem slope_tendsto_net {K slope : ℝ} (h : K ≤ slope) :
-    K ≤ slope :=
-  h
-
 theorem tendsto_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -31,5 +27,4 @@ end GppSlopeTendstoConjectureFinite
 
 end
 
-#print axioms GppSlopeTendstoConjectureFinite.slope_tendsto_net
 #print axioms GppSlopeTendstoConjectureFinite.tendsto_room

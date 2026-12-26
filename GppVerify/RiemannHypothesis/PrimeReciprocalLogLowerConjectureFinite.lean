@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppPrimeReciprocalLogLowerConjectureFinite
 
-theorem prime_reciprocal_log_lower {bound s : ℝ}
-    (h : bound ≤ s) :
-    bound ≤ s :=
-  h
-
 theorem reciprocal_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppPrimeReciprocalLogLowerConjectureFinite
 
 end
 
-#print axioms GppPrimeReciprocalLogLowerConjectureFinite.prime_reciprocal_log_lower
 #print axioms GppPrimeReciprocalLogLowerConjectureFinite.reciprocal_room

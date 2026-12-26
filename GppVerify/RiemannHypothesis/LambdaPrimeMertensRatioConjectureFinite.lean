@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppLambdaPrimeMertensRatioConjectureFinite
 
-theorem lambda_prime_mertens_ratio {ratio ε : ℝ}
-    (h : |ratio - 1| ≤ ε) :
-    |ratio - 1| ≤ ε :=
-  h
-
 theorem ratio_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppLambdaPrimeMertensRatioConjectureFinite
 
 end
 
-#print axioms GppLambdaPrimeMertensRatioConjectureFinite.lambda_prime_mertens_ratio
 #print axioms GppLambdaPrimeMertensRatioConjectureFinite.ratio_room

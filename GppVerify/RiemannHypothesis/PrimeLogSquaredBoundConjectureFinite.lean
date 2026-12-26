@@ -19,10 +19,6 @@ noncomputable section
 
 namespace GppPrimeLogSquaredBoundConjectureFinite
 
-theorem prime_log_squared_bound {s K : ℝ} (h : s ≤ K) :
-    s ≤ K :=
-  h
-
 theorem log_squared_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -31,5 +27,4 @@ end GppPrimeLogSquaredBoundConjectureFinite
 
 end
 
-#print axioms GppPrimeLogSquaredBoundConjectureFinite.prime_log_squared_bound
 #print axioms GppPrimeLogSquaredBoundConjectureFinite.log_squared_room

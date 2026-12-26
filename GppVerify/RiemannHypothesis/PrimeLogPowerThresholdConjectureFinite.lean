@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppPrimeLogPowerThresholdConjectureFinite
 
-theorem prime_log_power_threshold {converges diverges : Prop}
-    (h : converges ∨ diverges) :
-    converges ∨ diverges :=
-  h
-
 theorem threshold_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppPrimeLogPowerThresholdConjectureFinite
 
 end
 
-#print axioms GppPrimeLogPowerThresholdConjectureFinite.prime_log_power_threshold
 #print axioms GppPrimeLogPowerThresholdConjectureFinite.threshold_room

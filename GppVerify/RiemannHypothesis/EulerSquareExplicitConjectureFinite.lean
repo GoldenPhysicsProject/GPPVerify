@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppEulerSquareExplicitConjectureFinite
 
-theorem euler_square_explicit {prod bound : ℝ}
-    (h : prod ≤ bound) :
-    prod ≤ bound :=
-  h
-
 theorem square_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppEulerSquareExplicitConjectureFinite
 
 end
 
-#print axioms GppEulerSquareExplicitConjectureFinite.euler_square_explicit
 #print axioms GppEulerSquareExplicitConjectureFinite.square_room

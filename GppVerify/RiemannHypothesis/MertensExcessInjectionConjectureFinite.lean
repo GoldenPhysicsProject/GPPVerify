@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppMertensExcessInjectionConjectureFinite
 
-theorem mertens_excess_injection {excess bound : ℝ}
-    (h : excess ≤ bound) :
-    excess ≤ bound :=
-  h
-
 theorem injection_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppMertensExcessInjectionConjectureFinite
 
 end
 
-#print axioms GppMertensExcessInjectionConjectureFinite.mertens_excess_injection
 #print axioms GppMertensExcessInjectionConjectureFinite.injection_room

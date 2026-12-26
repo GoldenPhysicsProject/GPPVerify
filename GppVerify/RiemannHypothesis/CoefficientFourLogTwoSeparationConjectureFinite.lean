@@ -24,14 +24,8 @@ theorem four_log_two_room {a : ℝ} (ha : a < 4 * Real.log 2) :
     ∃ c, a < 4 * c ∧ c < Real.log 2 := by
   refine ⟨(a / 4 + Real.log 2) / 2, by linarith, by linarith⟩
 
-theorem domination_net {slope main E : ℝ}
-    (h : main - E ≤ slope) :
-    main - E ≤ slope :=
-  h
-
 end GppCoefficientFourLogTwoSeparationConjectureFinite
 
 end
 
 #print axioms GppCoefficientFourLogTwoSeparationConjectureFinite.four_log_two_room
-#print axioms GppCoefficientFourLogTwoSeparationConjectureFinite.domination_net

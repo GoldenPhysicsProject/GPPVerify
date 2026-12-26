@@ -19,11 +19,6 @@ noncomputable section
 
 namespace GppPrimeReciprocalSqrtBlockConjectureFinite
 
-theorem prime_reciprocal_sqrt_block {block : ℝ}
-    (h : 1 / 4 ≤ block) :
-    1 / 4 ≤ block :=
-  h
-
 theorem block_room {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, δ < ε :=
   ⟨ε / 2, by linarith, by linarith⟩
@@ -32,5 +27,4 @@ end GppPrimeReciprocalSqrtBlockConjectureFinite
 
 end
 
-#print axioms GppPrimeReciprocalSqrtBlockConjectureFinite.prime_reciprocal_sqrt_block
 #print axioms GppPrimeReciprocalSqrtBlockConjectureFinite.block_room
