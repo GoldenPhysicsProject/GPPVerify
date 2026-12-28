@@ -14,6 +14,7 @@ Usage: python3 scripts/assemble_site.py OUTDIR
 
 from __future__ import annotations
 
+import datetime
 import html
 import shutil
 import subprocess
@@ -67,6 +68,29 @@ def main() -> int:
             text += GOATCOUNTER
         page.write_text(text, encoding="utf-8")
     shutil.copy2(REPO / "index.html", out / "index.html")
+    # Crawler/LLM discovery files. These existed in the repo but were never
+    # copied into the assembled site, so robots.txt, sitemap.xml and llms.txt
+    # all 404'd live (found 2026-12-28). Copy robots/llms verbatim and
+    # generate the sitemap from the pages actually assembled, so it can
+    # never drift from the deployed site.
+    for name in ("robots.txt", "llms.txt"):
+        shutil.copy2(REPO / name, out / name)
+    today = datetime.date.today().isoformat()
+    urls = [("https://lean.goldenphysics.org/", "1.0"),
+            ("https://lean.goldenphysics.org/blueprint/", "0.9")]
+    for page in sorted((out / "blueprint").rglob("*.html")):
+        rel = page.relative_to(out).as_posix()
+        if rel == "blueprint/index.html":
+            continue
+        urls.append((f"https://lean.goldenphysics.org/{rel}", "0.6"))
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for loc, prio in urls:
+        lines += ["  <url>", f"    <loc>{html.escape(loc)}</loc>",
+                  f"    <lastmod>{today}</lastmod>",
+                  f"    <priority>{prio}</priority>", "  </url>"]
+    lines.append("</urlset>")
+    (out / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
     subprocess.run([sys.executable, str(REPO / "scripts" / "landing_status.py"),
                     str(out / "status.json")], check=True)
     stubs = 0
@@ -76,7 +100,7 @@ def main() -> int:
         (out / page.name).write_text(STUB.format(page=html.escape(page.name)), encoding="utf-8")
         stubs += 1
     (out / "CNAME").write_text("lean.goldenphysics.org\n", encoding="utf-8")
-    print(f"assembled {out}: landing page, blueprint/, status.json, {stubs} redirect stubs")
+    print(f"assembled {out}: landing page, blueprint/, status.json, robots.txt, llms.txt, sitemap.xml ({len(urls)} urls), {stubs} redirect stubs")
     return 0
 
 

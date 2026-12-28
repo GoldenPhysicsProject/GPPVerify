@@ -11,6 +11,9 @@ on:
     paths:
       - 'blueprint/**'
       - 'index.html'
+      - 'robots.txt'
+      - 'llms.txt'
+      - 'sitemap.xml'
       - 'scripts/patch_mobile.py'
       - 'scripts/landing_status.py'
       - 'scripts/assemble_site.py'

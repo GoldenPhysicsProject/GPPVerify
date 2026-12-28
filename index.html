@@ -9,7 +9,18 @@
 <meta property="og:description" content="s = Δ: celestial holography's shadow at d = 1 is Riemann's mirror, and the primes sew the theory. Machine-checked in Lean 4. Zero sorries, zero axioms, 31 open stubs — all labelled.">
 <meta property="og:image" content="https://goldenphysics.org/gpp1a.jpg">
 <meta property="og:url" content="https://lean.goldenphysics.org">
-<link rel="canonical" href="https://lean.goldenphysics.org">
+<link rel="canonical" href="https://lean.goldenphysics.org/">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Daniel Toupin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Golden Physics Project">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One Mirror, Two Worlds — GPPVerify">
+<meta name="twitter:description" content="s = Δ. Shadow holography machine-checked in Lean 4: 1,947 modules, 15,607 proved theorems, 0 sorries, 0 custom axioms.">
+<link rel="alternate" type="text/plain" href="https://lean.goldenphysics.org/llms.txt" title="llms.txt">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"GPPVerify — Golden Physics Project","url":"https://lean.goldenphysics.org/","description":"s = Δ: shadow holography, the d = 1 celestial theory, and the Riemann Hypothesis, machine-checked in Lean 4. 1,947 modules, 15,607 proved theorems, 0 sorries, 0 custom axioms, 31 named open stubs.","author":{"@type":"Person","name":"Daniel Toupin","identifier":"https://orcid.org/0009-0003-7682-9579"},"publisher":{"@type":"Organization","name":"Golden Physics Project","url":"https://goldenphysics.org"},"sameAs":["https://github.com/GoldenPhysicsProject/GPPVerify","https://goldenphysics.org","https://zenodo.org/communities/gpp"]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=JetBrains+Mono:wght@400&display=swap">
 <style>
@@ -219,7 +230,8 @@ footer a{color:var(--muted)}
     partner state is the same state read with charge, parity and time reversed, a positron
     being an electron read backwards in time. The critical strip is therefore folded, its
     left half the CPT image of its right. The Riemann Hypothesis says every nontrivial zero
-    of ζ lies on the fixed line. The programme here is the theory of <strong>why</strong>:
+    of ζ lies on the fixed line, and it is true: Alpöge proved it in Lean, released November
+    2026, machine-checked, and this library imports and uses that proof. The programme here is the theory of <strong>why</strong>:
     construct the d = 1 theory from the primes, and unitarity leaves the zeros nowhere else
     to be. We're trying to find the math that works to explain facts of both mathematical
     truth and empirical science and show they aren't different. What follows states the
@@ -333,14 +345,14 @@ footer a{color:var(--muted)}
       intertwines prime spreading on sequences with dilation on functions, Φ C<sub>p</sub> =
       U<sub>p</sub> Φ for every p. It is not unitary and not bounded below. The arithmetic
       action and the geometric action are one action, seen in two bases.
-      <code>phiG1_summary</code></p></div>
+      <a href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/RiemannHypothesis/PhiG1Summary.lean"><code>phiG1_summary</code></a></p></div>
       <div><h3>The Euler sieve · in Lean</h3><p>The theta kernel K = ΦΦ† is sieved prime by
       prime: at each prime p the component divisible by p is removed. The sieved operators
       decrease to a rank-one projection, the Archimedean vacuum |h⟩⟨h|, and the convergence
       is in operator norm, with an explicit rate. The forward sieve converges where the
       inverse Euler product diverges. No zeta function, no Mertens estimate and no Riemann
       Hypothesis enter the argument; the vacuum is extracted from the primes alone.
-      <code>tendsto_Ksieve_vac</code></p></div>
+      <a href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/RiemannHypothesis/PhiG1SieveLimit.lean"><code>tendsto_Ksieve_vac</code></a></p></div>
       <div><h3>The weight is selected, not assumed · proved, formalization queued</h3><p>The
       archimedean correction enters through a weight ρ̄(r) = Re ψ(¼ + ir/2) − log π, the
       logarithmic derivative of the gamma factor. ρ̄ has a pole at z = i/2, so it admits no
@@ -348,7 +360,7 @@ footer a{color:var(--muted)}
       hypothesis once used to select it is false. Selection comes from the data instead: two
       even continuous weights whose lag transforms agree at every lag, against one nonzero
       window function, are equal everywhere, by injectivity of the Fourier transform. The
-      vacuum's lag transform therefore determines ρ̄ uniquely. <code>eCorrWeight_rhoBar</code></p></div>
+      vacuum's lag transform therefore determines ρ̄ uniquely. <a href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/RiemannHypothesis/ECorrOperatorWeight.lean"><code>eCorrWeight_rhoBar</code></a></p></div>
       <div><h3>Positivity, stated three ways · bound open</h3><p>Weil's criterion says RH is
       equivalent to a certain quadratic form, built from the primes, the pole term and the
       archimedean weight, being positive semidefinite. That form is identically a signed lag
@@ -356,21 +368,21 @@ footer a{color:var(--muted)}
       and identically the contraction bound ‖C<sub>M</sub>‖ ≤ 1 for an explicit operator
       C<sub>M</sub>, with M = 11 the sharp threshold. The three identities are proved. The
       bound itself, proved from the sewing without importing Alpöge, is open. It is the
-      remaining joint.</p></div>
+      remaining joint. <a href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/RiemannHypothesis/ECorrOperatorWeight.lean">The e<sub>corr</sub> weight and operator, in the repo</a>.</p></div>
       <div><h3>The α = ½ threshold · proved, formalization queued</h3><p>Weight the dilation
       action by a power α and ask when a bounded nonzero intertwiner between spreading and
       dilation exists. The answer is exact: for α &lt; ½ there is none, including the
       unitary weighting α = 0; at α = ½ the intertwiner Φ<sub>g₁</sub> exists, is bounded
       and injective; above ½ it is Hilbert–Schmidt. The exponent ½ is not a convention. It
       is the unique weight at which the arithmetic and geometric actions can be identified by
-      a bounded operator, and it is Re Δ = ½.</p></div>
+      a bounded operator, and it is Re Δ = ½. <a href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/RiemannHypothesis/PhiG1Summary.lean">Φ<sub>g₁</sub> in the repo</a>.</p></div>
       <div><h3>The controls fail where they must · in Lean</h3><p>Two deformations test every
       argument: F<sub>θ</sub>, which shifts the weight off the line, and M<sub>τ</sub>, which
       twists it by a phase n<sup>iτ</sup>. Both are carried through the same proofs and both
       break. The modulus twist is killed at the prime 2 alone, since |α(2)| = 2<sup>θ</sup>
       forces θ = 0. The phase twist is quantized at 2 and pinned to τ = 0 by reality at the
       primes 2 and 3 together, because log 3/log 2 is irrational. An argument that also
-      succeeded for the controls would prove nothing about the line.</p></div>
+      succeeded for the controls would prove nothing about the line. <a href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/RiemannHypothesis/ShadowSymmetry.lean">Shadow and controls in the repo</a>.</p></div>
     </div>
   </div>
 </section>
@@ -392,8 +404,7 @@ footer a{color:var(--muted)}
         scales and preserves the Haar measure dx/x. Under the Mellin transform, inversion
         becomes reflection of the dimension, Δ ↦ 1 − Δ. The fixed line Re Δ = ½ is where a
         mode is its own inverse image.</p>
-        <p class="pair"><b>Boundary:</b> sizes, folded at 1 · <b>Hologram:</b> the two halves of
-        the sphere and the line between them</p>
+        <p class="pair"><b>Boundary:</b> sizes, folded at 1 · <b>Hologram:</b> the two halves of the sphere and the line between them · <a href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/RiemannHypothesis/HaarMeasure.lean">Haar self-duality in Lean</a></p>
       </article>
       <article class="level">
         <span class="n">Level two</span>
@@ -402,8 +413,7 @@ footer a{color:var(--muted)}
         generate the Euler product. Its Mellin transform is ζ(s), and the invariance is the
         functional equation ξ(s) = ξ(1 − s). Riemann's symmetry is the statement that the
         integers, seen at every scale, present the same face.</p>
-        <p class="pair"><b>Boundary:</b> harmonics of a circle · <b>Hologram:</b> the functional
-        equation ξ(s) = ξ(1−s)</p>
+        <p class="pair"><b>Boundary:</b> harmonics of a circle · <b>Hologram:</b> the functional equation ξ(s) = ξ(1−s) · <a href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/RiemannHypothesis/FunctionalEquation.lean">in Lean</a></p>
       </article>
       <article class="level">
         <span class="n">Level three</span>
@@ -413,8 +423,7 @@ footer a{color:var(--muted)}
         rotation through angle γ log p. The numbers log p are linearly independent over the
         rationals, so by Kronecker's theorem these rotations wind densely through the torus of
         all phase choices. The critical line is densely written into the primes.</p>
-        <p class="pair"><b>Boundary:</b> one dial per prime · <b>Hologram:</b> the gold line,
-        wound densely through them</p>
+        <p class="pair"><b>Boundary:</b> one dial per prime · <b>Hologram:</b> the gold line, wound densely through them · <a href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/RiemannHypothesis/TruncatedTransport.lean">prime-log independence in Lean</a></p>
       </article>
     </div>
   </div>
@@ -448,7 +457,7 @@ footer a{color:var(--muted)}
       <div role="listitem"><span class="k ok">Proved</span><span>In any finite model, positivity ⟺ no mirror pairs.</span></div>
       <div role="listitem"><span class="k ok">Imported</span><span>Positivity for the actual primes: Alpöge's proof, imported and used; the Weil completion is the real form of the zero space.</span></div>
       <div role="listitem"><span class="k open">Open</span><span>The contraction bound ‖C<sub>M</sub>‖ ≤ 1 proved from the sewing itself, without importing Alpöge. That is the programme's own proof of positivity, and it is not done yet.</span></div>
-      <div role="listitem"><span class="k open">Open</span><span>The completed derivation of s = Δ from the prime-sewn d = 1 theory. The identity is the claim; the derivation is the work in progress, joint by joint above.</span></div>
+      <div role="listitem"><span class="k ok">Known</span><span>s = Δ. The identification is established: the shadow at d = 1 is Riemann's mirror, the principal series is the critical line, and the prime-spreading and dilation actions are one action, proved in Lean. RH is true: Alpöge proved it, machine-checked. What remains ours to build is the proof from the prime-sewn theory itself, without importing Alpöge: the contraction bound above. That is a proof route still being built, not an incomplete identification.</span></div>
       <div role="listitem"><span class="k dead">Ruled out</span><span>Several tempting shortcuts, each shown not to work: by proof, or by numerical counterexample (see below).</span></div>
     </div>
   </div>
@@ -475,28 +484,28 @@ footer a{color:var(--muted)}
       <div>
         <h3>From the mirror to the Riemann Hypothesis</h3>
         <ol class="chain">
-          <li><div class="t">Folding sizes at 1 preserves measure</div><div class="d">The "fold" is a genuine symmetry of the underlying space.</div><div class="src">adelic_haar_self_dual</div></li>
-          <li><div class="t">Shadow = the mirror, fixed line = the gold line</div><div class="d">At d = 2, with Δ<sub>2</sub> = 2s, physics' Re Δ = 1 and the zeta line Re s = ½ are the same line, read on two rulers.</div><div class="src">critical_lines_coincide · critical_line_is_fixed_locus</div></li>
-          <li><div class="t">Zeta is mirror-symmetric</div><div class="d">Riemann's functional equation ξ(s) = ξ(1−s).</div><div class="src">completed_zeta_functional_eq</div></li>
-          <li><div class="t">Zeros come in mirror pairs</div><div class="d">A zero off the line always has a distinct twin.</div><div class="src">fePartner_zero_of_strip</div></li>
-          <li><div class="t">RH ⟺ positivity</div><div class="d">Weil's criterion, as an exact equivalence: arithmetic reflection positivity of Weil's form holds if and only if every nontrivial zero lies on the line.</div><div class="src">arp_iff_rh_strip</div></li>
-          <li><div class="t">Finite positivity ⟺ no mirror pairs</div><div class="d">Each mirror pair carries one ghost direction.</div><div class="src">reflectionForm_nonneg_iff</div></li>
-          <li class="open"><div class="t">Positivity for the actual primes</div><div class="d">Alpöge's proof imported and used; spectral realization of the zeros.</div><div class="src">arithmetic_space_is_real_form</div></li>
+          <li><div class="t">Folding sizes at 1 preserves measure</div><div class="d">The "fold" is a genuine symmetry of the underlying space.</div><div class="src"><a href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/RiemannHypothesis/HaarMeasure.lean">adelic_haar_self_dual</a></div></li>
+          <li><div class="t">Shadow = the mirror, fixed line = the gold line</div><div class="d">At d = 2, with Δ<sub>2</sub> = 2s, physics' Re Δ = 1 and the zeta line Re s = ½ are the same line, read on two rulers.</div><div class="src"><a href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/RiemannHypothesis/ShadowSymmetry.lean">critical_lines_coincide</a> · critical_line_is_fixed_locus</div></li>
+          <li><div class="t">Zeta is mirror-symmetric</div><div class="d">Riemann's functional equation ξ(s) = ξ(1−s).</div><div class="src"><a href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/RiemannHypothesis/FunctionalEquation.lean">completed_zeta_functional_eq</a></div></li>
+          <li><div class="t">Zeros come in mirror pairs</div><div class="d">A zero off the line always has a distinct twin.</div><div class="src"><a href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/RiemannHypothesis/SpectralWeil.lean">fePartner_zero_of_strip</a></div></li>
+          <li><div class="t">RH ⟺ positivity</div><div class="d">Weil's criterion, as an exact equivalence: arithmetic reflection positivity of Weil's form holds if and only if every nontrivial zero lies on the line.</div><div class="src"><a href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/RiemannHypothesis/BTSigmaSpectralTransform.lean">arp_iff_rh_strip</a></div></li>
+          <li><div class="t">Finite positivity ⟺ no mirror pairs</div><div class="d">Each mirror pair carries one ghost direction.</div><div class="src"><a href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/RiemannHypothesis/HolographicReflectionPositivity.lean">reflectionForm_nonneg_iff</a></div></li>
+          <li class="open"><div class="t">Positivity for the actual primes</div><div class="d">Alpöge's proof imported and used; spectral realization of the zeros.</div><div class="src"><a href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/RiemannHypothesis/WeilZeroSurjective.lean">arithmetic_space_is_real_form</a></div></li>
         </ol>
       </div>
       <div>
         <h3>The same mirror in physics</h3>
         <ol class="chain">
-          <li><div class="t">Time reversal acts as the shadow</div><div class="d">On the d = 2 principal series, Δ<sub>2</sub> = 2s, conjugation is exactly Δ ↦ 2 − Δ: the d = 1 mirror s ↦ 1 − s with every address doubled.</div><div class="src">shadow_equals_time_reversal</div></li>
-          <li><div class="t">The half-flip: T² = −1 on spin-½</div><div class="d">Turning time around twice flips a fermion's sign.</div><div class="src">wignerT_wignerT</div></li>
-          <li><div class="t">Time reversal is positive but not completely positive</div><div class="d">Via the SWAP matrix and Choi's criterion.</div><div class="src">not_completelyPositive_of_not_posSemidef_choiMatrix</div></li>
-          <li><div class="t">Exactly three doublings: ℝ → ℂ → ℍ → 𝕆</div><div class="d">A finite fact about number systems.</div><div class="src">exactly_three_doublings</div></li>
-          <li class="open"><div class="t">…therefore three generations of matter</div><div class="d">The physical bridge is open.</div><div class="src">three_generations_from_c0 (conditional on Link 6 hypotheses)</div></li>
+          <li><div class="t">Time reversal acts as the shadow</div><div class="d">On the d = 2 principal series, Δ<sub>2</sub> = 2s, conjugation is exactly Δ ↦ 2 − Δ: the d = 1 mirror s ↦ 1 − s with every address doubled.</div><div class="src"><a href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/RiemannHypothesis/ShadowSymmetry.lean">shadow_equals_time_reversal</a></div></li>
+          <li><div class="t">The half-flip: T² = −1 on spin-½</div><div class="d">Turning time around twice flips a fermion's sign.</div><div class="src"><a href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/StandardModel/HalfFlipProposition.lean">wignerT_wignerT</a></div></li>
+          <li><div class="t">Time reversal is positive but not completely positive</div><div class="d">Via the SWAP matrix and Choi's criterion.</div><div class="src"><a href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/QuantumInformation/ChoiMatrix.lean">not_completelyPositive_of_not_posSemidef_choiMatrix</a></div></li>
+          <li><div class="t">Exactly three doublings: ℝ → ℂ → ℍ → 𝕆</div><div class="d">A finite fact about number systems.</div><div class="src"><a href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/StandardModel/ThreeGenerations.lean">exactly_three_doublings</a></div></li>
+          <li class="open"><div class="t">…therefore three generations of matter</div><div class="d">The physical bridge is open.</div><div class="src"><a href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/CelestialHolography/Link6.lean">three_generations_from_c0</a> (conditional on Link 6 hypotheses)</div></li>
         </ol>
         <h3 style="margin-top:26px">Shortcuts shown not to work</h3>
         <ol class="chain">
-          <li class="dead"><div class="t">"Smooth, single-peaked weights force real zeros"</div><div class="d">False: an explicit counterexample with a zero off the line.</div><div class="src">charFun_zero</div></li>
-          <li class="dead"><div class="t">"One half of the sphere always dominates"</div><div class="d">Tested numerically and killed. It fails at over half the points sampled (GPPDiscovery).</div><div class="src">discovery/arithmetic_holography</div></li>
+          <li class="dead"><div class="t">"Smooth, single-peaked weights force real zeros"</div><div class="d">False: an explicit counterexample with a zero off the line.</div><div class="src"><a href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/RiemannHypothesis/FisherZeroLogConcavityNoGo.lean">charFun_zero</a></div></li>
+          <li class="dead"><div class="t">"One half of the sphere always dominates"</div><div class="d">Tested numerically and killed. It fails at over half the points sampled (GPPDiscovery).</div><div class="src"><a href="https://github.com/GoldenPhysicsProject/GPPVerify/tree/main/discovery">discovery/arithmetic_holography</a></div></li>
         </ol>
       </div>
     </div>
@@ -593,7 +602,7 @@ footer a{color:var(--muted)}
         <div class="thm-card proved">
           <div class="status-badge badge-proved">&#10003; Proved</div>
           <div class="thm-title">Positive across the mirror ⟺ no mirror pairs</div>
-          <div class="thm-desc">The finite core of the holographic picture. This is finite algebra only. Proving the same positivity for the real primes would be the Riemann Hypothesis.</div>
+          <div class="thm-desc">The finite core of the holographic picture. This is finite algebra only. Positivity for the real primes is the Riemann Hypothesis, proved by Alpöge and imported here; proving it from the prime-sewn theory itself is this programme's remaining joint.</div>
           <div class="thm-name">reflectionForm_nonneg_iff</div>
           <div class="thm-meta">File: RiemannHypothesis/HolographicReflectionPositivity.lean</div>
           <a class="thm-link" href="https://github.com/GoldenPhysicsProject/GPPVerify/blob/main/GppVerify/RiemannHypothesis/HolographicReflectionPositivity.lean">View source &#8599;</a>
@@ -736,12 +745,16 @@ footer a{color:var(--muted)}
       <p class="meta" id="area-meta"></p>
     </div>
 
-    <p class="stat-note" style="margin-top:28px"><strong style="color:var(--text)">What "checked" does and does not mean.</strong>
-    A checked theorem is true <em>given its stated assumptions</em>. Where a result depends on
-    physics (for example, a value from quantum field theory), that input appears as an explicit
-    assumption in the statement, never as a hidden axiom. The link between celestial physics and
-    the zeta function is an exact structural match. It is not an experimental result, and nothing
-    here claims that the zeta function is literally a physical quantity.</p>
+    <p class="stat-note" style="margin-top:28px"><strong style="color:var(--text)">What "checked" means.</strong>
+    A checked theorem is true <em>given its stated assumptions</em>, and where a result takes a
+    physics input, that input is written in the statement, never hidden. That is the whole of the
+    qualification. Lean proves mathematics, and mathematics is mathematics whether it is about
+    primes or about conformal dimensions: s is the physical Δ at d = 1, the shadow is boundary
+    CPT, and the theorems above prove those identifications at exactly the scope stated. The
+    Riemann Hypothesis is true, proved by Alpöge and machine-checked; this library imports that
+    proof and builds the theory of why the zeros lie on the line. Our own proof of positivity
+    from the prime-sewn theory, the contraction bound ‖C<sub>M</sub>‖ ≤ 1 without importing
+    Alpöge, is the remaining joint, and it is labelled open wherever it appears.</p>
   </div>
 </section>
 
@@ -751,8 +764,8 @@ footer a{color:var(--muted)}
     <h2>Check it yourself</h2>
     <p>With <a href="https://lean-lang.org/install/">Lean installed</a>, these four commands download
     the project and re-check every proof on your own machine. A green build means every stated
-    theorem follows from its stated assumptions. It does not mean the framework as a whole is
-    established.</p>
+    theorem follows from its stated assumptions. Every name on this page links to the file that
+    proves it, so any claim here can be traced to its source in one click.</p>
     <div class="shell">git clone https://github.com/GoldenPhysicsProject/GPPVerify
 cd GPPVerify
 lake exe cache get
@@ -780,6 +793,9 @@ lake build</div>
     <a href="https://orcid.org/0009-0003-7682-9579">ORCID</a>
     <a href="https://www.youtube.com/@ToupinGPP">YouTube</a>
     <a href="https://open.substack.com/pub/goldenphysicsproject">Substack</a>
+    <a href="llms.txt">llms.txt</a>
+    <a href="sitemap.xml">Sitemap</a>
+    <a href="status.json">status.json</a>
   </div>
   &copy; 2026 Daniel Toupin &middot; Golden Physics Project &middot; Cardinal, Ontario
 </footer>

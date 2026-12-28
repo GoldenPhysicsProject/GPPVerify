@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated in full at deploy by scripts/assemble_site.py from the assembled
+     pages; this repo copy is the fallback listing the two entry points. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lean.goldenphysics.org/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://lean.goldenphysics.org/blueprint/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://lean.goldenphysics.org/blueprint/dep_graph_document.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
   </url>
 </urlset>

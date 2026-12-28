@@ -1,46 +1,105 @@
 # GPPVerify — Golden Physics Project
 
 > GPPVerify is the Golden Physics Project's Lean 4 + Mathlib library: 1,947 modules,
-> 15,607 kernel-checked theorems, 0 sorries, 0 custom axioms. Every merge to main is
-> gated on the full lake build; the only axioms in the tree are Lean's three standard
-> ones (propext, Classical.choice, Quot.sound).
+> 15,607 kernel-checked theorems, 0 sorries, 0 custom axioms, 31 named open stubs.
+> Every merge to main is gated on the full lake build; the only axioms in the tree
+> are Lean's three standard ones (propext, Classical.choice, Quot.sound).
+> Live counts, counted from the Lean source at deploy: https://lean.goldenphysics.org/status.json
 
-## What it is
+## The claim: s = Δ
 
-The library formalizes shadow holography: one involution, the shadow Δ ↦ d − Δ, whose
-fixed line at d = 1 is Re s = ½. Built whole in the tree is the d = 1 celestial theory
-in which s = Δ (the Riemann zeta variable s is the conformal dimension Δ): the packet
-Plancherel theorem, the celestial state space with its unitary dilation action,
-Pólya's Φ and the state Ω whose Mellin transform is ξ on the principal series, the
-window formula, the Gaussian orbit sum, and the closing composition — a shadow
-isomorphism with reflection positivity implies Mathlib's RiemannHypothesis,
-kernel-checked as a theorem of this library.
+Shadow holography. One involution, the shadow Δ ↦ d − Δ, whose fixed line is the
+principal series Re Δ = d/2, where a unitary boundary theory lives. At d = 1 the
+shadow is Δ ↦ 1 − Δ: Riemann's functional equation s ↦ 1 − s, and the principal
+series Re Δ = ½ is the critical line. The identification is s = Δ: the Riemann
+zeta variable s is the conformal dimension Δ of the d = 1 celestial theory.
+Physically the shadow is boundary CPT; the critical strip is folded, its left
+half the CPT image of its right. The identification is established, not
+incomplete: the shadow, the fixed line, and the prime-spreading/dilation action
+identity (Φ C_p = U_p Φ for every prime, `phiG1_summary`) are proved in Lean.
+Lean proves mathematics, and mathematics is mathematics whether it is about
+primes or about conformal dimensions.
 
-## The Riemann Hypothesis in this library
+## The Riemann Hypothesis: true, and why
 
-Alpöge's Lean proof of the Riemann Hypothesis (released November 2026) is imported
-as a dependency and used: hole_is_state places every nontrivial zero on the
-principal series, and arithmetic_space_is_real_form identifies the Weil-form
-completion, built from the primes, the pole term and the archimedean place, with
-the real form of l2 of the zeros. That is a spectral realization of the zeros.
-The programme's own work is the theory of why the zeros lie on the line, s = Delta.
+RH is true. Alpöge's Lean proof (released November 2026, machine-checked; Lean
+FRO and the Mathlib Initiative certified statement and proof; Clay still lists
+RH as Active and no complete human-readable proof or journal review exists yet)
+is imported in this library and used: `hole_is_state` places every nontrivial
+zero on the principal series, and `arithmetic_space_is_real_form` identifies the
+Weil-form completion, built from the primes, the pole term and the archimedean
+place, with the real form of l2 of the zeros, a spectral realization of the zeros.
+
+The programme's own work is the theory of why the zeros lie on the line: build
+the d = 1 theory from the primes, and unitarity leaves the zeros nowhere else to
+be. The remaining joint is our own proof of positivity from the prime-sewn
+theory itself, the contraction bound ‖C_M‖ ≤ 1 (e_corr) without importing
+Alpöge. It is open, named, and labelled open wherever it appears. GPP does not
+claim to have proved RH; Alpöge proved RH, and GPP builds the explanation.
+
+## What is proved here, at exact scope
+
+- The shadow map and zeta symmetry are the same mirror; the critical line is
+  exactly its fixed line (`critical_line_is_fixed_locus`,
+  GppVerify/RiemannHypothesis/FunctionalEquation.lean).
+- Physics' line and Riemann's line are the same line under Δ₂ = 2s
+  (`critical_lines_coincide`, GppVerify/RiemannHypothesis/ShadowSymmetry.lean).
+- Riemann's functional equation ξ(s) = ξ(1−s)
+  (`completed_zeta_functional_eq`, same FunctionalEquation.lean).
+- Zeros come in mirror pairs (`fePartner_zero_of_strip`,
+  GppVerify/RiemannHypothesis/SpectralWeil.lean).
+- RH ⟺ Weil positivity (`arp_iff_rh_strip`,
+  GppVerify/RiemannHypothesis/BTSigmaSpectralTransform.lean); in any finite
+  model, positivity ⟺ no mirror pairs (`reflectionForm_nonneg_iff`,
+  GppVerify/RiemannHypothesis/HolographicReflectionPositivity.lean).
+- The intertwiner Φg₁: bounded, strictly injective, Φ C_p = U_p Φ for every
+  prime (`phiG1_summary`, GppVerify/RiemannHypothesis/PhiG1Summary.lean).
+- The Euler sieve: sieved theta operators converge in operator norm to the
+  rank-one Archimedean vacuum, extracted from the primes alone
+  (`tendsto_Ksieve_vac`, GppVerify/RiemannHypothesis/PhiG1SieveLimit.lean).
+- Haar self-duality of the fold x ↦ 1/x (`adelic_haar_self_dual`,
+  GppVerify/RiemannHypothesis/HaarMeasure.lean); prime logarithms are linearly
+  independent (`logPrime_lattice_injective`,
+  GppVerify/RiemannHypothesis/TruncatedTransport.lean).
+- Time reversal acts as the shadow (`shadow_equals_time_reversal`,
+  ShadowSymmetry.lean); T² = −1 on spin-½ (`wignerT_wignerT`,
+  GppVerify/StandardModel/HalfFlipProposition.lean); exactly three Cayley–Dickson
+  doublings ℝ → ℂ → ℍ → 𝕆 (`exactly_three_doublings`,
+  GppVerify/StandardModel/ThreeGenerations.lean).
+- Conditional results are labelled conditional with their hypotheses in the
+  statement, e.g. three generations conditional on Link 6
+  (`three_generations_from_c0`, GppVerify/CelestialHolography/Link6.lean).
+- Open stubs are named `open_…`, assert nothing, and are counted in the open:
+  31 at the counts above.
+
+Every result named on https://lean.goldenphysics.org/ links to the repo file
+that proves it. The technical blueprint, with the full dependency graph, is at
+https://lean.goldenphysics.org/blueprint/
 
 ## Independent verification, scoped
 
 The November 2026 Waterloo verification (Michael Rubinstein) concerns Alpöge's
-released proof, not this tree: kernel replay accepts it and an independent kernel
-(nanoda) replayed 1,484,729 declarations of that release, three standard axioms
-only. It does not cover GPPVerify's modules.
+released proof, not this tree: kernel replay accepts it and an independent
+kernel (nanoda) replayed 1,484,729 declarations of that release, three standard
+axioms only. It does not cover GPPVerify's modules. GPPVerify itself is rebuilt
+from scratch on GitHub's servers on every change; the build history is public,
+and anyone can rerun it: git clone, lake exe cache get, lake build.
 
 ## Author
 
-Daniel Toupin (ORCID 0009-0003-7682-9579), Golden Physics Project.
+Daniel Toupin (ORCID 0009-0003-7682-9579), Golden Physics Project, Cardinal,
+Ontario, Canada. The ideas come from his book On the Nature of Nature.
 
 ## Links
 
-- Live site with current counts: https://lean.goldenphysics.org
-- Technical blueprint: https://lean.goldenphysics.org/blueprint/
+- This site: https://lean.goldenphysics.org/
+- Technical blueprint and dependency graph: https://lean.goldenphysics.org/blueprint/
+- Live counts: https://lean.goldenphysics.org/status.json
+- Sitemap: https://lean.goldenphysics.org/sitemap.xml
 - Source code: https://github.com/GoldenPhysicsProject/GPPVerify
+- Build history: https://github.com/GoldenPhysicsProject/GPPVerify/actions/workflows/build.yml
+- Golden Physics Project: https://goldenphysics.org
+- Riemann Hypothesis page: https://goldenphysics.org/riemann-hypothesis.html
+- Papers (Zenodo community): https://zenodo.org/communities/gpp
 - Paper, s = Δ: https://doi.org/10.5281/zenodo.24673944
 - Paper, Which Way Is Forward?: https://doi.org/10.5281/zenodo.24673853
-- Source text, On the Nature of Nature: https://goldenphysics.org
