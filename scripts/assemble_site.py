@@ -68,11 +68,9 @@ def main() -> int:
             text += GOATCOUNTER
         page.write_text(text, encoding="utf-8")
     shutil.copy2(REPO / "index.html", out / "index.html")
-    # Crawler/LLM discovery files. These existed in the repo but were never
-    # copied into the assembled site, so robots.txt, sitemap.xml and llms.txt
-    # all 404'd live (found 2026-12-28). Copy robots/llms verbatim and
-    # generate the sitemap from the pages actually assembled, so it can
-    # never drift from the deployed site.
+    # Crawler/LLM discovery files: copy robots.txt and llms.txt verbatim and
+    # generate the sitemap from the pages actually assembled, so it always
+    # matches the deployed site.
     for name in ("robots.txt", "llms.txt"):
         shutil.copy2(REPO / name, out / name)
     today = datetime.date.today().isoformat()

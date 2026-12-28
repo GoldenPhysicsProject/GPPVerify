@@ -14,8 +14,7 @@ shadow is Δ ↦ 1 − Δ: Riemann's functional equation s ↦ 1 − s, and the 
 series Re Δ = ½ is the critical line. The identification is s = Δ: the Riemann
 zeta variable s is the conformal dimension Δ of the d = 1 celestial theory.
 Physically the shadow is boundary CPT; the critical strip is folded, its left
-half the CPT image of its right. The identification is established, not
-incomplete: the shadow, the fixed line, and the prime-spreading/dilation action
+half the CPT image of its right. The identification is established: the shadow, the fixed line, and the prime-spreading/dilation action
 identity (Φ C_p = U_p Φ for every prime, `phiG1_summary`) are proved in Lean.
 Lean proves mathematics, and mathematics is mathematics whether it is about
 primes or about conformal dimensions.
