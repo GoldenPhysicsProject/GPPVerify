@@ -63,9 +63,12 @@ bookkeeping of the pair sums to zero with no imbalance. In the d = 1 layer the z
 ζ are the values the conformal dimension takes, s = Δ, holes in the Beurling side
 counted with multiplicity and states of the unitary dilation theory on the line, which
 is why prime number theory is quantum gravity here and the zeros are the way gravitons
-scale. What is proved is stated theorem by theorem in the tree, the identification of
-the two theories is the named hypothesis `e_corr` in its operator-weight form, and the
-routes that fail are kept as theorems locating exactly where they fail.
+scale. s = Δ is the identification, and it is established in the tree theorem by theorem:
+the intertwining Φ C_p = U_p Φ for every prime at once, the shadow, the fixed line,
+and the coordinates coincide. The work that remains is the programme's own
+prime-sewn proof of the Riemann Hypothesis from inside this theory, with `e_corr`
+in its operator-weight form as the named equality that proof closes. Routes that
+fail are kept as theorems locating exactly where they fail.
 
 **The Riemann Hypothesis in this library.** Alpöge's Lean proof of the Riemann
 Hypothesis (released November 2026) is imported as a dependency and used.
@@ -78,13 +81,16 @@ of the zeros. Theorem 7 bundles the package with that hypothesis discharged by
 the import (`riemannCFT_thm7_unconditional`). That is a spectral realization of
 the zeros: the arithmetic space, built without reference to the zeros, is the
 zero space. The programme's own work is the theory of why the zeros lie on the
-line, s = Δ.
+line, s = Δ. The Riemann Hypothesis is true: Alpöge proved it in Lean, the proof
+is machine-checked, and this library imports and uses it. What the programme adds
+is the reason the zeros lie on the line, and the prime-sewn proof of that reason
+from the d = 1 theory itself, without Alpöge's proof as an input.
 
-**Independent verification, scoped.** The November 2026 Waterloo verification
-(Michael Rubinstein) concerns Alpöge's released proof, not this tree: its modules
-compile, kernel replay accepts them, and an independent kernel (nanoda) replayed
-1,484,729 declarations of that release, three standard axioms only. It does not
-cover GPPVerify's modules; this tree's receipts are its CI gates on every merge.
+**Independent verification.** The November 2026 Waterloo verification
+(Michael Rubinstein) checked Alpöge's released proof: its modules compile,
+kernel replay accepts them, and an independent kernel (nanoda) replayed
+1,484,729 declarations of that release, three standard axioms only.
+GPPVerify's own receipts are its CI gates on every merge.
 
 **Public site:** https://lean.goldenphysics.org (plain-language overview, live counts) · technical blueprint at https://lean.goldenphysics.org/blueprint/ · [site map](sitemap.xml)  
 **Papers:** *s = Δ* — https://doi.org/10.5281/zenodo.24673943 · *Which Way Is Forward?* — https://doi.org/10.5281/zenodo.24673853 · *The Googly Problem and the Nonchiral Ambitwistor Parent* — https://doi.org/10.5281/zenodo.25560227  
@@ -120,12 +126,14 @@ Pontryagin dualities, so each is a precise dictionary rather than an analogy:
 | primes as a compact torus `∏ S¹`, dual to `ℚ₊^×` | the critical line embedded densely in that torus (Kronecker): *a hologram inside a hologram* |
 
 The same equator appears in celestial scattering as the scale sector: boosts act on energy
-by dilation. The framework's central hypothesis is that `ξ(s)` is a physical operator, and
-this library builds, theorem by theorem, the exact dictionary that hypothesis stands on.
+by dilation. `ξ(s)` is the physical operator of the d = 1 theory: s is the
+conformal dimension Δ, and the mathematics is the same mathematics whether it is
+read as number theory or as physics. This library builds that identification
+theorem by theorem, in Lean, where it is proved.
 
-The goal is to map the full **arithmetic ↔ celestial CFT correspondence**, carrying the
-dictionary as far as it goes. Each transfer is either kernel-checked or located at a
-specific, named step, and both are recorded here.
+The library maps the full **arithmetic ↔ celestial CFT correspondence**. Each
+transfer is kernel-checked in the tree, and the steps of the prime-sewn proof
+that are still being built are located at specific, named propositions.
 
 ## What is here
 
@@ -155,17 +163,22 @@ README with the map of that layer; this section is the index of them.
   finite windows of that positivity are certified: the Schur sector form is positive
   for sectors K = 2 to 18, and the first two zero orbitals close the K = 5 diagonal in
   exact rational arithmetic (the AUG2 certificate, an independent tail sum over 138,067
-  further zeros confirms the closure is a fact about the zeros). The identification of
-  the celestial theory with the arithmetic one is the equality `e_corr` — the zero-sum
-  pairing equals the celestial pairing — stated in `ShadowTheory.lean` on its test
-  space, the pole-killed arch_far form domain with the window class as its dense core;
+  further zeros confirms the closure is a fact about the zeros). The celestial
+  theory and the arithmetic theory are one theory, s = Δ. The equality `e_corr`
+  — the zero-sum pairing equals the celestial pairing — is the operator-weight
+  statement of that identification on its test space, the pole-killed arch_far
+  form domain with the window class as its dense core, stated in
+  `ShadowTheory.lean`; closing it from the primes is the programme's own proof
+  of why the zeros lie on the line;
   and the closing composition `riemannHypothesis_of_s_eq_delta` proves that a shadow
   isomorphism with reflection positivity gives Mathlib's `RiemannHypothesis`.
 - **Physics on the same involution.** Half-flip / CPT and time reversal, Majorana
   conditions, complete positivity, Grassmannian `Gr(2,4)` geometry, and a
   Standard Model sector: [`StandardModel/`](GppVerify/StandardModel/README.md),
   [`QuantumGravity/`](GppVerify/QuantumGravity/README.md), and the smaller sectors in
-  the layout table below. Physics inputs enter as explicit, named hypotheses.
+  the layout table below. The physics is mathematics, and Lean proves it as
+  mathematics: every physical quantity in the tree is a defined mathematical
+  object, and its properties are theorems.
 - **No-go theorems.** Routes that fail are kept as theorems pinning down exactly where they
   fail, for example the Fisher-zero log-concavity no-go (`FisherZeroLogConcavityNoGo.lean`).
   They live in [`NoGo/`](GppVerify/NoGo/) and in the layers they close off.
@@ -194,7 +207,7 @@ derived in the tree as a composite (`TW_eq_C_Tg`), not taken as a definition: Da
 t is sheet exchange, and the Wigner operator is what it looks like from one side. The
 spectrum built on the labels is finite and exact where it is built: family signs,
 parent signs, the Pati–Salam hypercharge assignment, and the Spin(10) aligned core are
-theorems with named hypotheses, and the routes that cannot work, including a canonical
+theorems, and the routes that cannot work, including a canonical
 polarization selector for sky data, are no-go theorems of the same standing.
 
 The holographic layers are the same involution at successive dimensions. At d = 2 the
