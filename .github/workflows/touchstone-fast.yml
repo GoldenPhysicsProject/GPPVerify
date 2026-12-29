@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Jarlskog + contragredient landing
+      # Front: shot + LZ77
       MODULES: >-
-        GppVerify.StandardModel.JarlskogInvariant GppVerify.NumberTheory.ContragredientParameters
+        GppVerify.StandardModel.ShotNoise GppVerify.NumberTheory.Lz77Window
 
     steps:
       - uses: actions/checkout@v4
