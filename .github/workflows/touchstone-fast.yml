@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Yukawa + adjoint landing
+      # Front: interval + Basel
       MODULES: >-
-        GppVerify.StandardModel.YukawaMassRelation GppVerify.NumberTheory.AdjointLiftParameters
+        GppVerify.StandardModel.InvariantInterval GppVerify.NumberTheory.BaselPartialFour
 
     steps:
       - uses: actions/checkout@v4
