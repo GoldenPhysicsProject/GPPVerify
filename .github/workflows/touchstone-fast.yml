@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Jarlskog + contragredient landing
+      # Front: noise temp + BMP
       MODULES: >-
-        GppVerify.StandardModel.JarlskogInvariant GppVerify.NumberTheory.ContragredientParameters
+        GppVerify.StandardModel.NoiseTemperature GppVerify.NumberTheory.BmpHeader
 
     steps:
       - uses: actions/checkout@v4
