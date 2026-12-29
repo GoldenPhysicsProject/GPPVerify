@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Hecke eigenform coefficients
+      # Front: Argand + Casimir
       MODULES: >-
-        GppVerify.NumberTheory.HeckeEigenformCoefficients GppVerify.QuantumFieldTheory.SDualityFinitePoisson
+        GppVerify.StandardModel.PartialWaveArgand GppVerify.NumberTheory.SU3CasimirValues
 
     steps:
       - uses: actions/checkout@v4
