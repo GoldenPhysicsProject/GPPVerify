@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Yukawa + adjoint landing
+      # Front: Stefan + Wallis
       MODULES: >-
-        GppVerify.StandardModel.YukawaMassRelation GppVerify.NumberTheory.AdjointLiftParameters
+        GppVerify.StandardModel.StefanBoltzmann GppVerify.NumberTheory.WallisPartialTwo
 
     steps:
       - uses: actions/checkout@v4
