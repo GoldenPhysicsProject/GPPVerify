@@ -38,7 +38,7 @@ breaks the tensor dictionary.
 
 noncomputable section
 
-namespace GppRankinSelberg
+namespace GppRankinSelbergFinite
 
 /-- Pole criterion: some pairwise product equals `1` iff some
 parameter eigenvalue is the inverse of another's. -/
@@ -119,11 +119,11 @@ theorem shifted_control {r : ℝ} (hr : 1 < r) :
   push_cast
   rw [← inv_pow, ← sq]
 
-end GppRankinSelberg
+end GppRankinSelbergFinite
 
 end
 
-#print axioms GppRankinSelberg.eigenvalue_one_iff
-#print axioms GppRankinSelberg.rs_diagonal_eq_sym2_mul_det
-#print axioms GppRankinSelberg.tempered_iff
-#print axioms GppRankinSelberg.shifted_control
+#print axioms GppRankinSelbergFinite.eigenvalue_one_iff
+#print axioms GppRankinSelbergFinite.rs_diagonal_eq_sym2_mul_det
+#print axioms GppRankinSelbergFinite.tempered_iff
+#print axioms GppRankinSelbergFinite.shifted_control
