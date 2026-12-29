@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: discrete YM rebase
+      # Front: decibel + Stirling1
       MODULES: >-
-        GppVerify.StandardModel.DiscreteYangMillsEquation
+        GppVerify.StandardModel.DecibelPowerRatio GppVerify.NumberTheory.StirlingFirstKindFour
 
     steps:
       - uses: actions/checkout@v4
