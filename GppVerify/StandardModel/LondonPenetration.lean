@@ -9,8 +9,8 @@ import Mathlib.Tactic
 # London penetration, finite exact form
 
 Dynamics joint (Daniel, 2026-12-28). Form `B(x) = B₀ exp(-x/λ)`
-stated: ratio at penetration depth, half-depth, no-screening
-control. Derivation prose only.
+stated: ratio at penetration depth, half-depth, surface
+field. Derivation prose only.
 -/
 
 noncomputable section
@@ -30,7 +30,13 @@ theorem half_depth {lam : ℝ} (hlam : lam ≠ 0) :
     Real.exp_neg, Real.exp_log (by norm_num : (0:ℝ) < 2)]
   norm_num
 
-theorem control (x : ℝ) : Real.exp (-x / (0:ℝ)) = 1 := by simp
+/-- Surface field: at `x = 0` no attenuation for any `λ ≠ 0`.
+(The `λ = 0` division convention would be perfect screening, the
+opposite limit; large `λ` is the unscreened limit, prose only.) -/
+theorem control {B₀ lam : ℝ} (hlam : lam ≠ 0) :
+    field B₀ lam 0 = B₀ := by
+  unfold field
+  simp
 
 end GppLondon
 
