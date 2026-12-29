@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: GL2 Satake finite + S-duality finite Poisson
+      # Front: Josephson + rank parity
       MODULES: >-
-        GppVerify.NumberTheory.GL2SatakeFinite GppVerify.QuantumFieldTheory.SDualityFinitePoisson
+        GppVerify.StandardModel.JosephsonRelation GppVerify.NumberTheory.AnalyticRankParity GppVerify.QuantumFieldTheory.SDualityFinitePoisson
 
     steps:
       - uses: actions/checkout@v4
