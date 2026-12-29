@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: seesaw + symcube landing
+      # Front: Brewster + code rate
       MODULES: >-
-        GppVerify.StandardModel.SeesawEigenvalues GppVerify.NumberTheory.SymmetricCubeParameters
+        GppVerify.StandardModel.BrewsterAngle GppVerify.NumberTheory.CodeRate
 
     steps:
       - uses: actions/checkout@v4
