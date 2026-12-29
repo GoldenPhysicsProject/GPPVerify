@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: discrete YM rebase
+      # Front: LC + Catalan
       MODULES: >-
-        GppVerify.StandardModel.DiscreteYangMillsEquation
+        GppVerify.StandardModel.LCResonance GppVerify.NumberTheory.CatalanFour
 
     steps:
       - uses: actions/checkout@v4
