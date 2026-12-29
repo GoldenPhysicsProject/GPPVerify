@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: GL2 Satake finite + S-duality finite Poisson
+      # Front: Fermi + Clifford
       MODULES: >-
-        GppVerify.NumberTheory.GL2SatakeFinite GppVerify.QuantumFieldTheory.SDualityFinitePoisson
+        GppVerify.StandardModel.FermiGoldenRule GppVerify.NumberTheory.CliffordInertiaS3 GppVerify.QuantumFieldTheory.SDualityFinitePoisson
 
     steps:
       - uses: actions/checkout@v4
