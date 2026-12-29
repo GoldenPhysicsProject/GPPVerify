@@ -52,9 +52,9 @@ composition — a shadow isomorphism with reflection positivity implies Mathlib'
 One involution organizes the whole library: the shadow Δ ↦ d − Δ, whose fixed line
 Re Δ = d/2 is the principal series in every dimension, the critical line Re s = ½ at
 d = 1 and the equator Re Δ = 1 of the d = 2 celestial sphere above it. The d = 1 theory
-sits under that sphere, because 1 is the space under infinity, and the dimension-halving
+sits under that sphere — in Daniel's formulation, 1 is the space under infinity — and the dimension-halving
 intertwiner Δ ↦ Δ/2 carries the celestial shadow to the arithmetic one exactly, so
-physics really is a layercake of holograms and each layer is the same mirror read at a
+in Daniel's formulation physics is a layercake of holograms, each layer the same mirror read at a
 different dimension. *Which Way Is Forward* is the same structure on matter: there are
 two of everything and the only difference between the two is their parity, carried by
 the three labels (q, t, h) with presented charge χ = qt, so the antiparticle is a
@@ -62,12 +62,19 @@ single flip away, every electron is a positron read from the other side, and the
 bookkeeping of the pair sums to zero with no imbalance. In the d = 1 layer the zeros of
 ζ are the values the conformal dimension takes, s = Δ, holes in the Beurling side
 counted with multiplicity and states of the unitary dilation theory on the line, which
-is why prime number theory is quantum gravity here and the zeros are the way gravitons
-scale. s = Δ is the identification, and it is established in the tree theorem by theorem:
-the intertwining Φ C_p = U_p Φ for every prime at once, the shadow, the fixed line,
-and the coordinates coincide. The work that remains is the programme's own
-prime-sewn proof of the Riemann Hypothesis from inside this theory, with `e_corr`
-in its operator-weight form as the named equality that proof closes. Routes that
+is why, in Daniel's formulation, prime number theory is quantum gravity here and the zeros are the way gravitons
+scale. s = Δ is the identification, and the intertwining identification is established
+in the tree theorem by theorem: the intertwining Φ C_p = U_p Φ for every prime
+at once, the shadow, the fixed line, and the coordinates coincide. Distinct from
+that is the spectral identification: a reflection-positive d = 1 theory built
+from the primes alone, with no spectrum given as input, whose correlator is the
+arithmetic correlator and whose spectrum comes out as the zeros. That is the
+programme's own prime-sewn proof of the Riemann Hypothesis from inside this
+theory, with `e_corr` in its operator-weight form as the named equality that
+proof closes. The intertwining identification is proved; the spectral
+identification is the work being built. Neither statement is the other, and
+`s = Δ` in this README names the identification itself, known regardless of
+which proof route is used to explain it. Routes that
 fail are kept as theorems locating exactly where they fail.
 
 **The Riemann Hypothesis in this library.** Alpöge's Lean proof of the Riemann
@@ -90,7 +97,17 @@ from the d = 1 theory itself, without Alpöge's proof as an input.
 (Michael Rubinstein) checked Alpöge's released proof: its modules compile,
 kernel replay accepts them, and an independent kernel (nanoda) replayed
 1,484,729 declarations of that release, three standard axioms only.
-GPPVerify's own receipts are its CI gates on every merge.
+GPPVerify's own receipts are its CI gates on every merge. The pinned
+dependency is `GoldenPhysicsProject/GPP-Review` at
+`8c75841b77780c8c9611e3e9fbc5137430d47862`, a mirror of the compact edition
+(`grh-compact/`, 807 files) of `lsernau/grh-lean` at upstream commit
+`72fead102f663d5c7a407964a13dc0cf9d977207` (2026-11-25), the shorter edition of
+Alpöge's proof produced with Anthropic. Mirror and upstream were compared
+blob for blob: all 807 paths match, every blob hash identical except
+`README.md`, including the trust anchor `src/Statements.lean`
+(blob `1cd1bce93344065936b2b392b23306254e0785ef`) and `src/Main.lean`
+(blob `a5d8389131c985a0b54ce5b0e778ee5c8126a997`). An auditor can therefore
+check the pinned dependency against upstream directly, hash by hash.
 
 **Public site:** https://lean.goldenphysics.org (plain-language overview, live counts) · technical blueprint at https://lean.goldenphysics.org/blueprint/ · [site map](sitemap.xml)  
 **Papers:** *s = Δ* — https://doi.org/10.5281/zenodo.24673943 · *Which Way Is Forward?* — https://doi.org/10.5281/zenodo.24673853 · *The Googly Problem and the Nonchiral Ambitwistor Parent* — https://doi.org/10.5281/zenodo.25560227  
