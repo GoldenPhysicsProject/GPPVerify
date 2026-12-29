@@ -28,7 +28,7 @@ theorem determinant_identity {α β : ℂ} :
   rw [mul_inv]
 
 /-- **Temperedness iff:** unit iff inverse unit, genuine iff. -/
-theorem tempered_iff {α : ℂ} (hα : α ≠ 0) :
+theorem tempered_iff {α : ℂ} (_hα : α ≠ 0) :
     ‖α⁻¹‖ = 1 ↔ ‖α‖ = 1 := by
   rw [norm_inv]
   constructor
