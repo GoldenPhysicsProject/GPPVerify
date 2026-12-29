@@ -3192,3 +3192,5 @@ import GppVerify.RiemannHypothesis.TraceSimplicity
 import GppVerify.RiemannHypothesis.KacDeterminantLevelTwo
 import GppVerify.StandardModel.LatticeGaugeDynamics
 import GppVerify.NumberTheory.TwinRoughCentreIdentity
+import GppVerify.NumberTheory.GL2SatakeFinite
+import GppVerify.QuantumFieldTheory.SDualityFinitePoisson

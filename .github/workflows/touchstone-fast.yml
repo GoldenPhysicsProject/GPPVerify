@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: twin rough-centre identity
+      # Front: GL2 Satake finite + S-duality finite Poisson
       MODULES: >-
-        GppVerify.NumberTheory.TwinRoughCentreIdentity
+        GppVerify.NumberTheory.GL2SatakeFinite GppVerify.QuantumFieldTheory.SDualityFinitePoisson
 
     steps:
       - uses: actions/checkout@v4
