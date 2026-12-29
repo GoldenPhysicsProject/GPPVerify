@@ -163,7 +163,7 @@ theorem weilForm_autocorr_zero : weilForm (autocorr 0) = 0 := by
 /-- The zero function is a pole-killed test function. -/
 theorem isTestFunction_zero_poleKilled :
     IsTestFunction (0 : ℝ → ℝ) ∧ PoleKilled 0 := by
-  refine ⟨⟨contDiff_zero, hasCompactSupport_zero⟩, ?_, ?_⟩
+  refine ⟨⟨contDiff_const, HasCompactSupport.zero⟩, ?_, ?_⟩
   · simp [spectralTransform]
   · simp [spectralTransform]
 
