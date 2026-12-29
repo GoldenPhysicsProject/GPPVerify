@@ -55,8 +55,10 @@ theorem theta_bound {d c θ : ℝ}
     mul_le_mul_of_nonneg_right hc.1 (abs_nonneg θ)
   have hpow : (0:ℝ) < 10 ^ 10 := by norm_num
   have h3 : (10:ℝ) ^ 10 * |θ| ≤ 18 / 10 := le_trans h2 h1
-  rw [abs_lt]
-  constructor <;> nlinarith [h3, abs_nonneg θ, neg_abs_le θ, le_abs_self θ]
+  have h4 : (10:ℝ) ^ 10 * |θ| < (10:ℝ) ^ 10 * (2 / 10 ^ 10) := by
+    rw [mul_div_cancel₀ _ (ne_of_gt hpow)]
+    linarith [h3]
+  exact lt_of_mul_lt_mul_left h4 hpow.le
 
 /-- Tuning quantified: the allowed window `|θ̄| < 2×10⁻¹⁰` inside
 the a priori range `[-π, π]` (width `2π > 6`) has relative width

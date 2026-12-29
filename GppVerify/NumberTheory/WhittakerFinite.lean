@@ -66,7 +66,7 @@ theorem coeff_tempered_bound {α β : ℂ} (hα : ‖α‖ = 1) (hβ : ‖β‖ 
       ≤ ∑ j ∈ Finset.range (k + 1), ‖α ^ (k - j) * β ^ j‖ :=
         norm_sum_le _ _
     _ = k + 1 := by
-        simp [norm_mul, norm_pow, hα, hβ]
+        simp [hα, hβ]
 
 /-- Shifted control: `α = r`, `β = r⁻¹`, real `r > 1`, coefficient
 at least `r^k` — exponential growth detecting non-temperedness. -/
