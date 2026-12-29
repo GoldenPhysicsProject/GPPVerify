@@ -23,7 +23,6 @@ theorem extraction {k σ : ℝ} (hk : k ≠ 0) :
     4 * Real.pi * imForward k σ / k = σ := by
   unfold imForward
   field_simp
-  ring
 
 theorem doubling (k σ : ℝ) :
     imForward k (2 * σ) = 2 * imForward k σ := by
