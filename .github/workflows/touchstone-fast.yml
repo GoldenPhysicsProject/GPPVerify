@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: custodial rho + twist landing
+      # Front: Weinberg + Asai landing
       MODULES: >-
-        GppVerify.NumberTheory.CharacterTwistParameters GppVerify.StandardModel.CustodialRho
+        GppVerify.StandardModel.WeinbergNormalization GppVerify.NumberTheory.AsaiParameters
 
     steps:
       - uses: actions/checkout@v4
