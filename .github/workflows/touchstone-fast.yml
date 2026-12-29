@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Jarlskog + contragredient landing
+      # Front: detectivity + ANS
       MODULES: >-
-        GppVerify.StandardModel.JarlskogInvariant GppVerify.NumberTheory.ContragredientParameters
+        GppVerify.StandardModel.Detectivity GppVerify.NumberTheory.AnsState
 
     steps:
       - uses: actions/checkout@v4
