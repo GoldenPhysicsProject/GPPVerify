@@ -3208,3 +3208,5 @@ import GppVerify.NumberTheory.ExteriorSquareParameters
 import GppVerify.StandardModel.CKMTwoGeneration
 import GppVerify.NumberTheory.SymmetricCubeParameters
 import GppVerify.StandardModel.SeesawEigenvalues
+import GppVerify.NumberTheory.QuantizationLevels
+import GppVerify.StandardModel.BeatLength
