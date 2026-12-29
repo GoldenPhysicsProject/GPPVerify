@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Weinberg + Asai landing
+      # Front: water + DEX
       MODULES: >-
-        GppVerify.StandardModel.WeinbergNormalization GppVerify.NumberTheory.AsaiParameters
+        GppVerify.StandardModel.WaterFilling GppVerify.NumberTheory.DexHeader
 
     steps:
       - uses: actions/checkout@v4
