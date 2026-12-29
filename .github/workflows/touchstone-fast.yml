@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: discrete YM rebase
+      # Front: capacitor + Stirling
       MODULES: >-
-        GppVerify.StandardModel.DiscreteYangMillsEquation
+        GppVerify.StandardModel.CapacitorEnergy GppVerify.NumberTheory.StirlingBellFour
 
     steps:
       - uses: actions/checkout@v4
