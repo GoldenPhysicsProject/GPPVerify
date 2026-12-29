@@ -25,6 +25,7 @@ theorem zero (R : ℝ) : g 0 R = 1 := by
 theorem equal (R : ℝ) (h : R ≠ 0) : g R R = 0 := by
   unfold g
   field_simp
+  ring
 
 theorem double (R : ℝ) (h : R ≠ 0) : g (2 * R) R = -1 := by
   unfold g
