@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: CKM + exterior landing
+      # Front: Schottky + pentagonal
       MODULES: >-
-        GppVerify.StandardModel.CKMTwoGeneration GppVerify.NumberTheory.ExteriorSquareParameters
+        GppVerify.StandardModel.SchottkyAnomaly GppVerify.NumberTheory.PentagonalExponents
 
     steps:
       - uses: actions/checkout@v4
