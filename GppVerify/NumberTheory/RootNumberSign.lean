@@ -24,10 +24,8 @@ theorem epsilon_sq {Λ : ℂ → ℂ} {ε : ℂ}
   have h1 := hfe s₀
   have h2 := hfe (1 - s₀)
   rw [show (1 : ℂ) - (1 - s₀) = s₀ by ring] at h2
-  rw [h2] at h1
   have : Λ s₀ = ε ^ 2 * Λ s₀ := by
-    rw [h1]
-    ring
+    linear_combination h1 + ε * h2
   have h3 : (ε ^ 2 - 1) * Λ s₀ = 0 := by
     linear_combination -this
   rcases mul_eq_zero.mp h3 with h | h
