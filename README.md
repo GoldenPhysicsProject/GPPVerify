@@ -2,7 +2,7 @@
 
 [![Build](https://github.com/GoldenPhysicsProject/GPPVerify/actions/workflows/build.yml/badge.svg)](https://github.com/GoldenPhysicsProject/GPPVerify/actions/workflows/build.yml) [![Blueprint](https://github.com/GoldenPhysicsProject/GPPVerify/actions/workflows/blueprint.yml/badge.svg)](https://github.com/GoldenPhysicsProject/GPPVerify/actions/workflows/blueprint.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![Site](https://img.shields.io/badge/site-lean.goldenphysics.org-gold.svg)](https://lean.goldenphysics.org)
 
-The Golden Physics Project's Lean 4 + Mathlib library: **1,954 modules, 15,640
+The Golden Physics Project's Lean 4 + Mathlib library: **1,955 modules, 15,642
 kernel-checked theorems, 0 sorries, 0 custom axioms.** Every merge to `main` is gated
 on the full `lake build`; the only axioms in the tree are Lean's three standard ones
 (propext, Classical.choice, Quot.sound).
@@ -14,7 +14,7 @@ Contributions, corrections, and independent audits are welcome: see [CONTRIBUTIN
 | | |
 |---|---|
 | Toolchain | Lean `v4.35.0` (`lean-toolchain`) + Mathlib (pinned in `lakefile.toml`) |
-| Scale | 1,954 modules · 15,640 kernel-checked theorems · 0 sorries · 0 custom axioms · 31 named `open_…` stubs |
+| Scale | 1,955 modules · 15,642 kernel-checked theorems · 0 sorries · 0 custom axioms · 31 named `open_…` stubs |
 | Verify | `lake exe cache get && lake build`, then `lake env lean scripts/check_axioms.lean` (`#print axioms` on the flagship theorems) |
 | Counts | `python3 scripts/sync_published_counts.py` recomputes every published count from the tree and fails on drift |
 | Site | https://lean.goldenphysics.org — plain-language overview, live counts, blueprint |
@@ -154,7 +154,7 @@ that are still being built are located at specific, named propositions.
 
 ## What is here
 
-The library holds 1,954 Lean modules. Each major directory carries its own
+The library holds 1,955 Lean modules. Each major directory carries its own
 README with the map of that layer; this section is the index of them.
 
 - **The dictionary itself.** Shadow/functional-equation identification, dilation-unitarity
@@ -331,7 +331,7 @@ Blueprint: `pip install leanblueprint && cd blueprint && leanblueprint build`. T
 |---|---|---|
 | `GppVerify/RiemannHypothesis/` | 1,196 | [the RH programme](GppVerify/RiemannHypothesis/README.md): functional equation, Tate layer, explicit formula, Weil positivity reductions, certificates |
 | `GppVerify/CelestialHolography/` | 355 | [the celestial side](GppVerify/CelestialHolography/README.md): shadow transform, principal series, Penrose and ambitwistor geometry |
-| `GppVerify/StandardModel/` | 151 | [the Standard Model sector](GppVerify/StandardModel/README.md): CPT and orientation, charge, Pati–Salam |
+| `GppVerify/StandardModel/` | 152 | [the Standard Model sector](GppVerify/StandardModel/README.md): CPT and orientation, charge, Pati–Salam |
 | `GppVerify/QuantumGravity/` | 57 | [quantum gravity](GppVerify/QuantumGravity/README.md): causal diamonds, equator thermodynamics, Fisher geometry |
 | `GppVerify/NoGo/` | 26 | no-go theorems: routes closed, with the failing step located |
 | `GppVerify/GeneralRelativity/` | 22 | causal diamonds and boundary charges in GR form |
