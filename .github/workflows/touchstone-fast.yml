@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Yukawa + adjoint landing
+      # Front: Jarlskog + contragredient landing
       MODULES: >-
-        GppVerify.StandardModel.YukawaMassRelation GppVerify.NumberTheory.AdjointLiftParameters
+        GppVerify.StandardModel.JarlskogInvariant GppVerify.NumberTheory.ContragredientParameters
 
     steps:
       - uses: actions/checkout@v4
