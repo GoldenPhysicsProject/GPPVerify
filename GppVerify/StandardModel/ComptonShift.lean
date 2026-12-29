@@ -16,22 +16,22 @@ noncomputable section
 
 namespace GppCompton
 
-def shift (λC c : ℝ) : ℝ := λC * (1 - c)
+def shift (lamC c : ℝ) : ℝ := lamC * (1 - c)
 
-theorem forward (λC : ℝ) : shift λC 1 = 0 := by
+theorem forward (lamC : ℝ) : shift lamC 1 = 0 := by
   unfold shift
   ring
 
-theorem right_angle (λC : ℝ) : shift λC 0 = λC := by
+theorem right_angle (lamC : ℝ) : shift lamC 0 = lamC := by
   unfold shift
   ring
 
-theorem backscatter (λC : ℝ) : shift λC (-1) = 2 * λC := by
+theorem backscatter (lamC : ℝ) : shift lamC (-1) = 2 * lamC := by
   unfold shift
   ring
 
-theorem bound {λC c : ℝ} (hλ : 0 ≤ λC) (hc : -1 ≤ c) :
-    shift λC c ≤ 2 * λC := by
+theorem bound {lamC c : ℝ} (hλ : 0 ≤ lamC) (hc : -1 ≤ c) :
+    shift lamC c ≤ 2 * lamC := by
   unfold shift
   nlinarith
 
