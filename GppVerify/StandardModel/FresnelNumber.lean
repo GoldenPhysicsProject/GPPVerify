@@ -22,7 +22,7 @@ theorem unit (a lam L : ℝ) (h : a ^ 2 = lam * L) (hL : lam * L ≠ 0) :
     num a lam L = 1 := by
   unfold num
   rw [h]
-  field_simp
+  exact div_self hL
 
 theorem double_L (a lam L : ℝ) : num a lam (2 * L) = num a lam L / 2 := by
   unfold num
@@ -31,7 +31,7 @@ theorem double_L (a lam L : ℝ) : num a lam (2 * L) = num a lam L / 2 := by
 theorem extract (a lam L : ℝ) (hL : lam * L ≠ 0) :
     num a lam L * (lam * L) = a ^ 2 := by
   unfold num
-  field_simp
+  exact div_mul_cancel₀ _ hL
 
 end GppFresnelNumber
 
