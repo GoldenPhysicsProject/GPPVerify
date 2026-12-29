@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: custodial rho + twist landing
+      # Front: gain + TIFF
       MODULES: >-
-        GppVerify.NumberTheory.CharacterTwistParameters GppVerify.StandardModel.CustodialRho
+        GppVerify.StandardModel.AntennaGain GppVerify.NumberTheory.TiffHeader
 
     steps:
       - uses: actions/checkout@v4
