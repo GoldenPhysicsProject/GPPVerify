@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: GL2 Satake finite + S-duality finite Poisson
+      # Front: Berry + Brauer
       MODULES: >-
-        GppVerify.NumberTheory.GL2SatakeFinite GppVerify.QuantumFieldTheory.SDualityFinitePoisson
+        GppVerify.StandardModel.BerryPhaseSpinHalf GppVerify.NumberTheory.BrauerRegularCharacterS3 GppVerify.QuantumFieldTheory.SDualityFinitePoisson
 
     steps:
       - uses: actions/checkout@v4
