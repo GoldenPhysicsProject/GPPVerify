@@ -22,13 +22,11 @@ theorem quad_L {L C : ℝ} (hL : L ≠ 0) (hC : C ≠ 0) :
     omegaSq (4 * L) C = omegaSq L C / 4 := by
   unfold omegaSq
   field_simp
-  ring
 
 theorem double_C {L C : ℝ} (hL : L ≠ 0) (hC : C ≠ 0) :
     omegaSq L (2 * C) = omegaSq L C / 2 := by
   unfold omegaSq
   field_simp
-  ring
 
 theorem product_check {L C : ℝ} (hL : L ≠ 0) (hC : C ≠ 0) :
     omegaSq L C * (L * C) = 1 := by
