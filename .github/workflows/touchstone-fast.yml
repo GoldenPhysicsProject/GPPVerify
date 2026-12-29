@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: custodial rho + twist landing
+      # Front: phased + TAR
       MODULES: >-
-        GppVerify.NumberTheory.CharacterTwistParameters GppVerify.StandardModel.CustodialRho
+        GppVerify.StandardModel.PhasedSteering GppVerify.NumberTheory.TarHeader
 
     steps:
       - uses: actions/checkout@v4
