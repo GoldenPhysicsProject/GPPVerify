@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: discrete YM rebase
+      # Front: RLC + Fibonacci
       MODULES: >-
-        GppVerify.StandardModel.DiscreteYangMillsEquation
+        GppVerify.StandardModel.RLCBandwidth GppVerify.NumberTheory.FibonacciWordCount
 
     steps:
       - uses: actions/checkout@v4
