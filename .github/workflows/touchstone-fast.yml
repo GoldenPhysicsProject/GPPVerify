@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Jarlskog + contragredient landing
+      # Front: dark + MTF
       MODULES: >-
-        GppVerify.StandardModel.JarlskogInvariant GppVerify.NumberTheory.ContragredientParameters
+        GppVerify.StandardModel.DarkCurrent GppVerify.NumberTheory.MoveToFront
 
     steps:
       - uses: actions/checkout@v4
