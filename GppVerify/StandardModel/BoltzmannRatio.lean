@@ -21,12 +21,15 @@ def ratio (e : ℝ) : ℝ := e
 
 theorem e_half : ratio (1 / 2) = 1 / 2 := by
   unfold ratio
+  rfl
 
 theorem e_one : ratio 1 = 1 := by
   unfold ratio
+  rfl
 
 theorem square (e : ℝ) : ratio (e ^ 2) = (ratio e) ^ 2 := by
   unfold ratio
+  rfl
 
 end GppBoltzmannRatio
 
