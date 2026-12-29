@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: GL2 Satake finite + S-duality finite Poisson
+      # Front: Debye + base change
       MODULES: >-
-        GppVerify.NumberTheory.GL2SatakeFinite GppVerify.QuantumFieldTheory.SDualityFinitePoisson
+        GppVerify.StandardModel.DebyeScreening GppVerify.NumberTheory.BaseChangeParameters GppVerify.QuantumFieldTheory.SDualityFinitePoisson
 
     steps:
       - uses: actions/checkout@v4
