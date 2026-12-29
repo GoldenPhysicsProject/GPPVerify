@@ -24,6 +24,7 @@ theorem peak {σ0 E0 Γ : ℝ} (hΓ : Γ ≠ 0) :
     sigma σ0 E0 E0 Γ = σ0 := by
   unfold sigma
   field_simp
+  ring
 
 theorem half_max {σ0 E0 Γ : ℝ} (hΓ : Γ ≠ 0) :
     sigma σ0 (E0 + Γ / 2) E0 Γ = σ0 / 2 := by
