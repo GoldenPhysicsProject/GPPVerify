@@ -22,10 +22,10 @@ def gamma (ZL Z0 : ℝ) : ℝ := (ZL - Z0) / (ZL + Z0)
 theorem matched {Z : ℝ} (hZ : Z ≠ 0) : gamma Z Z = 0 := by
   unfold gamma
   field_simp
+  ring
 
 theorem short {Z0 : ℝ} (hZ : Z0 ≠ 0) : gamma 0 Z0 = -1 := by
-  unfold gamma
-  field_simp
+  simp [gamma, hZ]
 
 theorem triple {Z0 : ℝ} (hZ : Z0 ≠ 0) :
     gamma (3 * Z0) Z0 = 1 / 2 := by
