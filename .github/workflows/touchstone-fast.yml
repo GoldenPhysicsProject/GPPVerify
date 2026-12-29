@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: custodial rho + twist landing
+      # Front: free space + MP4
       MODULES: >-
-        GppVerify.NumberTheory.CharacterTwistParameters GppVerify.StandardModel.CustodialRho
+        GppVerify.StandardModel.FreeSpaceLoss GppVerify.NumberTheory.Mp4Box
 
     steps:
       - uses: actions/checkout@v4
