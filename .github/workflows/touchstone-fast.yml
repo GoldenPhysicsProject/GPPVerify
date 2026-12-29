@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: CKM + exterior landing
+      # Front: partition + partition numbers
       MODULES: >-
-        GppVerify.StandardModel.CKMTwoGeneration GppVerify.NumberTheory.ExteriorSquareParameters
+        GppVerify.StandardModel.TwoLevelPartition GppVerify.NumberTheory.PartitionNumbers
 
     steps:
       - uses: actions/checkout@v4
