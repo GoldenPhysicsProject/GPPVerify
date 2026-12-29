@@ -15,6 +15,13 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis and the Generalized
 Riemann Hypothesis for Dirichlet L-functions, and re-exports its
 `riemannHypothesis` theorem under a GppVerify name.
 
+Provenance: the pinned mirror is blob-identical to the compact edition
+(`grh-compact/`, 807 files) of upstream `lsernau/grh-lean` at commit
+`72fead102f663d5c7a407964a13dc0cf9d977207` (2026-11-25), every blob hash
+matching except `README.md`, including `src/Statements.lean`
+(blob `1cd1bce93344065936b2b392b23306254e0785ef`) and `src/Main.lean`
+(blob `a5d8389131c985a0b54ce5b0e778ee5c8126a997`).
+
 The proof itself lives in the dependency; this module is the import point
 that makes the dependency part of the root build, so the kernel checks the
 imported theorem and the `#print axioms` line below records its axiom
