@@ -26,7 +26,6 @@ theorem unit (C lam : ℝ) (h : lam ≠ 0) : width C lam lam = C := by
 theorem half (C lam : ℝ) (h : lam ≠ 0) : width C lam (2 * lam) = C / 2 := by
   unfold width
   field_simp
-  ring
 
 theorem extract (C lam D : ℝ) (h : D ≠ 0) : width C lam D * D = C * lam := by
   unfold width
