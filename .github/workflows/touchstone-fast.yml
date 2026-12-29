@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Hecke eigenform coefficients
+      # Front: Bragg + weights
       MODULES: >-
-        GppVerify.NumberTheory.HeckeEigenformCoefficients GppVerify.QuantumFieldTheory.SDualityFinitePoisson
+        GppVerify.StandardModel.BraggLaw GppVerify.NumberTheory.FundamentalWeightsA2
 
     steps:
       - uses: actions/checkout@v4
