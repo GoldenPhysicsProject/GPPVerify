@@ -21,14 +21,14 @@ interval hypotheses, with controls:
   interval containing `2/3` of width `3 × 10⁻⁴`;
 * up-type quarks `(u, c, t)`: `Q > 0.8` over widened intervals
   (central `0.8489`);
-* down-type quarks `(d, s, b)`: `Q ∈ (0.72, 0.74)` (central
-  `0.7316`);
+* down-type quarks `(d, s, b)`: `Q ∈ (0.715, 0.745)` over the
+  widened box (central `0.7316`; box range `[0.7185, 0.7449]`);
 * neutrinos, normal ordering, from oscillation splittings:
   `Q ≤ 0.586` at `m₁ = 0`, decreasing toward `1/3` degenerate —
-  stated from the numerics table; `m₁` is
+  numerics-table prose only, no theorem in this module; `m₁` is
   unmeasured.
 
-Every control is bounded away from `2/3` by at least `0.05`; the
+Every formalized control is bounded away from `2/3` by at least `0.048`; the
 charged leptons sit within `6.2 × 10⁻⁶` centrally. Mechanism is a
 candidate only: the phase geometry of `KoideRelation` with
 `θ ≈ 0.222` unexplained. The claim proved is the numeric relation
@@ -73,9 +73,18 @@ theorem leptons_near_two_thirds {me mmu mtau : ℝ}
     sqrt_lower (by norm_num) (by linarith [htau.1])
   have hst2 : Real.sqrt mtau ≤ 4217 / 100 :=
     sqrt_upper (by norm_num) (by linarith [htau.2])
+  have hS : 53132 / 1000 ≤ Real.sqrt me + Real.sqrt mmu + Real.sqrt mtau
+      ∧ Real.sqrt me + Real.sqrt mmu + Real.sqrt mtau ≤ 53166 / 1000 := by
+    constructor <;> linarith
+  have hnum : 188202 / 100 ≤ me + mmu + mtau
+      ∧ me + mmu + mtau ≤ 1884042 / 1000 := by
+    constructor <;> linarith [he.1, he.2, hmu.1, hmu.2, htau.1, htau.2]
+  have hden : (0:ℝ) < (Real.sqrt me + Real.sqrt mmu + Real.sqrt mtau) ^ 2 := by
+    positivity
   unfold Q
-  rw [div_lt_iff₀ (by positivity), lt_div_iff₀ (by positivity)]
+  rw [div_lt_iff₀ hden, lt_div_iff₀ hden]
   constructor <;> nlinarith [he.1, he.2, hmu.1, hmu.2, htau.1, htau.2,
+    hS.1, hS.2, hnum.1, hnum.2,
     hse1, hse2, hsm1, hsm2, hst1, hst2,
     sq_nonneg (Real.sqrt me + Real.sqrt mmu + Real.sqrt mtau - 53)]
 
@@ -89,19 +98,23 @@ theorem up_type_control {mu mc mt : ℝ}
     sqrt_upper (by norm_num) (by linarith [hu.2])
   have hsc : Real.sqrt mc ≤ 121 / 100 :=
     sqrt_upper (by norm_num) (by linarith [hc.2])
-  have hst : Real.sqrt mt ≤ 1319 / 100 :=
+  have hst : Real.sqrt mt ≤ 1320 / 100 :=
     sqrt_upper (by norm_num) (by linarith [ht.2])
+  have hst1 : 1307 / 100 ≤ Real.sqrt mt :=
+    sqrt_lower (by norm_num) (by linarith [ht.1])
+  have hden : (0:ℝ) < (Real.sqrt mu + Real.sqrt mc + Real.sqrt mt) ^ 2 := by
+    positivity
   unfold Q
-  rw [lt_div_iff₀ (by positivity)]
-  nlinarith [hu.1, hc.1, ht.1, hsu, hsc, hst,
+  rw [lt_div_iff₀ hden]
+  nlinarith [hu.1, hc.1, ht.1, hsu, hsc, hst, hst1,
     Real.sqrt_nonneg mu, Real.sqrt_nonneg mc, Real.sqrt_nonneg mt]
 
-/-- Down-type control: `Q ∈ (0.72, 0.74)`, masses in GeV. -/
+/-- Down-type control: `Q ∈ (0.715, 0.745)` over the widened box, masses in GeV. -/
 theorem down_type_control {md ms mb : ℝ}
     (hd : 41 / 10000 ≤ md ∧ md ≤ 53 / 10000)
     (hs : 85 / 1000 ≤ ms ∧ ms ≤ 101 / 1000)
     (hb : 4 ≤ mb ∧ mb ≤ 435 / 100) :
-    72 / 100 < Q md ms mb ∧ Q md ms mb < 74 / 100 := by
+    715 / 1000 < Q md ms mb ∧ Q md ms mb < 745 / 1000 := by
   have hsd1 : 64 / 1000 ≤ Real.sqrt md :=
     sqrt_lower (by norm_num) (by linarith [hd.1])
   have hsd2 : Real.sqrt md ≤ 73 / 1000 :=
@@ -114,9 +127,18 @@ theorem down_type_control {md ms mb : ℝ}
     sqrt_lower (by norm_num) (by linarith [hb.1])
   have hsb2 : Real.sqrt mb ≤ 2086 / 1000 :=
     sqrt_upper (by norm_num) (by linarith [hb.2])
+  have hS : 2355 / 1000 ≤ Real.sqrt md + Real.sqrt ms + Real.sqrt mb
+      ∧ Real.sqrt md + Real.sqrt ms + Real.sqrt mb ≤ 2477 / 1000 := by
+    constructor <;> linarith
+  have hnum : 40891 / 10000 ≤ md + ms + mb
+      ∧ md + ms + mb ≤ 44563 / 10000 := by
+    constructor <;> linarith [hd.1, hd.2, hs.1, hs.2, hb.1, hb.2]
+  have hden : (0:ℝ) < (Real.sqrt md + Real.sqrt ms + Real.sqrt mb) ^ 2 := by
+    positivity
   unfold Q
-  rw [div_lt_iff₀ (by positivity), lt_div_iff₀ (by positivity)]
+  rw [div_lt_iff₀ hden, lt_div_iff₀ hden]
   constructor <;> nlinarith [hd.1, hd.2, hs.1, hs.2, hb.1, hb.2,
+    hS.1, hS.2, hnum.1, hnum.2,
     hsd1, hsd2, hss1, hss2, hsb1, hsb2]
 
 end GppKoideQuantified

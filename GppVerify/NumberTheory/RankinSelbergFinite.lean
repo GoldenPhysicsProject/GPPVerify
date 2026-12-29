@@ -78,7 +78,7 @@ theorem tempered_iff {α₁ α₂ β₁ β₂ : ℂ}
     (‖α₁‖ = 1 ∧ ‖α₂‖ = 1 ∧ ‖β₁‖ = 1 ∧ ‖β₂‖ = 1)
       ↔ (‖α₁ * β₁‖ = 1 ∧ ‖α₁ * β₂‖ = 1
           ∧ ‖α₂ * β₁‖ = 1 ∧ ‖α₂ * β₂‖ = 1) := by
-  rw [norm_mul] at hα hβ ⊢
+  simp only [norm_mul] at hα hβ ⊢
   constructor
   · rintro ⟨h1, h2, h3, h4⟩
     rw [h1, h2, h3, h4]
