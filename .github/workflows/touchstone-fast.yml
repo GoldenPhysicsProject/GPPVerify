@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Weinberg + Asai landing
+      # Front: eigen + APK
       MODULES: >-
-        GppVerify.StandardModel.WeinbergNormalization GppVerify.NumberTheory.AsaiParameters
+        GppVerify.StandardModel.EigenmodeGain GppVerify.NumberTheory.ApkBlock
 
     steps:
       - uses: actions/checkout@v4
