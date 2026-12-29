@@ -48,7 +48,9 @@ theorem theta_bound {d c θ : ℝ}
     |θ| < 2 / 10 ^ 10 := by
   have hcpos : (0:ℝ) < c := by linarith [hc.1]
   have h1 : c * |θ| ≤ 18 / 10 := by
-    rw [← abs_mul, ← h]; exact hd
+    have : c * |θ| = |c * θ| := by
+      rw [abs_mul, abs_of_pos hcpos]
+    rw [this, ← h]; exact hd
   rw [abs_lt] at *
   constructor <;> nlinarith [h1, hc.1, hcpos, abs_nonneg θ]
 

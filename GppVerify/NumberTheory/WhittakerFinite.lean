@@ -80,16 +80,18 @@ theorem coeff_shifted_growth {r : ℝ} (hr : 1 < r) (k : ℕ) :
     have : (r : ℂ) ^ (k - j) * ((r : ℂ)⁻¹) ^ j
         = ((r ^ (k - j) * (r⁻¹) ^ j : ℝ) : ℂ) := by
       push_cast; ring
-    rw [this]
-    simp [pow_nonneg hr0.le, pow_nonneg (inv_nonneg.mpr hr0.le)]
+    rw [this, Complex.ofReal_re]
+    exact mul_nonneg (pow_nonneg hr0.le _)
+      (pow_nonneg (inv_nonneg.mpr hr0.le) _)
   have hre : (∑ j ∈ Finset.range (k + 1),
         (r : ℂ) ^ (k - j) * ((r : ℂ)⁻¹) ^ j).re
       = ∑ j ∈ Finset.range (k + 1),
         ((r : ℂ) ^ (k - j) * ((r : ℂ)⁻¹) ^ j).re := by
-    simp [Complex.add_re, Finset.sum]
+    simpa only [Complex.coe_reAddGroupHom] using
+      map_sum Complex.reAddGroupHom _ (Finset.range (k + 1))
   have hfirst : r ^ k
       = ((r : ℂ) ^ (k - 0) * ((r : ℂ)⁻¹) ^ 0).re := by
-    simp
+    simp [Complex.ofReal_re]
   calc r ^ k = ((r : ℂ) ^ (k - 0) * ((r : ℂ)⁻¹) ^ 0).re := hfirst
     _ ≤ ∑ j ∈ Finset.range (k + 1),
           ((r : ℂ) ^ (k - j) * ((r : ℂ)⁻¹) ^ j).re :=
