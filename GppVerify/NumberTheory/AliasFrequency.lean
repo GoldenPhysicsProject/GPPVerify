@@ -8,7 +8,7 @@ import Mathlib.Tactic
 /-!
 # Alias frequency, finite exact cases
 
-Langlands joint (Daniel, 2026-12-28). Signed alias form stated;
+Langlands joint (Daniel, 2026-12-28). Signed aliasFreq form stated;
 equal, swap and extraction cases exact. Information prose only.
 -/
 
@@ -16,18 +16,18 @@ noncomputable section
 
 namespace GppAliasFrequency
 
-def alias (f fs : ℝ) : ℝ := f - fs
+def aliasFreq (f fs : ℝ) : ℝ := f - fs
 
-theorem equal (f : ℝ) : alias f f = 0 := by
-  unfold alias
+theorem equal (f : ℝ) : aliasFreq f f = 0 := by
+  unfold aliasFreq
   ring
 
-theorem swap (f fs : ℝ) : alias fs f = -alias f fs := by
-  unfold alias
+theorem swap (f fs : ℝ) : aliasFreq fs f = -aliasFreq f fs := by
+  unfold aliasFreq
   ring
 
-theorem extract (f fs : ℝ) : alias f fs + fs = f := by
-  unfold alias
+theorem extract (f fs : ℝ) : aliasFreq f fs + fs = f := by
+  unfold aliasFreq
   ring
 
 end GppAliasFrequency
