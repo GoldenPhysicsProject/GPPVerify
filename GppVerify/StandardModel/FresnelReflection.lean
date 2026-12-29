@@ -21,7 +21,6 @@ def coeff (n1 n2 : ℝ) : ℝ := (n1 - n2) / (n1 + n2)
 theorem equal (n : ℝ) : coeff n n = 0 := by
   unfold coeff
   ring_nf
-  simp
 
 theorem example_case : coeff 3 1 = 1 / 2 := by
   unfold coeff
