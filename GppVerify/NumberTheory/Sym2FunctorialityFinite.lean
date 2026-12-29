@@ -86,7 +86,7 @@ theorem shifted_control {r : ℝ} (hr : 1 < r) :
     ∧ ((r : ℂ)⁻¹) ^ 2 = ((r ^ 2)⁻¹ : ℝ)
     ∧ 1 < r ^ 2 := by
   refine ⟨by push_cast; ring, ?_, ?_, by nlinarith⟩
-  · field_simp
+  · exact mul_inv_cancel₀ (by exact_mod_cast ne_of_gt (lt_trans zero_lt_one hr))
   · push_cast
     rw [inv_pow]
 
