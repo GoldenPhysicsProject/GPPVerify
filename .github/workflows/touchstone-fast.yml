@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Weinberg + Asai landing
+      # Front: SIC + AAB
       MODULES: >-
-        GppVerify.StandardModel.WeinbergNormalization GppVerify.NumberTheory.AsaiParameters
+        GppVerify.StandardModel.SicStages GppVerify.NumberTheory.AabHeader
 
     steps:
       - uses: actions/checkout@v4
