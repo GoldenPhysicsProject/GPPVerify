@@ -91,7 +91,8 @@ theorem coeff_shifted_growth {r : ℝ} (hr : 1 < r) (k : ℕ) :
       map_sum Complex.reAddGroupHom _ (Finset.range (k + 1))
   have hfirst : r ^ k
       = ((r : ℂ) ^ (k - 0) * ((r : ℂ)⁻¹) ^ 0).re := by
-    simp [Complex.ofReal_re]
+    simp only [Nat.sub_zero, pow_zero, mul_one, ← Complex.ofReal_pow,
+      Complex.ofReal_re]
   calc r ^ k = ((r : ℂ) ^ (k - 0) * ((r : ℂ)⁻¹) ^ 0).re := hfirst
     _ ≤ ∑ j ∈ Finset.range (k + 1),
           ((r : ℂ) ^ (k - j) * ((r : ℂ)⁻¹) ^ j).re :=
