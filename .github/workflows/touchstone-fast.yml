@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: discrete YM rebase
+      # Front: Joule + totient
       MODULES: >-
-        GppVerify.StandardModel.DiscreteYangMillsEquation
+        GppVerify.StandardModel.JouleHeating GppVerify.NumberTheory.TotientNecklace
 
     steps:
       - uses: actions/checkout@v4
