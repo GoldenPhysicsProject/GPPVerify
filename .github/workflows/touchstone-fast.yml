@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Weinberg + Asai landing
+      # Front: round robin + DOCX
       MODULES: >-
-        GppVerify.StandardModel.WeinbergNormalization GppVerify.NumberTheory.AsaiParameters
+        GppVerify.StandardModel.RoundRobinShare GppVerify.NumberTheory.DocxHeader
 
     steps:
       - uses: actions/checkout@v4
