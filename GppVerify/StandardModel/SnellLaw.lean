@@ -29,7 +29,6 @@ theorem double_n2 (n1 n2 s1 : ℝ) : sine2 n1 (2 * n2) s1 = sine2 n1 n2 s1 / 2 :
 theorem extract (n1 n2 s1 : ℝ) (h : n2 ≠ 0) : n2 * sine2 n1 n2 s1 = n1 * s1 := by
   unfold sine2
   field_simp
-  ring
 
 end GppSnellLaw
 
