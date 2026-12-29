@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Higgs + Rankin landing
+      # Front: Yukawa + adjoint landing
       MODULES: >-
-        GppVerify.StandardModel.HiggsPotentialMinimizer GppVerify.NumberTheory.RankinSelbergParameters
+        GppVerify.StandardModel.YukawaMassRelation GppVerify.NumberTheory.AdjointLiftParameters
 
     steps:
       - uses: actions/checkout@v4
