@@ -17,7 +17,7 @@ noncomputable section
 namespace GppOrderedBellFour
 
 theorem weighted_sum : 1 + 14 + 36 + 24 = 75 := by norm_num
-theorem binomial_check : 1 + 4 * 3 + 6 * 3 + 4 * 13 = 75 := by norm_num
+theorem binomial_check : 1 + 4 * 1 + 6 * 3 + 4 * 13 = 75 := by norm_num
 theorem control_bell : 75 ≠ 15 := by norm_num
 
 end GppOrderedBellFour
