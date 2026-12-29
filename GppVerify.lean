@@ -2801,7 +2801,7 @@ import GppVerify.Upstream.BoseIntegral
 import GppVerify.Upstream.LogPiBounds
 import GppVerify.Upstream.TriangleFunction
 import GppVerify.Upstream.WeierstrassAffinePointCount
-import GppVerify.RiemannHypothesis.RhOfSEqDelta
+import GppVerify.RiemannHypothesis.RhOfSpectralIdentification
 import GppVerify.CelestialHolography.PSSPacketPlancherelOne
 import GppVerify.CelestialHolography.PSSDilation
 import GppVerify.CelestialHolography.PSSStateSpace

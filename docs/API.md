@@ -7,7 +7,7 @@ Where to read this library, from plain language to declaration level.
 | Site | https://lean.goldenphysics.org | Plain-language overview, live counts |
 | Blueprint | https://lean.goldenphysics.org/blueprint/ | Technical blueprint: statements, dependencies, proof status |
 | Source | [`GppVerify/`](../GppVerify/) | The Lean library; `GppVerify.lean` is the root graph every module is wired into |
-| Flagship entry | [`RhOfSEqDelta.lean`](../GppVerify/RiemannHypothesis/RhOfSEqDelta.lean) | `riemannHypothesis_of_s_eq_delta`, axiom audit in-file |
+| Flagship entry | [`RhOfSpectralIdentification.lean`](../GppVerify/RiemannHypothesis/RhOfSpectralIdentification.lean) | `riemannHypothesis_of_spectral_identification`, axiom audit in-file |
 | Flagship entry | [`HalfFlipProposition.lean`](../GppVerify/StandardModel/HalfFlipProposition.lean) | The half-flip, axiom-audited in-file |
 | Open work | README stub ledger; issues #903-#906 | The 31 named `open_...` stubs, grouped by area |
 | Tate layer | [`TATE-GUIDE.md`](TATE-GUIDE.md) | Every file of the local and global Tate theory, pinned to a commit |
