@@ -3200,3 +3200,5 @@ import GppVerify.NumberTheory.Sym2FunctorialityFinite
 import GppVerify.StandardModel.FroggattNielsenLattice
 import GppVerify.NumberTheory.HeckeEigenformCoefficients
 import GppVerify.StandardModel.DiscreteYangMillsEquation
+import GppVerify.NumberTheory.HookLengthS4
+import GppVerify.StandardModel.WiedemannFranz
