@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Yukawa + adjoint landing
+      # Front: velocity addition + alt harmonic
       MODULES: >-
-        GppVerify.StandardModel.YukawaMassRelation GppVerify.NumberTheory.AdjointLiftParameters
+        GppVerify.StandardModel.VelocityAddition GppVerify.NumberTheory.AlternatingHarmonicFour
 
     steps:
       - uses: actions/checkout@v4
