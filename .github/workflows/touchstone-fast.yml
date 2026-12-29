@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: seesaw + symcube landing
+      # Front: divergence + spectral eff
       MODULES: >-
-        GppVerify.StandardModel.SeesawEigenvalues GppVerify.NumberTheory.SymmetricCubeParameters
+        GppVerify.StandardModel.DivergenceAngle GppVerify.NumberTheory.SpectralEfficiency
 
     steps:
       - uses: actions/checkout@v4
