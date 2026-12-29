@@ -3204,3 +3204,5 @@ import GppVerify.NumberTheory.RankinSelbergParameters
 import GppVerify.StandardModel.HiggsPotentialMinimizer
 import GppVerify.NumberTheory.AdjointLiftParameters
 import GppVerify.StandardModel.YukawaMassRelation
+import GppVerify.NumberTheory.ExteriorSquareParameters
+import GppVerify.StandardModel.CKMTwoGeneration
