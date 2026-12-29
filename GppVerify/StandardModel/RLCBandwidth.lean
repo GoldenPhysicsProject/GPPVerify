@@ -22,19 +22,16 @@ theorem double_R {R L : ℝ} (hL : L ≠ 0) :
     bandwidth (2 * R) L = 2 * bandwidth R L := by
   unfold bandwidth
   field_simp
-  ring
 
 theorem double_L {R L : ℝ} (hL : L ≠ 0) :
     bandwidth R (2 * L) = bandwidth R L / 2 := by
   unfold bandwidth
   field_simp
-  ring
 
 theorem quality {w0 R L : ℝ} (hR : R ≠ 0) (hL : L ≠ 0) :
     w0 / bandwidth R L = w0 * L / R := by
   unfold bandwidth
   field_simp
-  ring
 
 end GppRLCBandwidth
 
