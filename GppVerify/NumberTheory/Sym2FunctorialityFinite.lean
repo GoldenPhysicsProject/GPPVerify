@@ -105,6 +105,7 @@ end GppSym2Functoriality
 end
 
 #print axioms GppSym2Functoriality.sym2EulerFactor_expand
+#print axioms GppSym2Functoriality.sym2_det
 #print axioms GppSym2Functoriality.tempered_iff
 #print axioms GppSym2Functoriality.shifted_control
 #print axioms GppSym2Functoriality.selfdual_lifts_selfdual

@@ -21,10 +21,12 @@ below `ε³`); factor 4 is the claim.
 
 Measured inputs as interval hypotheses, PDG values widened well past
 quoted errors. CKM magnitudes are scale-free: `V_us ∈ [0.223, 0.227]`,
-`V_cb ∈ [0.039, 0.043]`, `V_ub ∈ [0.0035, 0.0039]`. Mass ratios use
-running masses at a common scale (MS-bar, `μ = M_Z` region; pole
-masses move individual ratios, and the intervals below are widened to
-cover the running-mass values, not pole values):
+`V_cb ∈ [0.039, 0.043]`, `V_ub ∈ [0.0034, 0.0042]`. Mass ratios use
+PDG quoted masses at their conventional scales — light quarks MS-bar
+at `2 GeV`, charm at `m_c`, bottom at `m_b`, top pole — mixed scales,
+as the PDG quotes them; at a common `M_Z` scale the ratios move
+(`m_c / m_t ≈ 0.0037` there) and these intervals do not cover those
+values. The lattice claim is at the conventional-scale scope:
 `m_c / m_t ∈ [0.006, 0.009]`, `m_u / m_t ∈ [0.00001, 0.00002]`,
 `m_s / m_b ∈ [0.018, 0.026]`, `m_d / m_b ∈ [0.0009, 0.0014]`.
 Exponents from charges `Q = (3, 2, 0)`: `V_us ∼ ε¹`, `V_cb ∼ ε²`,
@@ -66,7 +68,7 @@ theorem all_seven_in_band {ε vus vcb vub mct mut msb mdb : ℚ}
     (hε : 22 / 100 ≤ ε ∧ ε ≤ 23 / 100)
     (hvus : 223 / 1000 ≤ vus ∧ vus ≤ 227 / 1000)
     (hvcb : 39 / 1000 ≤ vcb ∧ vcb ≤ 43 / 1000)
-    (hvub : 35 / 10000 ≤ vub ∧ vub ≤ 39 / 10000)
+    (hvub : 34 / 10000 ≤ vub ∧ vub ≤ 42 / 10000)
     (hmct : 6 / 1000 ≤ mct ∧ mct ≤ 9 / 1000)
     (hmut : 1 / 100000 ≤ mut ∧ mut ≤ 2 / 100000)
     (hmsb : 18 / 1000 ≤ msb ∧ msb ≤ 26 / 1000)
@@ -87,4 +89,5 @@ end GppFroggattNielsen
 
 end
 
+#print axioms GppFroggattNielsen.in_band
 #print axioms GppFroggattNielsen.all_seven_in_band
