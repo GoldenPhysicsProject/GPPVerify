@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: CKM + exterior landing
+      # Front: shear + valence
       MODULES: >-
-        GppVerify.StandardModel.CKMTwoGeneration GppVerify.NumberTheory.ExteriorSquareParameters
+        GppVerify.StandardModel.ShearRelation GppVerify.NumberTheory.ValenceFormula
 
     steps:
       - uses: actions/checkout@v4
