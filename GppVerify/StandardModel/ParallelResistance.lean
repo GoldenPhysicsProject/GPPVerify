@@ -32,7 +32,6 @@ theorem scaling (R1 R2 : ℝ) :
     rw [h, h2]
     simp
   · field_simp
-    ring
 
 theorem control_not_single {R : ℝ} (hR : R ≠ 0) :
     equiv R R ≠ R := by
