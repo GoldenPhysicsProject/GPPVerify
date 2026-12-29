@@ -23,13 +23,11 @@ theorem full_flux {e hbar : ℝ} (he : e ≠ 0) (hh : hbar ≠ 0) :
     phase e (2 * Real.pi * hbar / e) hbar = 2 * Real.pi := by
   unfold phase
   field_simp
-  ring
 
 theorem half_flux {e hbar : ℝ} (he : e ≠ 0) (hh : hbar ≠ 0) :
     phase e (Real.pi * hbar / e) hbar = Real.pi := by
   unfold phase
   field_simp
-  ring
 
 theorem sign_flip (e Φ hbar : ℝ) :
     phase e (-Φ) hbar = -phase e Φ hbar := by
