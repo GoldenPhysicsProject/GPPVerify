@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: discrete YM rebase
+      # Front: Higgs + Rankin landing
       MODULES: >-
-        GppVerify.StandardModel.DiscreteYangMillsEquation
+        GppVerify.StandardModel.HiggsPotentialMinimizer GppVerify.NumberTheory.RankinSelbergParameters
 
     steps:
       - uses: actions/checkout@v4
