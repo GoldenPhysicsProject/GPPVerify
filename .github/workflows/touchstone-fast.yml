@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Hecke eigenform coefficients
+      # Front: Laue + Killing
       MODULES: >-
-        GppVerify.NumberTheory.HeckeEigenformCoefficients GppVerify.QuantumFieldTheory.SDualityFinitePoisson
+        GppVerify.StandardModel.LaueCondition GppVerify.NumberTheory.KillingNormalizationSU3
 
     steps:
       - uses: actions/checkout@v4
