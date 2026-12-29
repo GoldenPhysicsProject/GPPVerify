@@ -31,14 +31,14 @@ theorem epsilon_sq {Λ : ℂ → ℂ} {ε : ℂ}
   have h3 : (ε ^ 2 - 1) * Λ s₀ = 0 := by
     linear_combination -this
   rcases mul_eq_zero.mp h3 with h | h
-  · linarith [h]
+  · exact eq_of_sub_eq_zero h
   · exact absurd h hne
 
 theorem centre_vanishing {Λ : ℂ → ℂ}
     (hfe : ∀ s, Λ s = -1 * Λ (1 - s)) : Λ (1/2) = 0 := by
   have h := hfe (1/2)
   rw [show (1 : ℂ) - 1/2 = 1/2 by norm_num] at h
-  linarith [h]
+  linear_combination h / 2
 
 /-- **Control:** `ε ≠ ±1` in square sense forces `Λ` identically zero
 at any point where the equation is applied twice. -/
