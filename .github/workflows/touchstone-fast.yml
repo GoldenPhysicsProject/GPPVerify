@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: seesaw + symcube landing
+      # Front: beam + EbN0
       MODULES: >-
-        GppVerify.StandardModel.SeesawEigenvalues GppVerify.NumberTheory.SymmetricCubeParameters
+        GppVerify.StandardModel.GaussianBeam GppVerify.NumberTheory.EbN0
 
     steps:
       - uses: actions/checkout@v4
