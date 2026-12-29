@@ -3199,3 +3199,5 @@ import GppVerify.StandardModel.RGUnificationFalsifier
 import GppVerify.NumberTheory.Sym2FunctorialityFinite
 import GppVerify.StandardModel.FroggattNielsenLattice
 import GppVerify.NumberTheory.HeckeEigenformCoefficients
+import GppVerify.NumberTheory.DynkinIndexSU3
+import GppVerify.StandardModel.KramersKronigPole
