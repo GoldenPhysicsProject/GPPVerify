@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: custodial rho + twist landing
+      # Front: array + ZIP
       MODULES: >-
-        GppVerify.NumberTheory.CharacterTwistParameters GppVerify.StandardModel.CustodialRho
+        GppVerify.StandardModel.ArrayFactor GppVerify.NumberTheory.ZipLocalHeader
 
     steps:
       - uses: actions/checkout@v4
