@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Weinberg + Asai landing
+      # Front: channel rank + Mach-O
       MODULES: >-
-        GppVerify.StandardModel.WeinbergNormalization GppVerify.NumberTheory.AsaiParameters
+        GppVerify.StandardModel.ChannelRank GppVerify.NumberTheory.MachOHeader
 
     steps:
       - uses: actions/checkout@v4
