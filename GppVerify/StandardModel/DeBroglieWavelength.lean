@@ -22,7 +22,6 @@ theorem double_p (h p : ℝ) (hp : p ≠ 0) :
     wavelength h (2 * p) = wavelength h p / 2 := by
   unfold wavelength
   field_simp
-  ring
 
 theorem double_h (h p : ℝ) :
     wavelength (2 * h) p = 2 * wavelength h p := by
