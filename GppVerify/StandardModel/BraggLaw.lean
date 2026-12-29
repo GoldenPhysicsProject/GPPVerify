@@ -28,7 +28,6 @@ theorem second_order {lam d : ℝ} (hd : d ≠ 0) :
     sinTheta 2 lam d = lam / d := by
   unfold sinTheta
   field_simp
-  ring
 
 theorem cutoff {lam d : ℝ} (hd : 0 < d) (h : 2 * d < lam) :
     1 < sinTheta 1 lam d := by
