@@ -17,7 +17,7 @@ the trace of the plaquette. Gauge invariance is proved: under
 `U_{xy} ↦ g_x U_{xy} g_y^{-1}` the plaquette product conjugates, so its
 trace, hence the action, is invariant. The continuum Yang–Mills
 equation `D*F = J`, the Higgs potential, Yukawa values, and RG running
-remain open joints; nothing here claims them. Canon mistake hunt: the
+are the next joints. Canon mistake hunt: the
 textbook phrase "gauge invariance forces the interaction" hides that
 the connection is chosen data — the forcing statement is that
 covariance of the derivative determines the transformation law, proved
