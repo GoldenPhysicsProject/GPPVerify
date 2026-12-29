@@ -24,13 +24,11 @@ theorem product {c k ω : ℝ} (hk : k ≠ 0) (hω : ω ≠ 0) :
     vPhase ω k * vGroup c k ω = c ^ 2 := by
   unfold vPhase vGroup
   field_simp
-  ring
 
 theorem massless {c k : ℝ} (hk : k ≠ 0) :
     vGroup c k (c * k) = c := by
   unfold vGroup
   field_simp
-  ring
 
 theorem control_zero_k (c ω : ℝ) : vGroup c 0 ω = 0 := by
   unfold vGroup

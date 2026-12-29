@@ -38,9 +38,8 @@ theorem decuplet : charge 3 0 = 0 := by
 theorem additivity (p q r s : ℤ) :
     charge (p + r) (q + s) = (charge p q + charge r s) % 3 := by
   unfold charge
-  rw [Int.add_emod, Int.add_emod]
-  congr 1
-  ring
+  have h : p + r - (q + s) = (p - q) + (r - s) := by ring
+  rw [h, Int.add_emod]
 
 theorem control_plus : (1 + 1 : ℤ) % 3 ≠ 0 := by
   norm_num
