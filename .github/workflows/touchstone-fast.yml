@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Weinberg + Asai landing
+      # Front: feedback + Wasm
       MODULES: >-
-        GppVerify.StandardModel.WeinbergNormalization GppVerify.NumberTheory.AsaiParameters
+        GppVerify.StandardModel.FeedbackBits GppVerify.NumberTheory.WasmHeader
 
     steps:
       - uses: actions/checkout@v4
