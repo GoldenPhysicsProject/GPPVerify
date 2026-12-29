@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Jarlskog + contragredient landing
+      # Front: wall plug + dictionary
       MODULES: >-
-        GppVerify.StandardModel.JarlskogInvariant GppVerify.NumberTheory.ContragredientParameters
+        GppVerify.StandardModel.WallPlugEfficiency GppVerify.NumberTheory.DictionaryCoding
 
     steps:
       - uses: actions/checkout@v4
