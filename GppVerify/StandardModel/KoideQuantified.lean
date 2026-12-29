@@ -54,6 +54,7 @@ theorem sqrt_upper {a m : ℝ} (ha : 0 ≤ a) (h : m ≤ a ^ 2) :
   have := Real.sqrt_le_sqrt h
   rwa [Real.sqrt_sq ha] at this
 
+set_option maxHeartbeats 800000 in
 /-- Charged leptons: `Q` within `3 × 10⁻⁴` of `2/3` over widened
 PDG intervals, masses in MeV. -/
 theorem leptons_near_two_thirds {me mmu mtau : ℝ}
@@ -75,7 +76,7 @@ theorem leptons_near_two_thirds {me mmu mtau : ℝ}
     sqrt_upper (by norm_num) (by linarith [htau.2])
   have hS : 53132 / 1000 ≤ Real.sqrt me + Real.sqrt mmu + Real.sqrt mtau
       ∧ Real.sqrt me + Real.sqrt mmu + Real.sqrt mtau ≤ 53166 / 1000 := by
-    constructor <;> linarith
+    constructor <;> linarith [hse1, hse2, hsm1, hsm2, hst1, hst2]
   have hnum : 188202 / 100 ≤ me + mmu + mtau
       ∧ me + mmu + mtau ≤ 1884042 / 1000 := by
     constructor <;> linarith [he.1, he.2, hmu.1, hmu.2, htau.1, htau.2]
@@ -129,7 +130,7 @@ theorem down_type_control {md ms mb : ℝ}
     sqrt_upper (by norm_num) (by linarith [hb.2])
   have hS : 2355 / 1000 ≤ Real.sqrt md + Real.sqrt ms + Real.sqrt mb
       ∧ Real.sqrt md + Real.sqrt ms + Real.sqrt mb ≤ 2477 / 1000 := by
-    constructor <;> linarith
+    constructor <;> linarith [hsd1, hsd2, hss1, hss2, hsb1, hsb2]
   have hnum : 40891 / 10000 ≤ md + ms + mb
       ∧ md + ms + mb ≤ 44563 / 10000 := by
     constructor <;> linarith [hd.1, hd.2, hs.1, hs.2, hb.1, hb.2]

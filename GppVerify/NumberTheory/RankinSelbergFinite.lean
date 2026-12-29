@@ -96,10 +96,10 @@ theorem tempered_iff {α₁ α₂ β₁ β₂ : ℂ}
       rw [this] at hβ; simp at hβ
     have hβeq : ‖β₁‖ = ‖β₂‖ := by
       have := h11.trans h12.symm
-      exact (mul_right_cancel₀ (ne_of_gt hα1) this).symm ▸ rfl
+      exact mul_left_cancel₀ (ne_of_gt hα1) this
     have hαeq : ‖α₁‖ = ‖α₂‖ := by
       have := h11.trans h21.symm
-      exact mul_left_cancel₀ (ne_of_gt hβ1) this
+      exact mul_right_cancel₀ (ne_of_gt hβ1) this
     have hβ1eq : ‖β₁‖ = 1 := by
       rw [← hβeq] at hβ
       nlinarith [norm_nonneg β₁, sq_nonneg (‖β₁‖ - 1)]
