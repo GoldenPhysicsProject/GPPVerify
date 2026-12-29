@@ -30,7 +30,6 @@ theorem extract (E nu : ℝ) (h : 1 + nu ≠ 0) :
     2 * shearMod E nu * (1 + nu) = E := by
   unfold shearMod
   field_simp
-  ring
 
 end GppShearRelation
 
