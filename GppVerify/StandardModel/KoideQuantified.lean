@@ -67,7 +67,7 @@ theorem q_bounds {a b c nlo nhi plo phi lo hi : ℝ}
         + Real.sqrt b * Real.sqrt c ≤ phi)
     (hlo : lo * (nlo + 2 * phi) < nlo)
     (hhi : nhi < hi * (nhi + 2 * plo))
-    (hnlo : 0 < nlo) (_hlo0 : 0 ≤ lo) (hplo : 0 ≤ plo) :
+    (hnlo : 0 < nlo) (hplo : 0 ≤ plo) :
     lo < Q a b c ∧ Q a b c < hi := by
   have hS2 : (Real.sqrt a + Real.sqrt b + Real.sqrt c) ^ 2
       = (a + b + c) + 2 * (Real.sqrt a * Real.sqrt b
@@ -114,7 +114,7 @@ theorem leptons_near_two_thirds {me mmu mtau : ℝ}
     (by linarith [htau.1])
     ⟨by linarith [he.1, hmu.1, htau.1], by linarith [he.2, hmu.2, htau.2]⟩
     ⟨by linarith [hp1, hp3, hp5], by linarith [hp2, hp4, hp6]⟩
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 /-- Up-type control: `Q > 0.8`, masses in GeV, widened intervals. -/
 theorem up_type_control {mu mc mt : ℝ}
@@ -147,7 +147,7 @@ theorem up_type_control {mu mc mt : ℝ}
     (by linarith [ht.1])
     ⟨by linarith [hu.1, hc.1, ht.1], by linarith [hu.2, hc.2, ht.2]⟩
     ⟨by linarith [hp1, hp3, hp5], by linarith [hp2, hp4, hp6]⟩
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)).1
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)).1
 
 /-- Down-type control: `Q ∈ (0.715, 0.745)` over PDG intervals,
 masses in GeV. -/
@@ -181,7 +181,7 @@ theorem down_type_control {md ms mb : ℝ}
     (by linarith [hb.1])
     ⟨by linarith [hd.1, hs.1, hb.1], by linarith [hd.2, hs.2, hb.2]⟩
     ⟨by linarith [hp1, hp3, hp5], by linarith [hp2, hp4, hp6]⟩
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 end GppKoideQuantified
 
