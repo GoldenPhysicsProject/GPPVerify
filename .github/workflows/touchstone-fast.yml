@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Yukawa + adjoint landing
+      # Front: energy-momentum + zeta3
       MODULES: >-
-        GppVerify.StandardModel.YukawaMassRelation GppVerify.NumberTheory.AdjointLiftParameters
+        GppVerify.StandardModel.EnergyMomentumInvariant GppVerify.NumberTheory.ZetaThreePartialFour
 
     steps:
       - uses: actions/checkout@v4
