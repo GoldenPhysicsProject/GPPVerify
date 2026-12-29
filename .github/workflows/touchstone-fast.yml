@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: discrete YM rebase
+      # Front: VSWR + Eulerian
       MODULES: >-
-        GppVerify.StandardModel.DiscreteYangMillsEquation
+        GppVerify.StandardModel.VSWR GppVerify.NumberTheory.EulerianFour
 
     steps:
       - uses: actions/checkout@v4
