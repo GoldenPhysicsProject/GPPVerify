@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: CKM + exterior landing
+      # Front: rod wave + Monster
       MODULES: >-
-        GppVerify.StandardModel.CKMTwoGeneration GppVerify.NumberTheory.ExteriorSquareParameters
+        GppVerify.StandardModel.RodWaveSpeed GppVerify.NumberTheory.MonsterDimensions
 
     steps:
       - uses: actions/checkout@v4
