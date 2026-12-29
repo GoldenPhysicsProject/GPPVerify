@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Higgs + Rankin landing
+      # Front: Doppler + Schroder
       MODULES: >-
-        GppVerify.StandardModel.HiggsPotentialMinimizer GppVerify.NumberTheory.RankinSelbergParameters
+        GppVerify.StandardModel.DopplerShift GppVerify.NumberTheory.SchroderNumbers
 
     steps:
       - uses: actions/checkout@v4

@@ -3202,3 +3202,5 @@ import GppVerify.NumberTheory.HeckeEigenformCoefficients
 import GppVerify.StandardModel.DiscreteYangMillsEquation
 import GppVerify.NumberTheory.RankinSelbergParameters
 import GppVerify.StandardModel.HiggsPotentialMinimizer
+import GppVerify.NumberTheory.SchroderNumbers
+import GppVerify.StandardModel.DopplerShift
