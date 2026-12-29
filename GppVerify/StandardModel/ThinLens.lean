@@ -16,7 +16,7 @@ noncomputable section
 
 namespace GppThinLens
 
-def recipImage (f do : ℝ) : ℝ := 1 / f - 1 / do
+def recipImage (f dObj : ℝ) : ℝ := 1 / f - 1 / dObj
 
 theorem double (f : ℝ) : recipImage f (2 * f) = 1 / (2 * f) := by
   unfold recipImage
@@ -26,7 +26,7 @@ theorem focal (f : ℝ) : recipImage f f = 0 := by
   unfold recipImage
   ring
 
-theorem extract (f do : ℝ) : recipImage f do + 1 / do = 1 / f := by
+theorem extract (f dObj : ℝ) : recipImage f dObj + 1 / dObj = 1 / f := by
   unfold recipImage
   ring
 
