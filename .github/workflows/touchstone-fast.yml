@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: custodial rho + twist landing
+      # Front: diversity + ELF
       MODULES: >-
-        GppVerify.NumberTheory.CharacterTwistParameters GppVerify.StandardModel.CustodialRho
+        GppVerify.StandardModel.DiversityOrder GppVerify.NumberTheory.ElfHeader
 
     steps:
       - uses: actions/checkout@v4
