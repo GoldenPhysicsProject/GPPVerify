@@ -57,27 +57,27 @@ theorem in_band {ε m lo hi : ℚ} {n : ℕ}
     (hhi : hi ≤ 4 * (22 / 100) ^ n) :
     ε ^ n / 4 ≤ m ∧ m ≤ 4 * ε ^ n := by
   have h1 : (22 / 100 : ℚ) ^ n ≤ ε ^ n :=
-    pow_le_pow_left (by norm_num) hε.1 n
+    pow_le_pow_left₀ (by norm_num) hε.1 n
   have h2 : ε ^ n ≤ (23 / 100 : ℚ) ^ n :=
-    pow_le_pow_left (by linarith [hε.1]) hε.2 n
+    pow_le_pow_left₀ (by linarith [hε.1]) hε.2 n
   constructor <;> linarith
 
 /-- All seven elements inside the pre-registered factor-4 band, over
 the whole `ε` interval and the whole measured intervals. -/
-theorem all_seven_in_band {ε vus vcb vub mct mut msb mdb : ℚ}
+theorem all_seven_in_band {ε vus vcb vub mct mutRatio msb mdb : ℚ}
     (hε : 22 / 100 ≤ ε ∧ ε ≤ 23 / 100)
     (hvus : 223 / 1000 ≤ vus ∧ vus ≤ 227 / 1000)
     (hvcb : 39 / 1000 ≤ vcb ∧ vcb ≤ 43 / 1000)
     (hvub : 34 / 10000 ≤ vub ∧ vub ≤ 42 / 10000)
     (hmct : 6 / 1000 ≤ mct ∧ mct ≤ 9 / 1000)
-    (hmut : 1 / 100000 ≤ mut ∧ mut ≤ 2 / 100000)
+    (hmut : 1 / 100000 ≤ mutRatio ∧ mutRatio ≤ 2 / 100000)
     (hmsb : 18 / 1000 ≤ msb ∧ msb ≤ 26 / 1000)
     (hmdb : 9 / 10000 ≤ mdb ∧ mdb ≤ 14 / 10000) :
     (ε ^ 1 / 4 ≤ vus ∧ vus ≤ 4 * ε ^ 1)
     ∧ (ε ^ 2 / 4 ≤ vcb ∧ vcb ≤ 4 * ε ^ 2)
     ∧ (ε ^ 3 / 4 ≤ vub ∧ vub ≤ 4 * ε ^ 3)
     ∧ (ε ^ 4 / 4 ≤ mct ∧ mct ≤ 4 * ε ^ 4)
-    ∧ (ε ^ 8 / 4 ≤ mut ∧ mut ≤ 4 * ε ^ 8)
+    ∧ (ε ^ 8 / 4 ≤ mutRatio ∧ mutRatio ≤ 4 * ε ^ 8)
     ∧ (ε ^ 2 / 4 ≤ msb ∧ msb ≤ 4 * ε ^ 2)
     ∧ (ε ^ 4 / 4 ≤ mdb ∧ mdb ≤ 4 * ε ^ 4) := by
   refine ⟨in_band hε hvus ?_ ?_, in_band hε hvcb ?_ ?_,
