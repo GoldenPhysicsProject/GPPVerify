@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: seesaw + symcube landing
+      # Front: Jarlskog + contragredient landing
       MODULES: >-
-        GppVerify.StandardModel.SeesawEigenvalues GppVerify.NumberTheory.SymmetricCubeParameters
+        GppVerify.StandardModel.JarlskogInvariant GppVerify.NumberTheory.ContragredientParameters
 
     steps:
       - uses: actions/checkout@v4
