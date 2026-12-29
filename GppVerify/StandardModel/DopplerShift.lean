@@ -21,6 +21,7 @@ def shifted (f c v : ℝ) : ℝ := f * (c + v) / c
 theorem rest (f c : ℝ) (hc : c ≠ 0) : shifted f c 0 = f := by
   unfold shifted
   field_simp
+  ring
 
 theorem approach (f c : ℝ) (hc : c ≠ 0) : shifted f c c = 2 * f := by
   unfold shifted
