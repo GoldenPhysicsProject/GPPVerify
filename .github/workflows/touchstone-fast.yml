@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: discrete YM rebase
+      # Front: parallel + bracelet
       MODULES: >-
-        GppVerify.StandardModel.DiscreteYangMillsEquation
+        GppVerify.StandardModel.ParallelResistance GppVerify.NumberTheory.BraceletCount
 
     steps:
       - uses: actions/checkout@v4
