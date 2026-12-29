@@ -99,10 +99,10 @@ theorem covariance_forces_link_law
     (ψ : Fin n → ℂ) (hy : g_y' * g_y = 1) :
     (gaugeLink gₓ U g_y') *ᵥ (g_y *ᵥ ψ) = gₓ *ᵥ (U *ᵥ ψ) := by
   simp only [gaugeLink, Matrix.mulVec_mulVec]
-  calc (gₓ * U * g_y') * g_y *ᵥ ψ
+  calc ((gₓ * U * g_y') * g_y) *ᵥ ψ
       = (gₓ * U * (g_y' * g_y)) *ᵥ ψ := by
         congr 1; noncomm_ring
-    _ = gₓ * U *ᵥ ψ := by rw [hy]; noncomm_ring
+    _ = (gₓ * U) *ᵥ ψ := by rw [hy]; noncomm_ring
 
 /-- **Uniqueness half:** covariance for every fibre value forces the
 link law. If `U'` satisfies `U' *ᵥ (g_y *ᵥ ψ) = gₓ *ᵥ (U *ᵥ ψ)` for all
@@ -113,7 +113,7 @@ theorem link_law_unique
     (hcov : ∀ ψ : Fin n → ℂ, U' *ᵥ (g_y *ᵥ ψ) = gₓ *ᵥ (U *ᵥ ψ)) :
     U' = gₓ * U * g_y' := by
   have hmat : U' * g_y = gₓ * U := by
-    apply Matrix.ext_mulVec
+    rw [Matrix.ext_iff_mulVec]
     intro ψ
     rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec]
     exact hcov ψ
