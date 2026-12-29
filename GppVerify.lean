@@ -3214,3 +3214,5 @@ import GppVerify.NumberTheory.RankinSelbergFinite
 import GppVerify.StandardModel.KoideQuantified
 import GppVerify.NumberTheory.CharacterTwistParameters
 import GppVerify.StandardModel.CustodialRho
+import GppVerify.NumberTheory.PeHeader
+import GppVerify.StandardModel.MultiplexingStreams

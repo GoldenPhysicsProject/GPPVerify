@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: custodial rho + twist landing
+      # Front: multiplex + PE
       MODULES: >-
-        GppVerify.NumberTheory.CharacterTwistParameters GppVerify.StandardModel.CustodialRho
+        GppVerify.StandardModel.MultiplexingStreams GppVerify.NumberTheory.PeHeader
 
     steps:
       - uses: actions/checkout@v4
