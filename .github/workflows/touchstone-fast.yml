@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Jarlskog + contragredient landing
+      # Front: slope + run length
       MODULES: >-
-        GppVerify.StandardModel.JarlskogInvariant GppVerify.NumberTheory.ContragredientParameters
+        GppVerify.StandardModel.SlopeEfficiency GppVerify.NumberTheory.RunLength
 
     steps:
       - uses: actions/checkout@v4
