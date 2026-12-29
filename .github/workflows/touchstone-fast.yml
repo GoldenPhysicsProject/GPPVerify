@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: CKM + exterior landing
+      # Front: Poisson + Sturm
       MODULES: >-
-        GppVerify.StandardModel.CKMTwoGeneration GppVerify.NumberTheory.ExteriorSquareParameters
+        GppVerify.StandardModel.PoissonContraction GppVerify.NumberTheory.SturmBound
 
     steps:
       - uses: actions/checkout@v4
