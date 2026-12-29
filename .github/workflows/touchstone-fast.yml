@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Jarlskog + contragredient landing
+      # Front: custodial rho + twist landing
       MODULES: >-
-        GppVerify.StandardModel.JarlskogInvariant GppVerify.NumberTheory.ContragredientParameters
+        GppVerify.NumberTheory.CharacterTwistParameters GppVerify.StandardModel.CustodialRho
 
     steps:
       - uses: actions/checkout@v4
