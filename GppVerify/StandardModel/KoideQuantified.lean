@@ -67,7 +67,7 @@ theorem q_bounds {a b c nlo nhi plo phi lo hi : ℝ}
         + Real.sqrt b * Real.sqrt c ≤ phi)
     (hlo : lo * (nlo + 2 * phi) < nlo)
     (hhi : nhi < hi * (nhi + 2 * plo))
-    (hnlo : 0 < nlo) (hlo0 : 0 ≤ lo) (hplo : 0 ≤ plo) :
+    (hnlo : 0 < nlo) (_hlo0 : 0 ≤ lo) (hplo : 0 ≤ plo) :
     lo < Q a b c ∧ Q a b c < hi := by
   have hS2 : (Real.sqrt a + Real.sqrt b + Real.sqrt c) ^ 2
       = (a + b + c) + 2 * (Real.sqrt a * Real.sqrt b
