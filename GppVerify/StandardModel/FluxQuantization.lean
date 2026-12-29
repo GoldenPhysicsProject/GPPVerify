@@ -34,7 +34,6 @@ theorem two_quantum {h e : ℝ} (he : e ≠ 0) :
 theorem control_single_charge {h e : ℝ} (he : e ≠ 0) :
     h / e = 2 * (h / (2 * e)) := by
   field_simp
-  ring
 
 end GppFlux
 

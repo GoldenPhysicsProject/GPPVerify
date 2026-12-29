@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Daniel Toupin (with AI assistance from Touchstone)
 -/
 import Mathlib.Tactic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # Sato-Tate moments, finite trace identities
