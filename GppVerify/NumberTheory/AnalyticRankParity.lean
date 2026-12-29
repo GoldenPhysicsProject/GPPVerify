@@ -34,7 +34,7 @@ theorem even_coeffs_vanish {a0 a1 a2 a3 : ℝ}
 theorem centre_vanishes {a0 a1 a2 a3 : ℝ}
     (h : ∀ x, poly a0 a1 a2 a3 (-x) = -poly a0 a1 a2 a3 x) :
     poly a0 a1 a2 a3 0 = 0 := by
-  have ⟨ha0, -⟩ := even_coeffs_vanish h
+  obtain ⟨ha0, _⟩ := even_coeffs_vanish h
   unfold poly
   simp [ha0]
 
