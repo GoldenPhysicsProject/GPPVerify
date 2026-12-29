@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Yukawa + adjoint landing
+      # Front: Wien + Leibniz
       MODULES: >-
-        GppVerify.StandardModel.YukawaMassRelation GppVerify.NumberTheory.AdjointLiftParameters
+        GppVerify.StandardModel.WienDisplacement GppVerify.NumberTheory.LeibnizPartialFour
 
     steps:
       - uses: actions/checkout@v4
