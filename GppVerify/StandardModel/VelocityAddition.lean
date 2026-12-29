@@ -31,6 +31,7 @@ theorem opposite (b : ℝ) (hb : 1 - b ^ 2 ≠ 0) :
     addBeta b (-b) = 0 := by
   unfold addBeta
   field_simp
+  simp
 
 end GppVelocityAddition
 
