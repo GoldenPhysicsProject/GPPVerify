@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: CKM + exterior landing
+      # Front: thermal + Eisenstein
       MODULES: >-
-        GppVerify.StandardModel.CKMTwoGeneration GppVerify.NumberTheory.ExteriorSquareParameters
+        GppVerify.StandardModel.ThermalExpansion GppVerify.NumberTheory.EisensteinWeights
 
     steps:
       - uses: actions/checkout@v4
