@@ -27,20 +27,18 @@ theorem centre {N : ℝ} (hN : 0 < N) : magnitude N (1/2) = 1 := by
 theorem at_zero {N : ℝ} (hN : 0 ≤ N) :
     magnitude N 0 = Real.sqrt N := by
   unfold magnitude
-  rw [show (1/2 : ℝ) - 0 = 1/2 by norm_num,
-    Real.rpow_natCast, Real.sqrt_eq_rpow]
+  rw [show (1/2 : ℝ) - 0 = 1/2 by norm_num, Real.sqrt_eq_rpow]
 
 theorem at_one {N : ℝ} (hN : 0 < N) :
     magnitude N 1 = 1 / Real.sqrt N := by
   unfold magnitude
   rw [show (1/2 : ℝ) - 1 = -(1/2) by norm_num,
-    Real.rpow_neg hN.le, Real.sqrt_eq_rpow]
-  rw [one_div]
+    Real.rpow_neg hN.le, Real.sqrt_eq_rpow, inv_eq_one_div]
 
 theorem reciprocal_pair {N σ : ℝ} (hN : 0 < N) :
     magnitude N σ * magnitude N (1 - σ) = 1 := by
   unfold magnitude
-  rw [← Real.rpow_add hN]
+  rw [← Real.rpow_add hN, show (1/2 - σ) + (1/2 - (1 - σ)) = (0 : ℝ) by ring]
   simp
 
 end GppConductor

@@ -46,7 +46,6 @@ theorem force_relation {C a : ℝ} (ha : a ≠ 0) :
     force C a = 3 * energy C a / a := by
   unfold force energy
   field_simp
-  ring
 
 end GppCasimir
 
