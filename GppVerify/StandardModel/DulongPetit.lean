@@ -32,7 +32,6 @@ theorem ratio_1d {kB : ℝ} (hk : kB ≠ 0) :
     capacity 1 kB / kB = 3 := by
   unfold capacity
   field_simp
-  ring
 
 end GppDulongPetit
 
