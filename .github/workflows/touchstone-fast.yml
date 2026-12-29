@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: seesaw + symcube landing
+      # Front: lensmaker + Reed-Solomon
       MODULES: >-
-        GppVerify.StandardModel.SeesawEigenvalues GppVerify.NumberTheory.SymmetricCubeParameters
+        GppVerify.StandardModel.LensmakerPower GppVerify.NumberTheory.ReedSolomonCode
 
     steps:
       - uses: actions/checkout@v4
