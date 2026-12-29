@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Higgs + Rankin landing
+      # Front: rel Doppler + ordered Bell
       MODULES: >-
-        GppVerify.StandardModel.HiggsPotentialMinimizer GppVerify.NumberTheory.RankinSelbergParameters
+        GppVerify.StandardModel.RelativisticDoppler GppVerify.NumberTheory.OrderedBellFour
 
     steps:
       - uses: actions/checkout@v4
