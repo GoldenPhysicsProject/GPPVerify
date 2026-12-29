@@ -31,7 +31,6 @@ theorem extract (alpha L deltaT : ℝ) (hL : L ≠ 0) (hT : deltaT ≠ 0) :
     deltaL alpha L deltaT / (L * deltaT) = alpha := by
   unfold deltaL
   field_simp
-  ring
 
 end GppThermalExpansion
 
