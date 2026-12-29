@@ -3198,3 +3198,5 @@ import GppVerify.NumberTheory.GL1TateFinite
 import GppVerify.StandardModel.RGUnificationFalsifier
 import GppVerify.NumberTheory.Sym2FunctorialityFinite
 import GppVerify.StandardModel.FroggattNielsenLattice
+import GppVerify.NumberTheory.ChebotarevS3
+import GppVerify.StandardModel.QuantumHallConductance

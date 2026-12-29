@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: GL2 Satake finite + S-duality finite Poisson
+      # Front: Hall + Chebotarev
       MODULES: >-
-        GppVerify.NumberTheory.GL2SatakeFinite GppVerify.QuantumFieldTheory.SDualityFinitePoisson
+        GppVerify.StandardModel.QuantumHallConductance GppVerify.NumberTheory.ChebotarevS3 GppVerify.QuantumFieldTheory.SDualityFinitePoisson
 
     steps:
       - uses: actions/checkout@v4
