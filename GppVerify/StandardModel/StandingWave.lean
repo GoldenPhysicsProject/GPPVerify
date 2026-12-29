@@ -29,7 +29,6 @@ theorem second (L : ℝ) : wavelength L 2 = L := by
 theorem extract (L n : ℝ) (h : n ≠ 0) : n * wavelength L n = 2 * L := by
   unfold wavelength
   field_simp
-  ring
 
 end GppStandingWave
 
