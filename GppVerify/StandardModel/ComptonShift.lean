@@ -30,7 +30,7 @@ theorem backscatter (lamC : ℝ) : shift lamC (-1) = 2 * lamC := by
   unfold shift
   ring
 
-theorem bound {lamC c : ℝ} (hλ : 0 ≤ lamC) (hc : -1 ≤ c) :
+theorem bound {lamC c : ℝ} (hlam : 0 ≤ lamC) (hc : -1 ≤ c) :
     shift lamC c ≤ 2 * lamC := by
   unfold shift
   nlinarith
