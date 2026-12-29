@@ -22,13 +22,11 @@ theorem area_potential {σ R T : ℝ} (hT : T ≠ 0) :
     -Real.log (Real.exp (-σ * R * T)) / T = σ * R := by
   rw [Real.log_exp]
   field_simp
-  ring
 
 theorem perimeter_potential {μ R T : ℝ} (hT : T ≠ 0) :
     -Real.log (Real.exp (-μ * (R + T))) / T = μ * (R / T + 1) := by
   rw [Real.log_exp]
   field_simp
-  ring
 
 /-- Distinguishing: area potential at `2R` doubles, perimeter
 potential difference is `μ R / T`. -/
