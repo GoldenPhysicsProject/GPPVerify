@@ -30,7 +30,6 @@ theorem prob_sum (e : ℝ) (h : partFn e ≠ 0) :
     1 / partFn e + e / partFn e = 1 := by
   unfold partFn at *
   field_simp
-  ring
 
 end GppTwoLevelPartition
 
