@@ -31,13 +31,10 @@ theorem im_amplitude (δ : ℝ) :
     (amplitude δ).im = Real.sin δ ^ 2 := rfl
 
 theorem resonance : amplitude (Real.pi / 2) = Complex.I := by
-  unfold amplitude
-  rw [Real.sin_pi_div_two, Real.cos_pi_div_two]
-  ext <;> simp
+  apply Complex.ext <;> simp [amplitude]
 
 theorem control_zero : amplitude 0 = 0 := by
-  unfold amplitude
-  simp
+  apply Complex.ext <;> simp [amplitude]
 
 end GppArgand
 
