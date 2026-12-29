@@ -21,7 +21,7 @@ namespace GppShahidi
 /-- Gamma factor of direct sum, multiplicativity definition. -/
 def gammaSum (γ₁ γ₂ : ℂ) : ℂ := γ₁ * γ₂
 
-theorem norm_mul (γ₁ γ₂ : ℂ) :
+theorem norm_gammaSum (γ₁ γ₂ : ℂ) :
     ‖gammaSum γ₁ γ₂‖ = ‖γ₁‖ * ‖γ₂‖ := by
   unfold gammaSum
   exact norm_mul γ₁ γ₂
@@ -29,7 +29,7 @@ theorem norm_mul (γ₁ γ₂ : ℂ) :
 theorem centre_unit {γ₁ γ₂ : ℂ}
     (h₁ : ‖γ₁‖ = 1) (h₂ : ‖γ₂‖ = 1) :
     ‖gammaSum γ₁ γ₂‖ = 1 := by
-  rw [norm_mul, h₁, h₂, mul_one]
+  rw [norm_gammaSum, h₁, h₂, mul_one]
 
 /-- Cocycle: if each factor satisfies `γ(s)γ(1-s)=1` in values
 `a,a'` and `b,b'`, the product does. -/
@@ -44,6 +44,6 @@ end GppShahidi
 
 end
 
-#print axioms GppShahidi.norm_mul
+#print axioms GppShahidi.norm_gammaSum
 #print axioms GppShahidi.centre_unit
 #print axioms GppShahidi.cocycle

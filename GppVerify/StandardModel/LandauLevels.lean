@@ -27,7 +27,8 @@ theorem spacing (ω : ℝ) (n : ℕ) :
 
 theorem ground (ω : ℝ) : energy ω 0 = ω / 2 := by
   unfold energy
-  norm_num
+  simp
+  ring
 
 theorem control (n : ℕ) : energy 0 n = 0 := by
   unfold energy
