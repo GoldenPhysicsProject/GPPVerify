@@ -21,7 +21,6 @@ def angle (lam D : ℝ) : ℝ := 122 * lam / (100 * D)
 theorem equal (lam : ℝ) (h : lam ≠ 0) : angle lam lam = 122 / 100 := by
   unfold angle
   field_simp
-  ring
 
 theorem double_D (lam D : ℝ) : angle lam (2 * D) = angle lam D / 2 := by
   unfold angle
@@ -30,7 +29,6 @@ theorem double_D (lam D : ℝ) : angle lam (2 * D) = angle lam D / 2 := by
 theorem extract (lam D : ℝ) (h : D ≠ 0) : angle lam D * D = 122 * lam / 100 := by
   unfold angle
   field_simp
-  ring
 
 end GppRayleighCriterion
 
