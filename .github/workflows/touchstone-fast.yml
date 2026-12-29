@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Weinberg + Asai landing
+      # Front: proportional + EPUB
       MODULES: >-
-        GppVerify.StandardModel.WeinbergNormalization GppVerify.NumberTheory.AsaiParameters
+        GppVerify.StandardModel.ProportionalMetric GppVerify.NumberTheory.EpubHeader
 
     steps:
       - uses: actions/checkout@v4
