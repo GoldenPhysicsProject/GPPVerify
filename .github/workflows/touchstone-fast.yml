@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: seesaw + symcube landing
+      # Front: dispersion + Hartley
       MODULES: >-
-        GppVerify.StandardModel.SeesawEigenvalues GppVerify.NumberTheory.SymmetricCubeParameters
+        GppVerify.StandardModel.DispersionParameter GppVerify.NumberTheory.HartleyCapacity
 
     steps:
       - uses: actions/checkout@v4
