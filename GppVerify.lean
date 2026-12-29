@@ -3199,3 +3199,5 @@ import GppVerify.StandardModel.RGUnificationFalsifier
 import GppVerify.NumberTheory.Sym2FunctorialityFinite
 import GppVerify.StandardModel.FroggattNielsenLattice
 import GppVerify.NumberTheory.HeckeEigenformCoefficients
+import GppVerify.NumberTheory.SU3TensorDimensions
+import GppVerify.StandardModel.PhononChainDispersion
