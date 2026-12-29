@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: custodial rho + twist landing
+      # Front: aperture + AVI
       MODULES: >-
-        GppVerify.NumberTheory.CharacterTwistParameters GppVerify.StandardModel.CustodialRho
+        GppVerify.StandardModel.EffectiveAperture GppVerify.NumberTheory.AviRiff
 
     steps:
       - uses: actions/checkout@v4
