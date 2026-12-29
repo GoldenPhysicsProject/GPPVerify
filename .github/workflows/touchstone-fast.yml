@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Jarlskog + contragredient landing
+      # Front: NEP + BWT
       MODULES: >-
-        GppVerify.StandardModel.JarlskogInvariant GppVerify.NumberTheory.ContragredientParameters
+        GppVerify.StandardModel.NoiseEquivalentPower GppVerify.NumberTheory.BurrowsWheeler
 
     steps:
       - uses: actions/checkout@v4
