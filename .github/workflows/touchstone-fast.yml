@@ -21,7 +21,7 @@ jobs:
     env:
       # Front: polarization gauge cocycle
       MODULES: >-
-        GppVerify.RiemannHypothesis.PrimeReturnNorm
+        GppVerify.StandardModel.LatticeGaugeDynamics
 
     steps:
       - uses: actions/checkout@v4

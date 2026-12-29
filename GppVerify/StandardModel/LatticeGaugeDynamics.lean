@@ -10,10 +10,11 @@ import Mathlib.Tactic
 
 Physics-from-mathematics lane (Daniel, 2026-12-25/28): spectrum is
 conditional in the tree; dynamics and numbers are open. This module is
-the first dynamics joint, exact scope: a gauge field is a link variable
-`U : edge → GL_n(ℂ)`, localizing the automorphism group of the division
-algebra fibre; curvature is plaquette holonomy; the Wilson action is
-the trace of the plaquette. Gauge invariance is proved: under
+the first dynamics joint, exact scope: a gauge field is modelled by link matrices
+`U` (arbitrary matrices, gauge elements carrying explicit one-sided
+inverse hypotheses; no lattice, edge set, or division fibre is
+formalized here); curvature is plaquette holonomy; the single
+plaquette trace is the Wilson-action summand. Gauge invariance is proved: under
 `U_{xy} ↦ g_x U_{xy} g_y^{-1}` the plaquette product conjugates, so its
 trace, hence the action, is invariant. The continuum Yang–Mills
 equation `D*F = J`, the Higgs potential, Yukawa values, and RG running
@@ -103,6 +104,23 @@ theorem covariance_forces_link_law
         congr 1; noncomm_ring
     _ = gₓ * U *ᵥ ψ := by rw [hy]; noncomm_ring
 
+/-- **Uniqueness half:** covariance for every fibre value forces the
+link law. If `U'` satisfies `U' *ᵥ (g_y *ᵥ ψ) = gₓ *ᵥ (U *ᵥ ψ)` for all
+`ψ`, then `U' = gₓ * U * g_y'`. -/
+theorem link_law_unique
+    (U U' gₓ g_y g_y' : Matrix (Fin n) (Fin n) ℂ)
+    (hy : g_y * g_y' = 1)
+    (hcov : ∀ ψ : Fin n → ℂ, U' *ᵥ (g_y *ᵥ ψ) = gₓ *ᵥ (U *ᵥ ψ)) :
+    U' = gₓ * U * g_y' := by
+  have hmat : U' * g_y = gₓ * U := by
+    apply Matrix.ext_mulVec
+    intro ψ
+    rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec]
+    exact hcov ψ
+  calc U' = U' * (g_y * g_y') := by rw [hy, Matrix.mul_one]
+    _ = (U' * g_y) * g_y' := by rw [Matrix.mul_assoc]
+    _ = gₓ * U * g_y' := by rw [hmat]
+
 end GppLatticeGauge
 
 end
@@ -110,3 +128,4 @@ end
 #print axioms GppLatticeGauge.plaquette_gauge_conjugate
 #print axioms GppLatticeGauge.wilson_trace_gauge_invariant
 #print axioms GppLatticeGauge.covariance_forces_link_law
+#print axioms GppLatticeGauge.link_law_unique
