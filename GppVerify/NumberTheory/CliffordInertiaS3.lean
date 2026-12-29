@@ -20,7 +20,7 @@ theorem orbit_sizes_sum : (1 : ℕ) + 2 = 3 := by norm_num
 
 theorem induced_dimensions : (1 : ℕ) * 1 = 1 ∧ 2 * 1 = 2 := by norm_num
 
-theorem control_orbit_three : (3 : ℕ) ∤ 2 := by norm_num
+theorem control_orbit_three : ¬ (3 : ℕ) ∣ 2 := by norm_num
 
 end GppClifford
 

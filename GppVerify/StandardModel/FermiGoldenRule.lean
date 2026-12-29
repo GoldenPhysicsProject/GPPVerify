@@ -33,7 +33,6 @@ theorem lifetime {hbar M ρ : ℝ} (hh : hbar ≠ 0) (hM : M ≠ 0)
     1 / rate hbar M ρ = hbar / (2 * Real.pi * M ^ 2 * ρ) := by
   unfold rate
   field_simp
-  ring
 
 theorem control_zero_matrix (hbar ρ : ℝ) : rate hbar 0 ρ = 0 := by
   unfold rate
