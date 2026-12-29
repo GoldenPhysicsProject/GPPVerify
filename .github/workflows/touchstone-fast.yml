@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: seesaw + symcube landing
+      # Front: Rayleigh range + SNR
       MODULES: >-
-        GppVerify.StandardModel.SeesawEigenvalues GppVerify.NumberTheory.SymmetricCubeParameters
+        GppVerify.StandardModel.RayleighRange GppVerify.NumberTheory.QuantizationSNR
 
     steps:
       - uses: actions/checkout@v4
