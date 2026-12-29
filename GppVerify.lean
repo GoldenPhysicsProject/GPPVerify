@@ -3212,3 +3212,5 @@ import GppVerify.NumberTheory.ContragredientParameters
 import GppVerify.StandardModel.JarlskogInvariant
 import GppVerify.NumberTheory.RankinSelbergFinite
 import GppVerify.StandardModel.KoideQuantified
+import GppVerify.NumberTheory.Lz78Dictionary
+import GppVerify.StandardModel.JohnsonNoise

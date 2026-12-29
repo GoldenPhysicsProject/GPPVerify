@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Jarlskog + contragredient landing
+      # Front: Johnson + LZ78
       MODULES: >-
-        GppVerify.StandardModel.JarlskogInvariant GppVerify.NumberTheory.ContragredientParameters
+        GppVerify.StandardModel.JohnsonNoise GppVerify.NumberTheory.Lz78Dictionary
 
     steps:
       - uses: actions/checkout@v4
