@@ -67,7 +67,7 @@ theorem q_bounds {a b c nlo nhi plo phi lo hi : ℝ}
         + Real.sqrt b * Real.sqrt c ≤ phi)
     (hlo : lo * (nlo + 2 * phi) < nlo)
     (hhi : nhi < hi * (nhi + 2 * plo))
-    (hpos : 0 < nlo + 2 * plo) :
+    (hnlo : 0 < nlo) (hlo0 : 0 ≤ lo) (hplo : 0 ≤ plo) :
     lo < Q a b c ∧ Q a b c < hi := by
   have hS2 : (Real.sqrt a + Real.sqrt b + Real.sqrt c) ^ 2
       = (a + b + c) + 2 * (Real.sqrt a * Real.sqrt b
@@ -77,7 +77,7 @@ theorem q_bounds {a b c nlo nhi plo phi lo hi : ℝ}
     have e3 : Real.sqrt c ^ 2 = c := Real.sq_sqrt hc
     linear_combination e1 + e2 + e3
   have hden : (0:ℝ) < (Real.sqrt a + Real.sqrt b + Real.sqrt c) ^ 2 := by
-    rw [hS2]; linarith [hn.1, hp.1, hpos]
+    rw [hS2]; linarith [hn.1, hp.1, hnlo, hplo]
   unfold Q
   rw [div_lt_iff₀ hden, lt_div_iff₀ hden, hS2]
   constructor <;> nlinarith [hn.1, hn.2, hp.1, hp.2, hlo, hhi]
@@ -89,7 +89,7 @@ theorem leptons_near_two_thirds {me mmu mtau : ℝ}
     (hmu : 10565 / 100 ≤ mmu ∧ mmu ≤ 10567 / 100)
     (htau : 177586 / 100 ≤ mtau ∧ mtau ≤ 177786 / 100) :
     6664 / 10000 < Q me mmu mtau ∧ Q me mmu mtau < 6669 / 10000 := by
-  have hse1 : 7142 / 10000 ≤ Real.sqrt me :=
+  have hse1 : 7141 / 10000 ≤ Real.sqrt me :=
     sqrt_lower (by norm_num) (by linarith [he.1])
   have hse2 : Real.sqrt me ≤ 7156 / 10000 :=
     sqrt_upper (by norm_num) (by linarith [he.2])
@@ -97,7 +97,7 @@ theorem leptons_near_two_thirds {me mmu mtau : ℝ}
     sqrt_lower (by norm_num) (by linarith [hmu.1])
   have hsm2 : Real.sqrt mmu ≤ 102796 / 10000 :=
     sqrt_upper (by norm_num) (by linarith [hmu.2])
-  have hst1 : 42141 / 1000 ≤ Real.sqrt mtau :=
+  have hst1 : 42140 / 1000 ≤ Real.sqrt mtau :=
     sqrt_lower (by norm_num) (by linarith [htau.1])
   have hst2 : Real.sqrt mtau ≤ 42165 / 1000 :=
     sqrt_upper (by norm_num) (by linarith [htau.2])
@@ -107,11 +107,14 @@ theorem leptons_near_two_thirds {me mmu mtau : ℝ}
   have hp4 := mul_le_mul hse2 hst2 (by positivity) (by norm_num)
   have hp5 := mul_le_mul hsm1 hst1 (by norm_num) (by positivity)
   have hp6 := mul_le_mul hsm2 hst2 (by positivity) (by norm_num)
-  exact q_bounds (by linarith [he.1]) (by linarith [hmu.1])
+  exact q_bounds (nlo := 188202 / 100) (nhi := 1884042 / 1000)
+    (plo := 470568 / 1000) (phi := 470969 / 1000)
+    (lo := 6664 / 10000) (hi := 6669 / 10000)
+    (by linarith [he.1]) (by linarith [hmu.1])
     (by linarith [htau.1])
     ⟨by linarith [he.1, hmu.1, htau.1], by linarith [he.2, hmu.2, htau.2]⟩
     ⟨by linarith [hp1, hp3, hp5], by linarith [hp2, hp4, hp6]⟩
-    (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 /-- Up-type control: `Q > 0.8`, masses in GeV, widened intervals. -/
 theorem up_type_control {mu mc mt : ℝ}
@@ -137,11 +140,14 @@ theorem up_type_control {mu mc mt : ℝ}
   have hp4 := mul_le_mul hsu2 hst2 (by positivity) (by norm_num)
   have hp5 := mul_le_mul hsc1 hst1 (by norm_num) (by positivity)
   have hp6 := mul_le_mul hsc2 hst2 (by positivity) (by norm_num)
-  exact (q_bounds (by linarith [hu.1]) (by linarith [hc.1])
+  exact (q_bounds (nlo := 1721017 / 10000) (nhi := 1754527 / 10000)
+    (plo := 14276 / 1000) (phi := 16722 / 1000)
+    (lo := 8 / 10) (hi := 1)
+    (by linarith [hu.1]) (by linarith [hc.1])
     (by linarith [ht.1])
     ⟨by linarith [hu.1, hc.1, ht.1], by linarith [hu.2, hc.2, ht.2]⟩
     ⟨by linarith [hp1, hp3, hp5], by linarith [hp2, hp4, hp6]⟩
-    (by norm_num) (by norm_num) (by norm_num)).1
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)).1
 
 /-- Down-type control: `Q ∈ (0.715, 0.745)` over PDG intervals,
 masses in GeV. -/
@@ -168,11 +174,14 @@ theorem down_type_control {md ms mb : ℝ}
   have hp4 := mul_le_mul hsd2 hsb2 (by positivity) (by norm_num)
   have hp5 := mul_le_mul hss1 hsb1 (by norm_num) (by positivity)
   have hp6 := mul_le_mul hss2 hsb2 (by positivity) (by norm_num)
-  exact q_bounds (by linarith [hd.1]) (by linarith [hs.1])
+  exact q_bounds (nlo := 41945 / 10000) (nhi := 43609 / 10000)
+    (plo := 762 / 1000) (phi := 807 / 1000)
+    (lo := 715 / 1000) (hi := 745 / 1000)
+    (by linarith [hd.1]) (by linarith [hs.1])
     (by linarith [hb.1])
     ⟨by linarith [hd.1, hs.1, hb.1], by linarith [hd.2, hs.2, hb.2]⟩
     ⟨by linarith [hp1, hp3, hp5], by linarith [hp2, hp4, hp6]⟩
-    (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 end GppKoideQuantified
 
