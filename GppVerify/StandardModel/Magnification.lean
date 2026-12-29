@@ -22,9 +22,9 @@ theorem equal (d : ℝ) (h : d ≠ 0) : mag d d = -1 := by
   unfold mag
   field_simp
 
-theorem double (d : ℝ) : mag (2 * d) d = -2 := by
+theorem double (d : ℝ) (h : d ≠ 0) : mag (2 * d) d = -2 := by
   unfold mag
-  ring
+  field_simp
 
 theorem extract (di dObj : ℝ) (h : dObj ≠ 0) : mag di dObj * dObj = -di := by
   unfold mag
