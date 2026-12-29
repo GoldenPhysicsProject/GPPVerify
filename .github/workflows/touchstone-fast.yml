@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Yukawa + adjoint landing
+      # Front: photon + beta
       MODULES: >-
-        GppVerify.StandardModel.YukawaMassRelation GppVerify.NumberTheory.AdjointLiftParameters
+        GppVerify.StandardModel.PhotonEnergy GppVerify.NumberTheory.CatalanBetaPartialFive
 
     steps:
       - uses: actions/checkout@v4
