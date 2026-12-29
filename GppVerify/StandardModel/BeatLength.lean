@@ -22,7 +22,6 @@ theorem equal (lam n : ℝ) (hlam : lam ≠ 0) (hn : n ≠ 0) :
     length lam n lam = lam / n := by
   unfold length
   field_simp
-  ring
 
 theorem double_dlam (lam n dlam : ℝ) :
     length lam n (2 * dlam) = length lam n dlam / 2 := by
