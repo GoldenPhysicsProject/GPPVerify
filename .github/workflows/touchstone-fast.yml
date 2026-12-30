@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr shifted estimate
+      # Front: e_corr increment bound
       MODULES: >-
-        GppVerify.RiemannHypothesis.ShiftedEstimate GppVerify.NumberTheory.AsaiParameters
+        GppVerify.RiemannHypothesis.IncrementBound GppVerify.NumberTheory.AsaiParameters
 
     steps:
       - uses: actions/checkout@v4
