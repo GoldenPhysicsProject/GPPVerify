@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Weinberg + Asai landing
+      # Front: e_corr Psi coefficients Bohr
       MODULES: >-
-        GppVerify.StandardModel.WeinbergNormalization GppVerify.NumberTheory.AsaiParameters
+        GppVerify.RiemannHypothesis.PsiCoefficients
 
     steps:
       - uses: actions/checkout@v4
