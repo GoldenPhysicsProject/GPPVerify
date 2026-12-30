@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr finite shell piece
+      # Front: e_corr density bound
       MODULES: >-
-        GppVerify.RiemannHypothesis.FiniteShellPiece GppVerify.NumberTheory.AsaiParameters
+        GppVerify.RiemannHypothesis.DensityBound GppVerify.NumberTheory.AsaiParameters
 
     steps:
       - uses: actions/checkout@v4
