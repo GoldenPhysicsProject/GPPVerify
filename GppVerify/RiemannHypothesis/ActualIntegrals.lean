@@ -25,7 +25,7 @@ noncomputable section
 
 namespace GppActualIntegrals
 
-open GppPairingDensity GppMeyerSpectralWeil
+open GppPairingDensity GppMeyerSpectralWeil GppArchimedeanId
 
 /-- Actual packet amplitude `L¹` bound. -/
 theorem actual_amplitude_le (f : ℝ → ℝ) (t : ℝ) :
