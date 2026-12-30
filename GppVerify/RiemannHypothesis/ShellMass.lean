@@ -28,13 +28,13 @@ open MeasureTheory intervalIntegral
 
 /-- Density vanishing on shell has zero shell mass. -/
 theorem shell_mass_zero_of_support_below
-    (d : ℝ → ℝ) {a b : ℝ}
+    (d : ℝ → ℝ) {a b : ℝ} (hab : a ≤ b)
     (hd : ∀ t ∈ Set.Icc a b, d t = 0) :
     (∫ t in a..b, d t) = (0 : ℝ) := by
   have h0 : (∫ t in a..b, d t) = ∫ _t in a..b, (0 : ℝ) := by
     apply intervalIntegral.integral_congr
     intro t ht
-    rw [Set.uIcc_of_le (le_trans ht.1 ht.2)] at ht
+    rw [Set.uIcc_of_le hab] at ht
     exact hd t ht
   rw [h0]
   simp
@@ -42,7 +42,7 @@ theorem shell_mass_zero_of_support_below
 /-- Indicator density below two has zero mass on shell two-three. -/
 theorem indicator_shell_mass_zero :
     (∫ t in (2 : ℝ)..3, (if t ≤ 1 then (1 : ℝ) else 0)) = (0 : ℝ) := by
-  apply shell_mass_zero_of_support_below
+  apply shell_mass_zero_of_support_below _ (by norm_num)
   intro t ht
   rw [if_neg (by linarith [ht.1])]
 
