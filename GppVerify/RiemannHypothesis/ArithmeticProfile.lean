@@ -13,7 +13,7 @@ Daniel's proposition (2026-12-29): Haar measure compactifies infinity,
 and `Ψ` built from prime data gives the Weil value as a Bohr-mean
 square norm. The weight tension: decay for tail summability, prime
 growth at primes, harmonic lower bound kills half-density. The
-arithmetic profile candidate, with `Ω q` the total prime factor count
+arithmetic profile candidate, with `Ω q` an abstract factor count, intended as total prime factor count
 and `0 < r < 1`:
 
 `profileWeights Ω r q = r ^ (Ω q) / √(q + 2)`.
@@ -24,9 +24,10 @@ damping factor `r` appears relative to the prime profile
 (`profileWeights_composite_le`). Whether some `r` and some arithmetic
 count `Ω` make the common-multiple tail bound contract for the prime
 targets is the named obligation; it is not asserted. The cheapest
-falsifier is the lag-`2` tail sum for this profile: if it diverges or
-exceeds the contraction threshold for every `r`, the sup-norm route
-needs a different norm. The shifted control fails prime-lag matching
+falsifier is prime-side: prime coefficient size is `log p / √p` while
+the profile at primes is `r / √p`, ratio `log p / r` unbounded, so
+this profile is too small at primes by a log factor unless the count
+or the base carries it. The lag-`2` tail sum is the second falsifier. The shifted control fails prime-lag matching
 earlier.
 -/
 
@@ -55,7 +56,7 @@ theorem profileWeights_composite_le {Ω : ℕ → ℕ} {r : ℝ} {q : ℕ}
     (hr0 : 0 < r) (hr1 : r < 1) (hq : 2 ≤ Ω q) :
     profileWeights Ω r q ≤ r ^ 2 / Real.sqrt (q + 2) := by
   unfold profileWeights
-  gcongr
+  apply div_le_div_of_nonneg_right _ (Real.sqrt_nonneg _)
   exact pow_le_pow_of_le_one hr0.le hr1.le hq
 
 end GppArithmeticProfile
