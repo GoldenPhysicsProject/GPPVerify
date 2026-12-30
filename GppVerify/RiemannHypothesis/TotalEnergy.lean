@@ -33,7 +33,7 @@ theorem finiteEnergy_mono (a : ℕ → ℝ) {N M : ℕ} (h : N ≤ M) :
     finiteEnergy a N ≤ finiteEnergy a M := by
   unfold finiteEnergy
   apply Finset.sum_le_sum_of_subset_of_nonneg
-  · exact Finset.range_subset.mpr h
+  · exact Finset.range_mono h
   · intro k _ _
     exact sq_nonneg _
 
