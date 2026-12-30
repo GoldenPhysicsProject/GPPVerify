@@ -37,14 +37,14 @@ theorem logProfile_prime_lower {Ω : ℕ → ℕ} {r : ℝ} {p : ℕ}
   rw [logProfile_tail_term_prime hp h2p]
   have hpR : (2 : ℝ) ≤ p := by exact_mod_cast hp2
   have hlog1 : (1 : ℝ) ≤ Real.log (p + 2) := by
-    rw [Real.one_le_log_iff_exp_le (by positivity)]
+    rw [Real.le_log_iff_exp_le (by positivity)]
     have hexp : Real.exp 1 ≤ 4 := by
       have h := Real.exp_one_lt_d9
       norm_num at h ⊢
       linarith
     linarith
   have hlog2 : (1 : ℝ) ≤ Real.log (2 * p + 2) := by
-    rw [Real.one_le_log_iff_exp_le (by positivity)]
+    rw [Real.le_log_iff_exp_le (by positivity)]
     have hexp : Real.exp 1 ≤ 4 := by
       have h := Real.exp_one_lt_d9
       norm_num at h ⊢
@@ -65,7 +65,7 @@ theorem logProfile_prime_lower {Ω : ℕ → ℕ} {r : ℝ} {p : ℕ}
           mul_le_mul hsqrt1 hsqrt2 (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
       _ = Real.sqrt 6 * p := by
           rw [← Real.sqrt_mul (by positivity : (0:ℝ) ≤ 2 * p)]
-          have h6 : (2 * p) * (3 * p) = 6 * p ^ 2 := by ring
+          have h6 : (2 * (p : ℝ)) * (3 * p) = 6 * (p : ℝ) ^ 2 := by ring
           rw [h6, Real.sqrt_mul (by norm_num : (0:ℝ) ≤ 6),
             Real.sqrt_sq (by positivity : (0:ℝ) ≤ p)]
       _ ≤ 3 * p := by
@@ -79,7 +79,7 @@ theorem logProfile_prime_lower {Ω : ℕ → ℕ} {r : ℝ} {p : ℕ}
       mul_nonneg (by linarith : (0:ℝ) ≤ Real.log (p + 2) - 1) hr3]
   have hdenpos : 0 < Real.sqrt (p + 2) * Real.sqrt (2 * p + 2) := by
     positivity
-  rw [div_le_div_iff (by positivity : (0:ℝ) < p) hdenpos]
+  rw [div_le_div_iff₀ (by positivity : (0:ℝ) < p) hdenpos]
   nlinarith [hnum, hden, hr, hpR, pow_pos hr 3]
 
 /-- Log profile tail diverges when factor counts hold at primes. -/
