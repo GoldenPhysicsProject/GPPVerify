@@ -19,26 +19,26 @@ open intervalIntegral Real
 
 namespace GppHaarShell
 
-variable {p : ℝ} (hp : 1 < p)
+variable {p : ℝ}
 
 /-- Outer shell volume. -/
-theorem outer_shell : ∫ x in (1:ℝ)..p, x⁻¹ = log p := by
+theorem outer_shell (hp : 1 < p) : ∫ x in (1:ℝ)..p, x⁻¹ = log p := by
   rw [integral_inv_of_pos one_pos (by linarith)]
   simp
 
 /-- Inner shell volume. -/
-theorem inner_shell : ∫ x in (1/p)..(1:ℝ), x⁻¹ = log p := by
+theorem inner_shell (hp : 1 < p) : ∫ x in (1/p)..(1:ℝ), x⁻¹ = log p := by
   have hp0 : (0:ℝ) < p := by linarith
   rw [integral_inv_of_pos (by positivity) one_pos]
-  rw [one_div, inv_inv]
+  simp [one_div]
 
 /-- The two shells have equal Haar volume. -/
-theorem shells_equal :
+theorem shells_equal (hp : 1 < p) :
     (∫ x in (1/p)..(1:ℝ), x⁻¹) = ∫ x in (1:ℝ)..p, x⁻¹ := by
   rw [inner_shell hp, outer_shell hp]
 
 /-- Falsifier: with `dx` the shell volumes differ for `p > 1`. -/
-theorem dx_shells_unequal :
+theorem dx_shells_unequal (hp : 1 < p) :
     (∫ x in (1/p)..(1:ℝ), (1:ℝ)) ≠ ∫ x in (1:ℝ)..p, (1:ℝ) := by
   simp only [integral_const, smul_eq_mul, mul_one]
   have hp0 : (0:ℝ) < p := by linarith
