@@ -67,7 +67,7 @@ theorem resolvent_of_posDef (K V : Submodule ℝ E)
   have hinj := gramMap_injective K hpd
   have hsurj : Function.Surjective (gramMap B K) :=
     (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
-      (by rw [dual_finrank_eq])).mp hinj
+      (by rw [Subspace.dual_finrank_eq])).mp hinj
   obtain ⟨k, hk⟩ := hsurj
     { toFun := fun m => -B v m
       map_add' := fun m n => by simp [neg_add]
