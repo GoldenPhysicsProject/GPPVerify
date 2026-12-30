@@ -39,13 +39,12 @@ theorem shells_equal (hp : 1 < p) :
 
 /-- Falsifier: with `dx` the shell volumes differ for `p > 1`. -/
 theorem dx_shells_unequal (hp : 1 < p) :
-    (∫ x in (1/p)..(1:ℝ), (1:ℝ)) ≠ ∫ x in (1:ℝ)..p, (1:ℝ) := by
+    (∫ _x in (1/p)..(1:ℝ), (1:ℝ)) ≠ ∫ _x in (1:ℝ)..p, (1:ℝ) := by
   simp only [integral_const, smul_eq_mul, mul_one]
   have hp0 : (0:ℝ) < p := by linarith
   intro h
   have hgap : (p - 1) - ((1:ℝ) - 1/p) = (p - 1) ^ 2 / p := by
     field_simp
-    ring
   have h1 : (1:ℝ) - 1/p < p - 1 := by
     have hpos : (0:ℝ) < (p - 1) ^ 2 / p := by positivity
     linarith [hgap, hpos]
