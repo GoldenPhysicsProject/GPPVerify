@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr actual packets
+      # Front: e_corr uniformity falsifier
       MODULES: >-
-        GppVerify.RiemannHypothesis.ActualPackets GppVerify.NumberTheory.AsaiParameters
+        GppVerify.RiemannHypothesis.UniformityFalsifier GppVerify.NumberTheory.AsaiParameters
 
     steps:
       - uses: actions/checkout@v4
