@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr contraction norm
+      # Front: e_corr weights existence
       MODULES: >-
-        GppVerify.RiemannHypothesis.ContractionNorm
+        GppVerify.RiemannHypothesis.WeightsExistence
 
     steps:
       - uses: actions/checkout@v4
