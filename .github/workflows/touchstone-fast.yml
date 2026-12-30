@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr bounded below estimate
+      # Front: e_corr Weil cross estimate
       MODULES: >-
-        GppVerify.RiemannHypothesis.BoundedBelowEstimate
+        GppVerify.RiemannHypothesis.WeilCrossEstimate
 
     steps:
       - uses: actions/checkout@v4

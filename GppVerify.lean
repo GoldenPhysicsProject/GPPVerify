@@ -3223,3 +3223,5 @@ import GppVerify.RiemannHypothesis.SchurEscape
 import GppVerify.RiemannHypothesis.CosetInfimum
 import GppVerify.RiemannHypothesis.SignEquivalence
 import GppVerify.RiemannHypothesis.BoundedBelowEstimate
+import GppVerify.RiemannHypothesis.WeilCrossEstimate
+import GppVerify.RiemannHypothesis.WeilSchurInstantiation
