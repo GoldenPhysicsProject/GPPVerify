@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr uniform energy
+      # Front: e_corr total energy
       MODULES: >-
-        GppVerify.RiemannHypothesis.UniformEnergy
+        GppVerify.RiemannHypothesis.TotalEnergy
 
     steps:
       - uses: actions/checkout@v4
