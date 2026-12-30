@@ -7,12 +7,12 @@ import GppVerify.RiemannHypothesis.SupNormImpossibility
 import Mathlib.Tactic
 
 /-!
-# Different norm: square-summable energy controls finite tails
+# Different norm: finite energy controls finite tails
 
 Daniel's proposition (2026-12-29): Haar measure compactifies infinity,
 and `Ψ` built from prime data gives the Weil value as a Bohr-mean
 square norm. The sup-norm route is impossible under the prime product
-lower bound. The square-summable route replaces pointwise weight
+lower bound. The finite-energy route replaces, heuristic reading for any square-summable limit, pointwise weight
 control by energy: for finite tails, Cauchy--Schwarz bounds the
 squared finite common-multiple sum by the product of the two
 finite energies (`finite_tail_sq_le`), with no pointwise lower bound needed.
