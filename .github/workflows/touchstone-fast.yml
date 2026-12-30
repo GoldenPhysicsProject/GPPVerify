@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr concrete escape
+      # Front: e_corr coset infimum
       MODULES: >-
-        GppVerify.RiemannHypothesis.ConcreteSchurEscape
+        GppVerify.RiemannHypothesis.CosetInfimum
 
     steps:
       - uses: actions/checkout@v4
