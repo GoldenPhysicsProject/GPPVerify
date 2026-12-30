@@ -72,7 +72,7 @@ theorem schur_value_independent {B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ}
     have h3 : B a (a - b) = B b (a - b) + B (a - b) (a - b) := by
       have : a = b + (a - b) := by abel
       conv_lhs => rw [this]
-      simp [map_add, LinearMap.add_apply]
+      rw [map_add, LinearMap.add_apply]
     rw [h1, h2] at h3
     unfold Q
     linarith
@@ -94,8 +94,11 @@ theorem polarization {B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ} (hB : ∀ x y, B x y 
   have h1 := Q_add B hB a b
   have h2 : Q B (a - b) = Q B a - 2 * B a b + Q B b := by
     have : a - b = a + (-b) := by abel
-    rw [this, Q_add B hB]
-    simp [Q, map_neg, LinearMap.neg_apply, hB]
+    have hneg : Q B (-b) = Q B b := by
+      unfold Q
+      simp [map_neg, LinearMap.neg_apply]
+    have hcross : B a (-b) = -B a b := by simp [map_neg]
+    rw [this, Q_add B hB, hcross, hneg]
     ring
   linarith
 
@@ -115,16 +118,24 @@ theorem two_by_two_psd_iff (s11 s12 s22 : ℝ) :
       simp only [zero_mul] at hcon
       have hs12 : s12 ≠ 0 := by
         intro hs; rw [hs] at hcon; simpa using hcon
-      have := h (-(s22 + 1) / (2 * s12)) 1
-      field_simp at this
-      nlinarith [this]
+      have hval := h (-(s22 + 1) * s12) (s12 ^ 2)
+      simp only [zero_mul, zero_add] at hval
+      have heq : 2 * s12 * (-(s22 + 1) * s12) * s12 ^ 2 + s22 * (s12 ^ 2) ^ 2
+          = -(s12 ^ 4) * (s22 + 2) := by ring
+      rw [heq] at hval
+      have hpos2 : 0 < s12 ^ 4 * (s22 + 2) := by
+        apply mul_pos _ (by linarith)
+        have : s12 ^ 4 = (s12 ^ 2) ^ 2 := by ring
+        rw [this]
+        exact pow_pos (sq_pos_of_ne_zero hs12) 2
+      linarith
     · have := h (-s12) s11
       nlinarith [this, hpos]
   · rintro ⟨h11, h22, hdet⟩ x y
     rcases eq_or_lt_of_le h11 with rfl | hpos
     · have hs12 : s12 = 0 := by
         have : s12 ^ 2 ≤ 0 := by simpa using hdet
-        exact pow_eq_zero_iff (two_ne_zero).mp (le_antisymm this (sq_nonneg s12))
+        exact pow_eq_zero (le_antisymm this (sq_nonneg s12))
       rw [hs12]
       simp [mul_nonneg h22 (sq_nonneg y)]
     · have key : s11 * (s11 * x ^ 2 + 2 * s12 * x * y + s22 * y ^ 2)
@@ -133,7 +144,7 @@ theorem two_by_two_psd_iff (s11 s12 s22 : ℝ) :
         rw [key]
         exact add_nonneg (sq_nonneg _)
           (mul_nonneg (by linarith) (sq_nonneg y))
-      exact nonneg_of_mul_nonneg_left hnonneg hpos
+      exact nonneg_of_mul_nonneg_left (by rwa [mul_comm] at hnonneg) hpos
 
 /-- **The decoupled control fails the sign check by determinant**:
 diagonal `1, 1` with off-diagonal `-3/2`. -/
