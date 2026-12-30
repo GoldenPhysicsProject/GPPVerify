@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr density bound
+      # Front: e_corr packet density
       MODULES: >-
-        GppVerify.RiemannHypothesis.DensityBound GppVerify.NumberTheory.AsaiParameters
+        GppVerify.RiemannHypothesis.PacketDensity GppVerify.NumberTheory.AsaiParameters
 
     steps:
       - uses: actions/checkout@v4
