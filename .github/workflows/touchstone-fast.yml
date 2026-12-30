@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr log lower bound
+      # Front: e_corr sup-norm impossibility
       MODULES: >-
-        GppVerify.RiemannHypothesis.LogLowerBound
+        GppVerify.RiemannHypothesis.SupNormImpossibility
 
     steps:
       - uses: actions/checkout@v4
