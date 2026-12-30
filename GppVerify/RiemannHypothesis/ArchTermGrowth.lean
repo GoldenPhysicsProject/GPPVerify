@@ -28,13 +28,13 @@ namespace GppArchTermGrowth
 
 /-- Logarithmic lower growth of archimedean diagonal. -/
 def ArchLogGrowth (arch : ℕ → ℝ) (c bound : ℝ) : Prop :=
-  ∀ N, c * Real.log (N : ℝ) - bound ≤ arch N
+  ∀ N : ℕ, c * Real.log (N : ℝ) - bound ≤ arch N
 
 /-- Matching log bounds bound prime-minus-diagonal difference. -/
 theorem prime_sub_arch_le_of_growth
     (arch prime : ℕ → ℝ) {c boundA boundP : ℝ}
     (harch : ArchLogGrowth arch c boundA)
-    (hprime : ∀ N, prime N ≤ c * Real.log (N : ℝ) + boundP) (N : ℕ) :
+    (hprime : ∀ N : ℕ, prime N ≤ c * Real.log (N : ℝ) + boundP) (N : ℕ) :
     prime N - arch N ≤ boundA + boundP := by
   have h1 := harch N
   have h2 := hprime N
