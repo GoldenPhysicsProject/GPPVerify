@@ -43,7 +43,7 @@ theorem not_summable_tail_of_harmonic_lower {w : ℕ → ℝ} {c : ℝ}
       hlower hsumm
   have hscaled : Summable (fun k : ℕ => (1 : ℝ) / (k + 2 : ℝ)) := by
     have h := hcomp.mul_left c⁻¹
-    simp only [← mul_div_assoc, inv_mul_cancel₀ hc.ne', one_div] at h
+    simp only [← mul_div_assoc, inv_mul_cancel₀ hc.ne'] at h
     exact h
   have hnat : Summable (fun n : ℕ => (1 : ℝ) / n) := by
     apply (summable_nat_add_iff 2).mp
