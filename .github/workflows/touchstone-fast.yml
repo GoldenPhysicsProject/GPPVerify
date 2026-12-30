@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr Weil cross estimate
+      # Front: e_corr Haar identification
       MODULES: >-
-        GppVerify.RiemannHypothesis.WeilCrossEstimate
+        GppVerify.RiemannHypothesis.HaarIdentification
 
     steps:
       - uses: actions/checkout@v4
