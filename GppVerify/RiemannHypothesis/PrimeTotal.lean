@@ -34,7 +34,7 @@ theorem no_total_bound_of_prime_lower (a : ℕ → ℝ) {c : ℝ}
     ¬ ∃ E : ℝ, ∀ M, finiteEnergy a M ≤ E := by
   rintro ⟨E, hE⟩
   have hsumm : Summable (fun k => (a (k + 2)) ^ 2) := by
-    refine summable_of_sum_range_le (fun k => sq_nonneg _) ?_
+    apply summable_of_sum_range_le (fun k => sq_nonneg _) (c := E)
     intro N
     exact hE N
   have hshift : Summable (fun n => if 2 ≤ n then (a n) ^ 2 else 0) := by
@@ -48,7 +48,7 @@ theorem no_total_bound_of_prime_lower (a : ℕ → ℝ) {c : ℝ}
       · simp only [hn, if_false]
         interval_cases n <;> simp
     rw [hfun]
-    exact (summable_nat_add_iff 2).mp hsumm
+    exact (summable_nat_add_iff (f := fun n => if 2 ≤ n then (a n) ^ 2 else 0) 2).mp hsumm
   have hprime : Summable
       (Set.indicator {p : ℕ | p.Prime} (fun p => c / p)) := by
     apply Summable.of_nonneg_of_le _ _ hshift
