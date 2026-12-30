@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr shell mass
+      # Front: e_corr actual packets
       MODULES: >-
-        GppVerify.RiemannHypothesis.ShellMass GppVerify.NumberTheory.AsaiParameters
+        GppVerify.RiemannHypothesis.ActualPackets GppVerify.NumberTheory.AsaiParameters
 
     steps:
       - uses: actions/checkout@v4
