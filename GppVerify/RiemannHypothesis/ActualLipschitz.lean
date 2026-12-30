@@ -36,7 +36,7 @@ theorem lipschitz_of_deriv_bound
     · obtain ⟨c, hc, hceq⟩ :=
         exists_deriv_eq_slope d hlt
           (fun t _ => (hdiff t).continuousAt.continuousWithinAt)
-          (fun t _ => hdiff t)
+          (fun t _ => (hdiff t).differentiableWithinAt)
       have hderivc := hderiv c
       have hxy : 0 < x - y := by linarith
       have hslope : d x - d y = deriv d c * (x - y) := by
@@ -49,7 +49,7 @@ theorem lipschitz_of_deriv_bound
     · obtain ⟨c, hc, hceq⟩ :=
         exists_deriv_eq_slope d hlt
           (fun t _ => (hdiff t).continuousAt.continuousWithinAt)
-          (fun t _ => hdiff t)
+          (fun t _ => (hdiff t).differentiableWithinAt)
       have hderivc := hderiv c
       have hyx : 0 < y - x := by linarith
       have hslope : d y - d x = deriv d c * (y - x) := by
