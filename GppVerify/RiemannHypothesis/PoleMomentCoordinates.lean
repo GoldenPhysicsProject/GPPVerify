@@ -222,7 +222,8 @@ theorem moment_surjective (y1 y0 : ℝ) :
   · rw [moment0_add hbα hbβ, moment0_smul, moment0_smul, moment0_bumpShift,
       hαdef, hβdef, ← hCdef]
     field_simp [hA, hC, hdet]
-    ring
+    have hinv := mul_inv_cancel₀ hdet
+    linear_combination (A * y0 - y1 * C) * hinv
 
 /-- **Vacuum basis in pole coordinates.** -/
 theorem exists_vacuum_basis :
