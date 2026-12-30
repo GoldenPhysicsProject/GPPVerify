@@ -73,7 +73,7 @@ theorem moment0_shift (t : ℝ) (f : ℝ → ℝ) :
 /-- The Weil value is translation invariant. -/
 theorem weilValue_shift (t : ℝ) (f : ℝ → ℝ) :
     weilForm (autocorr (shift t f)) = weilForm (autocorr f) := by
-  rw [← weilBilFun_self, ← weilBilFun_self (shift t f)]
+  rw [← weilBilFun_self (shift t f), ← weilBilFun_self f]
   exact weilBilFun_shift t f f
 
 /-- **Hyperbola bound from the infimum property**: translated packets
