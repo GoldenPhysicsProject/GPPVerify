@@ -11,10 +11,10 @@ import Mathlib.Tactic
 
 Daniel's order (2026-12-29): figure out `e_corr`. For a symmetric
 bilinear form `B`, a subspace `K` (the neutral class), and a coset
-representative `v`, boundedness below of the coset values
-`Q (v + k)`, `k ∈ K`, is equivalent to the cross term being controlled
-by the neutral form: `(B v k)² ≤ C * Q k` for some constant `C` and
-every `k ∈ K`. This is Cauchy–Schwarz continuity of `B (v, ·)` in the
+representative `v`, under neutral positivity (`Q k ≥ 0` on `K`),
+boundedness below of the coset values `Q (v + k)`, `k ∈ K`, is
+equivalent to the cross term being controlled by the neutral form:
+`(B v k)² ≤ C * Q k` for some constant `C` and every `k ∈ K`. This is Cauchy–Schwarz continuity of `B (v, ·)` in the
 `Q`-seminorm on `K`, stated without square roots.
 
 * `discriminant_of_quad_nonneg`: a quadratic `a t² + 2 b t + c`
@@ -62,16 +62,22 @@ theorem discriminant_of_quad_nonneg {a b c : ℝ}
         linarith
       have ht : 0 < t := by linarith
       have hquad := h t
-      have hbig : |c| + 2 * |b| + 1 < (-a) * t := by
-        have h1 : (-a) * t = (|c| + 2 * |b| + 1) + (-a) := by
-          rw [htdef]
-          field_simp
-          ring
-        linarith [h1, hneg]
-      have hbigt := mul_lt_mul_of_pos_right hbig ht
-      nlinarith [hquad, hbigt, ht, ht1, abs_le.mp (le_abs_self c),
-        abs_le.mp (le_abs_self b), sq_nonneg t, hneg,
-        mul_pos (sub_pos.mpr ht1) (abs_nonneg c)]
+      have hbig : (-a) * t = (|c| + 2 * |b| + 1) + (-a) := by
+        rw [htdef]
+        field_simp
+        ring
+      have hsq : a * t ^ 2 = -((|c| + 2 * |b| + 1) + (-a)) * t := by
+        have h1 : a * t ^ 2 = -((-a) * t) * t := by ring
+        rw [h1, hbig]
+      have hcross : 2 * b * t ≤ 2 * |b| * t := by
+        have h1 : b ≤ |b| := le_abs_self b
+        nlinarith [h1, ht]
+      have hcabs : |c| ≤ |c| * t := by
+        have h1 : (1 : ℝ) ≤ t := ht1.le
+        nlinarith [h1, abs_nonneg c]
+      have hcle : c ≤ |c| := le_abs_self c
+      nlinarith [hquad, hsq, hcross, hcabs, hcle, ht, ht1, hneg,
+        abs_nonneg b, abs_nonneg c]
     have hmin := h (-b / a)
     have hrewrite : a * (-b / a) ^ 2 + 2 * b * (-b / a) + c
         = c - b ^ 2 / a := by
