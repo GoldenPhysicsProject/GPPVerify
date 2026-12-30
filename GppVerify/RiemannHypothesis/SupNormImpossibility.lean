@@ -17,12 +17,14 @@ summability of `w (k+2) * w (2(k+2))`. Any nonnegative weights with a
 prime product lower bound `c / p ≤ w p * w (2p)`, `c > 0`, admit no
 tail weight bound at any bound constant
 (`no_tailWeightBound_of_prime_lower`), hence no weight system
-(`no_weightSystem_of_prime_lower`). The log profile is the instance:
-its tail diverges for every fixed damping. Exact scope: prime lower
-bound alone, without control at `2p`, does not give impossibility;
-damping composites is the only escape, and the profile shows the
-natural damping still fails. A different norm is required. The
-shifted control fails prime-lag matching earlier.
+(`no_weightSystem_of_prime_lower`). The log profile supplies the
+prime product lower bound under its stated factor-count hypotheses,
+heuristic reading with `Ω` as total prime factor count, and its tail
+diverges for every fixed damping at that scope. Exact scope: prime
+lower bound alone, without control at `2p`, does not give
+impossibility; damping composites is a possible escape in principle,
+and whether a different norm succeeds is heuristic scope, named
+obligation. The shifted control fails prime-lag matching earlier.
 -/
 
 noncomputable section
