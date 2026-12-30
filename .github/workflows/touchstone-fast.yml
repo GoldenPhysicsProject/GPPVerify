@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr derivative bound
+      # Front: e_corr moment bounds
       MODULES: >-
-        GppVerify.RiemannHypothesis.DerivativeBound GppVerify.NumberTheory.AsaiParameters
+        GppVerify.RiemannHypothesis.MomentBounds GppVerify.NumberTheory.AsaiParameters
 
     steps:
       - uses: actions/checkout@v4
