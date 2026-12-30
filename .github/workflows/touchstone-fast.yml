@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr weights candidate
+      # Front: e_corr decaying weights
       MODULES: >-
-        GppVerify.RiemannHypothesis.WeightsCandidate
+        GppVerify.RiemannHypothesis.DecayingWeights
 
     steps:
       - uses: actions/checkout@v4
