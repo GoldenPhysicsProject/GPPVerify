@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr arch cancellation
+      # Front: e_corr diagonal growth
       MODULES: >-
-        GppVerify.RiemannHypothesis.ArchCancellation GppVerify.NumberTheory.AsaiParameters
+        GppVerify.RiemannHypothesis.DiagonalGrowth GppVerify.NumberTheory.AsaiParameters
 
     steps:
       - uses: actions/checkout@v4
