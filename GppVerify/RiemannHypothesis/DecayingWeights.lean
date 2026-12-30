@@ -7,7 +7,7 @@ import GppVerify.RiemannHypothesis.WeightsCandidate
 import Mathlib.Tactic
 
 /-!
-# Decaying weights: half-density lower bound kills the tail
+# Decaying weights: harmonic lower bound kills the tail
 
 Daniel's proposition (2026-12-29): Haar measure compactifies infinity,
 and `Ψ` built from prime data gives the Weil value as a Bohr-mean
@@ -46,9 +46,13 @@ theorem not_summable_tail_of_harmonic_lower {w : ℕ → ℝ} {c : ℝ}
     simp only [← mul_div_assoc, inv_mul_cancel₀ hc.ne', one_div] at h
     exact h
   have hnat : Summable (fun n : ℕ => (1 : ℝ) / n) := by
-    have h := (summable_nat_add_iff 2).mp ?_
-    · exact h
-    · simpa using hscaled
+    apply (summable_nat_add_iff 2).mp
+    have hcast : (fun k : ℕ => (1 : ℝ) / ((k + 2 : ℕ) : ℝ))
+        = fun k : ℕ => (1 : ℝ) / (k + 2 : ℝ) := by
+      funext k
+      norm_cast
+    rw [hcast]
+    exact hscaled
   exact Real.not_summable_one_div_natCast hnat
 
 end GppDecayingWeights
