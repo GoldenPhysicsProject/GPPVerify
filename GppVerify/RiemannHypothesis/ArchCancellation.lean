@@ -9,8 +9,9 @@ import Mathlib.Tactic
 /-!
 # Archimedean cancellation exact form
 
-Prime energy alone admits no total bound, so positivity must come
-from cancellation against the archimedean diagonal.  The exact
+Prime energy alone admits no total bound, so a sign conclusion
+would need cancellation against the archimedean diagonal,
+heuristic reading.  The exact
 finite form: archimedean diagonal minus prime energy is
 nonnegative exactly when prime energy is at most the diagonal
 (`arch_sub_prime_nonneg_iff`), and the two pieces reassemble to
@@ -30,7 +31,7 @@ namespace GppArchCancellation
 
 /-- Diagonal minus prime nonnegative iff prime at most diagonal. -/
 theorem arch_sub_prime_nonneg_iff (arch prime : ℝ) :
-    0 ≤ arch - prime ↔ prime ≤ arch := by
+    prime - arch ≤ 0 ↔ prime ≤ arch := by
   constructor <;> intro h <;> linarith
 
 /-- Cancellation pieces reassemble to diagonal. -/
