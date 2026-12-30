@@ -7,7 +7,7 @@ import GppVerify.RiemannHypothesis.ContractionNorm
 import Mathlib.Tactic
 
 /-!
-# Weights existence: the exact tension, power weights falsified
+# Weights existence: the exact tension, bounded weights falsified
 
 Daniel's proposition (2026-12-29): Haar measure compactifies infinity,
 and `Ψ` built from prime data gives the Weil value as a Bohr-mean
@@ -51,7 +51,7 @@ def TailWeightBound (w : ℕ → ℝ) (bound : ℝ) : Prop :=
 
 /-- **Weight system**: prime growth plus contracting tail bound. -/
 def WeightSystem (w : ℕ → ℝ) (M bound : ℝ) (primeSize : ℕ → ℝ) : Prop :=
-  (∀ q : ℕ, 0 < w q) ∧ PrimeWeightLower w M primeSize ∧
+  (∀ q : ℕ, 0 < w q) ∧ 0 < M ∧ PrimeWeightLower w M primeSize ∧
   TailWeightBound w bound ∧ 2 * M * bound < 1
 
 /-- Bounded weights fail prime growth when prime size is unbounded
@@ -71,7 +71,7 @@ theorem no_bounded_weights {w primeSize : ℕ → ℝ} {M C : ℝ}
 theorem contraction_constant_lt_one {w primeSize : ℕ → ℝ} {M bound : ℝ}
     (h : WeightSystem w M bound primeSize) :
     2 * M * bound < 1 :=
-  h.2.2.2
+  h.2.2.2.2
 
 end GppWeightsExistence
 
