@@ -51,6 +51,7 @@ theorem spectralTransform_one (f : ℝ → ℝ) :
   unfold spectralTransform moment1
   rw [← integral_complex_ofReal]
   refine integral_congr_ae (Filter.Eventually.of_forall fun u => ?_)
+  dsimp only
   rw [show ((1 : ℂ) - 1 / 2) * (u : ℂ) = ((u / 2 : ℝ) : ℂ) by push_cast; ring,
     Complex.exp_ofReal]
   push_cast
@@ -61,6 +62,7 @@ theorem spectralTransform_zero (f : ℝ → ℝ) :
   unfold spectralTransform moment0
   rw [← integral_complex_ofReal]
   refine integral_congr_ae (Filter.Eventually.of_forall fun u => ?_)
+  dsimp only
   rw [show ((0 : ℂ) - 1 / 2) * (u : ℂ) = ((-u / 2 : ℝ) : ℂ) by push_cast; ring,
     Complex.exp_ofReal]
   push_cast
@@ -86,8 +88,8 @@ theorem poleTerm_autocorr_real {f : ℝ → ℝ} (hf : IsTestFunction f) :
 /-- **The Weil value split in pole coordinates.** -/
 theorem weilForm_autocorr_eq {f : ℝ → ℝ} (hf : IsTestFunction f) :
     weilForm (autocorr f)
-      = 2 * moment1 f * moment0 f + archimedeanTerm (autocorr f)
-        - primeSide (autocorr f) := by
+      = 2 * moment1 f * moment0 f + GppArchimedeanFloor.archimedeanTerm (autocorr f)
+        - GppWeilLadder.primeSide (autocorr f) := by
   unfold weilForm
   rw [poleTerm_autocorr_real hf]
 
@@ -165,7 +167,7 @@ theorem moment1_bumpShift :
   unfold moment1 bumpShift
   have h1 : (∫ u : ℝ, (bump : ℝ → ℝ) (u - 1) * Real.exp (u / 2))
       = ∫ v : ℝ, (bump : ℝ → ℝ) v * Real.exp ((v + 1) / 2) := by
-    have h := integral_sub_right_eq_self
+    have h := integral_sub_right_eq_self (μ := MeasureTheory.volume)
       (fun v : ℝ => (bump : ℝ → ℝ) v * Real.exp ((v + 1) / 2)) 1
     rw [← h]
     refine integral_congr_ae (Filter.Eventually.of_forall fun u => ?_)
@@ -173,6 +175,7 @@ theorem moment1_bumpShift :
     ring_nf
   rw [h1, ← integral_const_mul]
   refine integral_congr_ae (Filter.Eventually.of_forall fun v => ?_)
+  dsimp only
   rw [show (v + 1) / 2 = 1 / 2 + v / 2 by ring, Real.exp_add]
   ring
 
@@ -181,7 +184,7 @@ theorem moment0_bumpShift :
   unfold moment0 bumpShift
   have h1 : (∫ u : ℝ, (bump : ℝ → ℝ) (u - 1) * Real.exp (-u / 2))
       = ∫ v : ℝ, (bump : ℝ → ℝ) v * Real.exp (-(v + 1) / 2) := by
-    have h := integral_sub_right_eq_self
+    have h := integral_sub_right_eq_self (μ := MeasureTheory.volume)
       (fun v : ℝ => (bump : ℝ → ℝ) v * Real.exp (-(v + 1) / 2)) 1
     rw [← h]
     refine integral_congr_ae (Filter.Eventually.of_forall fun u => ?_)
@@ -189,6 +192,7 @@ theorem moment0_bumpShift :
     ring_nf
   rw [h1, ← integral_const_mul]
   refine integral_congr_ae (Filter.Eventually.of_forall fun v => ?_)
+  dsimp only
   rw [show -(v + 1) / 2 = -1 / 2 + -v / 2 by ring, Real.exp_add]
   ring
 
@@ -213,10 +217,12 @@ theorem moment_surjective (y1 y0 : ℝ) :
       bumpShift_isTestFunction.2.smul_left⟩
   refine ⟨α • (bump : ℝ → ℝ) + β • bumpShift,
     ⟨hbα.1.add hbβ.1, hbα.2.add hbβ.2⟩, ?_, ?_⟩
-  · rw [moment1_add hbα hbβ, moment1_smul, moment1_smul, moment1_bumpShift]
+  · rw [moment1_add hbα hbβ, moment1_smul, moment1_smul, moment1_bumpShift,
+      hαdef, hβdef]
     field_simp
     ring
-  · rw [moment0_add hbα hbβ, moment0_smul, moment0_smul, moment0_bumpShift]
+  · rw [moment0_add hbα hbβ, moment0_smul, moment0_smul, moment0_bumpShift,
+      hαdef, hβdef]
     field_simp
     ring
 
