@@ -22,7 +22,7 @@ noncomputable def energy (S : Finset ℝ) : ℝ :=
   ∑ p ∈ S, GppPrimeCoeff.coeff p ^ 2
 
 theorem energy_nonneg (S : Finset ℝ) : 0 ≤ energy S :=
-  sum_nonneg fun p _ => sq_nonneg _
+  sum_nonneg fun _p _ => sq_nonneg _
 
 theorem energy_empty : energy ∅ = 0 := by simp [energy]
 
