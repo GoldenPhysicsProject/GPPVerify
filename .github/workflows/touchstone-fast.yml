@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr pole moment coordinates
+      # Front: e_corr concrete escape
       MODULES: >-
-        GppVerify.RiemannHypothesis.PoleMomentCoordinates
+        GppVerify.RiemannHypothesis.ConcreteSchurEscape
 
     steps:
       - uses: actions/checkout@v4
