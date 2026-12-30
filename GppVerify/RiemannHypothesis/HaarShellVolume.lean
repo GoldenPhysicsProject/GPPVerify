@@ -44,10 +44,10 @@ theorem dx_shells_unequal (hp : 1 < p) :
   have hp0 : (0:ℝ) < p := by linarith
   intro h
   have h1 : (1:ℝ) - 1/p < p - 1 := by
-    have h2 : (0:ℝ) < 1/p := by positivity
-    have h3 : (1:ℝ)/p < 1 := by
-      rw [div_lt_one hp0]; exact hp
-    nlinarith [h2, h3, hp, mul_pos (sub_pos.mpr hp) (sub_pos.mpr hp)]
+    have hmul : ((1:ℝ) - 1/p) * p < (p - 1) * p := by
+      field_simp
+      nlinarith [sq_pos_of_pos (sub_pos.mpr hp)]
+    exact lt_of_mul_lt_mul_right hmul hp0.le
   exact ne_of_lt h1 h
 
 end GppHaarShell
