@@ -13,11 +13,13 @@ Daniel's proposition (2026-12-29): Haar measure compactifies infinity,
 and `Ψ` built from prime data gives the Weil value as a Bohr-mean
 square norm. In finite energy, the tail difference splits exactly
 into two bilinear pieces (`finite_tail_diff`), each controlled by
-Cauchy--Schwarz, giving a squared difference bound, heuristic Lipschitz reading, with constant twice
-the sum of the two lag energies (`finite_tail_diff_sq_le`). Finite
-scope only. Contraction for prime targets requires the lag energies
-of the solution to be small uniformly in the lag, heuristic reading;
-whether prime targets admit that is the named obligation. The shifted
+Cauchy--Schwarz, giving a squared difference bound
+(`finite_tail_diff_sq_le`): twice the sum of two products, difference
+energy times lag energy and base energy times difference lag energy,
+heuristic Lipschitz reading. Finite scope only. A contraction
+conclusion for prime targets would follow if those energy products
+were small uniformly in the lag, heuristic reading; whether prime
+targets admit that is the named obligation. The shifted
 control fails prime-lag matching earlier.
 -/
 
