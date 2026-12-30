@@ -33,29 +33,33 @@ theorem finiteLagEnergy_le (a : ℕ → ℝ) {q : ℕ} (hq : 1 ≤ q) (N : ℕ) 
     finiteLagEnergy a q N ≤ finiteEnergy a (q * (N + 2)) := by
   unfold finiteLagEnergy finiteEnergy
   refine Finset.sum_le_sum_of_injOn (fun k => q * (k + 2) - 2) ?he ?ht ?h ?hg
-  case he => intro k _
-    have h1 : q * (k + 2) - 2 + 2 = q * (k + 2) := by
-      have h2 : 2 ≤ q * (k + 2) := by
+  case he =>
+    intro k _
+      have h1 : q * (k + 2) - 2 + 2 = q * (k + 2) := by
+        have h2 : 2 ≤ q * (k + 2) := by
+          calc 2 = 1 * 2 := by norm_num
+            _ ≤ q * (k + 2) := Nat.mul_le_mul hq (by omega)
+        omega
+      rw [h1]
+  case ht =>
+    intro k hk
+      simp only [Finset.mem_range] at hk ⊢
+      have h2 : q * (k + 2) ≤ q * (N + 2) :=
+        Nat.mul_le_mul_left q (by omega)
+      omega
+  case h =>
+    intro k _ _
+      exact sq_nonneg _
+  case hg =>
+    intro k _ l _ hkl
+      have hk2 : 2 ≤ q * (k + 2) := by
         calc 2 = 1 * 2 := by norm_num
           _ ≤ q * (k + 2) := Nat.mul_le_mul hq (by omega)
-      omega
-    rw [h1]
-  case ht => intro k hk
-    simp only [Finset.mem_range] at hk ⊢
-    have h2 : q * (k + 2) ≤ q * (N + 2) :=
-      Nat.mul_le_mul_left q (by omega)
-    omega
-  case h => intro k _ _
-    exact sq_nonneg _
-  case hg => intro k _ l _ hkl
-    have hk2 : 2 ≤ q * (k + 2) := by
-      calc 2 = 1 * 2 := by norm_num
-        _ ≤ q * (k + 2) := Nat.mul_le_mul hq (by omega)
-    have hl2 : 2 ≤ q * (l + 2) := by
-      calc 2 = 1 * 2 := by norm_num
-        _ ≤ q * (l + 2) := Nat.mul_le_mul hq (by omega)
-    have h1 : q * (k + 2) = q * (l + 2) := by omega
-    have h2 := Nat.mul_left_cancel (by omega : 0 < q) h1
+      have hl2 : 2 ≤ q * (l + 2) := by
+        calc 2 = 1 * 2 := by norm_num
+          _ ≤ q * (l + 2) := Nat.mul_le_mul hq (by omega)
+      have h1 : q * (k + 2) = q * (l + 2) := by omega
+      have h2 := Nat.mul_left_cancel (by omega : 0 < q) h1
     omega
 
 end GppUniformEnergy
