@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr actual Lipschitz
+      # Front: e_corr derivative bound
       MODULES: >-
-        GppVerify.RiemannHypothesis.ActualLipschitz GppVerify.NumberTheory.AsaiParameters
+        GppVerify.RiemannHypothesis.DerivativeBound GppVerify.NumberTheory.AsaiParameters
 
     steps:
       - uses: actions/checkout@v4
