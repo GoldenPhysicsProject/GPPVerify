@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Weinberg + Asai landing
+      # Front: GCRA + WHL
       MODULES: >-
-        GppVerify.StandardModel.WeinbergNormalization GppVerify.NumberTheory.AsaiParameters
+        GppVerify.StandardModel.GcraInterval GppVerify.NumberTheory.WhlHeader
 
     steps:
       - uses: actions/checkout@v4
