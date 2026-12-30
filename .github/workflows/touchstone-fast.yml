@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr prime lower bound
+      # Front: e_corr prime size input
       MODULES: >-
-        GppVerify.RiemannHypothesis.PrimeLowerBound
+        GppVerify.RiemannHypothesis.PrimeSizeInput
 
     steps:
       - uses: actions/checkout@v4
