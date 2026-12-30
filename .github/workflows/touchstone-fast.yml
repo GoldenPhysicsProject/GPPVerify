@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Jarlskog + contragredient landing
+      # Front: Weinberg + Asai landing
       MODULES: >-
-        GppVerify.StandardModel.JarlskogInvariant GppVerify.NumberTheory.ContragredientParameters
+        GppVerify.StandardModel.WeinbergNormalization GppVerify.NumberTheory.AsaiParameters
 
     steps:
       - uses: actions/checkout@v4
