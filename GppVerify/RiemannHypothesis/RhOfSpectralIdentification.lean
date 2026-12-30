@@ -10,8 +10,8 @@ Two identifications must not share one name.
   shadow `Δ ↦ 1 - Δ` is Riemann's mirror `s ↦ 1 - s`, the principal series `Re Δ = 1/2` is the
   critical line, and the prime-spreading and dilation actions intertwine (`Φ C_p = U_p Φ` for
   every prime). This is known and is not a hypothesis of anything in this file.
-* **The spectral identification (the hypothesis here, RH-strength, OPEN as a construction from
-  the primes).** A shadow theory `C` with reflection positivity whose character transform and
+* **The spectral identification (the hypothesis here; its construction from the primes is OPEN).**
+  A shadow theory `C` with reflection positivity whose character transform and
   pairing agree with the arithmetic model's: an isomorphism of shadow theories
   `ShadowIso shadowZeta C`. By `GppShadowTheory.modelIdentification_iff_arp` the existence of such
   a pair is equivalent to `ArithmeticReflectionPositivity`, hence to RH; it carries no content
@@ -41,8 +41,10 @@ namespace GppShadowTheory
 
 /-- **The spectral identification implies RH.** Let `C` be a shadow theory that is reflection
 positive, and let `φ : ShadowIso shadowZeta C` be an isomorphism of shadow theories from the
-arithmetic model to `C`. Then Mathlib's `RiemannHypothesis` holds. The hypothesis is
-RH-strength (`modelIdentification_iff_arp`); it is not the intertwining identification `s = Δ`. -/
+arithmetic model to `C`. Then Mathlib's `RiemannHypothesis` holds. The existence of such a pair is
+equivalent to `ArithmeticReflectionPositivity` (`modelIdentification_iff_arp`), and building `C`
+from the primes without the zeros as input is the open construction; the hypothesis is not the
+intertwining identification `s = Δ`. -/
 theorem riemannHypothesis_of_spectral_identification (C : ShadowTheory)
     (hC : C.ReflectionPositive) (φ : ShadowIso shadowZeta C) : RiemannHypothesis :=
   GppBTSigmaSpectralTransform.riemannHypothesis_of_strip (rh_of_identification C hC φ)
