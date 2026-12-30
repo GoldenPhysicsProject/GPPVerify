@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr energy contraction
+      # Front: e_corr uniform energy
       MODULES: >-
-        GppVerify.RiemannHypothesis.EnergyContraction
+        GppVerify.RiemannHypothesis.UniformEnergy
 
     steps:
       - uses: actions/checkout@v4
