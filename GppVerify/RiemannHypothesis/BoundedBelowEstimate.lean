@@ -22,11 +22,12 @@ every `k ∈ K`. This is Cauchy–Schwarz continuity of `B (v, ·)` in the
 * `cross_bound_of_bddBelow`: boundedness below gives the estimate,
   with `C = Q v - m` for any lower bound `m`. Isotropic `k` then force
   `B v k = 0` — Flint's radical obstruction is the `Q k = 0` case.
-* `bddBelow_of_cross_bound`: the estimate gives boundedness below,
-  `Q (v + k) ≥ Q v - C` when `C ≥ 0` is the estimate constant in the
-  form `(B v k)² ≤ C * Q k` with the sharper constant tracked in the
-  proof.
-* `bddBelow_iff_cross_bound`: the equivalence.
+* `bddBelow_of_cross_bound`: neutral positivity plus the estimate
+  gives boundedness below, `Q (v + k) ≥ Q v - C`. Neutral positivity
+  is essential: at `C = 0` with `Q k < 0` and `B v k = 0` the estimate
+  holds vacuously while the coset is unbounded below (counterexample
+  `diag (0, -1)`, caught in audit).
+* `bddBelow_iff_cross_bound`: the equivalence under neutral positivity.
 
 Neutral positivity plus radical orthogonality alone do not give the
 estimate in infinite dimensions; the estimate is the named joint. It
@@ -46,14 +47,13 @@ theorem discriminant_of_quad_nonneg {a b c : ℝ}
   · subst ha
     have h1 := h 1
     have h2 := h (-1)
-    simp at h1 h2
+    simp only [zero_mul, zero_add, one_pow, mul_one, neg_one_sq] at h1 h2
     have hb : b = 0 := by linarith
     rw [hb]
     simp
-    linarith [h 0]
   · have hpos : 0 < a := by
       by_contra hnot
-      have hneg : a < 0 := lt_of_le_of_ne (le_of_not_ge hnot) (Ne.symm ha)
+      have hneg : a < 0 := lt_of_le_of_ne (le_of_not_ge hnot) ha
       set t := (|c| + 2 * |b| + 1) / (-a) + 1 with htdef
       have ht : 0 < t := by
         rw [htdef]
@@ -62,11 +62,11 @@ theorem discriminant_of_quad_nonneg {a b c : ℝ}
         linarith
       have hquad := h t
       have hbig : |c| + 2 * |b| + 1 < (-a) * t := by
-        rw [htdef]
-        have h1 : (|c| + 2 * |b| + 1) / (-a) * (-a)
-            = |c| + 2 * |b| + 1 :=
-          div_mul_cancel₀ _ (by linarith : (-a) ≠ 0)
-        nlinarith [h1, hneg]
+        have h1 : (-a) * t = (|c| + 2 * |b| + 1) + (-a) := by
+          rw [htdef]
+          field_simp
+          ring
+        linarith [h1, hneg]
       nlinarith [hquad, hbig, ht, abs_le.mp (le_abs_self c),
         abs_le.mp (le_abs_self b), sq_nonneg t, hneg]
     have hmin := h (-b / a)
@@ -112,6 +112,7 @@ theorem cross_bound_of_bddBelow {B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ}
 /-- **The cross-term estimate gives boundedness below.** -/
 theorem bddBelow_of_cross_bound {B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ}
     (hsymm : ∀ x y, B x y = B y x) {K : Submodule ℝ E} {v : E}
+    (hKpos : ∀ k ∈ K, 0 ≤ GppInfSchur.Q B k)
     {C : ℝ} (hC : 0 ≤ C)
     (hcross : ∀ k ∈ K, (B v k) ^ 2 ≤ C * GppInfSchur.Q B k) :
     BddBelow {q | ∃ k ∈ K, q = GppInfSchur.Q B (v + k)} := by
@@ -123,16 +124,15 @@ theorem bddBelow_of_cross_bound {B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ}
     simpa using h
   rw [hexpand]
   have hbound := hcross k hk
-  have hQk : 0 ≤ GppInfSchur.Q B k := by
-    by_contra hnot
-    have hneg : GppInfSchur.Q B k < 0 := lt_of_not_ge hnot
-    nlinarith [hbound, sq_nonneg (B v k), hC, hneg]
+  have hQk : 0 ≤ GppInfSchur.Q B k := hKpos k hk
   have hamgm : 2 * |B v k| ≤ C + GppInfSchur.Q B k := by
     have hsq : (2 * |B v k|) ^ 2 ≤ (C + GppInfSchur.Q B k) ^ 2 := by
       nlinarith [hbound, sq_nonneg (C - GppInfSchur.Q B k),
         sq_abs (B v k)]
     have hnn : 0 ≤ C + GppInfSchur.Q B k := add_nonneg hC hQk
-    exact abs_le_of_sq_le_sq hsq hnn |>.2
+    by_contra hnot
+    have hgt : C + GppInfSchur.Q B k < 2 * |B v k| := lt_of_not_ge hnot
+    nlinarith [hsq, hgt, hnn, abs_nonneg (B v k)]
   have hge : -(C + GppInfSchur.Q B k) ≤ 2 * B v k := by
     have h1 := neg_abs_le (B v k)
     linarith [hamgm]
@@ -140,13 +140,14 @@ theorem bddBelow_of_cross_bound {B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ}
 
 /-- **Boundedness below iff the cross-term estimate.** -/
 theorem bddBelow_iff_cross_bound {B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ}
-    (hsymm : ∀ x y, B x y = B y x) {K : Submodule ℝ E} {v : E} :
+    (hsymm : ∀ x y, B x y = B y x) {K : Submodule ℝ E} {v : E}
+    (hKpos : ∀ k ∈ K, 0 ≤ GppInfSchur.Q B k) :
     BddBelow {q | ∃ k ∈ K, q = GppInfSchur.Q B (v + k)} ↔
       ∃ C : ℝ, 0 ≤ C ∧ ∀ k ∈ K, (B v k) ^ 2 ≤ C * GppInfSchur.Q B k := by
   constructor
   · exact cross_bound_of_bddBelow hsymm
   · rintro ⟨C, hC, hcross⟩
-    exact bddBelow_of_cross_bound hsymm hC hcross
+    exact bddBelow_of_cross_bound hsymm hKpos hC hcross
 
 end GppBoundedBelow
 
