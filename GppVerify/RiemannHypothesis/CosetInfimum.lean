@@ -25,8 +25,9 @@ what holds without assuming the sign:
 * `cosetInf_diag_nonpos`, `cosetInf_diag0_nonpos`: the diagonal coset
   infima are at most zero, by translation escape and scaling back:
   `cosetInf 1 0 ≤ e^{-t} Q g` for every `t`. With the sign condition
-  they are exactly zero (`cosetInf_diag_eq_zero`): attainment fails by
-  escape, and no positive vacuum value exists to compute.
+  they are exactly zero (`cosetInf_diag_eq_zero`). Whether a
+  representative attains the zero infimum is the radical question; it
+  is not settled here, and no positive vacuum value exists to compute.
 -/
 
 noncomputable section
@@ -63,12 +64,12 @@ theorem le_cosetInf {x y a : ℝ}
   exact ha g hg h1 h0
 
 /-- Representatives approximate the infimum. -/
-theorem exists_approx {x y ε : ℝ} (hbdd : BddBelow (cosetSet x y))
+theorem exists_approx {x y ε : ℝ} (_hbdd : BddBelow (cosetSet x y))
     (hε : 0 < ε) :
     ∃ g : ℝ → ℝ, IsTestFunction g ∧ moment1 g = x ∧ moment0 g = y
       ∧ weilForm (autocorr g) < cosetInf x y + ε := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hle : cosetInf x y + ε ≤ cosetInf x y :=
     le_cosetInf (fun g hg h1 h0 => hcon g hg h1 h0)
   linarith
@@ -83,7 +84,7 @@ theorem weilValue_smul (c : ℝ) (f : ℝ → ℝ) :
     refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
     simp only [Pi.smul_apply, smul_eq_mul]
     ring
-  rw [hauto, weil_smul, smul_eq_mul]
+  rw [hauto, weil_smul]
 
 theorem isTestFunction_smul (c : ℝ) {f : ℝ → ℝ} (hf : IsTestFunction f) :
     IsTestFunction (c • f) :=
@@ -107,7 +108,7 @@ theorem nonpos_of_exp_bound {a C : ℝ}
   · have h0 := h 0
     simp at h0
     linarith
-  · push_neg at hC
+  · have hC : 0 < C := lt_of_not_ge hC
     set t := C / a + 1 with htdef
     have ht := h t
     have hexp : C / a < Real.exp t := by
