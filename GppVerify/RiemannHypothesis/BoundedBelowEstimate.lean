@@ -47,19 +47,20 @@ theorem discriminant_of_quad_nonneg {a b c : ℝ}
   · subst ha
     have h1 := h 1
     have h2 := h (-1)
-    simp only [zero_mul, zero_add, one_pow, mul_one, neg_one_sq] at h1 h2
+    simp only [zero_add, one_pow, mul_one, neg_one_sq] at h1 h2
     have hb : b = 0 := by linarith
     rw [hb]
     simp
   · have hpos : 0 < a := by
       by_contra hnot
-      have hneg : a < 0 := lt_of_le_of_ne (le_of_not_ge hnot) ha
+      have hneg : a < 0 := lt_of_le_of_ne (le_of_not_gt hnot) ha
       set t := (|c| + 2 * |b| + 1) / (-a) + 1 with htdef
-      have ht : 0 < t := by
+      have ht1 : 1 < t := by
         rw [htdef]
-        have h1 : 0 ≤ (|c| + 2 * |b| + 1) / (-a) :=
-          div_nonneg (by positivity) (by linarith)
+        have h1 : 0 < (|c| + 2 * |b| + 1) / (-a) :=
+          div_pos (by positivity) (by linarith)
         linarith
+      have ht : 0 < t := by linarith
       have hquad := h t
       have hbig : |c| + 2 * |b| + 1 < (-a) * t := by
         have h1 : (-a) * t = (|c| + 2 * |b| + 1) + (-a) := by
@@ -67,8 +68,10 @@ theorem discriminant_of_quad_nonneg {a b c : ℝ}
           field_simp
           ring
         linarith [h1, hneg]
-      nlinarith [hquad, hbig, ht, abs_le.mp (le_abs_self c),
-        abs_le.mp (le_abs_self b), sq_nonneg t, hneg]
+      have hbigt := mul_lt_mul_of_pos_right hbig ht
+      nlinarith [hquad, hbigt, ht, ht1, abs_le.mp (le_abs_self c),
+        abs_le.mp (le_abs_self b), sq_nonneg t, hneg,
+        mul_pos (sub_pos.mpr ht1) (abs_nonneg c)]
     have hmin := h (-b / a)
     have hrewrite : a * (-b / a) ^ 2 + 2 * b * (-b / a) + c
         = c - b ^ 2 / a := by
