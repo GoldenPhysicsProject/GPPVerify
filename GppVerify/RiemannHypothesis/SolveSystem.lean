@@ -37,7 +37,8 @@ open GppRatioCancellation GppCoefficientSystem
 
 /-- Tail operator: target minus common-multiple tail, normalized. -/
 def tailOperator (τ a : ℕ → ℝ) (q : ℕ) : ℝ :=
-  if q = 1 then 1
+  if q = 0 then a 0
+  else if q = 1 then 1
   else τ q - ∑' k : ℕ, a (k + 2) * a (q * (k + 2))
 
 /-- Fixed point plus cancellation solves the coefficient system. -/
@@ -54,7 +55,7 @@ theorem coefficientSystem_of_fixedPoint {a τ : ℕ → ℝ}
       exact h.symm
     have haq : a q = τ q - ∑' k : ℕ, a (k + 2) * a (q * (k + 2)) := by
       have h := congrFun hfix q
-      simp [tailOperator, show q ≠ 1 by omega] at h
+      simp [tailOperator, show q ≠ 0 by omega, show q ≠ 1 by omega] at h
       exact h.symm
     rw [ha1, one_mul, haq] at hsplit
     linarith
@@ -64,12 +65,14 @@ theorem coefficientSystem_of_fixedPoint {a τ : ℕ → ℝ}
 
 /-- Every solution of the coefficient system is a fixed point. -/
 theorem fixedPoint_of_coefficientSystem {a τ : ℕ → ℝ}
-    (h : CoefficientSystem a τ) {q : ℕ} (hq : q ≠ 0) :
+    (h : CoefficientSystem a τ) {q : ℕ} :
     tailOperator τ a q = a q := by
-  by_cases h1 : q = 1
-  · simp [tailOperator, h1, h.2.2]
-  · have hq1 : 1 < q := by omega
-    simp [tailOperator, h1, coefficient_eq_target_sub_tail h hq1]
+  by_cases h0 : q = 0
+  · simp [tailOperator, h0]
+  · by_cases h1 : q = 1
+    · simp [tailOperator, h0, h1, h.2.2]
+    · have hq1 : 1 < q := by omega
+      simp [tailOperator, h0, h1, coefficient_eq_target_sub_tail h hq1]
 
 end GppSolveSystem
 
