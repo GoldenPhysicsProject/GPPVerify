@@ -35,8 +35,9 @@ theorem shell_integral_lower
   have hcomp : (∫ t in a..b, c / t) ≤ ∫ t in a..b, w t := by
     apply intervalIntegral.integral_mono_on hab _ hwi
     · exact ((continuousOn_const.div continuousOn_id
-        (fun t ht => ne_of_gt (lt_of_lt_of_le ha ht.1))).intervalIntegrable a b)
+        (fun t ht => ne_of_gt (lt_of_lt_of_le ha ht.1))).intervalIntegrable_of_Icc hab)
     · intro t ht
+      rw [Set.uIcc_of_le hab] at ht
       exact hw t ht
   have hint : (∫ t in a..b, c / t) = c * (Real.log b - Real.log a) := by
     simp only [div_eq_mul_inv]
