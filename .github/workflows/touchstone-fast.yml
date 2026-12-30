@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr Psi coefficients Bohr
+      # Front: e_corr ratio cancellation
       MODULES: >-
-        GppVerify.RiemannHypothesis.PsiCoefficients
+        GppVerify.RiemannHypothesis.RatioCancellation
 
     steps:
       - uses: actions/checkout@v4
