@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr coefficient system
+      # Front: e_corr solve system
       MODULES: >-
-        GppVerify.RiemannHypothesis.CoefficientSystem
+        GppVerify.RiemannHypothesis.SolveSystem
 
     steps:
       - uses: actions/checkout@v4
