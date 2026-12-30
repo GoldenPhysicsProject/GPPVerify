@@ -42,18 +42,24 @@ theorem schurForm_hyperbola (s11 s12 s22 m1 m0 t : ℝ) :
     schurForm s11 s12 s22 (Real.exp (t / 2) * m1) (Real.exp (-t / 2) * m0)
       = s11 * m1 ^ 2 * Real.exp t + 2 * s12 * m1 * m0
         + s22 * m0 ^ 2 * Real.exp (-t) := by
+  have esq1 : (Real.exp (t / 2)) ^ 2 = Real.exp t := by
+    rw [sq, ← Real.exp_add]
+    congr 1
+    ring
+  have esq2 : (Real.exp (-t / 2)) ^ 2 = Real.exp (-t) := by
+    rw [sq, ← Real.exp_add]
+    congr 1
+    ring
   have e1 : (Real.exp (t / 2) * m1) ^ 2 = m1 ^ 2 * Real.exp t := by
-    rw [mul_pow, sq, ← Real.exp_add]
-    congr 2
+    rw [mul_pow, esq1]
     ring
   have e2 : (Real.exp (-t / 2) * m0) ^ 2 = m0 ^ 2 * Real.exp (-t) := by
-    rw [mul_pow, sq, ← Real.exp_add]
-    congr 2
+    rw [mul_pow, esq2]
     ring
   have e3 : (Real.exp (t / 2) * m1) * (Real.exp (-t / 2) * m0) = m1 * m0 := by
     have h : (Real.exp (t / 2) * m1) * (Real.exp (-t / 2) * m0)
         = (Real.exp (t / 2) * Real.exp (-t / 2)) * (m1 * m0) := by ring
-    rw [h, ← Real.exp_add]
+    rw [h, ← Real.exp_add, show t / 2 + -t / 2 = (0 : ℝ) by ring]
     simp
   unfold schurForm
   rw [e1, e2]
@@ -73,8 +79,8 @@ theorem diag_nonpos_of_hyperbola_bound {s11 s12 s22 m1 m0 C : ℝ}
     (hm1 : m1 ≠ 0)
     (hbound : ∀ t, schurForm s11 s12 s22 (Real.exp (t / 2) * m1)
       (Real.exp (-t / 2) * m0) ≤ C) : s11 ≤ 0 := by
-  by_contra hpos
-  push_neg at hpos
+  by_contra hnot
+  have hpos : 0 < s11 := lt_of_not_ge hnot
   have hm1sq : 0 < m1 ^ 2 := sq_pos_of_ne_zero hm1
   set K := |C| + 2 * |s12 * m1 * m0| + |s22| * m0 ^ 2 + 1 with hKdef
   have hK : 0 < K := by
