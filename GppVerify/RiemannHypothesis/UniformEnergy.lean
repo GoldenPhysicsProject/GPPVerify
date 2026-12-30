@@ -46,8 +46,9 @@ theorem finiteLagEnergy_le (a : ℕ → ℝ) {q : ℕ} (hq : 1 ≤ q) (N : ℕ) 
     have h2 := Nat.mul_left_cancel (by omega : 0 < q) h1
     omega
   case ht =>
-    intro k hk
-    have hkN0 : k < N := Finset.mem_range.mp (Finset.mem_coe.mp hk)
+    intro x hx
+    obtain ⟨k, hk, rfl⟩ := Finset.mem_image.mp hx
+    have hkN0 : k < N := Finset.mem_range.mp hk
     simp only [Finset.mem_range]
     have hprod : 2 ≤ q * (k + 2) := by
       calc 2 = 1 * 2 := by norm_num
