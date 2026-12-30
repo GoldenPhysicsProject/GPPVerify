@@ -70,7 +70,7 @@ theorem resolvent_of_posDef (K V : Submodule ℝ E)
       (by rw [Subspace.dual_finrank_eq])).mp hinj
   obtain ⟨k, hk⟩ := hsurj
     { toFun := fun m => -B v m
-      map_add' := fun m n => by simp only [map_add, LinearMap.add_apply, neg_add, add_comm]
+      map_add' := fun m n => by simp [add_comm]
       map_smul' := fun r m => by simp }
   refine ⟨k, k.2, fun m hm => ?_⟩
   have h := LinearMap.congr_fun hk ⟨m, hm⟩
