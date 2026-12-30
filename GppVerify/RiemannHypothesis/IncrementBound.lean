@@ -33,11 +33,11 @@ theorem shell_integral_lower
     (hwi : IntervalIntegrable w MeasureTheory.volume a b) :
     c * (Real.log b - Real.log a) ≤ ∫ t in a..b, w t := by
   have hcomp : (∫ t in a..b, c / t) ≤ ∫ t in a..b, w t := by
-    apply intervalIntegral.integral_mono_interval hab _ hwi
+    apply intervalIntegral.integral_mono_on hab _ hwi
     · exact IntervalIntegrable.div_const
         (intervalIntegrable_inv_of_pos ha (lt_of_lt_of_le ha hab)) c
     · intro t ht
-      exact hw t (Set.Icc_subset_Icc_left hab ht)
+      exact hw t ht
   have hint : (∫ t in a..b, c / t) = c * (Real.log b - Real.log a) := by
     rw [intervalIntegral.integral_div_const]
     have h := integral_inv_of_pos ha (lt_of_lt_of_le ha hab)
