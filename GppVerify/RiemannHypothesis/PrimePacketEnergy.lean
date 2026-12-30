@@ -38,7 +38,7 @@ theorem energy_eq (S : Finset ℝ) (hS : ∀ p ∈ S, 1 < p) :
 theorem energy_scaling (S : Finset ℝ) (c : ℝ) :
     (∑ p ∈ S, (c * GppPrimeCoeff.coeff p) ^ 2) = c ^ 2 * energy S := by
   rw [energy, mul_sum]
-  exact sum_congr rfl fun p _ => by ring
+  exact sum_congr rfl fun _p _ => by ring
 
 end GppPrimePacket
 
