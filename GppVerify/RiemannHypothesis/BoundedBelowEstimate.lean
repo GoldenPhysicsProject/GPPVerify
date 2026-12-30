@@ -45,12 +45,17 @@ theorem discriminant_of_quad_nonneg {a b c : ℝ}
     (h : ∀ t : ℝ, 0 ≤ a * t ^ 2 + 2 * b * t + c) : b ^ 2 ≤ a * c := by
   by_cases ha : a = 0
   · subst ha
-    have h1 := h 1
-    have h2 := h (-1)
-    simp only [zero_add, one_pow, mul_one, neg_one_sq] at h1 h2
-    have hb : b = 0 := by linarith
-    rw [hb]
-    simp
+    by_cases hb : b = 0
+    · rw [hb]
+      simp
+    · have hcontra := h (-(|c| + 1) / (2 * b))
+      have hval : (0 : ℝ) * (-(|c| + 1) / (2 * b)) ^ 2
+          + 2 * b * (-(|c| + 1) / (2 * b)) + c = c - (|c| + 1) := by
+        field_simp
+        ring
+      rw [hval] at hcontra
+      have hcle : c ≤ |c| := le_abs_self c
+      linarith
   · have hpos : 0 < a := by
       by_contra hnot
       have hneg : a < 0 := lt_of_le_of_ne (le_of_not_gt hnot) ha
