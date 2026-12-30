@@ -32,16 +32,13 @@ theorem shell_integral_lower
     (hw : ∀ t ∈ Set.Icc a b, c / t ≤ w t)
     (hwi : IntervalIntegrable w MeasureTheory.volume a b) :
     c * (Real.log b - Real.log a) ≤ ∫ t in a..b, w t := by
-  have hcomp : (∫ t in a..b, c / t) ≤ ∫ t in a..b, w t := by
-    apply intervalIntegral.integral_mono_on hab _ hwi
-    · have hci : IntervalIntegrable (fun t => c / t) MeasureTheory.volume a b :=
-        (continuousOn_const.div continuousOn_id
-          (fun t ht => ne_of_gt (lt_of_lt_of_le ha ht.1))).intervalIntegrable_of_Icc
-            (μ := MeasureTheory.volume) hab
-      exact hci
-    · intro t ht
-      rw [Set.uIcc_of_le hab] at ht
-      exact hw t ht
+  have hci : IntervalIntegrable (fun t => c / t) MeasureTheory.volume a b :=
+    (continuousOn_const.div continuousOn_id
+      (fun t ht => ne_of_gt (lt_of_lt_of_le ha ht.1))).intervalIntegrable_of_Icc
+        (μ := MeasureTheory.volume) hab
+  have hcomp : (∫ t in a..b, c / t) ≤ ∫ t in a..b, w t :=
+    intervalIntegral.integral_mono_on hab hci hwi
+      (fun t ht => hw t (Set.uIcc_of_le hab ▸ ht))
   have hint : (∫ t in a..b, c / t) = c * (Real.log b - Real.log a) := by
     simp only [div_eq_mul_inv]
     rw [intervalIntegral.integral_const_mul]
