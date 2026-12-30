@@ -7,34 +7,31 @@ import GppVerify.RiemannHypothesis.WeightsExistence
 import Mathlib.Tactic
 
 /-!
-# Candidate weights from the target itself: existence reduced to tail
+# Candidate weights falsified: non-decaying weights cannot contract
 
 Daniel's proposition (2026-12-29): Haar measure compactifies infinity,
 and `Ψ` built from prime data gives the Weil value as a Bohr-mean
-square norm. For weights existence, take the candidate built from the
-prime target itself:
-
-`candidateWeights τ q = 1 + |τ q|`.
-
-It is positive everywhere and satisfies prime growth with `M = 1`
-whenever prime size is `|τ p|` (`candidate_primeWeightLower`).
-Existence of a full weight system is therefore reduced to exactly one
-statement about this candidate: its tail weight bound with
-`2 * bound < 1` (`weightSystem_candidate_of_tailBound`). Whether the
-prime target's own profile makes the common-multiple tail sums
-contract is the named obligation; it is not asserted. This is the
-cheapest falsifier in the chain: compute the tail bound for
-`1 + |τ q|` at small lags first. The shifted control fails prime-lag
-matching earlier, so its candidate never reaches the tail test.
+square norm. The naive candidate `candidateWeights τ q = 1 + |τ q|`
+satisfies prime growth for free, but it is vacuous for contraction:
+every weight is at least `1`, so every common-multiple tail term is
+at least `1` and the tail sum diverges
+(`not_summable_candidate_tail`). More generally any weights bounded
+below by a positive constant fail tail summability
+(`not_summable_tail_of_bounded_below`). Weights must decay, while
+prime growth forces them large at primes relative to coefficient
+size: the tension is now exact on both sides. A decaying candidate
+with arithmetic structure, or an impossibility proof for the sup-norm
+route, is the named obligation. The shifted control fails prime-lag
+matching earlier.
 -/
 
 noncomputable section
 
 namespace GppWeightsCandidate
 
-open GppWeightsExistence
+open GppWeightsExistence Filter Topology
 
-/-- Candidate weights built from the target profile. -/
+/-- Naive candidate weights built from the target profile. -/
 def candidateWeights (τ : ℕ → ℝ) (q : ℕ) : ℝ :=
   1 + |τ q|
 
@@ -49,19 +46,38 @@ theorem candidate_primeWeightLower (τ : ℕ → ℝ) :
   intro p
   unfold candidateWeights
   simp
-  linarith [abs_nonneg (τ p)]
 
-/-- Existence reduced to the candidate's tail bound. -/
-theorem weightSystem_candidate_of_tailBound {τ : ℕ → ℝ} {bound : ℝ}
-    (htail : TailWeightBound (candidateWeights τ) bound)
-    (hbound : 2 * bound < 1) :
-    WeightSystem (candidateWeights τ) 1 bound (fun p => |τ p|) :=
-  ⟨candidateWeights_pos τ, one_pos, candidate_primeWeightLower τ,
-    htail, by simpa using hbound⟩
+/-- Weights bounded below by a positive constant have divergent
+common-multiple tails. -/
+theorem not_summable_tail_of_bounded_below {w : ℕ → ℝ} {c : ℝ} {q : ℕ}
+    (hc : 0 < c) (hw : ∀ n : ℕ, c ≤ w n) :
+    ¬ Summable (fun k : ℕ => w (k + 2) * w (q * (k + 2))) := by
+  intro hsumm
+  have htend := hsumm.tendsto_atTop_zero
+  have hge : ∀ k : ℕ, c * c ≤ w (k + 2) * w (q * (k + 2)) := by
+    intro k
+    exact mul_le_mul (hw _) (hw _) hc.le (le_trans hc.le (hw _))
+  have hlim : Tendsto (fun _ : ℕ => c * c) atTop (𝓝 (c * c)) :=
+    tendsto_const_nhds
+  have hle : c * c ≤ 0 := le_of_tendsto_of_tendsto hlim htend
+    (Eventually.of_forall hge)
+  have : 0 < c * c := mul_pos hc hc
+  linarith
+
+/-- The naive candidate's tail diverges at every lag: vacuous for
+contraction, falsified. -/
+theorem not_summable_candidate_tail (τ : ℕ → ℝ) (q : ℕ) :
+    ¬ Summable (fun k : ℕ =>
+      candidateWeights τ (k + 2) * candidateWeights τ (q * (k + 2))) := by
+  apply not_summable_tail_of_bounded_below (c := 1) one_pos
+  intro n
+  unfold candidateWeights
+  simp [abs_nonneg]
 
 end GppWeightsCandidate
 
 end
 
 #print axioms GppWeightsCandidate.candidate_primeWeightLower
-#print axioms GppWeightsCandidate.weightSystem_candidate_of_tailBound
+#print axioms GppWeightsCandidate.not_summable_tail_of_bounded_below
+#print axioms GppWeightsCandidate.not_summable_candidate_tail
