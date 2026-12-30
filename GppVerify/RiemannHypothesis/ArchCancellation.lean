@@ -20,7 +20,8 @@ so the difference can stay bounded while each piece grows;
 computing the diagonal growth from the archimedean term and
 matching it against prime energy is the named obligation.  The
 shifted control fails prime-lag matching earlier, at the prime
-step, so its diagonal cannot cancel the prime piece this way.
+step, so this cancellation form is not available to it at that scope,
+heuristic reading.
 -/
 
 noncomputable section
@@ -36,7 +37,7 @@ theorem arch_sub_prime_nonneg_iff (arch prime : ℝ) :
 theorem cancellation_identity (arch prime : ℝ) :
     (arch - prime) + prime = arch := by ring
 
-/-- Bounded difference with growing prime forces diagonal growth. -/
+/-- Difference at most bound gives diagonal lower bound. -/
 theorem arch_ge_prime_sub_of_bounded (arch prime bound : ℝ)
     (h : arch - prime ≤ bound) :
     prime - bound ≤ arch := by linarith
