@@ -22,8 +22,7 @@ namespace GppPrimeCoeff
 noncomputable def coeff (p : ℝ) : ℝ := log p / sqrt p
 
 theorem coeff_pos {p : ℝ} (hp : 1 < p) : 0 < coeff p := by
-  unfold coeff
-  positivity
+  exact div_pos (log_pos hp) (sqrt_pos.mpr (by linarith))
 
 /-- Coefficient is shell volume over `sqrt p`. -/
 theorem coeff_eq_shell {p : ℝ} (hp : 1 < p) :
