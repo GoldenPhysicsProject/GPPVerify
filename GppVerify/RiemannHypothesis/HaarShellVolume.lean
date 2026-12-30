@@ -43,11 +43,12 @@ theorem dx_shells_unequal (hp : 1 < p) :
   simp only [integral_const, smul_eq_mul, mul_one]
   have hp0 : (0:ℝ) < p := by linarith
   intro h
+  have hgap : (p - 1) - ((1:ℝ) - 1/p) = (p - 1) ^ 2 / p := by
+    field_simp
+    ring
   have h1 : (1:ℝ) - 1/p < p - 1 := by
-    have hmul : ((1:ℝ) - 1/p) * p < (p - 1) * p := by
-      field_simp
-      nlinarith [sq_pos_of_pos (sub_pos.mpr hp)]
-    exact lt_of_mul_lt_mul_right hmul hp0.le
+    have hpos : (0:ℝ) < (p - 1) ^ 2 / p := by positivity
+    linarith [hgap, hpos]
   exact ne_of_lt h1 h
 
 end GppHaarShell
