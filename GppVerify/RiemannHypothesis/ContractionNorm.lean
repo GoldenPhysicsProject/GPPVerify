@@ -18,7 +18,9 @@ For positive weights `w`, the weighted distance is
 `weightedDist w a b = ⨆ q, |a q - b q| / w q`.
 `TailContraction τ w L` says the tail operator contracts this
 distance by `L` pointwise. `fixedPoint_unique_of_contraction`: with
-`L < 1` and finite weighted distance, fixed points are unique.
+`L < 1` and nonnegative weighted distance, the weighted distance
+between fixed points is zero; pointwise equality then needs positive
+weights and a bounded-above range (`eq_of_weightedDist_eq_zero`).
 Existence by Banach iteration in the weighted space, and above all
 whether prime targets admit weights with `L < 1`, are the named
 obligations; neither is asserted. The prime coefficients grow like
@@ -78,9 +80,9 @@ theorem eq_of_weightedDist_eq_zero {w a b : ℕ → ℝ} {q : ℕ}
   rw [hzero] at hle
   have habs : |a q - b q| ≤ 0 := by
     have := (div_nonpos_iff).mp hle
-    rcases this with ⟨h1, -⟩ | ⟨-, h2⟩
-    · exact h1
+    rcases this with ⟨-, h2⟩ | ⟨h1, -⟩
     · linarith
+    · exact h1
   have : a q - b q = 0 := by
     have h := abs_nonpos_iff.mp habs
     exact h
