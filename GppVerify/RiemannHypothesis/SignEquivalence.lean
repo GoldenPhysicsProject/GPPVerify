@@ -18,7 +18,7 @@ exactly what boundedness below and the coset sign are worth, no more:
   locates the sign content in those two named statements together.
 * `cosetInf_zero_zero_nonneg_iff`: neutral positivity is the `(0, 0)`
   coset sign, given boundedness below there.
-* `arp_of_neutral_and_cosetInf_nonneg`: if every coset infimum is
+* `arp_and_diag_eq_zero_of_bddBelow_sign`: if every coset infimum is
   nonnegative and every coset is bounded below, ARP follows — the
   diagonal escape values being zero is then forced, not assumed.
 

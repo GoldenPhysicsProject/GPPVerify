@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr sign equivalence
+      # Front: e_corr bounded below estimate
       MODULES: >-
-        GppVerify.RiemannHypothesis.SignEquivalence
+        GppVerify.RiemannHypothesis.BoundedBelowEstimate
 
     steps:
       - uses: actions/checkout@v4
