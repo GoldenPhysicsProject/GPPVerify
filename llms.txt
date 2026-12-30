@@ -75,10 +75,10 @@ Every result named on https://lean.goldenphysics.org/ links to the repo file
 that proves it. The technical blueprint, with the full dependency graph, is at
 https://lean.goldenphysics.org/blueprint/
 
-## Independent verification, scoped
+## Verification, scoped
 
 The November 2026 Waterloo verification (Michael Rubinstein) concerns Alpöge's
-released proof, not this tree: kernel replay accepts it and an independent
+released proof, not this tree: kernel replay accepts it and a separate
 kernel (nanoda) replayed 1,484,729 declarations of that release, three standard
 axioms only. It does not cover GPPVerify's modules. GPPVerify itself is rebuilt
 from scratch on GitHub's servers on every change; the build history is public,
@@ -86,8 +86,9 @@ and anyone can rerun it: git clone, lake exe cache get, lake build.
 
 ## Author
 
-Daniel Toupin (ORCID 0009-0003-7682-9579), Golden Physics Project, Cardinal,
-Ontario, Canada. The ideas come from his book On the Nature of Nature.
+Daniel Toupin (ORCID 0009-0003-7682-9579), founder of the Golden Physics
+Project, Cardinal, Ontario, Canada. Numbers are the base of reality; the
+ideas come from his book On the Nature of Nature.
 
 ## Links
 
