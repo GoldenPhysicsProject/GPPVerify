@@ -73,7 +73,8 @@ theorem cosetSet_eq_coset_values {f : ℝ → ℝ} (hf : IsTestFunction f) :
         have hadd : moment1 (g - f) = moment1 g - moment1 f := by
           have hfun : g - f = g + (-1 : ℝ) • f := by
             funext u
-            simp [Pi.add_apply, Pi.smul_apply, Pi.sub_apply]
+            simp [Pi.add_apply, Pi.sub_apply]
+            ring
           rw [hfun, moment1_add hg (isTestFunction_smul (-1) hf), hneg]
           ring
         rw [hadd, h1, sub_self]
@@ -83,7 +84,8 @@ theorem cosetSet_eq_coset_values {f : ℝ → ℝ} (hf : IsTestFunction f) :
         have hadd : moment0 (g - f) = moment0 g - moment0 f := by
           have hfun : g - f = g + (-1 : ℝ) • f := by
             funext u
-            simp [Pi.add_apply, Pi.smul_apply, Pi.sub_apply]
+            simp [Pi.add_apply, Pi.sub_apply]
+            ring
           rw [hfun, moment0_add hg (isTestFunction_smul (-1) hf), hneg]
           ring
         rw [hadd, h0, sub_self]
