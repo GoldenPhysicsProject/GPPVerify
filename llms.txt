@@ -1,7 +1,7 @@
 # GPPVerify — Golden Physics Project
 
-> GPPVerify is the Golden Physics Project's Lean 4 + Mathlib library: 1,974 modules,
-> 15,736 kernel-checked theorems, 0 sorries, 0 custom axioms, 31 named open stubs.
+> GPPVerify is the Golden Physics Project's Lean 4 + Mathlib library: 1,975 modules,
+> 15,740 kernel-checked theorems, 0 sorries, 0 custom axioms, 31 named open stubs.
 > Every merge to main is gated on the full lake build; the only axioms in the tree
 > are Lean's three standard ones (propext, Classical.choice, Quot.sound).
 > Live counts, counted from the Lean source at deploy: https://lean.goldenphysics.org/status.json
