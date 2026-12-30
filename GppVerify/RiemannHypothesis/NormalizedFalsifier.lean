@@ -34,6 +34,7 @@ theorem indicator_total_mass_one :
     apply intervalIntegral.integral_congr
     intro t ht
     rw [Set.uIcc_of_le (by norm_num : (0 : ℝ) ≤ 1)] at ht
+    show (if t ≤ 1 then (1 : ℝ) else 0) = 1
     rw [if_pos ht.2]
   rw [h0, intervalIntegral.integral_const]
   simp
