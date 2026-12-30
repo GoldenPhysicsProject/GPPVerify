@@ -38,17 +38,10 @@ theorem no_total_bound_of_prime_lower (a : ℕ → ℝ) {c : ℝ}
     intro N
     exact hE N
   have hshift : Summable (fun n => if 2 ≤ n then (a n) ^ 2 else 0) := by
-    have hfun : (fun n => if 2 ≤ n then (a n) ^ 2 else 0) =
-        fun n => (fun k => (a (k + 2)) ^ 2) (n - 2) := by
-      funext n
-      by_cases hn : 2 ≤ n
-      · simp only [hn, if_true]
-        congr 2
-        omega
-      · simp only [hn, if_false]
-        interval_cases n <;> simp
-    rw [hfun]
-    exact (summable_nat_add_iff (f := fun n => if 2 ≤ n then (a n) ^ 2 else 0) 2).mp hsumm
+    have hsumm' : Summable
+        (fun n => (fun m => if 2 ≤ m then (a m) ^ 2 else 0) (n + 2)) := by
+      simpa using hsumm
+    exact (summable_nat_add_iff 2).mp hsumm'
   have hprime : Summable
       (Set.indicator {p : ℕ | p.Prime} (fun p => c / p)) := by
     apply Summable.of_nonneg_of_le _ _ hshift
