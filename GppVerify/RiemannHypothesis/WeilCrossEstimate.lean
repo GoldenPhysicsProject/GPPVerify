@@ -67,13 +67,25 @@ theorem cosetSet_eq_coset_values {f : ℝ → ℝ} (hf : IsTestFunction f) :
     · show PoleKilled (g - f)
       rw [poleKilled_iff_moments]
       constructor
-      · have hadd : moment1 (g - f) = moment1 g - moment1 f := by
-          have h := moment1_add hg (isTestFunction_smul (-1) hf)
-          simpa [sub_eq_add_neg] using h
+      · have hneg : moment1 ((-1 : ℝ) • f) = -moment1 f := by
+          rw [moment1_smul]
+          ring
+        have hadd : moment1 (g - f) = moment1 g - moment1 f := by
+          have hfun : g - f = g + (-1 : ℝ) • f := by
+            funext u
+            simp [Pi.add_apply, Pi.smul_apply, Pi.sub_apply]
+          rw [hfun, moment1_add hg (isTestFunction_smul (-1) hf), hneg]
+          ring
         rw [hadd, h1, sub_self]
-      · have hadd : moment0 (g - f) = moment0 g - moment0 f := by
-          have h := moment0_add hg (isTestFunction_smul (-1) hf)
-          simpa [sub_eq_add_neg] using h
+      · have hneg : moment0 ((-1 : ℝ) • f) = -moment0 f := by
+          rw [moment0_smul]
+          ring
+        have hadd : moment0 (g - f) = moment0 g - moment0 f := by
+          have hfun : g - f = g + (-1 : ℝ) • f := by
+            funext u
+            simp [Pi.add_apply, Pi.smul_apply, Pi.sub_apply]
+          rw [hfun, moment0_add hg (isTestFunction_smul (-1) hf), hneg]
+          ring
         rw [hadd, h0, sub_self]
     · have hsum : (⟨f, hf⟩ : testSubmodule) + ⟨g - f, isTestFunction_sub hg hf⟩
           = ⟨g, hg⟩ := by
