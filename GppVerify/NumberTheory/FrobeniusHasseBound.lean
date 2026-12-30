@@ -18,7 +18,7 @@ noncomputable section
 
 namespace GppHasse
 
-theorem trace_bound {α β : ℂ} {p : ℝ} (hp : 0 ≤ p)
+theorem trace_bound {α β : ℂ} {p : ℝ} (_hp : 0 ≤ p)
     (hα : ‖α‖ = Real.sqrt p) (hβ : ‖β‖ = Real.sqrt p) :
     ‖α + β‖ ≤ 2 * Real.sqrt p := by
   calc ‖α + β‖ ≤ ‖α‖ + ‖β‖ := norm_add_le α β
