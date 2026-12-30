@@ -70,9 +70,10 @@ theorem schur_value_independent {B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ}
     have h1 : B a (a - b) = 0 := ha _ hab
     have h2 : B b (a - b) = 0 := hb _ hab
     have h3 : B a (a - b) = B b (a - b) + B (a - b) (a - b) := by
-      have : a = b + (a - b) := by abel
-      conv_lhs => rw [this]
-      rw [map_add, LinearMap.add_apply]
+      have h : B (b + (a - b)) (a - b) = B b (a - b) + B (a - b) (a - b) := by
+        rw [map_add, LinearMap.add_apply]
+      have hba : b + (a - b) = a := by abel
+      rwa [hba] at h
     rw [h1, h2] at h3
     unfold Q
     linarith
@@ -114,10 +115,11 @@ theorem two_by_two_psd_iff (s11 s12 s22 : ℝ) :
     refine ⟨h11, h22, ?_⟩
     rcases eq_or_lt_of_le h11 with rfl | hpos
     · by_contra hcon
-      push_neg at hcon
-      simp only [zero_mul] at hcon
+      have hlt : (0 : ℝ) < s12 ^ 2 := by
+        have hlt := lt_of_not_ge hcon
+        simpa using hlt
       have hs12 : s12 ≠ 0 := by
-        intro hs; rw [hs] at hcon; simpa using hcon
+        intro hs; rw [hs] at hlt; norm_num at hlt
       have hval := h (-(s22 + 1) * s12) (s12 ^ 2)
       simp only [zero_mul, zero_add] at hval
       have heq : 2 * s12 * (-(s22 + 1) * s12) * s12 ^ 2 + s22 * (s12 ^ 2) ^ 2
@@ -135,7 +137,7 @@ theorem two_by_two_psd_iff (s11 s12 s22 : ℝ) :
     rcases eq_or_lt_of_le h11 with rfl | hpos
     · have hs12 : s12 = 0 := by
         have : s12 ^ 2 ≤ 0 := by simpa using hdet
-        exact pow_eq_zero (le_antisymm this (sq_nonneg s12))
+        exact (pow_eq_zero_iff (by norm_num)).mp (le_antisymm this (sq_nonneg s12))
       rw [hs12]
       simp [mul_nonneg h22 (sq_nonneg y)]
     · have key : s11 * (s11 * x ^ 2 + 2 * s12 * x * y + s22 * y ^ 2)
