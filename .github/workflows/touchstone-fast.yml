@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr solve system
+      # Front: e_corr contraction norm
       MODULES: >-
-        GppVerify.RiemannHypothesis.SolveSystem
+        GppVerify.RiemannHypothesis.ContractionNorm
 
     steps:
       - uses: actions/checkout@v4
