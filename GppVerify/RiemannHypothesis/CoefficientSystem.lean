@@ -54,10 +54,6 @@ theorem ratioCoeff_one_split {a : ℕ → ℝ} {q : ℕ}
   unfold ratioCoeff
   rw [← hsumm.sum_add_tsum_nat_add 1]
   simp only [Finset.sum_range_one, Nat.zero_add, mul_one, one_mul]
-  congr 1
-  apply tsum_congr
-  intro k
-  congr 2 <;> ring
 
 /-- Each coefficient is its target minus its tail: the system couples
 every coefficient to all larger common multiples. -/
