@@ -21,7 +21,7 @@ Contributions, corrections, and independent audits are welcome: see [CONTRIBUTIN
 
 Three entry points, each a single file:
 
-1. [`GppVerify/RiemannHypothesis/RhOfSEqDelta.lean`](GppVerify/RiemannHypothesis/RhOfSEqDelta.lean) — `riemannHypothesis_of_s_eq_delta`: a shadow isomorphism with reflection positivity implies Mathlib's `RiemannHypothesis`, with its own `#print axioms` at the foot of the file.
+1. [`GppVerify/RiemannHypothesis/RhOfSpectralIdentification.lean`](GppVerify/RiemannHypothesis/RhOfSpectralIdentification.lean) — `riemannHypothesis_of_spectral_identification`: the spectral identification (a shadow isomorphism with reflection positivity; its existence is equivalent to `ArithmeticReflectionPositivity` by `modelIdentification_iff_arp`, and building it from the primes without the zeros as input is the open construction; distinct from the intertwining identification s = Δ) implies Mathlib's `RiemannHypothesis`, with its own `#print axioms` at the foot of the file.
 2. [`GppVerify/StandardModel/HalfFlipProposition.lean`](GppVerify/StandardModel/HalfFlipProposition.lean) — the half-flip: shadow reversal of celestial spin, paired-transpose trace invariance, and no-enactment, each axiom-audited in-file.
 3. The open-stub ledger below — every result the library does **not** yet have, named.
 
@@ -187,8 +187,11 @@ README with the map of that layer; this section is the index of them.
   form domain with the window class as its dense core, stated in
   `ShadowTheory.lean`; closing it from the primes is the programme's own proof
   of why the zeros lie on the line;
-  and the closing composition `riemannHypothesis_of_s_eq_delta` proves that a shadow
-  isomorphism with reflection positivity gives Mathlib's `RiemannHypothesis`.
+  and the closing composition `riemannHypothesis_of_spectral_identification` proves that a shadow
+  isomorphism with reflection positivity (the spectral identification; its existence is equivalent to
+  `ArithmeticReflectionPositivity`, and building it from the primes without the zeros as input is the
+  open construction) gives
+  Mathlib's `RiemannHypothesis`.
 - **Physics on the same involution.** Half-flip / CPT and time reversal, Majorana
   conditions, complete positivity, Grassmannian `Gr(2,4)` geometry, and a
   Standard Model sector: [`StandardModel/`](GppVerify/StandardModel/README.md),
@@ -242,7 +245,7 @@ or a named proposition, never an analogy.
 
 Fifteen load-bearing results, each kernel-checked in the tree at the names given:
 
-1. `riemannHypothesis_of_s_eq_delta` — a shadow isomorphism with reflection positivity implies Mathlib's `RiemannHypothesis`.
+1. `riemannHypothesis_of_spectral_identification` — the spectral identification (a shadow isomorphism with reflection positivity) implies Mathlib's `RiemannHypothesis`.
 2. `arithmetic_space_is_real_form` — Weil-form completion is the real form of ℓ² of the zeros (Alpöge imported).
 3. `hole_is_state` — every nontrivial zero is a unitary weight state (Alpöge imported).
 4. `generator_coord` — coordinate formula for the zero group's generator.
