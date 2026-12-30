@@ -35,8 +35,8 @@ theorem archLogGrowth_of_shifted
   have hN := h N
   have hlog : Real.log (N : ℝ) ≤ Real.log ((N : ℝ) + 2) := by
     by_cases hN0 : (N : ℝ) = 0
-    · rw [hN0]
-      simp [Real.log_nonneg (by norm_num : (1 : ℝ) ≤ 0 + 2)]
+    · rw [hN0, Real.log_zero]
+      exact Real.log_nonneg (by norm_num)
     · exact Real.log_le_log (by positivity) (by linarith)
   have hmul := mul_le_mul_of_nonneg_left hlog hc
   linarith
