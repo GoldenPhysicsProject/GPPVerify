@@ -32,22 +32,22 @@ open GppL2Norm
 theorem finiteLagEnergy_le (a : ℕ → ℝ) {q : ℕ} (hq : 1 ≤ q) (N : ℕ) :
     finiteLagEnergy a q N ≤ finiteEnergy a (q * (N + 2)) := by
   unfold finiteLagEnergy finiteEnergy
-  apply Finset.sum_le_sum_of_injOn (fun k => q * (k + 2) - 2)
-  · intro k _
+  refine Finset.sum_le_sum_of_injOn (fun k => q * (k + 2) - 2) ?he ?ht ?h ?hg
+  case he => intro k _
     have h1 : q * (k + 2) - 2 + 2 = q * (k + 2) := by
       have h2 : 2 ≤ q * (k + 2) := by
         calc 2 = 1 * 2 := by norm_num
           _ ≤ q * (k + 2) := Nat.mul_le_mul hq (by omega)
       omega
     rw [h1]
-  · intro k hk
+  case ht => intro k hk
     simp only [Finset.mem_range] at hk ⊢
     have h2 : q * (k + 2) ≤ q * (N + 2) :=
       Nat.mul_le_mul_left q (by omega)
     omega
-  · intro k _ _
+  case h => intro k _ _
     exact sq_nonneg _
-  · intro k _ l _ hkl
+  case hg => intro k _ l _ hkl
     have hk2 : 2 ≤ q * (k + 2) := by
       calc 2 = 1 * 2 := by norm_num
         _ ≤ q * (k + 2) := Nat.mul_le_mul hq (by omega)
