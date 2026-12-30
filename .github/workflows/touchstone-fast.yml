@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr actual arch weight
+      # Front: e_corr finite shell piece
       MODULES: >-
-        GppVerify.RiemannHypothesis.ActualArchWeight GppVerify.NumberTheory.AsaiParameters
+        GppVerify.RiemannHypothesis.FiniteShellPiece GppVerify.NumberTheory.AsaiParameters
 
     steps:
       - uses: actions/checkout@v4
