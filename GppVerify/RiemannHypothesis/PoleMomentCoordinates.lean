@@ -229,6 +229,7 @@ theorem moment_surjective (y1 y0 : ℝ) :
       rw [hαdef]; ring
     rw [hcalc, hβ]
     field_simp [hA, hC]
+    ring
 
 /-- **Vacuum basis in pole coordinates.** -/
 theorem exists_vacuum_basis :
