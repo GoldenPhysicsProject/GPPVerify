@@ -13,8 +13,9 @@ Daniel's proposition (2026-12-29): Haar measure compactifies infinity,
 and `Ψ` built from prime data gives the Weil value as a Bohr-mean
 square norm. Lag indices are distinct, so finite lag energy is at
 most total finite energy over a longer window
-(`finiteLagEnergy_le`), uniformly in the lag once total energy is
-bounded. Finite scope only. Whether prime-target coefficients have
+(`finiteLagEnergy_le`); uniformity in the lag would follow once
+total energy is bounded independently of the window, heuristic
+reading. Finite scope only. Whether prime-target coefficients have
 small total energy, heuristic reading, is the named obligation; prime
 coefficients of size `log p / sqrt p` contribute `(log p)^2 / p` at
 primes, so smallness would need cancellation against the archimedean
@@ -51,6 +52,8 @@ theorem finiteLagEnergy_le (a : ℕ → ℝ) {q : ℕ} (hq : 1 ≤ q) (N : ℕ) 
               Nat.mul_le_mul hq (by omega)
       omega
     rw [h1]
+  · intro k _ _
+    exact sq_nonneg _
   · intro k _ l _ hkl
     have hq0 : q ≠ 0 := by omega
     have h1 : q * (k + 2) = q * (l + 2) := by
@@ -63,8 +66,6 @@ theorem finiteLagEnergy_le (a : ℕ → ℝ) {q : ℕ} (hq : 1 ≤ q) (N : ℕ) 
       omega
     have := Nat.mul_left_cancel (by omega : 0 < q) h1
     omega
-  · intro k _ _
-    exact sq_nonneg _
 
 end GppUniformEnergy
 
