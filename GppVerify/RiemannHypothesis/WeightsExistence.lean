@@ -22,15 +22,17 @@ properties pulling opposite ways:
   (`TailWeightBound`).
 
 `WeightSystem` packages both with `2 * M * bound < 1`.
-`no_power_weights`: pure power weights `w q = C / q^α` cannot satisfy
-prime growth when the ratio `(log p / √p) / (C / p^α)` is unbounded
-along primes, which holds for every `α > 1/2`; at `α = 1/2` the tail
-sum is harmonic and diverges. So weights, if they exist, are not pure
-powers: they must use arithmetic structure, larger at primes and
+`no_bounded_weights`: bounded weights cannot satisfy prime growth when
+prime size is unbounded; pure power weights `C / q^α` with `α > 1/2`
+are bounded after rescaling by prime size, and at `α = 1/2` the tail
+sum is harmonic. That power-weight reading is heuristic scope here:
+the proved statement is the bounded-weight falsifier. Weights, if
+they exist, must use arithmetic structure, larger at primes and
 smaller at composites, or a logarithmically corrected profile whose
 tail sums still contract. Existence of such weights for the prime
-targets is the named obligation; it is not asserted. The shifted
-control fails prime-lag matching earlier.
+targets, and the derivation of `TailContraction` from `WeightSystem`
+plus a coefficient bound, are the named obligations; neither is
+asserted. The shifted control fails prime-lag matching earlier.
 -/
 
 noncomputable section
@@ -44,6 +46,7 @@ def PrimeWeightLower (w : ℕ → ℝ) (M : ℝ) (primeSize : ℕ → ℝ) : Pro
 /-- Tail weight bound, uniform in the lag. -/
 def TailWeightBound (w : ℕ → ℝ) (bound : ℝ) : Prop :=
   ∀ q : ℕ, 1 < q →
+    Summable (fun k : ℕ => w (k + 2) * w (q * (k + 2))) ∧
     (∑' k : ℕ, w (k + 2) * w (q * (k + 2))) / w q ≤ bound
 
 /-- **Weight system**: prime growth plus contracting tail bound. -/
@@ -51,9 +54,9 @@ def WeightSystem (w : ℕ → ℝ) (M bound : ℝ) (primeSize : ℕ → ℝ) : P
   (∀ q : ℕ, 0 < w q) ∧ PrimeWeightLower w M primeSize ∧
   TailWeightBound w bound ∧ 2 * M * bound < 1
 
-/-- Pure power weights fail prime growth when the prime-size ratio is
-unbounded along the index set. -/
-theorem no_power_weights {w primeSize : ℕ → ℝ} {M C : ℝ}
+/-- Bounded weights fail prime growth when prime size is unbounded
+along the index set. -/
+theorem no_bounded_weights {w primeSize : ℕ → ℝ} {M C : ℝ}
     (hM : 0 < M)
     (hpower : ∀ p : ℕ, w p ≤ C)
     (hunbounded : ∀ R : ℝ, ∃ p : ℕ, R < primeSize p) :
@@ -74,5 +77,5 @@ end GppWeightsExistence
 
 end
 
-#print axioms GppWeightsExistence.no_power_weights
+#print axioms GppWeightsExistence.no_bounded_weights
 #print axioms GppWeightsExistence.contraction_constant_lt_one
