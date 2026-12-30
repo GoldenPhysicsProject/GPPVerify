@@ -47,16 +47,16 @@ theorem not_summable_tail_of_prime_lower {w : ℕ → ℝ} {c : ℝ}
     apply Summable.of_nonneg_of_le _ _ hshift
     · intro n
       by_cases hn : n.Prime
-      · rw [Set.indicator_of_mem hn]
+      · rw [Set.indicator_of_mem (show n ∈ {p : ℕ | p.Prime} from hn)]
         positivity
-      · rw [Set.indicator_of_notMem hn]
+      · rw [Set.indicator_of_notMem (show n ∉ {p : ℕ | p.Prime} from hn)]
     · intro n
       by_cases hn : n.Prime
       · have h2 : 2 ≤ n := hn.two_le
-        rw [Set.indicator_of_mem hn]
+        rw [Set.indicator_of_mem (show n ∈ {p : ℕ | p.Prime} from hn)]
         simp only [h2, if_true]
         exact hlower n hn
-      · rw [Set.indicator_of_notMem hn]
+      · rw [Set.indicator_of_notMem (show n ∉ {p : ℕ | p.Prime} from hn)]
         by_cases h2 : 2 ≤ n
         · simp [h2]
           exact mul_nonneg (hw n) (hw (2 * n))
@@ -69,9 +69,9 @@ theorem not_summable_tail_of_prime_lower {w : ℕ → ℝ} {c : ℝ}
         = Set.indicator {p : ℕ | p.Prime} (fun p : ℕ => (1 : ℝ) / p) := by
       funext p
       by_cases hp : p.Prime
-      · rw [Set.indicator_of_mem hp, Set.indicator_of_mem hp]
+      · rw [Set.indicator_of_mem (show p ∈ {p : ℕ | p.Prime} from hp), Set.indicator_of_mem (show p ∈ {p : ℕ | p.Prime} from hp)]
         field_simp
-      · rw [Set.indicator_of_notMem hp, Set.indicator_of_notMem hp, mul_zero]
+      · rw [Set.indicator_of_notMem (show p ∉ {p : ℕ | p.Prime} from hp), Set.indicator_of_notMem (show p ∉ {p : ℕ | p.Prime} from hp), mul_zero]
     rw [hfun] at h
     exact h
   exact not_summable_one_div_on_primes hscaled
