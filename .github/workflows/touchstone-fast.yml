@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr moment bounds
+      # Front: e_corr actual integrals
       MODULES: >-
-        GppVerify.RiemannHypothesis.MomentBounds GppVerify.NumberTheory.AsaiParameters
+        GppVerify.RiemannHypothesis.ActualIntegrals GppVerify.NumberTheory.AsaiParameters
 
     steps:
       - uses: actions/checkout@v4
