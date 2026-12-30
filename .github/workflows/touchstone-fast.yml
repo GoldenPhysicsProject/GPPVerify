@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr prime total
+      # Front: e_corr arch cancellation
       MODULES: >-
-        GppVerify.RiemannHypothesis.PrimeTotal GppVerify.NumberTheory.AsaiParameters
+        GppVerify.RiemannHypothesis.ArchCancellation GppVerify.NumberTheory.AsaiParameters
 
     steps:
       - uses: actions/checkout@v4

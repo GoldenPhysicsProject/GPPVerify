@@ -1,0 +1,50 @@
+/-
+Copyright (c) 2026 Daniel Toupin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Daniel Toupin (with AI assistance from Touchstone)
+-/
+import GppVerify.RiemannHypothesis.PrimeTotal
+import Mathlib.Tactic
+
+/-!
+# Archimedean cancellation exact form
+
+Prime energy alone admits no total bound, so positivity must come
+from cancellation against the archimedean diagonal.  The exact
+finite form: archimedean diagonal minus prime energy is
+nonnegative exactly when prime energy is at most the diagonal
+(`arch_sub_prime_nonneg_iff`), and the two pieces reassemble to
+the diagonal (`cancellation_identity`).  Heuristic reading: the
+diagonal carries the same logarithmic growth as the prime energy,
+so the difference can stay bounded while each piece grows;
+computing the diagonal growth from the archimedean term and
+matching it against prime energy is the named obligation.  The
+shifted control fails prime-lag matching earlier, at the prime
+step, so its diagonal cannot cancel the prime piece this way.
+-/
+
+noncomputable section
+
+namespace GppArchCancellation
+
+/-- Diagonal minus prime nonnegative iff prime at most diagonal. -/
+theorem arch_sub_prime_nonneg_iff (arch prime : ℝ) :
+    0 ≤ arch - prime ↔ prime ≤ arch := by
+  constructor <;> intro h <;> linarith
+
+/-- Cancellation pieces reassemble to diagonal. -/
+theorem cancellation_identity (arch prime : ℝ) :
+    (arch - prime) + prime = arch := by ring
+
+/-- Bounded difference with growing prime forces diagonal growth. -/
+theorem arch_ge_prime_sub_of_bounded (arch prime bound : ℝ)
+    (h : arch - prime ≤ bound) :
+    prime - bound ≤ arch := by linarith
+
+end GppArchCancellation
+
+end
+
+#print axioms GppArchCancellation.arch_sub_prime_nonneg_iff
+#print axioms GppArchCancellation.cancellation_identity
+#print axioms GppArchCancellation.arch_ge_prime_sub_of_bounded
