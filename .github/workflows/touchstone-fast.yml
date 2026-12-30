@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr normalized falsifier
+      # Front: e_corr spread input
       MODULES: >-
-        GppVerify.RiemannHypothesis.NormalizedFalsifier GppVerify.NumberTheory.AsaiParameters
+        GppVerify.RiemannHypothesis.SpreadInput GppVerify.NumberTheory.AsaiParameters
 
     steps:
       - uses: actions/checkout@v4
