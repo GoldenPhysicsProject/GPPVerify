@@ -45,8 +45,8 @@ def TailContraction (τ w : ℕ → ℝ) (L : ℝ) : Prop :=
     |tailOperator τ a q - tailOperator τ b q| / w q
       ≤ L * weightedDist w a b
 
-/-- Contraction with `L < 1` gives uniqueness of fixed points at
-finite weighted distance. -/
+/-- Contraction with `L < 1` and nonnegative weighted distance gives
+weighted distance zero between fixed points. -/
 theorem fixedPoint_unique_of_contraction {τ w a b : ℕ → ℝ} {L : ℝ}
     (hL : L < 1) (hcontr : TailContraction τ w L)
     (ha : tailOperator τ a = a) (hb : tailOperator τ b = b)
@@ -67,9 +67,8 @@ theorem fixedPoint_unique_of_contraction {τ w a b : ℕ → ℝ} {L : ℝ}
     simpa using h1
   linarith
 
-/-- Pointwise equality from zero weighted distance and positive
-weights, at each index where the distance bound is attained as a
-supremum bound. -/
+/-- Pointwise equality at `q` from zero weighted distance, positive
+weight at `q`, and a bounded-above range of weighted differences. -/
 theorem eq_of_weightedDist_eq_zero {w a b : ℕ → ℝ} {q : ℕ}
     (hw : 0 < w q)
     (hbdd : BddAbove (Set.range fun q : ℕ => |a q - b q| / w q))
