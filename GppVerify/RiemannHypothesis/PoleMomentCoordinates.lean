@@ -221,7 +221,7 @@ theorem moment_surjective (y1 y0 : ℝ) :
     ring
   · rw [moment0_add hbα hbβ, moment0_smul, moment0_smul, moment0_bumpShift,
       hαdef, hβdef, ← hCdef]
-    field_simp
+    field_simp [hA, hC, hdet]
     ring
 
 /-- **Vacuum basis in pole coordinates.** -/
