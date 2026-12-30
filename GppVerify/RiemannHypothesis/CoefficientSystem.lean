@@ -52,7 +52,7 @@ theorem ratioCoeff_one_split {a : ℕ → ℝ} {q : ℕ}
     ratioCoeff a 1 q
       = a 1 * a q + ∑' k : ℕ, a (k + 2) * a (q * (k + 2)) := by
   unfold ratioCoeff
-  rw [← sum_add_tsum_nat_add 1 hsumm]
+  rw [← hsumm.sum_add_tsum_nat_add 1]
   simp only [Finset.sum_range_one, Nat.zero_add, mul_one, one_mul]
   congr 1
   apply tsum_congr
