@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr spread input
+      # Front: e_corr actual Lipschitz
       MODULES: >-
-        GppVerify.RiemannHypothesis.SpreadInput GppVerify.NumberTheory.AsaiParameters
+        GppVerify.RiemannHypothesis.ActualLipschitz GppVerify.NumberTheory.AsaiParameters
 
     steps:
       - uses: actions/checkout@v4
