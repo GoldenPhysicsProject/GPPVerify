@@ -34,12 +34,13 @@ theorem shell_integral_lower
     c * (Real.log b - Real.log a) ≤ ∫ t in a..b, w t := by
   have hcomp : (∫ t in a..b, c / t) ≤ ∫ t in a..b, w t := by
     apply intervalIntegral.integral_mono_on hab _ hwi
-    · exact IntervalIntegrable.div_const
-        (intervalIntegrable_inv_of_pos ha (lt_of_lt_of_le ha hab)) c
+    · exact ((continuousOn_const.div continuousOn_id
+        (fun t ht => ne_of_gt (lt_of_lt_of_le ha ht.1))).intervalIntegrable a b)
     · intro t ht
       exact hw t ht
   have hint : (∫ t in a..b, c / t) = c * (Real.log b - Real.log a) := by
-    rw [intervalIntegral.integral_div_const]
+    simp only [div_eq_mul_inv]
+    rw [intervalIntegral.integral_const_mul]
     have h := integral_inv_of_pos ha (lt_of_lt_of_le ha hab)
     rw [show (∫ t in a..b, t⁻¹) = Real.log (b / a) from h]
     rw [Real.log_div (ne_of_gt (lt_of_lt_of_le ha hab)) (ne_of_gt ha)]
