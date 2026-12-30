@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Weinberg + Asai landing
+      # Front: e_corr l2 norm
       MODULES: >-
-        GppVerify.StandardModel.WeinbergNormalization GppVerify.NumberTheory.AsaiParameters
+        GppVerify.RiemannHypothesis.L2Norm
 
     steps:
       - uses: actions/checkout@v4
