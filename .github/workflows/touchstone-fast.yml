@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Weinberg + Asai landing
+      # Front: CoDel + NUPKG
       MODULES: >-
-        GppVerify.StandardModel.WeinbergNormalization GppVerify.NumberTheory.AsaiParameters
+        GppVerify.StandardModel.CodelTarget GppVerify.NumberTheory.NupkgHeader
 
     steps:
       - uses: actions/checkout@v4
