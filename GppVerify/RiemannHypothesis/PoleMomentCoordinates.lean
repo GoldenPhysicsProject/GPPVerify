@@ -53,7 +53,7 @@ theorem spectralTransform_one (f : ℝ → ℝ) :
   refine integral_congr_ae (Filter.Eventually.of_forall fun u => ?_)
   dsimp only
   rw [show ((1 : ℂ) - 1 / 2) * (u : ℂ) = ((u / 2 : ℝ) : ℂ) by push_cast; ring,
-    Complex.exp_ofReal]
+    ← Complex.ofReal_exp]
   push_cast
   ring
 
@@ -64,7 +64,7 @@ theorem spectralTransform_zero (f : ℝ → ℝ) :
   refine integral_congr_ae (Filter.Eventually.of_forall fun u => ?_)
   dsimp only
   rw [show ((0 : ℂ) - 1 / 2) * (u : ℂ) = ((-u / 2 : ℝ) : ℂ) by push_cast; ring,
-    Complex.exp_ofReal]
+    ← Complex.ofReal_exp]
   push_cast
   ring
 
@@ -171,7 +171,6 @@ theorem moment1_bumpShift :
       (fun v : ℝ => (bump : ℝ → ℝ) v * Real.exp ((v + 1) / 2)) 1
     rw [← h]
     refine integral_congr_ae (Filter.Eventually.of_forall fun u => ?_)
-    congr 2
     ring_nf
   rw [h1, ← integral_const_mul]
   refine integral_congr_ae (Filter.Eventually.of_forall fun v => ?_)
@@ -188,7 +187,6 @@ theorem moment0_bumpShift :
       (fun v : ℝ => (bump : ℝ → ℝ) v * Real.exp (-(v + 1) / 2)) 1
     rw [← h]
     refine integral_congr_ae (Filter.Eventually.of_forall fun u => ?_)
-    congr 2
     ring_nf
   rw [h1, ← integral_const_mul]
   refine integral_congr_ae (Filter.Eventually.of_forall fun v => ?_)
@@ -218,11 +216,11 @@ theorem moment_surjective (y1 y0 : ℝ) :
   refine ⟨α • (bump : ℝ → ℝ) + β • bumpShift,
     ⟨hbα.1.add hbβ.1, hbα.2.add hbβ.2⟩, ?_, ?_⟩
   · rw [moment1_add hbα hbβ, moment1_smul, moment1_smul, moment1_bumpShift,
-      hαdef, hβdef]
+      hαdef, hβdef, ← hAdef, ← hCdef]
     field_simp
     ring
   · rw [moment0_add hbα hbβ, moment0_smul, moment0_smul, moment0_bumpShift,
-      hαdef, hβdef]
+      hαdef, hβdef, ← hAdef, ← hCdef]
     field_simp
     ring
 
