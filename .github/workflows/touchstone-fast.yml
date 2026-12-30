@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr derive growth
+      # Front: e_corr shifted estimate
       MODULES: >-
-        GppVerify.RiemannHypothesis.DeriveGrowth GppVerify.NumberTheory.AsaiParameters
+        GppVerify.RiemannHypothesis.ShiftedEstimate GppVerify.NumberTheory.AsaiParameters
 
     steps:
       - uses: actions/checkout@v4
