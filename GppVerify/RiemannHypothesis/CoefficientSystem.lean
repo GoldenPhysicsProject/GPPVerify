@@ -52,8 +52,12 @@ theorem ratioCoeff_one_split {a : ℕ → ℝ} {q : ℕ}
     ratioCoeff a 1 q
       = a 1 * a q + ∑' k : ℕ, a (k + 2) * a (q * (k + 2)) := by
   unfold ratioCoeff
-  rw [sum_add_tsum_nat_add 1 hsumm]
-  simp [Finset.sum_range_one]
+  rw [← sum_add_tsum_nat_add 1 hsumm]
+  simp only [Finset.sum_range_one, Nat.zero_add, mul_one, one_mul]
+  congr 1
+  apply tsum_congr
+  intro k
+  congr 2 <;> ring
 
 /-- Each coefficient is its target minus its tail: the system couples
 every coefficient to all larger common multiples. -/
