@@ -216,11 +216,11 @@ theorem moment_surjective (y1 y0 : ℝ) :
   refine ⟨α • (bump : ℝ → ℝ) + β • bumpShift,
     ⟨hbα.1.add hbβ.1, hbα.2.add hbβ.2⟩, ?_, ?_⟩
   · rw [moment1_add hbα hbβ, moment1_smul, moment1_smul, moment1_bumpShift,
-      hαdef, hβdef, ← hAdef, ← hCdef]
+      hαdef, hβdef, ← hAdef]
     field_simp
     ring
   · rw [moment0_add hbα hbβ, moment0_smul, moment0_smul, moment0_bumpShift,
-      hαdef, hβdef, ← hAdef, ← hCdef]
+      hαdef, hβdef, ← hCdef]
     field_simp
     ring
 
