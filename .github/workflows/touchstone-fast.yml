@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr weight lower bound
+      # Front: e_corr actual arch weight
       MODULES: >-
-        GppVerify.RiemannHypothesis.WeightLowerBound GppVerify.NumberTheory.AsaiParameters
+        GppVerify.RiemannHypothesis.ActualArchWeight GppVerify.NumberTheory.AsaiParameters
 
     steps:
       - uses: actions/checkout@v4
