@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr arithmetic profile
+      # Front: e_corr log profile
       MODULES: >-
-        GppVerify.RiemannHypothesis.ArithmeticProfile
+        GppVerify.RiemannHypothesis.LogProfile
 
     steps:
       - uses: actions/checkout@v4
