@@ -13,13 +13,14 @@ Daniel's proposition (2026-12-29): Haar measure compactifies infinity,
 and `Ψ` built from prime data gives the Weil value as a Bohr-mean
 square norm. The arithmetic profile was too small at primes by a log
 factor. The log-corrected candidate, with `Ω` an abstract factor
-count intended as total prime factor count and `0 < r < 1`:
+count; readings with `Ω` as total prime factor count are heuristic
+scope, the proved statements use only the stated values of `Ω` and `0 < r < 1`:
 
 `logProfileWeights Ω r q = log (q + 2) * r ^ (Ω q) / √(q + 2)`.
 
 At primes the profile is `r * log (p+2) / √(p+2)`
-(`logProfileWeights_prime`), matching prime coefficient size
-`log p / √p` up to the constant `r`. Composites carry extra damping
+(`logProfileWeights_prime`), of the same shape as prime coefficient size
+`log p / √p` up to the constant `r`, heuristic reading. Composites carry extra damping
 (`logProfileWeights_composite_le`). The remaining falsifier is the
 lag-`2` tail: terms carry `log² k / k` times factor-count damping,
 and whether damping beats the log-squared harmonic profile for some
@@ -48,7 +49,7 @@ theorem logProfileWeights_pos {Ω : ℕ → ℕ} {r : ℝ} (hr : 0 < r) (q : ℕ
     linarith
   exact this
 
-/-- At primes the log-corrected profile matches coefficient size. -/
+/-- At indices with `Ω p = 1` the profile has log shape. -/
 theorem logProfileWeights_prime {Ω : ℕ → ℕ} {r : ℝ} {p : ℕ}
     (hp : Ω p = 1) :
     logProfileWeights Ω r p
