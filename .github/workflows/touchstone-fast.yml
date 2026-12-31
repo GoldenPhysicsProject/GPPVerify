@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: Weinberg + Asai landing
+      # Front: e_corr stack rebase onto 0ecf2037
       MODULES: >-
-        GppVerify.StandardModel.WeinbergNormalization GppVerify.NumberTheory.AsaiParameters
+        GppVerify.RiemannHypothesis.NormalizedPackets
 
     steps:
       - uses: actions/checkout@v4
