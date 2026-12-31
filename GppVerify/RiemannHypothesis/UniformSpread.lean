@@ -45,7 +45,7 @@ theorem scaledGaussian_integral_abs {a : ℝ} (ha : 0 < a) :
   rw [h, integral_const_mul]
   have hcomp := Measure.integral_comp_mul_left
     (fun v : ℝ => |gaussianPacket v|) a
-  rw [abs_of_pos ha, gaussianPacket_integral_abs] at hcomp
+  rw [abs_of_pos (inv_pos.mpr ha), smul_eq_mul, gaussianPacket_integral_abs] at hcomp
   rw [hcomp]
   field_simp
 
@@ -66,7 +66,7 @@ theorem scaledGaussian_moment_integral_le {a : ℝ} (ha : 0 < a) :
   rw [h]
   have hcomp := Measure.integral_comp_mul_left
     (fun v : ℝ => |v * gaussianPacket v|) a
-  rw [abs_of_pos ha] at hcomp
+  rw [abs_of_pos (inv_pos.mpr ha), smul_eq_mul] at hcomp
   rw [hcomp]
   have hle := gaussianPacket_moment_integral_le
   have hpos : (0 : ℝ) < a⁻¹ := inv_pos.mpr ha
