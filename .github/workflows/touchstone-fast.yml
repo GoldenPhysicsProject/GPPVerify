@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: e_corr stack rebase onto 0ecf2037
+      # Front: actual normalized packet rebase onto 66752d8b
       MODULES: >-
-        GppVerify.RiemannHypothesis.NormalizedPackets
+        GppVerify.RiemannHypothesis.ActualNormalizedPacket
 
     steps:
       - uses: actions/checkout@v4
