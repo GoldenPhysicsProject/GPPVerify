@@ -5,6 +5,7 @@ Authors: Daniel Toupin (with AI assistance from BamBam)
 -/
 import GppVerify.RiemannHypothesis.CauchyTail
 import GppVerify.RiemannHypothesis.DebtLimit
+import GppVerify.RiemannHypothesis.ApproxResolvent
 import Mathlib.Tactic
 
 /-!
