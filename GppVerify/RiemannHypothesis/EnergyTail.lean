@@ -22,7 +22,7 @@ theorem energy_tail {S T : Finset ℝ} (h : S ⊆ T) :
       GppPrimePacket.energy S +
         GppPrimePacket.energy (T \ S) := by
   conv_lhs => rw [← sdiff_union_of_subset h, union_comm]
-  exact GppPacketUnion.energy_union disjoint_sdiff.symm
+  exact GppPacketUnion.energy_union (disjoint_sdiff (s := S) (t := T))
 
 theorem tail_eq_gain {S T : Finset ℝ} (h : S ⊆ T) :
     GppPrimePacket.energy (T \ S) =
