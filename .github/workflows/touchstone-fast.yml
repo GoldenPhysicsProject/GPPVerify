@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: uniform spread family constants
+      # Front: family uniform rebase onto cd6d12c8
       MODULES: >-
-        GppVerify.RiemannHypothesis.UniformSpread
+        GppVerify.RiemannHypothesis.FamilyUniform
 
     steps:
       - uses: actions/checkout@v4
