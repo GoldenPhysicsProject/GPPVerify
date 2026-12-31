@@ -32,7 +32,7 @@ theorem lipschitz_of_deriv_bound
   intro x y
   rcases le_total y x with h | h
   · rcases eq_or_lt_of_le h with rfl | hlt
-    · simp [hK]
+    · simp [_hK]
     · obtain ⟨c, hc, hceq⟩ :=
         exists_deriv_eq_slope d hlt
           (fun t _ => (hdiff t).continuousAt.continuousWithinAt)
@@ -45,7 +45,7 @@ theorem lipschitz_of_deriv_bound
       rw [hslope, abs_mul, abs_of_pos hxy]
       exact mul_le_mul_of_nonneg_right hderivc (le_of_lt hxy)
   · rcases eq_or_lt_of_le h with rfl | hlt
-    · simp [hK]
+    · simp [_hK]
     · obtain ⟨c, hc, hceq⟩ :=
         exists_deriv_eq_slope d hlt
           (fun t _ => (hdiff t).continuousAt.continuousWithinAt)
