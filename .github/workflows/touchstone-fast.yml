@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: smooth packet rebase onto e25924c4
+      # Front: uniform spread family constants
       MODULES: >-
-        GppVerify.RiemannHypothesis.SmoothPacket
+        GppVerify.RiemannHypothesis.UniformSpread
 
     steps:
       - uses: actions/checkout@v4
