@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: actual normalized packet rebase onto 66752d8b
+      # Front: smooth packet rebase onto e25924c4
       MODULES: >-
-        GppVerify.RiemannHypothesis.ActualNormalizedPacket
+        GppVerify.RiemannHypothesis.SmoothPacket
 
     steps:
       - uses: actions/checkout@v4
