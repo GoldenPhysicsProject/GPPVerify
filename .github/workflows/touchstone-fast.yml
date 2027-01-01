@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: bare weight summability
+      # Front: compact support samples
       MODULES: >-
-        GppVerify.RiemannHypothesis.BareWeightSummability
+        GppVerify.RiemannHypothesis.CompactSupportSamples
 
     steps:
       - uses: actions/checkout@v4
