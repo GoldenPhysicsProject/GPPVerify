@@ -50,8 +50,8 @@ theorem compact_support_prime_term_summable
     by_contra h
     push Not at h
     apply hp
-    simp only [Finset.mem_subtype, Finset.mem_range]
-    exact ⟨Nat.lt_succ_of_le h, p.prop⟩
+    exact Finset.mem_subtype.mpr
+      (Finset.mem_range.mpr (Nat.lt_succ_of_le h))
   have hpexp : Real.exp R < p := by
     calc Real.exp R ≤ ⌈Real.exp R⌉₊ := Nat.le_ceil _
       _ < p := by exact_mod_cast hpN
@@ -64,9 +64,7 @@ theorem sample_eq_zero_of_abs (g : ℝ → ℝ) {R : ℝ}
     g (Real.log p) + g (-(Real.log p)) = 0 :=
   sample_eq_zero_of_large g
     (fun x hx => hg x (lt_of_lt_of_le hx (le_abs_self x)))
-    (fun x hx => hg x (by
-      rw [abs_lt] at *
-      constructor <;> linarith)) hp
+    (fun x hx => hg x (lt_abs.mpr (Or.inr (by linarith)))) hp
 
 end GppCompactSupportSamples
 
