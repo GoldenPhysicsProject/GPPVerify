@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: prime family rebase onto 9e1b2011
+      # Front: prime operator rebase onto de94833c
       MODULES: >-
-        GppVerify.RiemannHypothesis.PrimeFamilyUniform
+        GppVerify.RiemannHypothesis.PrimeOperatorIdentification
 
     steps:
       - uses: actions/checkout@v4
