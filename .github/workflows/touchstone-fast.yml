@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: actual test summability wiring
+      # Front: actual primeSide finite balance
       MODULES: >-
-        GppVerify.RiemannHypothesis.ActualTestSummability
+        GppVerify.RiemannHypothesis.PrimeSideFiniteBalance
 
     steps:
       - uses: actions/checkout@v4
