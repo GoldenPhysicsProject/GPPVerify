@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: family uniform rebase onto cd6d12c8
+      # Front: prime family rebase onto 9e1b2011
       MODULES: >-
-        GppVerify.RiemannHypothesis.FamilyUniform
+        GppVerify.RiemannHypothesis.PrimeFamilyUniform
 
     steps:
       - uses: actions/checkout@v4
