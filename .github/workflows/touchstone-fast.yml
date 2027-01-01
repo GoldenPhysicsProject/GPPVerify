@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: compact support samples
+      # Front: test class support
       MODULES: >-
-        GppVerify.RiemannHypothesis.CompactSupportSamples
+        GppVerify.RiemannHypothesis.TestClassSupport
 
     steps:
       - uses: actions/checkout@v4
