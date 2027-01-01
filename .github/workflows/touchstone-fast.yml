@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: test class support
+      # Front: actual test summability wiring
       MODULES: >-
-        GppVerify.RiemannHypothesis.TestClassSupport
+        GppVerify.RiemannHypothesis.ActualTestSummability
 
     steps:
       - uses: actions/checkout@v4
