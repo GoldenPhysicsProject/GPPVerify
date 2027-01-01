@@ -42,8 +42,8 @@ theorem rpow_half_le_bare (p : Nat.Primes) :
   rw [hsqrt, Real.rpow_neg hp.le]
   rw [← one_div, div_le_iff₀ (by positivity)]
   have h1 : (1 : ℝ) ≤ (1 / Real.log 2) * Real.log p := by
-    rw [one_div, inv_mul_eq_div, ← div_self hlog2.ne']
-    exact (div_le_div_right hlog2).mpr hlog
+    rw [one_div, inv_mul_eq_div]
+    exact (one_le_div hlog2).mpr hlog
   calc (1 : ℝ) ≤ (1 / Real.log 2) * Real.log p := h1
     _ = (1 / Real.log 2) *
         (Real.log p / (p : ℝ) ^ (1 / 2 : ℝ)) *
