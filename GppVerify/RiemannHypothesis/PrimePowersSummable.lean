@@ -26,7 +26,7 @@ noncomputable section
 namespace GppPrimePowersSummable
 
 /-- Prime power weight geometric form. -/
-theorem prime_pow_weight_eq {p : ℕ} (hp : p.Prime) (k : ℕ) :
+theorem prime_pow_weight_eq {p : ℕ} (_hp : p.Prime) (k : ℕ) :
     Real.log p / Real.sqrt ((p ^ k : ℕ) : ℝ) =
       Real.log p * (1 / Real.sqrt p) ^ k := by
   have hsp : ∀ k : ℕ, Real.sqrt ((p : ℝ) ^ k) =
