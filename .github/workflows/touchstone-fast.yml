@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: distinct primes summability
+      # Front: bare weight summability
       MODULES: >-
-        GppVerify.RiemannHypothesis.DistinctPrimesSummable
+        GppVerify.RiemannHypothesis.BareWeightSummability
 
     steps:
       - uses: actions/checkout@v4
