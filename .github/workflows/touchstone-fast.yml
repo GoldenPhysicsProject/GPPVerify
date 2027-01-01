@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: summability prime powers
+      # Front: distinct primes summability
       MODULES: >-
-        GppVerify.RiemannHypothesis.PrimePowersSummable
+        GppVerify.RiemannHypothesis.DistinctPrimesSummable
 
     steps:
       - uses: actions/checkout@v4
