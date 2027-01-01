@@ -63,9 +63,8 @@ theorem primeSide_prime_pow_term_packet {p k : ℕ}
   have hpi : Real.sqrt Real.pi ≠ 0 :=
     Real.sqrt_ne_zero'.mpr Real.pi_pos
   have hpk : Real.sqrt ((p ^ k : ℕ) : ℝ) ≠ 0 :=
-    Real.sqrt_ne_zero'.mpr (by positivity)
+    Real.sqrt_ne_zero'.mpr (by exact_mod_cast pow_pos hp.pos k)
   field_simp
-  ring
 
 end GppPrimePowersTerm
 
