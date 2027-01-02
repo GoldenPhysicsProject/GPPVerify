@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: finite domination
+      # Front: actual domination small window
       MODULES: >-
-        GppVerify.RiemannHypothesis.FiniteDomination
+        GppVerify.RiemannHypothesis.ActualDomination
 
     steps:
       - uses: actions/checkout@v4
