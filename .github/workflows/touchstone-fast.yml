@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: actual primeSide finite balance
+      # Front: finite domination
       MODULES: >-
-        GppVerify.RiemannHypothesis.PrimeSideFiniteBalance
+        GppVerify.RiemannHypothesis.FiniteDomination
 
     steps:
       - uses: actions/checkout@v4
