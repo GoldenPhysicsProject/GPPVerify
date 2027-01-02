@@ -126,6 +126,7 @@ import GppVerify.CelestialHolography.TwistorGoogly
 -- ── Yang-Mills (New) ─────────────────────────────────────────
 -- Mass gap existence and Sugawara formula M = 2N/(k+N)·Λ_QCD
 import GppVerify.YangMills.MassGap
+import GppVerify.YangMills.SugawaraCasimirCentral
 
 -- ── Quantum Gravity — Wightman (New) ────────────────────────
 -- All 6 Wightman axioms derived from Gr(2,4) + Penrose + Peter-Weyl
