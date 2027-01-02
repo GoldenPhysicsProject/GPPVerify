@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: prime3 crossing
+      # Front: prime4 crossing
       MODULES: >-
-        GppVerify.RiemannHypothesis.Prime3Crossing
+        GppVerify.RiemannHypothesis.Prime4Crossing
 
     steps:
       - uses: actions/checkout@v4
