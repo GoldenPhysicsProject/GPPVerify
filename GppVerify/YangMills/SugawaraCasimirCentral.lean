@@ -5,7 +5,7 @@ Authors: Daniel Toupin (with AI assistance from Turbo)
 -/
 import GppVerify.YangMills.MassGap
 import Mathlib.Tactic
-import Mathlib.Analysis.SpecialFunctions.Pi.Bounds
+import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
 # Yang–Mills Sugawara bundle: Casimir, central charge, geometric resummation, Gamma tail
@@ -185,7 +185,7 @@ theorem gammaTail_six_fifty_lt : gammaTail 50 6 < Real.exp (-450) := by
   unfold gammaTail
   rw [← Real.exp_nat_mul]
   apply Real.exp_lt_exp.mpr
-  have hpi : (3 : ℝ) < Real.pi := Real.pi_gt_314
+  have hpi : (3 : ℝ) < Real.pi := by have := Real.pi_gt_d6; norm_num at this ⊢; linarith
   push_cast
   nlinarith
 #print axioms gammaTail_six_fifty_lt
