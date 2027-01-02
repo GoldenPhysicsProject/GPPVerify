@@ -167,7 +167,9 @@ theorem geometric_partial (k N L : ℕ) (hk : (k : ℚ) ≠ 0)
     have := (div_eq_one_iff_eq hk).mp h
     linarith
   rw [geom_sum_eq hr]
-  field_simp
+  have h2 : (-(N : ℝ) - k) ≠ 0 := by
+    intro h; apply hden; linarith
+  field_simp [h2]
   ring
 #print axioms geometric_partial
 
