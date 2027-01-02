@@ -49,15 +49,13 @@ def centralSU (k N : ℕ) : ℚ :=
   sugawaraCentralCharge k (dimSU N) (dualCoxeterSU N)
 
 /-- Closed form of the `SU(N)` Sugawara central charge. -/
-theorem centralSU_eq (k N : ℕ) :
+theorem centralSU_eq (k N : ℕ) (hN : 1 ≤ N) :
     centralSU k N = (k : ℚ) * ((N : ℚ) ^ 2 - 1) / ((k : ℚ) + N) := by
   unfold centralSU sugawaraCentralCharge dimSU dualCoxeterSU
-  by_cases hN : N = 0
-  · simp [hN]
-  · have h1 : 1 ≤ N ^ 2 := Nat.one_le_pow 2 N (Nat.pos_of_ne_zero hN)
-    rw [Nat.cast_sub h1]
-    push_cast
-    ring_nf
+  have h1 : 1 ≤ N ^ 2 := Nat.one_le_pow 2 N hN
+  rw [Nat.cast_sub h1]
+  push_cast
+  ring_nf
 #print axioms centralSU_eq
 
 /-- `SU(3)` at level one has central charge `c = 2`. -/
@@ -67,7 +65,7 @@ theorem centralSU_su3_k1 : centralSU 1 3 = 2 := by decide +kernel
 /-- The central charge is positive at positive level for `N ≥ 2`. -/
 theorem centralSU_pos (k N : ℕ) (hk : 1 ≤ k) (hN : 2 ≤ N) :
     0 < centralSU k N := by
-  rw [centralSU_eq]
+  rw [centralSU_eq k N (by omega)]
   apply div_pos
   · apply mul_pos (by exact_mod_cast hk)
     have : (2 : ℚ) ≤ N := by exact_mod_cast hN
@@ -80,7 +78,7 @@ theorem centralSU_pos (k N : ℕ) (hk : 1 ≤ k) (hN : 2 ≤ N) :
 is a genuine deficit, recovered only as `k → ∞`. -/
 theorem centralSU_lt_dim (k N : ℕ) (hN : 2 ≤ N) :
     centralSU k N < (N : ℚ) ^ 2 - 1 := by
-  rw [centralSU_eq]
+  rw [centralSU_eq k N (by omega)]
   have hN' : (2 : ℚ) ≤ N := by exact_mod_cast hN
   have hdim : (0 : ℚ) < (N : ℚ) ^ 2 - 1 := by nlinarith
   have hden : (0 : ℚ) < (k : ℚ) + N := by positivity
@@ -93,7 +91,7 @@ theorem centralSU_lt_dim (k N : ℕ) (hN : 2 ≤ N) :
 theorem dim_sub_centralSU (k N : ℕ) (hN : 1 ≤ N) :
     ((N : ℚ) ^ 2 - 1) - centralSU k N =
       (N : ℚ) * ((N : ℚ) ^ 2 - 1) / ((k : ℚ) + N) := by
-  rw [centralSU_eq]
+  rw [centralSU_eq k N hN]
   have hden : ((k : ℚ) + N) ≠ 0 := by
     have : (0 : ℚ) < (k : ℚ) + N := by
       have hN' : (1 : ℚ) ≤ N := by exact_mod_cast hN
@@ -115,7 +113,6 @@ theorem dim_fund_eq (k N : ℕ) (hN : 1 ≤ N) :
     have h1 : (1 : ℚ) ≤ N := by exact_mod_cast hN
     positivity
   field_simp
-  ring
 #print axioms dim_fund_eq
 
 /-- Adjoint Sugawara conformal dimension for `SU(N)`:
@@ -163,14 +160,13 @@ theorem geometric_partial (k N L : ℕ) (hk : (k : ℚ) ≠ 0)
     intro n
     rw [div_pow, pow_succ]
     field_simp
-    ring
   rw [Finset.sum_congr rfl (fun n _ => hterm n), ← Finset.mul_sum]
   have hr : (-(N : ℚ) / k) ≠ 1 := by
     intro h
     apply hden
     have := (div_eq_one_iff_eq hk).mp h
     linarith
-  rw [geom_sum_eq hr]
+  rw [geom_sum_eq hr, div_eq_iff hden]
   field_simp
   ring
 #print axioms geometric_partial
@@ -190,7 +186,7 @@ theorem gammaTail_six_fifty_lt : gammaTail 50 6 < Real.exp (-450) := by
   unfold gammaTail
   rw [← Real.exp_nat_mul]
   apply Real.exp_lt_exp.mpr
-  have hpi : (3 : ℝ) < Real.pi := Real.pi_gt_three
+  have hpi : (3 : ℝ) < Real.pi := Real.pi_gt_314
   push_cast
   nlinarith
 #print axioms gammaTail_six_fifty_lt
