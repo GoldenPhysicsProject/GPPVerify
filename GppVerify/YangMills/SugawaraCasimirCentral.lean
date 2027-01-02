@@ -168,6 +168,7 @@ theorem geometric_partial (k N L : ℕ) (hk : (k : ℚ) ≠ 0)
     linarith
   rw [geom_sum_eq hr]
   field_simp
+  ring
 #print axioms geometric_partial
 
 /-- Gamma-tail factor from inverse-Mellin decay: `exp(-πΛ/2)ⁿ` for
