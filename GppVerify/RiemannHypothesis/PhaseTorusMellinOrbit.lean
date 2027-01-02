@@ -33,10 +33,11 @@ norm one and the line `Re s = 1/2` is the shadow fixed locus
 whether a completely additive phase assignment is rigid; the
 counterexample below has both unitarity facts and no rigidity.
 
-The Archimedean Phase Synchronization Conjecture is recorded as an open
-proposition only: complete additivity plus archimedean regularity,
-boundedness of the representing function of `log n` on an interval,
-stated independently of the conclusion, implies orbit rigidity.
+The Archimedean Phase Synchronization statement as originally typed is
+false: boundedness of a representing function on some interval is
+automatic, and the exponent-of-3 assignment is a counterexample. The
+repaired statement, with an additive representing function bounded on a
+nontrivial interval, is recorded as a named open proposition only.
 -/
 
 namespace GppPhaseTorus
@@ -313,9 +314,43 @@ def ArchimedeanPhaseSynchronization : Prop :=
   ∀ ψ : ℕ → ℝ, CompletelyAdditive ψ → ArchimedeanRegular ψ →
     OrbitRigid ψ
 
-/-- Parked open item: the Archimedean Phase Synchronization Conjecture
-above. -/
-theorem open_archimedean_phase_synchronization : True := trivial
+/-- The exponent-of-3 assignment is archimedean-regular as stated:
+boundedness on some interval is automatic, since the representing
+function can be taken to vanish on `[-1, 0]`. -/
+theorem exponentThree_archimedeanRegular :
+    ArchimedeanRegular exponentThree := by
+  refine ⟨fun u => exponentThree ⌊Real.exp u⌋₊, fun n hn => ?_,
+    -1, 0, 0, by norm_num, fun u hu => ?_⟩
+  · simp [Real.exp_log (by exact_mod_cast hn : (0 : ℝ) < n)]
+  · have hexp : Real.exp u ≤ 1 := Real.exp_le_one_iff.mpr hu.2
+    have hfloor : ⌊Real.exp u⌋₊ ≤ 1 :=
+      Nat.floor_le_of_le (by exact_mod_cast hexp)
+    have h01 : ⌊Real.exp u⌋₊ = 0 ∨ ⌊Real.exp u⌋₊ = 1 := by omega
+    rcases h01 with h | h <;> simp [exponentThree, h]
+
+/-- The Archimedean Phase Synchronization statement as originally
+typed is false: complete additivity plus boundedness of a representing
+function on some interval does not imply orbit rigidity. -/
+theorem not_archimedeanPhaseSynchronization :
+    ¬ ArchimedeanPhaseSynchronization :=
+  fun h => exponentThree_not_orbitRigid
+    (h exponentThree exponentThree_completelyAdditive
+      exponentThree_archimedeanRegular)
+
+/-- Repaired archimedean regularity: the representing function is
+additive and bounded on a nontrivial interval. Additivity plus interval
+boundedness is the classical hypothesis forcing linearity. -/
+def AdditiveArchimedeanRegular (ψ : ℕ → ℝ) : Prop :=
+  ∃ F : ℝ → ℝ,
+    (∀ n : ℕ, 0 < n → ψ n = F (Real.log n)) ∧
+      (∀ u v : ℝ, F (u + v) = F u + F v) ∧
+        ∃ a b M : ℝ, a < b ∧ ∀ u ∈ Set.Icc a b, |F u| ≤ M
+
+/-- Repaired Archimedean Phase Synchronization, as a named open
+proposition only. Nothing in this module proves it. -/
+def ArchimedeanPhaseSynchronizationRepaired : Prop :=
+  ∀ ψ : ℕ → ℝ, CompletelyAdditive ψ → AdditiveArchimedeanRegular ψ →
+    OrbitRigid ψ
 
 end GppPhaseTorus
 
@@ -328,3 +363,5 @@ end GppPhaseTorus
 #print axioms GppPhaseTorus.exponentThree_not_orbitRigid
 #print axioms GppPhaseTorus.arithmetic_involution_not_orbitRigid
 #print axioms GppPhaseTorus.spectral_unitarity_not_orbitRigidity
+#print axioms GppPhaseTorus.exponentThree_archimedeanRegular
+#print axioms GppPhaseTorus.not_archimedeanPhaseSynchronization

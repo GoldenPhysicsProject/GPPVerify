@@ -2,7 +2,7 @@
 
 [![Build](https://github.com/GoldenPhysicsProject/GPPVerify/actions/workflows/build.yml/badge.svg)](https://github.com/GoldenPhysicsProject/GPPVerify/actions/workflows/build.yml) [![Blueprint](https://github.com/GoldenPhysicsProject/GPPVerify/actions/workflows/blueprint.yml/badge.svg)](https://github.com/GoldenPhysicsProject/GPPVerify/actions/workflows/blueprint.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![Site](https://img.shields.io/badge/site-lean.goldenphysics.org-gold.svg)](https://lean.goldenphysics.org)
 
-The Golden Physics Project's Lean 4 + Mathlib library: **2,087 modules, 16,090
+The Golden Physics Project's Lean 4 + Mathlib library: **2,087 modules, 16,092
 kernel-checked theorems, 0 sorries, 0 custom axioms.** Every merge to `main` is gated
 on the full `lake build`; the only axioms in the tree are Lean's three standard ones
 (propext, Classical.choice, Quot.sound).
@@ -14,7 +14,7 @@ Contributions, corrections, and independent audits are welcome: see [CONTRIBUTIN
 | | |
 |---|---|
 | Toolchain | Lean `v4.35.0` (`lean-toolchain`) + Mathlib (pinned in `lakefile.toml`) |
-| Scale | 2,087 modules · 16,090 kernel-checked theorems · 0 sorries · 0 custom axioms · 31 named `open_…` stubs |
+| Scale | 2,087 modules · 16,092 kernel-checked theorems · 0 sorries · 0 custom axioms · 30 named `open_…` stubs |
 | Verify | `lake exe cache get && lake build`, then `lake env lean scripts/check_axioms.lean` (`#print axioms` on the flagship theorems) |
 | Counts | `python3 scripts/sync_published_counts.py` recomputes every published count from the tree and fails on drift |
 | Site | https://lean.goldenphysics.org — plain-language overview, live counts, blueprint |
@@ -27,7 +27,7 @@ Three entry points, each a single file:
 
 Grouped stub issues: [#903 celestial / twistor](https://github.com/GoldenPhysicsProject/GPPVerify/issues/903) · [#904 gravity / quantum foundations](https://github.com/GoldenPhysicsProject/GPPVerify/issues/904) · [#905 number theory](https://github.com/GoldenPhysicsProject/GPPVerify/issues/905) · [#906 RH / spectral](https://github.com/GoldenPhysicsProject/GPPVerify/issues/906). Questions and discussion: [Discussions](https://github.com/GoldenPhysicsProject/GPPVerify/discussions). Try it in the browser: open this repo in a Codespace — the [devcontainer](.devcontainer/devcontainer.json) installs Lean and fetches the Mathlib cache.
 
-### The 31 open stubs, grouped
+### The 30 open stubs, grouped
 
 A stub is `theorem open_… : True := trivial`: it asserts nothing, carries a doc
 comment naming the exact mathematics that will fill it, and is retired by proving
@@ -39,7 +39,7 @@ ledger grouped by where the work sits.
 | Celestial / twistor | `open_bost_connes_celestial_restriction`, `open_capper_duff_one_loop`, `open_adler_bardeen_nonrenorm`, `open_celestial_amplitude_has_cut`, `open_shadow_discontinuity`, `open_penrose_correspondence`, `open_penrose_ward_transform`, `open_asd_cohomology`, `open_sd_cohomology`, `open_googly_is_shadow` |
 | Gravity / quantum foundations | `open_einstein_uniqueness_from_shadow`, `open_yang_mills_mass_gap`, `open_yang_mills_existence` |
 | Number theory | `open_bsd_rank_formula_gap`, `open_parity_conjecture_gap` |
-| RH / spectral | `open_K_trace_class`, `open_peter_weyl_K1`, `open_plancherel_K1`, `open_spectrum_discrete_K1`, `open_adelic_l2_regularization`, `open_flux_eq_bdry_orbit_trace`, `open_bt_sigma`, `open_c1_full_trace_space`, `open_flux_bound`, `open_archimedean_phase_synchronization`, `open_arithmetic_ward_identity`, `open_penrose_antipodal_from_hodge`, `open_graviton_zero_identification`, `open_l2_constraint`, `open_xi_zero_is_normalizable_1d_state`, `open_window_disjoint_shift` |
+| RH / spectral | `open_K_trace_class`, `open_peter_weyl_K1`, `open_plancherel_K1`, `open_spectrum_discrete_K1`, `open_adelic_l2_regularization`, `open_flux_eq_bdry_orbit_trace`, `open_bt_sigma`, `open_c1_full_trace_space`, `open_flux_bound`, `open_arithmetic_ward_identity`, `open_penrose_antipodal_from_hodge`, `open_graviton_zero_identification`, `open_l2_constraint`, `open_xi_zero_is_normalizable_1d_state`, `open_window_disjoint_shift` |
 
 The library formalizes **shadow holography**: one involution, the shadow Δ ↦ d − Δ,
 whose fixed line at d = 1 is Re s = ½. Built whole in the tree is the d = 1 celestial

@@ -1,7 +1,7 @@
 # GPPVerify — Golden Physics Project
 
 > GPPVerify is the Golden Physics Project's Lean 4 + Mathlib library: 2,087 modules,
-> 16,090 kernel-checked theorems, 0 sorries, 0 custom axioms, 31 named open stubs.
+> 16,092 kernel-checked theorems, 0 sorries, 0 custom axioms, 30 named open stubs.
 > Every merge to main is gated on the full lake build; the only axioms in the tree
 > are Lean's three standard ones (propext, Classical.choice, Quot.sound).
 > Live counts, counted from the Lean source at deploy: https://lean.goldenphysics.org/status.json
@@ -69,7 +69,7 @@ claim to have proved RH; Alpöge proved RH, and GPP builds the explanation.
   statement, e.g. three generations conditional on Link 6
   (`three_generations_from_c0`, GppVerify/CelestialHolography/Link6.lean).
 - Open stubs are named `open_…`, assert nothing, and are counted in the open:
-  31 at the counts above.
+  30 at the counts above.
 
 Every result named on https://lean.goldenphysics.org/ links to the repo file
 that proves it. The technical blueprint, with the full dependency graph, is at
