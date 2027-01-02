@@ -3324,3 +3324,4 @@ import GppVerify.RiemannHypothesis.FThetaOnePacket
 import GppVerify.RiemannHypothesis.ActualDomination
 import GppVerify.RiemannHypothesis.LargerWindow
 import GppVerify.RiemannHypothesis.StrictCoverageLimit
+import GppVerify.RiemannHypothesis.ShadowTauCorrespondence
