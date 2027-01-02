@@ -5,6 +5,7 @@ Authors: Daniel Toupin (with AI assistance from Turbo)
 -/
 import GppVerify.YangMills.MassGap
 import Mathlib.Tactic
+import Mathlib.Analysis.SpecialFunctions.Pi.Bounds
 
 /-!
 # Yang–Mills Sugawara bundle: Casimir, central charge, geometric resummation, Gamma tail
@@ -121,7 +122,6 @@ theorem dim_adj_eq (k N : ℕ) :
     sugawara_conformal_dim (casimirAdjointSU N : ℚ) k (dualCoxeterSU N) =
       (N : ℚ) / ((k : ℚ) + N) := by
   unfold sugawara_conformal_dim casimirAdjointSU dualCoxeterSU
-  push_cast
   ring_nf
 #print axioms dim_adj_eq
 
@@ -166,9 +166,8 @@ theorem geometric_partial (k N L : ℕ) (hk : (k : ℚ) ≠ 0)
     apply hden
     have := (div_eq_one_iff_eq hk).mp h
     linarith
-  rw [geom_sum_eq hr, div_eq_iff hden]
+  rw [geom_sum_eq hr]
   field_simp
-  ring
 #print axioms geometric_partial
 
 /-- Gamma-tail factor from inverse-Mellin decay: `exp(-πΛ/2)ⁿ` for
