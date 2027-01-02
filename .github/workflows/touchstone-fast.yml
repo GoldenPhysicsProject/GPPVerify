@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: prime3 crossing
+      # Front: K trace route kernel
       MODULES: >-
-        GppVerify.RiemannHypothesis.Prime3Crossing
+        GppVerify.RiemannHypothesis.KTraceRoute
 
     steps:
       - uses: actions/checkout@v4
