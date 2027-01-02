@@ -1,30 +1,30 @@
+import GppVerify.RiemannHypothesis.IdeleQ
 import GppVerify.RiemannHypothesis.HaarMeasure
 import GppVerify.RiemannHypothesis.FunctionalEquation
 import Mathlib.NumberTheory.LSeries.RiemannZeta
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
 /-!
-# L² Constraint Forces Re(s) = 1/2  (thm:l2-constraint)
+# L² constraint over K¹: unimodular inversion eigenvalue (thm:l2-constraint)
 
 ## Golden Physics Project — Shadow Framework Formalization
 ## Lean 4 / Mathlib v4.33.1
 
-This file formalizes `thm:l2-constraint` (On the Nature of Nature v5.2, cited 12×):
-*If a Hecke character χ_s is square-integrable on the adèlic quotient K¹ = A¹/Q×
-and is a T-eigenfunction, then Re(s) = 1/2.*
+What is proved here, at exact scope: a nonzero `f ∈ L²(K¹, haarK1)`
+which is an eigenfunction of inversion `T : a ↦ a⁻¹` almost everywhere
+has unimodular eigenvalue (`l2_eigenvalue_norm_one`); with the shadow
+relation `conj s = 1 - s` as a named hypothesis, `Re s = 1/2`
+(`l2_constraint`).
 
-### Proof outline
-
-1. T : a ↦ a⁻¹ preserves L²(K¹) by Haar self-duality.
-2. A T-eigenfunction in L² has unitary eigenvalue.
-3. For χ_s, unitarity forces conj(s) = 1-s, i.e., Re(s) = 1/2.
-
-### Mathlib gaps
-
-Adèlic L² theory awaits `Mathlib.NumberTheory.NumberField.Adeles`.
+Exact break in the `χ_s` link (`norm_power_trivial_on_K1`): the idèle
+norm is `1` on `K¹`, so `a ↦ |a|^s` is trivial there for every `s`.
+The exponent lives on the `ℝ₊` factor of `𝔸ˣ/ℚˣ`, invisible on the
+norm-one quotient; no `K¹` statement alone reads off `s`.
 -/
 
 namespace GppL2
+
+open scoped ENNReal
 
 open Complex
 
@@ -68,7 +68,7 @@ lemma norm_one_of_mul_conj_eq_one (z : ℂ) (h : z * starRingEnd ℂ z = 1) : �
   nlinarith [norm_nonneg z, sq_nonneg (‖z‖ - 1)]
 
 -- ============================================================
--- §2  L² infrastructure axioms (awaiting Mathlib adèlic theory)
+-- §2  L² infrastructure (proved in IdeleQ.lean)
 -- ============================================================
 
 -- K¹ = A¹/Q× is compact with finite Haar measure: retired 2026-11-07. Compactness is
@@ -84,23 +84,56 @@ lemma norm_one_of_mul_conj_eq_one (z : ℂ) (h : z * starRingEnd ℂ z = 1) : �
 -- a retired duplicate registration. One registration is enough.
 
 -- ============================================================
--- §3  Main theorem (thm:l2-constraint)
+-- §3  Typed L² constraint and the χ_s break (thm:l2-constraint)
 -- ============================================================
 
-/-- **L² Constraint Theorem** (thm:l2-constraint, On the Nature of Nature v5.2 §4.3, cited 12×).
+/-- **L² constraint, typed over `K¹`** (thm:l2-constraint): a nonzero
+    `f ∈ L²(K¹, haarK1)` which is an eigenfunction of inversion
+    `T : x ↦ x⁻¹` almost everywhere has unimodular eigenvalue. Proof:
+    `GppIdeleQ.T_preserves_L2` is the isometry, `eLpNorm_const_smul`
+    scales the norm by `‖λ‖ₑ`, and the finite nonzero norm cancels. -/
+theorem l2_eigenvalue_norm_one
+    {f : GppIdeleQ.A1 ⧸ GppIdeleQ.Qdiag → ℂ} {lam : ℂ}
+    (hf : MeasureTheory.MemLp f 2 GppIdeleQ.haarK1)
+    (h0 : MeasureTheory.eLpNorm f 2 GppIdeleQ.haarK1 ≠ 0)
+    (heig : (fun x => f x⁻¹) =ᵐ[GppIdeleQ.haarK1] lam • f) :
+    ‖lam‖ = 1 := by
+  have hnorm := (GppIdeleQ.T_preserves_L2 hf).2
+  rw [MeasureTheory.eLpNorm_congr_ae heig,
+    MeasureTheory.eLpNorm_const_smul] at hnorm
+  have hfin : MeasureTheory.eLpNorm f 2 GppIdeleQ.haarK1 ≠ ⊤ :=
+    hf.eLpNorm_lt_top.ne
+  have h1 : ‖lam‖ₑ = 1 := by
+    have hcomm : MeasureTheory.eLpNorm f 2 GppIdeleQ.haarK1 * ‖lam‖ₑ =
+        MeasureTheory.eLpNorm f 2 GppIdeleQ.haarK1 := by
+      rw [mul_comm]; exact hnorm
+    exact (ENNReal.mul_eq_left h0 hfin).mp hcomm
+  have h2 := congrArg ENNReal.toReal h1
+  simpa [enorm_eq_nnnorm] using h2
 
-    Claim: if `χ_s ∈ L²(K¹)` is a `T`-eigenfunction, then `Re(s) = 1/2`.
+/-- **L² constraint with the shadow relation**: an inversion
+    eigenfunction as above whose exponent satisfies `conj s = 1 - s`
+    has `Re s = 1/2`, and its eigenvalue is unimodular. The relation
+    between the character exponent and `s` is the named hypothesis. -/
+theorem l2_constraint
+    {f : GppIdeleQ.A1 ⧸ GppIdeleQ.Qdiag → ℂ} {lam s : ℂ}
+    (hf : MeasureTheory.MemLp f 2 GppIdeleQ.haarK1)
+    (h0 : MeasureTheory.eLpNorm f 2 GppIdeleQ.haarK1 ≠ 0)
+    (heig : (fun x => f x⁻¹) =ᵐ[GppIdeleQ.haarK1] lam • f)
+    (hs : starRingEnd ℂ s = 1 - s) :
+    ‖lam‖ = 1 ∧ s.re = 1 / 2 :=
+  ⟨l2_eigenvalue_norm_one hf h0 heig, conj_eq_shadow_iff_critical s hs⟩
 
-    Algebraic core proved: `conj_eq_shadow_iff_critical` (unitary eigenvalue forces the
-    critical line, *given* the L² hypotheses). The L² hypotheses themselves cannot be
-    stated yet without Mathlib's adèlic quotient theory, so — unlike a previous version
-    of this file — this is *not* encoded as an unconditional theorem with `True` standing
-    in for the missing hypotheses (doing so made the corresponding `axiom` inconsistent).
-    Left as a documented, content-free stub. -/
-theorem open_l2_constraint : True := trivial
-
--- Stub `open_l2_constraint_implies_rh` retired 2026-12-17: duplicate
--- registration; `open_l2_constraint` above is canonical.
+/-- **Exact break in the `χ_s` link**: on `K¹` the idèle norm is `1`,
+    so the norm-power character `a ↦ |a|^s` is trivial there for every
+    `s`. The exponent `s` is invisible on `K¹`; it lives on the
+    `ℝ₊` factor of `𝔸ˣ/ℚˣ`, not on the norm-one quotient. -/
+theorem norm_power_trivial_on_K1 (s : ℂ) (x : GppIdeleQ.A1) :
+    ((GppIdeleQ.ideleNorm x : ℝ) : ℂ) ^ s = 1 := by
+  have hx : GppIdeleQ.ideleNorm x = 1 :=
+    GppIdeleQ.mem_A1.mp x.property
+  rw [hx]
+  simp
 
 end GppL2
 
@@ -109,4 +142,8 @@ end GppL2
 #check @GppL2.conj_eq_shadow_iff_critical
 #check @GppL2.principal_series_char_unitary
 #check @GppL2.norm_one_of_mul_conj_eq_one
-#check @GppL2.open_l2_constraint
+#check @GppL2.l2_eigenvalue_norm_one
+#check @GppL2.l2_constraint
+#print axioms GppL2.l2_eigenvalue_norm_one
+#print axioms GppL2.l2_constraint
+#print axioms GppL2.norm_power_trivial_on_K1

@@ -25,7 +25,7 @@ operator on the idèle class group.
 
 ### Connection to existing results
 
-Connects to: open_l2_constraint (L² forces Re = 1/2), two_zeros_at_ordinate,
+Connects to: GppL2.l2_constraint (typed L² constraint over K¹; s-link named hypothesis), two_zeros_at_ordinate,
              open_adelic_l2_regularization.
 -/
 

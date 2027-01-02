@@ -13,7 +13,7 @@ import GppVerify.HaarSelfDuality
 adelic_haar_self_dual            (On the Nature of Nature v5.2: lem:haar-self-duality, L16374)
   →  FunctionalEquation.lean     (On the Nature of Nature v5.2: thm:functional-equation-adelic, L16391)
   →  Peter-Weyl discrete spectrum (On the Nature of Nature v5.2: thm:peter-weyl-compact, L16592)
-  →  L² constraint Re(s) = ½    (On the Nature of Nature v5.2: thm:l2-constraint, L16806)
+  →  L² constraint over K¹, s-link named hypothesis (thm:l2-constraint, L16806)
   →  Riemann Hypothesis
 ```
 
@@ -28,7 +28,7 @@ declaration (`adelic_quotient_locally_compact`) that does not exist here — cor
 | `adelic_haar_self_dual` | proved (CommGroup assumption) | Tate 1950 §2.4 |
 | `GppIdeleQ.compactSpace_A1_quotient` | proved for `ℚ` (retired the stub `open_adelic_quotient_compact_factor`, 2026-11-07) | Weil 1974, Ch.IV §2 |
 | `open_peter_weyl_adelic_discrete_spectrum` | open — needs Peter–Weyl + a real K¹ | Hewitt–Ross I, §27 |
-| `open_l2_constraint` (L2Constraint.lean) | open — canonical registration | On the Nature of Nature v5.2 L16806 |
+| `GppL2.l2_constraint` (L2Constraint.lean) | proved typed over K¹; s-link named hypothesis, χ_s break proved | On the Nature of Nature v5.2 L16806 |
 
 ### Note on CommGroup
 
@@ -149,7 +149,7 @@ theorem adelic_haar_self_dual
 -- ============================================================
 
 -- Stub `open_l2_constraint_forces_critical_line` retired 2026-12-17:
--- duplicate registration of `open_l2_constraint` (L2Constraint.lean).
+-- duplicate registration; canonical statement now `GppL2.l2_constraint` (L2Constraint.lean).
 
 end GppHaar
 

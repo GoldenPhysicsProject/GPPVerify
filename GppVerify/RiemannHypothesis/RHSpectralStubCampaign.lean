@@ -107,8 +107,8 @@ theorem bessel_finite {ι : Type*} {E : Type*} [NormedAddCommGroup E]
 If a nonzero vector is an eigenvector of a norm-preserving operator, its
 eigenvalue is unimodular; combined with `conj_eq_shadow_iff_critical`, an
 eigenvalue of the form `conj s = 1 - s` forces `Re s = 1/2`. This is the
-unitary step of `open_l2_constraint`, proved; typing the `T`-eigenfunction
-hypothesis over `L²(K¹)` is the remaining assembly. -/
+unitary step of the L² constraint, proved; the typed `T`-eigenfunction
+statement over `L²(K¹)` is `GppL2.l2_constraint`. -/
 theorem eigenvalue_unimodular_of_isometry
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     (T : E →ₗ[ℂ] E) (hT : ∀ x : E, ‖T x‖ = ‖x‖)

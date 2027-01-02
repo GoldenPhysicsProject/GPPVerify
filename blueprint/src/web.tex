@@ -827,33 +827,35 @@ hypothesis) is recorded in the module docs and deliberately \emph{not} claimed.
   has absolute value $1$.
 \end{lemma}
 
-\begin{theorem}[$L^2$ Constraint Theorem (open: a \texttt{True}-stub, not proved)]
+\begin{theorem}[$L^2$ Constraint, typed over $K^1$ (proved; $s$-link is a named hypothesis)]
   \label{thm:l2-constraint}
-  \lean{GppL2.open_l2_constraint}
-  \uses{lem:l2-unitarity, lem:fujisaki, thm:peter-weyl-adelic}
-  If $\chi_s \in L^2(K^1)$ is an eigenfunction of the shadow involution
-  $T: a \mapsto a^{-1}$, then $\mathrm{Re}(s) = \tfrac{1}{2}$.
+  \lean{GppL2.l2_constraint}
+  \leanok
+  \uses{lem:l2-unitarity, lem:fujisaki}
+  A nonzero $f \in L^2(K^1)$ which is an eigenfunction of inversion
+  $T: a \mapsto a^{-1}$ almost everywhere has unimodular eigenvalue;
+  with the named shadow relation $\overline{s} = 1-s$ as hypothesis,
+  $\mathrm{Re}(s) = \tfrac{1}{2}$.
 
-  The proof assembles: Haar self-duality $\Rightarrow$ $T$ preserves $L^2$;
-  Plancherel on $K^1$ $\Rightarrow$ $T$-eigenvalue is unitary;
-  unitarity $\Rightarrow$ $\mathrm{Re}(s) = \tfrac{1}{2}$.
-
-  Ad\`elic infrastructure (Hecke characters, Peter--Weyl on $K^1$)
-  awaits \texttt{Mathlib.NumberTheory.NumberField.Adeles}. The Lean declaration is
-  \texttt{open\_l2\_constraint : True}, a named placeholder with no content; only the
-  elementary lemmas above (fixed locus, unitarity of principal-series characters) are proved.
+  Exact break in the $\chi_s$ link, proved as
+  \texttt{norm\_power\_trivial\_on\_K1}: on $K^1$ the id\`ele norm is $1$,
+  so $a \mapsto |a|^s$ is trivial there for every $s$. The exponent $s$
+  lives on the $\mathbb{R}_+$ factor of $\mathbb{A}^\times/\mathbb{Q}^\times$,
+  not on the norm-one quotient, so no $K^1$ eigenfunction statement alone
+  reads off $s$.
 \end{theorem}
 
-\begin{corollary}[Open: if a zero were $L^2$-admissible it would lie on the critical line]
+\begin{corollary}[Open: $L^2$-admissibility of zeros is not supplied]
   \label{cor:l2-rh}
-  \lean{GppL2.open_l2_constraint}
+  \lean{GppL2.l2_constraint}
   \uses{thm:l2-constraint}
   Every $L^2$-admissible non-trivial zero $\rho$ of $\zeta(s)$ satisfies
   $\mathrm{Re}(\rho) = \tfrac{1}{2}$.
 
-  \textbf{Status: open, and not a proof of RH.} The Lean declaration is
-  \texttt{open\_l2\_constraint : True} (the duplicate corollary registration was retired 2026-12-17). No argument is given that the
-  non-trivial zeros are $L^2$-admissible; supplying one is exactly the missing step.
+  \textbf{Status: open, and not a proof of RH.} The typed $L^2$ constraint
+  above is proved, but no argument is given that the non-trivial zeros are
+  $L^2$-admissible, and the $s$-link breaks on $K^1$ as shown there;
+  supplying the missing assembly is exactly the remaining step.
 \end{corollary}
 
 \chapter{The Half-Flip: CPT, Time Reversal, and Complete Positivity}
@@ -8294,7 +8296,7 @@ tree --- genuinely eliminated, not renamed:
 Open results are parked as \texttt{theorem foo : True := trivial} (or
 \texttt{$\forall$ (\_ : True), True}) --- the repo's deliberate convention, carrying a doc
 comment that names the precise upstream gap, rather than smuggling the claim in as an axiom
-or leaving a live \texttt{sorry}. There are currently \textbf{31} such stubs.
+or leaving a live \texttt{sorry}. There are currently \textbf{30} such stubs.
 
 \medskip
 \noindent\textbf{That number was wrong until 2026-08-31, and the way it was wrong is worth
