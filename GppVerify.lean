@@ -3167,6 +3167,7 @@ import GppVerify.StandardModel.SU123FromIdentityFlipTurn
 import GppVerify.CelestialHolography.CelestialIdentificationProps
 import GppVerify.CelestialHolography.Google80Cluster3SoftBMS
 import GppVerify.CelestialHolography.Link6LoopInputs
+import GppVerify.CelestialHolography.Link6AnomalyTable
 import GppVerify.CelestialHolography.ShadowCutDiscontinuity
 import GppVerify.CelestialHolography.TwistorIncidenceCohomology
 import GppVerify.GeneralRelativity.LovelockStatement
