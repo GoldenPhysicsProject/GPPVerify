@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # Front: larger window first prime
+      # Front: prime2 domination window
       MODULES: >-
-        GppVerify.RiemannHypothesis.LargerWindow
+        GppVerify.RiemannHypothesis.Prime2Domination
 
     steps:
       - uses: actions/checkout@v4
