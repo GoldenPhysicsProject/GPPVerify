@@ -165,6 +165,7 @@ import GppVerify.Cosmology.UnifiedDipole
 -- Chart transition map on Gr(2,4): tau o tau = -id (Zitterbewegung
 -- as period-4 chart oscillation)
 import GppVerify.GrassmannianMass
+import GppVerify.GrassmannianProjectorMoments
 
 -- ── Mass as Orientation Coupling (New) ────────────────────────
 -- Theorem 3.3(i): the orientation map tau(A) = A eps / det(A)
